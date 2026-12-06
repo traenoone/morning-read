@@ -2,8 +2,8 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" id="meta-theme-color" content="#f8f6f1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" id="meta-theme-color" content="#f5f3ee" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="晨读" />
@@ -15,34 +15,55 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- Quiet Editorial Top Bar -->
+  <!-- iOS 27 Liquid Glass Floating Top Bar -->
   <header class="nav-bar">
     <div class="nav-inner">
-      <div class="nav-left">
-        <button id="btn-open-archive" class="nav-text-btn" aria-label="打开往期目录">
-          <span id="current-date-label" class="tabular">今日</span>
-          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-        </button>
-      </div>
-
-      <button type="button" id="btn-streak-pill" class="nav-streak-btn" title="查看晨读足迹与完卷签">
-        <span class="streak-seal-dot" id="nav-streak-dot"></span>
-        <span id="nav-streak-label">晨读</span>
+      <button id="btn-open-archive" class="lg-capsule nav-date-pill" aria-label="打开往期目录">
+        <svg class="nav-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="4" width="18" height="17" rx="3.5" />
+          <line x1="16" y1="2.5" x2="16" y2="6" />
+          <line x1="8" y1="2.5" x2="8" y2="6" />
+          <line x1="3" y1="9.5" x2="21" y2="9.5" />
+        </svg>
+        <span id="current-date-label" class="tabular">今日</span>
+        <svg class="nav-chevron" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="6 9 12 15 18 9" />
+        </svg>
       </button>
 
-      <div class="nav-right">
-        <button id="btn-open-vocab" class="nav-text-btn" title="生词与句式本">
-          <span>词本</span>
+      <div class="lg-capsule nav-glass-cluster">
+        <!-- Milestone & Streak Record (Icon + Status, replacing ambiguous "晨读") -->
+        <button type="button" id="btn-streak-pill" class="nav-cluster-btn nav-milestone-btn" title="学习里程碑与完卷日签" aria-label="查看学习里程碑记录">
+          <svg class="milestone-ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="9.5" r="6" />
+            <path d="M9.6 9.6l1.7 1.7 3.3-3.4" />
+            <path d="M8.5 14.6L7 21.5l5-2.6 5 2.6-1.5-6.9" />
+          </svg>
+          <span id="nav-streak-label" class="milestone-label tabular">足迹</span>
+        </button>
+
+        <span class="cluster-sep" aria-hidden="true"></span>
+
+        <!-- Vocabulary Bank -->
+        <button id="btn-open-vocab" class="nav-cluster-btn" title="生词与句式本" aria-label="打开词本">
+          <svg class="nav-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+          </svg>
+          <span class="nav-btn-txt">词本</span>
           <span id="vocab-count" class="vocab-count-num tabular">0</span>
         </button>
 
+        <span class="cluster-sep" aria-hidden="true"></span>
+
+        <!-- Typography & Reading Preferences -->
         <div class="popover-anchor">
-          <button id="btn-aa-menu" class="nav-icon-btn" title="版式与阅读偏好" aria-expanded="false">
+          <button id="btn-aa-menu" class="nav-icon-btn" title="字号与阅读辅助" aria-label="字号与阅读设置" aria-expanded="false">
             <span class="aa-glyph">Aa</span>
           </button>
-          <div id="aa-popover" class="aa-popover hidden" role="dialog" aria-label="版式设置">
+          <div id="aa-popover" class="lg-popover aa-popover hidden" role="dialog" aria-label="版式设置">
             <div class="aa-row">
-              <span class="aa-label">字号</span>
+              <span class="aa-label">正文字号</span>
               <div class="font-stepper">
                 <button type="button" class="step-btn" data-font="sm">小</button>
                 <button type="button" class="step-btn active" data-font="md">标准</button>
@@ -77,9 +98,22 @@
           </div>
         </div>
 
-        <button id="btn-theme" class="nav-icon-btn" title="切换日夜纸色" aria-label="切换深浅外观">
-          <svg id="icon-sun" class="hidden" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
-          <svg id="icon-moon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <!-- Day / Night Theme -->
+        <button id="btn-theme" class="nav-icon-btn" title="切换日夜外观" aria-label="切换深浅外观">
+          <svg id="icon-sun" class="hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4.5" />
+            <line x1="12" y1="2" x2="12" y2="4" />
+            <line x1="12" y1="20" x2="12" y2="22" />
+            <line x1="4.93" y1="4.93" x2="6.34" y2="6.34" />
+            <line x1="17.66" y1="17.66" x2="19.07" y2="19.07" />
+            <line x1="2" y1="12" x2="4" y2="12" />
+            <line x1="20" y1="12" x2="22" y2="12" />
+            <line x1="4.93" y1="19.07" x2="6.34" y2="17.66" />
+            <line x1="17.66" y1="6.34" x2="19.07" y2="4.93" />
+          </svg>
+          <svg id="icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
         </button>
       </div>
     </div>
@@ -91,7 +125,7 @@
   <div class="app-shell">
     <main class="editorial-main">
       <article id="issue-container" class="show-chunks show-highlights show-spotlight mode-bilingual">
-        <!-- Newspaper-Quiet Masthead: Zero Dashboard Clutter -->
+        <!-- Newspaper-Quiet Masthead -->
         <header class="article-header">
           <div id="issue-kicker" class="article-kicker tabular">加载中…</div>
           <h1 id="issue-title-zh" class="editorial-title-zh">正在展开今日晨读…</h1>
@@ -101,10 +135,10 @@
           <div id="issue-tags" class="issue-tags-row"></div>
         </header>
 
-        <!-- Single Unified Reading & Speed Bar -->
+        <!-- Liquid Glass Reading Mode & Speedometer Bar -->
         <div class="sticky-toolbar-wrap">
           <div class="reading-toolbar">
-            <div class="mode-tabs" id="mode-segmented" role="tablist" aria-label="阅读模式">
+            <div class="lg-capsule mode-tabs" id="mode-segmented" role="tablist" aria-label="阅读模式">
               <div class="seg-glider" id="seg-glider"></div>
               <button type="button" class="seg-btn active" data-mode="bilingual" data-idx="0">双语</button>
               <button type="button" class="seg-btn" data-mode="en-only" data-idx="1">纯英</button>
@@ -112,14 +146,14 @@
               <button type="button" class="seg-btn" data-mode="retell" data-idx="3">复述</button>
             </div>
 
-            <button type="button" id="btn-toggle-wpm" class="wpm-trigger-btn" aria-expanded="false">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5"/><path d="M9 2h6"/></svg>
+            <button type="button" id="btn-toggle-wpm" class="lg-capsule wpm-trigger-btn" aria-expanded="false">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5"/><path d="M9 2h6"/></svg>
               <span id="wpm-trigger-label" class="tabular">测语速</span>
             </button>
           </div>
 
-          <!-- On-Demand Reading Speed Strip (Hidden Until Requested) -->
-          <div id="wpm-drawer" class="wpm-strip hidden">
+          <!-- On-Demand Reading Speed Strip -->
+          <div id="wpm-drawer" class="lg-panel wpm-strip hidden">
             <div class="wpm-strip-left">
               <div class="wpm-lang-toggle" role="group" aria-label="测速语言">
                 <button type="button" class="wpm-lang-btn active" data-wpm-lang="en">英</button>
@@ -144,9 +178,8 @@
           </div>
         </div>
 
-        <!-- Flexible Body Flow: Story First in Reading Mode; Outline First in Retell Mode -->
+        <!-- Flexible Body Flow -->
         <div class="issue-body-flow">
-          <!-- Flowing 3-Section Essay -->
           <div id="capsules-container" class="capsules-canvas"></div>
 
           <!-- Clean 3-Step Logic Outline & Retell Studio -->
@@ -161,7 +194,6 @@
 
             <div id="model-nodes" class="outline-nodes"></div>
 
-            <!-- Revealed in Retell Mode -->
             <div id="retell-workbench" class="retell-workbench hidden">
               <div class="workbench-bar">
                 <span class="workbench-tip">正文已隐去，试着顺着上面三步用自己的话讲一遍（卡壳可按住下方段落偷看）。</span>
@@ -177,7 +209,6 @@
               </div>
             </div>
 
-            <!-- Persistent Playback Bar When Voice Take Exists -->
             <div id="retell-player-bar" class="retell-player-bar hidden">
               <button type="button" id="btn-retell-play" class="retell-play-btn" aria-label="播放复述录音">▶</button>
               <div class="retell-player-mid">
@@ -233,29 +264,87 @@
     </main>
   </div>
 
-  <!-- Slim Editorial Audio Companion Pill -->
-  <aside class="audio-dock" aria-label="音频伴听">
-    <input id="audio-seek" class="dock-progress-line" type="range" min="0" max="100" value="0" step="0.1" aria-label="音频进度" />
-    <div class="dock-row">
-      <div class="dock-left">
-        <button id="btn-audio-play" class="dock-play-btn" aria-label="播放或暂停">
-          <svg id="icon-play" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 3 20 12 6 21 6 3"/></svg>
-          <svg id="icon-pause" class="hidden" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
-        </button>
-        <button id="btn-audio-rewind" class="dock-rewind-btn" title="后退 10 秒" aria-label="后退10秒">-10s</button>
-        <div class="dock-tracks" role="tablist">
+  <!-- iOS 27 Liquid Glass Podcast Player Dock & Tactile Speed Dial -->
+  <aside class="audio-dock-wrap" aria-label="音频伴听控制台">
+    <!-- iOS 27 Podcasts-Style Speed Selector Popover (Tap Presets + Slide Vernier Ruler 0.8x–2.0x) -->
+    <div id="speed-popover" class="lg-popover speed-popover hidden" role="dialog" aria-label="语速调节">
+      <div class="speed-popover-head">
+        <div class="speed-head-left">
+          <span class="speed-title">播放语速</span>
+          <span class="speed-hint">左右滑动刻度或点选</span>
+        </div>
+        <strong id="speed-live-value" class="speed-live-readout tabular">1.0×</strong>
+      </div>
+
+      <div id="speed-dial" class="speed-dial" role="slider" tabindex="0" aria-label="播放倍速滑尺" aria-valuemin="0.8" aria-valuemax="2.0" aria-valuenow="1.0">
+        <div id="speed-dial-fill" class="speed-dial-fill"></div>
+        <div id="speed-dial-ticks" class="speed-dial-ticks" aria-hidden="true"></div>
+        <div id="speed-dial-thumb" class="speed-dial-thumb" aria-hidden="true"></div>
+      </div>
+
+      <div class="speed-scale-labels tabular" aria-hidden="true">
+        <span>0.8×</span>
+        <span>1.1×</span>
+        <span>1.4×</span>
+        <span>1.7×</span>
+        <span>2.0×</span>
+      </div>
+
+      <div class="speed-presets" role="group" aria-label="常用倍速快捷点选">
+        <button type="button" class="speed-preset-chip tabular" data-speed="0.8">0.8×</button>
+        <button type="button" class="speed-preset-chip active tabular" data-speed="1">1.0×</button>
+        <button type="button" class="speed-preset-chip tabular" data-speed="1.25">1.25×</button>
+        <button type="button" class="speed-preset-chip tabular" data-speed="1.5">1.5×</button>
+        <button type="button" class="speed-preset-chip tabular" data-speed="1.75">1.75×</button>
+        <button type="button" class="speed-preset-chip tabular" data-speed="2">2.0×</button>
+      </div>
+    </div>
+
+    <div class="audio-dock">
+      <!-- Row 1: Wide-Touch Liquid Scrubber -->
+      <div class="dock-scrubber-row">
+        <span id="audio-current" class="dock-time-num tabular">00:00</span>
+        <div class="dock-seek-wrap">
+          <input id="audio-seek" class="dock-progress-line" type="range" min="0" max="100" value="0" step="0.1" aria-label="音频进度" />
+        </div>
+        <span id="audio-duration" class="dock-time-num tabular">00:00</span>
+      </div>
+
+      <!-- Row 2: Ergonomic Transport & Track Capsules -->
+      <div class="dock-row">
+        <div class="dock-tracks" role="tablist" aria-label="音频音轨">
           <button type="button" class="dock-track active" data-track="bilingual">双语</button>
           <button type="button" class="dock-track" data-track="en">纯英</button>
           <button type="button" class="dock-track" data-track="zh">纯中</button>
         </div>
-      </div>
 
-      <div class="dock-right">
-        <span class="dock-time tabular"><span id="audio-current">00:00</span> / <span id="audio-duration">00:00</span></span>
-        <button id="btn-audio-speed" class="dock-speed-btn tabular" title="切换倍速">1.0×</button>
+        <div class="dock-transport">
+          <button id="btn-audio-rewind" class="dock-skip-btn" title="后退 10 秒" aria-label="后退10秒">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+              <path d="M3 3v5h5" />
+            </svg>
+            <span class="skip-num tabular">10</span>
+          </button>
+
+          <button id="btn-audio-play" class="dock-play-btn" aria-label="播放或暂停">
+            <svg id="icon-play" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="6.5 4 20 12 6.5 20 6.5 4"/></svg>
+            <svg id="icon-pause" class="hidden" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4.5" width="4.2" height="15" rx="1.4"/><rect x="13.8" y="4.5" width="4.2" height="15" rx="1.4"/></svg>
+          </button>
+
+          <button id="btn-audio-forward" class="dock-skip-btn" title="快进 10 秒" aria-label="快进10秒">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12a9 9 0 1 1-3-6.7L21 8" />
+              <path d="M21 3v5h-5" />
+            </svg>
+            <span class="skip-num tabular">10</span>
+          </button>
+        </div>
+
+        <button id="btn-audio-speed" class="dock-speed-btn tabular" title="点击或左右滑动调节倍速 (0.8×–2.0×)" aria-expanded="false">1.0×</button>
       </div>
+      <audio id="main-audio" preload="metadata"></audio>
     </div>
-    <audio id="main-audio" preload="metadata"></audio>
   </aside>
 
   <!-- Collectible Daily Finisher Card Modal + Celebration Canvas -->
@@ -348,11 +437,11 @@
 
     <div class="ws-audio-pills">
       <button id="btn-ws-us" class="ws-voice-pill">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
         <span>美音 US</span>
       </button>
       <button id="btn-ws-uk" class="ws-voice-pill">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
         <span>英音 UK</span>
       </button>
     </div>
@@ -378,10 +467,17 @@
   <aside id="archive-drawer" class="side-sheet" aria-label="往期目录">
     <div class="sheet-header">
       <h2>往期目录</h2>
-      <button id="btn-close-archive" class="ws-close-btn">✕</button>
+      <button id="btn-close-archive" class="ws-close-btn" aria-label="关闭目录">✕</button>
     </div>
     <div class="sheet-search-box">
-      <input type="search" id="archive-search" placeholder="搜索标题、日期或标签…" />
+      <div class="search-input-wrap">
+        <svg class="search-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7.5" />
+          <line x1="20" y1="20" x2="16.35" y2="16.35" />
+        </svg>
+        <input type="search" id="archive-search" enterkeyhint="search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="搜索标题、日期或标签…" />
+        <button type="button" id="btn-clear-search" class="search-clear-btn hidden" aria-label="清空搜索">✕</button>
+      </div>
       <div id="archive-categories" class="filter-chips"></div>
       <div id="archive-tags" class="tag-index-strip"></div>
     </div>
@@ -394,7 +490,7 @@
       <h2>生词与句式本</h2>
       <div class="sheet-header-right">
         <button id="btn-export-vocab" class="text-action-btn">导出</button>
-        <button id="btn-close-vocab" class="ws-close-btn">✕</button>
+        <button id="btn-close-vocab" class="ws-close-btn" aria-label="关闭词本">✕</button>
       </div>
     </div>
     <div class="sync-panel">
@@ -406,7 +502,7 @@
         <button id="btn-toggle-sync-form" class="text-action-btn">设置</button>
       </div>
       <div id="sync-form" class="sync-form hidden">
-        <input type="text" id="input-gist-id" placeholder="私密 Gist ID" autocomplete="off" />
+        <input type="text" id="input-gist-id" placeholder="私密 Gist ID" autocomplete="off" autocapitalize="off" />
         <input type="password" id="input-gist-token" placeholder="GitHub Token (含 gist 权限)" autocomplete="off" />
         <div class="sync-form-actions">
           <button id="btn-save-sync" class="btn-primary-sm">保存同步</button>

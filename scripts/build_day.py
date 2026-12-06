@@ -28,7 +28,7 @@ OBSIDIAN_DIR = ROOT / "obsidian"
 AUDIO_DIR = ROOT / "audio"
 
 VOICE_EN = "en-US-AndrewNeural"
-VOICE_ZH = "zh-CN-YunxiNeural"
+VOICE_ZH = "zh-CN-YunyangNeural"
 
 NOTES_START = "<!-- USER_NOTES_START -->"
 NOTES_END = "<!-- USER_NOTES_END -->"
@@ -435,9 +435,10 @@ def _try_clone_zh_clips(zh_texts: list[str]) -> tuple[list[bytes], str] | None:
                     {
                         "ref_audio": str(ref_audio),
                         "ref_text": cfg["ref_text"],
-                        "speed": cfg.get("speed", 1.16),
-                        "nfe_step": cfg.get("nfe_step", 20),
-                        "cfg_strength": cfg.get("cfg_strength", 2.0),
+                        "speed": cfg.get("speed", 1.02),
+                        "nfe_step": cfg.get("nfe_step", 28),
+                        "cfg_strength": cfg.get("cfg_strength", 2.15),
+                        "pitch_semitones": cfg.get("pitch_semitones", -0.25),
                         "texts": zh_texts,
                     },
                     ensure_ascii=False,
@@ -460,7 +461,12 @@ async def _synthesize_issue_tracks_with_marks(issue: dict, en_path: Path, zh_pat
     flat_sents: list[dict] = [s for cap in issue.get("capsules", []) for s in cap.get("sentences", [])]
     exps: list[dict] = list(issue.get("expressions") or [])
 
-    zh_intro_text = f"今日晨读：{issue['title_zh']}。"
+    title_zh_clean = issue["title_zh"].strip()
+    zh_intro_text = (
+        f"今日晨读：{title_zh_clean}"
+        if title_zh_clean.endswith(("。", "？", "！", "?", "!"))
+        else f"今日晨读：{title_zh_clean}。"
+    )
     exp_intro_text = "值得带走的表达："
 
     # Synthesize English clips concurrently via edge-tts

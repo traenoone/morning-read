@@ -98,7 +98,9 @@
     worth: { ipa: "/wɜːrθ/", pos: "adj.", zh: "值得……的" }
   };
 
-  const SPEEDS = [1.0, 0.85, 1.15, 1.3];
+  const SPEED_MIN = 0.8;
+  const SPEED_MAX = 2.0;
+  const SPEED_STEP = 0.05;
   const RETELL_SPEEDS = [1.0, 1.25, 0.9];
   const MODE_INDICES = { bilingual: 0, "en-only": 1, "zh-only": 2, retell: 3 };
   const SRS_INTERVAL_DAYS = [1, 3, 7, 15];
@@ -111,11 +113,25 @@
     { cap: 100000, label: "100,000 词长跑" }
   ];
 
+  function clampPlaybackSpeed(raw) {
+    const num = Number(raw);
+    if (!isFinite(num)) return 1.0;
+    const clamped = Math.min(SPEED_MAX, Math.max(SPEED_MIN, num));
+    return Math.round(clamped / SPEED_STEP) * SPEED_STEP;
+  }
+
+  function formatSpeedLabel(spd) {
+    const rounded = Math.round(spd * 100);
+    return rounded % 10 === 0 ? `${(rounded / 100).toFixed(1)}×` : `${(rounded / 100).toFixed(2)}×`;
+  }
+
   const state = {
     manifest: [],
     currentIssue: null,
     currentTrack: "bilingual",
-    speedIdx: 0,
+    playbackSpeed: clampPlaybackSpeed(localStorage.getItem("reading_playback_speed") || "1.0"),
+    speedPopoverOpen: false,
+    lockedScrollY: 0,
     readingMode: "bilingual",
     lastAudioLoggedSec: 0,
 
@@ -205,7 +221,7 @@
   }
 
   function syncTelegramChrome(theme) {
-    const bgHex = theme === "dark" ? "#141413" : "#f8f6f1";
+    const bgHex = theme === "dark" ? "#111113" : "#f5f3ee";
     const metaTheme = $("meta-theme-color");
     if (metaTheme) metaTheme.setAttribute("content", bgHex);
 
@@ -215,6 +231,43 @@
       if (typeof tg.setHeaderColor === "function") tg.setHeaderColor(bgHex);
       if (typeof tg.setBackgroundColor === "function") tg.setBackgroundColor(bgHex);
     } catch (_) {}
+  }
+
+  function syncOverlayLock() {
+    const anyOpen =
+      $("archive-drawer")?.classList.contains("open") ||
+      $("vocab-drawer")?.classList.contains("open") ||
+      $("finisher-modal")?.classList.contains("open");
+    if (anyOpen && !document.body.classList.contains("overlay-locked")) {
+      state.lockedScrollY = window.scrollY || 0;
+      document.body.classList.add("overlay-locked");
+    } else if (!anyOpen && document.body.classList.contains("overlay-locked")) {
+      document.body.classList.remove("overlay-locked");
+    }
+  }
+
+  function initViewportKeyboardGuard() {
+    const docEl = document.documentElement;
+    const updateVisualViewport = () => {
+      const vv = window.visualViewport;
+      if (vv) {
+        docEl.style.setProperty("--vvh", `${Math.round(vv.height)}px`);
+        docEl.style.setProperty("--vv-top", `${Math.max(0, Math.round(vv.offsetTop))}px`);
+        // Prevent iOS/Android IME from shifting horizontal scroll or leaving viewport zoomed
+        if (window.scrollX !== 0) {
+          window.scrollTo(0, window.scrollY);
+        }
+      } else {
+        docEl.style.setProperty("--vvh", `${window.innerHeight}px`);
+        docEl.style.setProperty("--vv-top", "0px");
+      }
+    };
+    updateVisualViewport();
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener("resize", updateVisualViewport);
+      window.visualViewport.addEventListener("scroll", updateVisualViewport);
+    }
+    window.addEventListener("resize", updateVisualViewport);
   }
 
   function initTelegramMiniApp() {
@@ -419,11 +472,11 @@
       pill.classList.toggle("is-stamped", isTodayStamped);
       pill.classList.toggle("has-streak", streak > 0 && !isTodayStamped);
       if (isTodayStamped) {
-        lbl.textContent = `已完卷 · ${Math.max(1, streak)}天`;
+        lbl.textContent = `完卷 · ${Math.max(1, streak)}天`;
       } else if (streak > 0) {
-        lbl.textContent = `连续 ${streak} 天`;
+        lbl.textContent = `${streak}天`;
       } else {
-        lbl.textContent = "晨读";
+        lbl.textContent = "足迹";
       }
     }
 
@@ -642,12 +695,14 @@
     $("finisher-backdrop").classList.add("open");
     modal.classList.add("open");
     modal.setAttribute("aria-hidden", "false");
+    syncOverlayLock();
   }
 
   function closeFinisherModal() {
     $("finisher-backdrop").classList.remove("open");
     $("finisher-modal").classList.remove("open");
     $("finisher-modal").setAttribute("aria-hidden", "true");
+    syncOverlayLock();
   }
 
   function wrapCanvasLines(ctx, text, maxWidth, maxLines = 4) {
@@ -1674,7 +1729,9 @@
 
     const beginPlay = () => {
       try {
-        player.playbackRate = SPEEDS[state.speedIdx] || 1.0;
+        if ("preservesPitch" in player) player.preservesPitch = true;
+        if ("webkitPreservesPitch" in player) player.webkitPreservesPitch = true;
+        player.playbackRate = state.playbackSpeed || 1.0;
         player.currentTime = startSec;
       } catch (_) {}
 
@@ -2285,7 +2342,7 @@
     container.classList.add(`mode-${state.readingMode}`);
   }
 
-  // ── Audio Companion Pill ────────────────────────────────────
+  // ── iOS 27 Liquid Glass Audio Dock & Podcast Speed Dial ─────
   function formatSec(sec) {
     if (!isFinite(sec) || sec < 0) return "00:00";
     const m = Math.floor(sec / 60);
@@ -2296,6 +2353,215 @@
   function syncPlayIcons(isPlaying) {
     $("icon-play").classList.toggle("hidden", isPlaying);
     $("icon-pause").classList.toggle("hidden", !isPlaying);
+  }
+
+  function updateSeekVisualPct(pct) {
+    const seekEl = $("audio-seek");
+    if (!seekEl) return;
+    const clamped = Math.max(0, Math.min(100, Number(pct) || 0));
+    seekEl.value = clamped.toFixed(1);
+    seekEl.style.setProperty("--seek-pct", `${clamped.toFixed(1)}%`);
+  }
+
+  function applyPitchPreservation(mediaEl) {
+    if (!mediaEl) return;
+    try {
+      if ("preservesPitch" in mediaEl) mediaEl.preservesPitch = true;
+      if ("webkitPreservesPitch" in mediaEl) mediaEl.webkitPreservesPitch = true;
+      if ("mozPreservesPitch" in mediaEl) mediaEl.mozPreservesPitch = true;
+    } catch (_) {}
+  }
+
+  function setPlaybackSpeed(rawSpd, { persist = true, feedback = false } = {}) {
+    const spd = clampPlaybackSpeed(rawSpd);
+    const changed = Math.abs(spd - state.playbackSpeed) >= 0.001;
+    state.playbackSpeed = spd;
+
+    const label = formatSpeedLabel(spd);
+    const audioEl = $("main-audio");
+    if (audioEl) {
+      applyPitchPreservation(audioEl);
+      audioEl.playbackRate = spd;
+    }
+    if (state.sliceAudioPlayer) {
+      applyPitchPreservation(state.sliceAudioPlayer);
+      state.sliceAudioPlayer.playbackRate = spd;
+    }
+
+    if ($("btn-audio-speed")) $("btn-audio-speed").textContent = label;
+    if ($("speed-live-value")) $("speed-live-value").textContent = label;
+
+    const ratio = (spd - SPEED_MIN) / (SPEED_MAX - SPEED_MIN);
+    const dialEl = $("speed-dial");
+    if (dialEl) {
+      dialEl.setAttribute("aria-valuenow", spd.toFixed(2));
+    }
+    if ($("speed-dial-fill")) {
+      $("speed-dial-fill").style.width = `${(ratio * 100).toFixed(2)}%`;
+    }
+    if ($("speed-dial-thumb")) {
+      // Align with .speed-dial-ticks inset: 0 14px
+      $("speed-dial-thumb").style.left = `calc(14px + (100% - 28px) * ${ratio.toFixed(4)})`;
+    }
+
+    document.querySelectorAll(".speed-preset-chip").forEach((chip) => {
+      const chipSpd = Number(chip.dataset.speed);
+      chip.classList.toggle("active", Math.abs(chipSpd - spd) < 0.01);
+    });
+
+    if (persist) {
+      localStorage.setItem("reading_playback_speed", spd.toFixed(2));
+    }
+    if (feedback && changed) {
+      haptic("selection");
+    }
+    return changed;
+  }
+
+  function setSpeedPopoverOpen(open) {
+    state.speedPopoverOpen = Boolean(open);
+    $("speed-popover")?.classList.toggle("hidden", !state.speedPopoverOpen);
+    $("btn-audio-speed")?.classList.toggle("open", state.speedPopoverOpen);
+    $("btn-audio-speed")?.setAttribute("aria-expanded", state.speedPopoverOpen ? "true" : "false");
+  }
+
+  function initPodcastSpeedDial() {
+    const ticksBox = $("speed-dial-ticks");
+    if (ticksBox) {
+      const totalSteps = Math.round((SPEED_MAX - SPEED_MIN) / SPEED_STEP); // 24 intervals -> 25 ticks
+      const html = [];
+      for (let i = 0; i <= totalSteps; i++) {
+        const val = Math.round((SPEED_MIN + i * SPEED_STEP) * 100);
+        const isMajor = val % 30 === 20; // 80, 110, 140, 170, 200
+        const isMed = !isMajor && val % 10 === 0;
+        const cls = isMajor ? "dial-tick major" : isMed ? "dial-tick medium" : "dial-tick";
+        html.push(`<span class="${cls}"></span>`);
+      }
+      ticksBox.innerHTML = html.join("");
+    }
+
+    setPlaybackSpeed(state.playbackSpeed, { persist: false, feedback: false });
+
+    // 1. Preset chips: one-tap jump
+    document.querySelectorAll(".speed-preset-chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        haptic("selection");
+        setPlaybackSpeed(Number(chip.dataset.speed), { persist: true, feedback: false });
+      });
+    });
+
+    // 2. Vernier Dial: click anywhere + smooth horizontal drag/swipe
+    const dialEl = $("speed-dial");
+    if (dialEl) {
+      let draggingDial = false;
+
+      const updateFromClientX = (clientX, withFeedback) => {
+        const rect = dialEl.getBoundingClientRect();
+        const pad = 14;
+        const usable = Math.max(1, rect.width - pad * 2);
+        const ratio = Math.max(0, Math.min(1, (clientX - rect.left - pad) / usable));
+        const raw = SPEED_MIN + ratio * (SPEED_MAX - SPEED_MIN);
+        setPlaybackSpeed(raw, { persist: true, feedback: withFeedback });
+      };
+
+      dialEl.addEventListener("pointerdown", (ev) => {
+        ev.preventDefault();
+        draggingDial = true;
+        dialEl.classList.add("dragging");
+        try {
+          dialEl.setPointerCapture(ev.pointerId);
+        } catch (_) {}
+        haptic("light");
+        updateFromClientX(ev.clientX, true);
+      });
+
+      dialEl.addEventListener("pointermove", (ev) => {
+        if (!draggingDial) return;
+        updateFromClientX(ev.clientX, true);
+      });
+
+      const endDialDrag = (ev) => {
+        if (!draggingDial) return;
+        draggingDial = false;
+        dialEl.classList.remove("dragging");
+        try {
+          dialEl.releasePointerCapture(ev.pointerId);
+        } catch (_) {}
+      };
+      dialEl.addEventListener("pointerup", endDialDrag);
+      dialEl.addEventListener("pointercancel", endDialDrag);
+
+      dialEl.addEventListener("keydown", (ev) => {
+        if (ev.key === "ArrowRight" || ev.key === "ArrowUp") {
+          ev.preventDefault();
+          setPlaybackSpeed(state.playbackSpeed + SPEED_STEP, { persist: true, feedback: true });
+        } else if (ev.key === "ArrowLeft" || ev.key === "ArrowDown") {
+          ev.preventDefault();
+          setPlaybackSpeed(state.playbackSpeed - SPEED_STEP, { persist: true, feedback: true });
+        }
+      });
+    }
+
+    // 3. Speed Pill Button: Tap to toggle popover OR horizontal swipe right on the pill!
+    const speedBtn = $("btn-audio-speed");
+    if (speedBtn) {
+      let btnPtrActive = false;
+      let btnDragged = false;
+      let startX = 0;
+      let startSpeed = state.playbackSpeed;
+
+      speedBtn.addEventListener("pointerdown", (ev) => {
+        btnPtrActive = true;
+        btnDragged = false;
+        startX = ev.clientX;
+        startSpeed = state.playbackSpeed;
+        try {
+          speedBtn.setPointerCapture(ev.pointerId);
+        } catch (_) {}
+      });
+
+      speedBtn.addEventListener("pointermove", (ev) => {
+        if (!btnPtrActive) return;
+        const dx = ev.clientX - startX;
+        if (!btnDragged && Math.abs(dx) > 7) {
+          btnDragged = true;
+          setSpeedPopoverOpen(true);
+          $("speed-dial")?.classList.add("dragging");
+        }
+        if (btnDragged) {
+          // 11px per 0.05x detent feels natural under thumb
+          const delta = (dx / 11) * SPEED_STEP;
+          setPlaybackSpeed(startSpeed + delta, { persist: true, feedback: true });
+        }
+      });
+
+      const finishBtnGesture = (ev) => {
+        if (!btnPtrActive) return;
+        btnPtrActive = false;
+        $("speed-dial")?.classList.remove("dragging");
+        try {
+          speedBtn.releasePointerCapture(ev.pointerId);
+        } catch (_) {}
+        if (!btnDragged) {
+          haptic("selection");
+          setSpeedPopoverOpen(!state.speedPopoverOpen);
+        }
+      };
+
+      speedBtn.addEventListener("pointerup", finishBtnGesture);
+      speedBtn.addEventListener("pointercancel", () => {
+        btnPtrActive = false;
+        $("speed-dial")?.classList.remove("dragging");
+      });
+    }
+
+    // Close popover when tapping outside
+    document.addEventListener("click", (ev) => {
+      if (!state.speedPopoverOpen) return;
+      if (!ev.target.closest("#speed-popover") && !ev.target.closest("#btn-audio-speed")) {
+        setSpeedPopoverOpen(false);
+      }
+    });
   }
 
   function loadAudioTrack(trackKey, autoPlay = false) {
@@ -2310,9 +2576,10 @@
     const dateStr = state.currentIssue ? state.currentIssue.date : "";
     audioEl.pause();
     audioEl.src = `audio/${dateStr}-${trackKey}.mp3`;
-    audioEl.playbackRate = SPEEDS[state.speedIdx];
+    applyPitchPreservation(audioEl);
+    audioEl.playbackRate = state.playbackSpeed;
     syncPlayIcons(false);
-    $("audio-seek").value = 0;
+    updateSeekVisualPct(0);
     $("audio-current").textContent = "00:00";
 
     if (autoPlay) {
@@ -2323,6 +2590,7 @@
 
   function initAudioEvents() {
     const audioEl = $("main-audio");
+    initPodcastSpeedDial();
 
     const markManualScroll = () => {
       state.lastManualScrollTs = Date.now();
@@ -2334,6 +2602,8 @@
       haptic("light");
       stopAllSecondaryAudio(false);
       if (audioEl.paused) {
+        applyPitchPreservation(audioEl);
+        audioEl.playbackRate = state.playbackSpeed;
         audioEl.play().catch(() => showToast("音频加载中，请稍候"));
       } else {
         audioEl.pause();
@@ -2343,10 +2613,25 @@
     $("btn-audio-rewind").addEventListener("click", () => {
       haptic("selection");
       audioEl.currentTime = Math.max(0, audioEl.currentTime - 10);
+      if (audioEl.duration) {
+        updateSeekVisualPct((audioEl.currentTime / audioEl.duration) * 100);
+      }
+      if (!audioEl.paused) syncLiveLyricHighlight(audioEl.currentTime);
+    });
+
+    $("btn-audio-forward")?.addEventListener("click", () => {
+      haptic("selection");
+      const maxDur = isFinite(audioEl.duration) && audioEl.duration > 0 ? audioEl.duration : audioEl.currentTime + 10;
+      audioEl.currentTime = Math.min(maxDur, audioEl.currentTime + 10);
+      if (audioEl.duration) {
+        updateSeekVisualPct((audioEl.currentTime / audioEl.duration) * 100);
+      }
       if (!audioEl.paused) syncLiveLyricHighlight(audioEl.currentTime);
     });
 
     audioEl.addEventListener("play", () => {
+      applyPitchPreservation(audioEl);
+      audioEl.playbackRate = state.playbackSpeed;
       syncPlayIcons(true);
       syncLiveLyricHighlight(audioEl.currentTime);
     });
@@ -2360,7 +2645,7 @@
     audioEl.addEventListener("timeupdate", () => {
       $("audio-current").textContent = formatSec(audioEl.currentTime);
       if (audioEl.duration) {
-        $("audio-seek").value = ((audioEl.currentTime / audioEl.duration) * 100).toFixed(1);
+        updateSeekVisualPct((audioEl.currentTime / audioEl.duration) * 100);
       }
       if (!audioEl.paused) {
         syncLiveLyricHighlight(audioEl.currentTime);
@@ -2376,22 +2661,16 @@
     audioEl.addEventListener("ended", () => {
       syncPlayIcons(false);
       clearLiveSyncHighlight();
+      updateSeekVisualPct(100);
       bumpTelemetry("read", 100);
     });
 
     $("audio-seek").addEventListener("input", (e) => {
+      const pct = parseFloat(e.target.value) || 0;
+      updateSeekVisualPct(pct);
       if (audioEl.duration) {
-        audioEl.currentTime = (parseFloat(e.target.value) / 100) * audioEl.duration;
+        audioEl.currentTime = (pct / 100) * audioEl.duration;
       }
-    });
-
-    $("btn-audio-speed").addEventListener("click", () => {
-      haptic("selection");
-      state.speedIdx = (state.speedIdx + 1) % SPEEDS.length;
-      const spd = SPEEDS[state.speedIdx];
-      audioEl.playbackRate = spd;
-      $("btn-audio-speed").textContent = `${spd}×`;
-      showToast(`倍速 ${spd}×`);
     });
 
     document.querySelectorAll(".dock-track").forEach((tab) => {
@@ -2557,14 +2836,20 @@
 
   function openSideSheet(sheetId) {
     haptic("light");
+    setSpeedPopoverOpen(false);
     $("drawer-backdrop").classList.add("open");
     $(sheetId).classList.add("open");
+    syncOverlayLock();
   }
 
   function closeSideSheets() {
+    if (document.activeElement && typeof document.activeElement.blur === "function") {
+      document.activeElement.blur();
+    }
     $("drawer-backdrop").classList.remove("open");
     $("archive-drawer").classList.remove("open");
     $("vocab-drawer").classList.remove("open");
+    syncOverlayLock();
   }
 
   async function loadIssueByDate(dateStr) {
@@ -2822,7 +3107,23 @@
     $("btn-close-archive").addEventListener("click", closeSideSheets);
     $("btn-close-vocab").addEventListener("click", closeSideSheets);
     $("drawer-backdrop").addEventListener("click", closeSideSheets);
-    $("archive-search").addEventListener("input", renderArchiveList);
+    $("archive-search").addEventListener("input", () => {
+      const val = $("archive-search").value || "";
+      $("btn-clear-search")?.classList.toggle("hidden", val.length === 0);
+      renderArchiveList();
+    });
+    $("archive-search").addEventListener("keydown", (ev) => {
+      if (ev.key === "Enter") {
+        ev.preventDefault();
+        $("archive-search").blur();
+      }
+    });
+    $("btn-clear-search")?.addEventListener("click", () => {
+      haptic("selection");
+      $("archive-search").value = "";
+      $("btn-clear-search").classList.add("hidden");
+      renderArchiveList();
+    });
     $("btn-export-vocab").addEventListener("click", exportVocabMarkdown);
 
     // Cloud Sync Form
@@ -2916,6 +3217,7 @@
         closeWordSheet();
         closeSideSheets();
         closeFinisherModal();
+        setSpeedPopoverOpen(false);
         $("aa-popover")?.classList.add("hidden");
       } else if (e.key === "1") {
         setReadingMode("bilingual");
@@ -3080,6 +3382,7 @@
   }
 
   async function bootstrap() {
+    initViewportKeyboardGuard();
     initTelegramMiniApp();
     initThemeAndPrefs();
     initAudioEvents();
