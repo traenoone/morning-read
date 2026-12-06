@@ -1,7 +1,6 @@
 (() => {
   "use strict";
 
-  // Built-in quick dictionary for common CET-4 words beyond curated issue.glossary
   const BASE_DICT = {
     when: { ipa: "/wen/", pos: "conj.", zh: "当……时；一旦" },
     young: { ipa: "/jʌŋ/", pos: "adj.", zh: "年轻的；初创期的" },
@@ -54,7 +53,7 @@
     face: { ipa: "/feɪs/", pos: "v./n.", zh: "面对；面临" },
     cost: { ipa: "/kɔːst/", pos: "n./v.", zh: "代价；成本" },
     perfect: { ipa: "/ˈpɜːrfɪkt/", pos: "adj.", zh: "完美的；十足的" },
-    information: { ipa: "/ˌɪnfərˈmeɪʃn/", pos: "n.", zh: "信息；情报（不可数）" },
+    information: { ipa: "/ˌɪnfərˈmeɪʃn/", pos: "n.", zh: "信息；情报" },
     usually: { ipa: "/ˈjuːʒuəli/", pos: "adv.", zh: "通常；往往" },
     quick: { ipa: "/kwɪk/", pos: "adj.", zh: "迅速的；敏捷的" },
     scared: { ipa: "/skerd/", pos: "adj.", zh: "害怕的；畏惧的" },
@@ -74,8 +73,8 @@
     bicycle: { ipa: "/ˈbaɪsɪkl/", pos: "n.", zh: "自行车；脚踏车" },
     chart: { ipa: "/tʃɑːrt/", pos: "n.", zh: "图表；榜单" },
     planet: { ipa: "/ˈplænɪt/", pos: "n.", zh: "星球；地球" },
-    lesson: { ipa: "/ˈlesn/", pos: "n.", zh: "启示；经验教训；课" },
-    purpose: { ipa: "/ˈpɜːrpəs/", pos: "n.", zh: "使命；核心目的" },
+    lesson: { ipa: "/ˈlesn/", pos: "n.", zh: "启示；经验；课" },
+    purpose: { ipa: "/ˈpɜːrpəs/", pos: "n.", zh: "使命；目的" },
     sweat: { ipa: "/swet/", pos: "n./v.", zh: "汗水；辛劳" },
     organize: { ipa: "/ˈɔːrɡənaɪz/", pos: "v.", zh: "整理；组织" },
     mind: { ipa: "/maɪnd/", pos: "n.", zh: "心智；头脑；思维" },
@@ -86,7 +85,7 @@
     lazy: { ipa: "/ˈleɪzi/", pos: "adj.", zh: "懒惰的；惰性的" },
     fear: { ipa: "/fɪr/", pos: "n./v.", zh: "担忧；恐惧" },
     understandable: { ipa: "/ˌʌndərˈstændəbl/", pos: "adj.", zh: "情有可原的；可以理解的" },
-    skip: { ipa: "/skɪp/", pos: "v.", zh: "跳过；逃避；省去" },
+    skip: { ipa: "/skɪp/", pos: "v.", zh: "跳过；省去" },
     indeed: { ipa: "/ɪnˈdiːd/", pos: "adv.", zh: "确实；的确" },
     weak: { ipa: "/wiːk/", pos: "adj.", zh: "退化的；薄弱的" },
     draft: { ipa: "/dræft/", pos: "n./v.", zh: "初稿；草稿" },
@@ -99,31 +98,18 @@
     worth: { ipa: "/wɜːrθ/", pos: "adj.", zh: "值得……的" }
   };
 
-  // 12-Minute Deliberate Practice Stages (calibrated for ~350 EN words / ~650 ZH chars)
-  const STAGES = [
-    {
-      seconds: 180,
-      mode: "bilingual",
-      idx: 0,
-      hint: "阶段 01 · 扫读拆骨（3分钟）：顺着 / 意群快速扫读三段正文，点查陌生词汇，看懂下方思维脚手架。"
-    },
-    {
-      seconds: 300,
-      mode: "bilingual",
-      idx: 0,
-      hint: "阶段 02 · 1:1 朗读（5分钟）：出声朗读英文与地道中文（可点右侧测速计记录你的真实 WPM 配速）。"
-    },
-    {
-      seconds: 240,
-      mode: "retell",
-      idx: 3,
-      hint: "阶段 03 · 脱稿复述（4分钟）：正文已遮罩！仅凭 3 个逻辑节点，用中英文各完整复述一遍。"
-    }
-  ];
-
   const SPEEDS = [1.0, 0.85, 1.15, 1.3];
   const RETELL_SPEEDS = [1.0, 1.25, 0.9];
   const MODE_INDICES = { bilingual: 0, "en-only": 1, "zh-only": 2, retell: 3 };
+  const SRS_INTERVAL_DAYS = [1, 3, 7, 15];
+  const CN_NUMS = ["一", "二", "三", "四", "五"];
+  const WORD_MILESTONES = [
+    { cap: 1000, label: "1,000 词破冰" },
+    { cap: 3000, label: "3,000 词成习" },
+    { cap: 10000, label: "10,000 词积累" },
+    { cap: 30000, label: "30,000 词进阶" },
+    { cap: 100000, label: "100,000 词长跑" }
+  ];
 
   const state = {
     manifest: [],
@@ -131,12 +117,10 @@
     currentTrack: "bilingual",
     speedIdx: 0,
     readingMode: "bilingual",
-    stageIdx: 0,
-    timerSeconds: STAGES[0].seconds,
-    timerInterval: null,
     lastAudioLoggedSec: 0,
 
-    // WPM Speedometer State
+    // On-Demand Speedometer
+    wpmDrawerOpen: false,
     wpmLang: "en",
     wpmRecording: false,
     wpmStartTime: 0,
@@ -146,7 +130,7 @@
     wpmReplayAudio: new Audio(),
     wpmHistory: JSON.parse(localStorage.getItem("reading_wpm_history_v1") || "[]"),
 
-    // Built-in Voice Capture & Retell Studio State
+    // Voice Capture & Retell
     voiceCapture: null,
     retellBlob: null,
     retellBlobUrl: "",
@@ -155,12 +139,12 @@
     retellSpeedIdx: 0,
     memoryTakes: {},
 
-    // Persistent Data
+    // Persistent Learning State
     vocab: JSON.parse(localStorage.getItem("reading_vocab_v1") || "[]"),
     checkins: JSON.parse(localStorage.getItem("reading_checkins_v1") || "{}"),
     telemetry: JSON.parse(localStorage.getItem("reading_telemetry_v2") || "{}"),
 
-    // Vocab Drawer & Speaking Aids
+    // UI & Audio State
     vocabFilter: "all",
     vocabRecallMode: false,
     activeWordObj: null,
@@ -169,6 +153,7 @@
     lastManualScrollTs: 0,
     loopSentTimer: null,
     sliceRafId: 0,
+    confettiRafId: 0,
     sliceAudioPlayer: new Audio(),
     archiveCategoryFilter: "全部",
     wordAudioPlayer: new Audio(),
@@ -178,7 +163,6 @@
     gistToken: localStorage.getItem("reading_gist_token") || ""
   };
 
-  const SRS_INTERVAL_DAYS = [1, 3, 7, 15];
   const $ = (id) => document.getElementById(id);
 
   function toLocalDateISO(d = new Date()) {
@@ -210,14 +194,15 @@
 
   function showToast(msg) {
     const el = $("app-toast");
+    if (!el) return;
     el.textContent = msg;
     el.classList.add("visible");
     clearTimeout(state.toastTimer);
-    state.toastTimer = setTimeout(() => el.classList.remove("visible"), 2600);
+    state.toastTimer = setTimeout(() => el.classList.remove("visible"), 2400);
   }
 
   function syncTelegramChrome(theme) {
-    const bgHex = theme === "dark" ? "#000000" : "#f5f5f7";
+    const bgHex = theme === "dark" ? "#141413" : "#f8f6f1";
     const metaTheme = $("meta-theme-color");
     if (metaTheme) metaTheme.setAttribute("content", bgHex);
 
@@ -252,8 +237,8 @@
 
   function setTheme(theme, persist = true) {
     document.documentElement.setAttribute("data-theme", theme);
-    $("icon-sun").classList.toggle("hidden", theme !== "dark");
-    $("icon-moon").classList.toggle("hidden", theme === "dark");
+    $("icon-sun")?.classList.toggle("hidden", theme !== "dark");
+    $("icon-moon")?.classList.toggle("hidden", theme === "dark");
     syncTelegramChrome(theme);
     if (persist) localStorage.setItem("reading_theme", theme);
   }
@@ -271,7 +256,9 @@
   }
 
   function initThemeAndPrefs() {
-    const savedTheme = localStorage.getItem("reading_theme") || (window.Telegram?.WebApp?.colorScheme === "dark" ? "dark" : "light");
+    const savedTheme =
+      localStorage.getItem("reading_theme") ||
+      (window.Telegram?.WebApp?.colorScheme === "dark" ? "dark" : "light");
     setTheme(savedTheme, false);
 
     $("btn-theme").addEventListener("click", () => {
@@ -289,7 +276,6 @@
       });
     });
 
-    // Restore reading aid switches
     try {
       const savedAids = JSON.parse(localStorage.getItem("reading_aids_v1") || "null");
       if (savedAids) {
@@ -306,7 +292,6 @@
       }
     } catch (_) {}
 
-    // Popover toggle
     $("btn-aa-menu").addEventListener("click", (e) => {
       e.stopPropagation();
       haptic("light");
@@ -317,6 +302,17 @@
         $("aa-popover").classList.add("hidden");
       }
     });
+
+    const updateScrollProgress = () => {
+      const bar = $("reading-progress-bar");
+      if (!bar) return;
+      const docEl = document.documentElement;
+      const maxScroll = Math.max(1, docEl.scrollHeight - window.innerHeight);
+      const pct = Math.max(0, Math.min(100, (window.scrollY / maxScroll) * 100));
+      bar.style.width = `${pct.toFixed(1)}%`;
+    };
+    window.addEventListener("scroll", updateScrollProgress, { passive: true });
+    updateScrollProgress();
   }
 
   function setFontScale(scale, persist = true) {
@@ -327,7 +323,7 @@
     if (persist) localStorage.setItem("reading_font", scale);
   }
 
-  // Telemetry & Three-Ring Data Model
+  // ── Streak, Volume & Telemetry ──────────────────────────────
   function getIssueTelemetry(dateStr) {
     if (!dateStr) return { scan: 0, read: 0, retell: 0, checks: {} };
     if (!state.telemetry[dateStr]) {
@@ -341,45 +337,23 @@
     const t = getIssueTelemetry(state.currentIssue.date);
     t[field] = Math.min(cap, Math.max(t[field] || 0, (t[field] || 0) + delta));
     localStorage.setItem("reading_telemetry_v2", JSON.stringify(state.telemetry));
-    updateDashboardUI();
     scheduleCloudPush();
   }
 
-  function setRingOffset(elId, circumference, pct) {
-    const clamped = Math.max(0, Math.min(100, pct));
-    const offset = circumference * (1 - clamped / 100);
-    $(elId).style.strokeDashoffset = offset.toFixed(2);
-  }
-
-  function updateDashboardUI() {
-    const dateStr = state.currentIssue ? state.currentIssue.date : "";
-    const t = getIssueTelemetry(dateStr);
-
-    setRingOffset("ring-scan", 201.06, t.scan || 0);
-    setRingOffset("ring-read", 144.51, t.read || 0);
-    setRingOffset("ring-retell", 87.96, t.retell || 0);
-
-    const avg = Math.round(((t.scan || 0) + (t.read || 0) + (t.retell || 0)) / 3);
-    $("rings-pct").textContent = `${avg}%`;
-
-    // Sync retell checkboxes
-    document.querySelectorAll(".retell-check").forEach((chk) => {
-      chk.checked = Boolean(t.checks && t.checks[chk.dataset.check]);
-    });
-
-    // Streak & Total Volume
+  function computeLearningStats() {
     const checkedDates = Object.keys(state.checkins).sort();
-    $("stat-vocab").innerHTML = `${state.vocab.length} <small>项</small>`;
-    $("vocab-count").textContent = String(state.vocab.length);
-
     let totalWords = 0;
     checkedDates.forEach((d) => {
       const m = state.manifest.find((it) => it.date === d);
-      totalWords += m ? (m.word_count_en || 350) : 350;
+      if (m && m.word_count_en) {
+        totalWords += m.word_count_en;
+      } else if (state.currentIssue && state.currentIssue.date === d && state.currentIssue.word_count_en) {
+        totalWords += state.currentIssue.word_count_en;
+      } else {
+        totalWords += 320;
+      }
     });
-    $("stat-volume").innerHTML = `${totalWords.toLocaleString()} <small>词</small>`;
 
-    // Compute true consecutive streak in local timezone (preserving pre-checkin streak from yesterday)
     const todayLocal = toLocalDateISO(new Date());
     const latestManifestDate = (state.manifest[0] && state.manifest[0].date) || todayLocal;
     const refDateStr = latestManifestDate > todayLocal ? latestManifestDate : todayLocal;
@@ -407,27 +381,503 @@
         }
       }
     }
-    $("stat-streak").innerHTML = `${streak} <small>天</small>`;
 
-    // Render 7-Day Consistency Strip in local timezone
     const dayNames = ["日", "一", "二", "三", "四", "五", "六"];
-    const dotsHtml = [];
+    const weekDays = [];
     for (let offset = 6; offset >= 0; offset--) {
       const d = new Date(refAnchor);
       d.setDate(refAnchor.getDate() - offset);
       const iso = toLocalDateISO(d);
-      const isDone = Boolean(state.checkins[iso]);
-      dotsHtml.push(`
-        <div class="day-dot" title="${iso}">
-          <div class="day-circle ${isDone ? "done" : ""}">${isDone ? "✓" : d.getDate()}</div>
-          <span class="day-label">${dayNames[d.getDay()]}</span>
-        </div>
-      `);
+      weekDays.push({
+        iso,
+        dayNum: d.getDate(),
+        dayLabel: dayNames[d.getDay()],
+        done: Boolean(state.checkins[iso])
+      });
     }
-    $("week-dots").innerHTML = dotsHtml.join("");
+
+    return {
+      streak,
+      totalDays: checkedDates.length,
+      totalWords,
+      weekDays
+    };
   }
 
-  // IndexedDB Local Voice Take Store + Unified Microphone Capture Engine
+  function updateDashboardUI() {
+    $("vocab-count").textContent = String(state.vocab.length);
+    const { streak, totalWords } = computeLearningStats();
+    const issueDate = state.currentIssue ? state.currentIssue.date : "";
+    const isTodayStamped = Boolean(issueDate && state.checkins[issueDate]);
+
+    const pill = $("btn-streak-pill");
+    const lbl = $("nav-streak-label");
+    if (pill && lbl) {
+      pill.classList.toggle("is-stamped", isTodayStamped);
+      pill.classList.toggle("has-streak", streak > 0 && !isTodayStamped);
+      if (isTodayStamped) {
+        lbl.textContent = `已完卷 · ${Math.max(1, streak)}天`;
+      } else if (streak > 0) {
+        lbl.textContent = `连续 ${streak} 天`;
+      } else {
+        lbl.textContent = "晨读";
+      }
+    }
+
+    // Update completion section at article foot
+    const uncheckedEl = $("completion-unchecked");
+    const checkedEl = $("completion-checked");
+    if (uncheckedEl && checkedEl && state.currentIssue) {
+      uncheckedEl.classList.toggle("hidden", isTodayStamped);
+      checkedEl.classList.toggle("hidden", !isTodayStamped);
+
+      const wc = state.currentIssue.word_count_en || 320;
+      const expLen = (state.currentIssue.expressions || []).length;
+      $("completion-footnote").textContent = `本篇 ${wc} 个英文词、${expLen} 组实用表达。读完顺过一遍，就算稳稳拿下今天。`;
+
+      if (isTodayStamped) {
+        $("stamped-headline").textContent =
+          streak >= 2 ? `连续晨读第 ${streak} 天` : "今日晨读已完卷";
+        $("stamped-meta").textContent = `本篇 +${wc} 词 · 累计读完 ${totalWords.toLocaleString()} 词`;
+      }
+    }
+  }
+
+  // ── Celebration Acoustics & Paper-Leaf Confetti ─────────────
+  function playCompletionChord() {
+    try {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return;
+      const ctx = new Ctx();
+      const notes = [523.25, 659.25, 783.99, 1046.5];
+      notes.forEach((freq, idx) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        const t0 = ctx.currentTime + idx * 0.065;
+        osc.type = idx === notes.length - 1 ? "sine" : "triangle";
+        osc.frequency.setValueAtTime(freq, t0);
+        gain.gain.setValueAtTime(0.0001, t0);
+        gain.gain.linearRampToValueAtTime(0.065, t0 + 0.025);
+        gain.gain.exponentialRampToValueAtTime(0.0008, t0 + 0.85);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(t0);
+        osc.stop(t0 + 0.9);
+      });
+      setTimeout(() => ctx.close().catch(() => {}), 1400);
+    } catch (_) {}
+  }
+
+  function launchPaperConfetti() {
+    const canvas = $("confetti-canvas");
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    cancelAnimationFrame(state.confettiRafId);
+    const dpr = window.devicePixelRatio || 1;
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+    canvas.width = w * dpr;
+    canvas.height = h * dpr;
+    ctx.scale(dpr, dpr);
+
+    const palette = ["#c6412b", "#1d5b47", "#c99a45", "#d97757", "#7c9a82"];
+    const pieces = Array.from({ length: 42 }, () => {
+      const angle = -Math.PI / 2 + (Math.random() - 0.5) * 1.35;
+      const speed = 5 + Math.random() * 6.5;
+      return {
+        x: w * 0.5 + (Math.random() - 0.5) * 80,
+        y: h * 0.42 + (Math.random() - 0.5) * 30,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed - 1.5,
+        w: 5 + Math.random() * 5,
+        h: 3 + Math.random() * 3.5,
+        rot: Math.random() * Math.PI * 2,
+        vRot: (Math.random() - 0.5) * 0.22,
+        color: palette[Math.floor(Math.random() * palette.length)],
+        life: 0,
+        maxLife: 75 + Math.random() * 35
+      };
+    });
+
+    const step = () => {
+      ctx.clearRect(0, 0, w, h);
+      let alive = false;
+      for (const p of pieces) {
+        p.life += 1;
+        if (p.life >= p.maxLife) continue;
+        alive = true;
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.19;
+        p.vx *= 0.985;
+        p.rot += p.vRot;
+        const alpha = p.life > p.maxLife * 0.65
+          ? Math.max(0, 1 - (p.life - p.maxLife * 0.65) / (p.maxLife * 0.35))
+          : 1;
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        ctx.globalAlpha = alpha;
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        ctx.restore();
+      }
+      if (alive) {
+        state.confettiRafId = requestAnimationFrame(step);
+      } else {
+        ctx.clearRect(0, 0, w, h);
+      }
+    };
+    state.confettiRafId = requestAnimationFrame(step);
+  }
+
+  // ── Collectible Daily Finisher Card & Poster Generator ──────
+  function pickTakeawaySentence(issue) {
+    if (!issue || !issue.capsules || !issue.capsules.length) {
+      return { en: "", zh: "" };
+    }
+    const lastCap = issue.capsules[issue.capsules.length - 1];
+    const sents = lastCap.sentences || [];
+    if (sents.length) return sents[sents.length - 1];
+    const firstSents = issue.capsules[0].sentences || [];
+    return firstSents[firstSents.length - 1] || { en: "", zh: "" };
+  }
+
+  function getEncouragementCopy(streak, totalDays, isStamped) {
+    if (!isStamped) {
+      return totalDays > 0
+        ? `累计已完成 ${totalDays} 期晨读。读完本篇盖下印章，点亮今日足迹。`
+        : "每天几分钟，读懂一篇好文。读完文末盖章即可生成你的专属完卷签。";
+    }
+    if (streak <= 1) {
+      return totalDays <= 1
+        ? "对抗惰性的第一天最难，今天你已经稳稳跨过去了。"
+        : "重新出发同样需要勇气，今天的晨读已稳稳落袋。";
+    }
+    if (streak < 4) {
+      return `连续 ${streak} 个清晨没有爽约，最难的启动阻力正在变小。`;
+    }
+    if (streak < 7) {
+      return `连续 ${streak} 天保持输入与开口，语感正在不知不觉长进直觉里。`;
+    }
+    return `连续 ${streak} 天雷打不动，你已经把反人性的坚持变成了日常呼吸。`;
+  }
+
+  function openFinisherModal(justStamped = false) {
+    const issue = state.currentIssue;
+    if (!issue) return;
+
+    const { streak, totalDays, totalWords, weekDays } = computeLearningStats();
+    const isStamped = Boolean(state.checkins[issue.date]);
+    const displayStreak = isStamped ? Math.max(1, streak) : streak;
+
+    const [yr, mo, da] = issue.date.split("-");
+    const dObj = new Date(`${issue.date}T12:00:00`);
+    const weekNames = ["星期日", "星期一", "星期二", "星期三", "星期四", "星期五", "星期六"];
+    $("finisher-date-str").textContent = `${yr}.${mo}.${da} · ${weekNames[dObj.getDay()]}`;
+    $("finisher-issue-str").textContent = `NO.${String(issue.issue_number || 1).padStart(2, "0")} · ${issue.category || "晨读"}`;
+
+    $("finisher-kicker").textContent = isStamped ? "连续晨读" : "当前连续记录";
+    $("finisher-streak-num").textContent = String(displayStreak);
+    $("finisher-encourage").textContent = getEncouragementCopy(displayStreak, totalDays, isStamped);
+
+    const sealEl = $("finisher-seal");
+    if (sealEl) {
+      sealEl.classList.toggle("is-unsealed", !isStamped);
+      sealEl.innerHTML = isStamped ? "<span>晨读</span><span>完卷</span>" : "<span>待盖</span><span>完卷</span>";
+    }
+
+    $("finisher-week-dots").innerHTML = weekDays
+      .map(
+        (wd) => `
+      <div class="f-day">
+        <div class="f-day-dot ${wd.done ? "done" : ""}">${wd.done ? "✓" : wd.dayNum}</div>
+        <span class="f-day-lbl">${wd.dayLabel}</span>
+      </div>
+    `
+      )
+      .join("");
+
+    const todayWc = issue.word_count_en || 320;
+    $("finisher-today-words").textContent = isStamped ? `+${todayWc} 词` : `${todayWc} 词`;
+    $("finisher-total-words").textContent = `${totalWords.toLocaleString()} 词`;
+
+    // Adaptive 3rd cell: show today's WPM if tested, or voice take if recorded, else vocab count
+    const todayWpm = [...state.wpmHistory]
+      .reverse()
+      .find((h) => h.date === issue.date && h.lang === "en");
+    if (todayWpm) {
+      $("finisher-extra-label").textContent = "今日配速";
+      $("finisher-extra-val").textContent = `${todayWpm.rate} 词/分`;
+    } else if (state.retellBlob && state.retellTakeDuration > 0) {
+      $("finisher-extra-label").textContent = "开口复述";
+      $("finisher-extra-val").textContent = `已录 ${Math.round(state.retellTakeDuration)}s`;
+    } else {
+      $("finisher-extra-label").textContent = "收入词本";
+      $("finisher-extra-val").textContent = `${state.vocab.length} 项`;
+    }
+
+    const milestone = WORD_MILESTONES.find((m) => totalWords < m.cap) || WORD_MILESTONES[WORD_MILESTONES.length - 1];
+    const pct = Math.min(100, Math.round((totalWords / milestone.cap) * 100));
+    $("finisher-milestone-title").textContent = `阅读里程碑 · ${milestone.label}`;
+    $("finisher-milestone-pct").textContent = `${pct}%`;
+    $("finisher-milestone-fill").style.width = `${pct}%`;
+
+    const quote = pickTakeawaySentence(issue);
+    $("finisher-quote-en").textContent = `“${quote.en}”`;
+    $("finisher-quote-zh").textContent = quote.zh;
+    $("finisher-book-title").textContent = `——《${issue.title_zh}》`;
+
+    const modal = $("finisher-modal");
+    modal.classList.remove("just-stamped");
+    if (justStamped) {
+      void modal.offsetWidth;
+      modal.classList.add("just-stamped");
+    }
+    $("finisher-backdrop").classList.add("open");
+    modal.classList.add("open");
+    modal.setAttribute("aria-hidden", "false");
+  }
+
+  function closeFinisherModal() {
+    $("finisher-backdrop").classList.remove("open");
+    $("finisher-modal").classList.remove("open");
+    $("finisher-modal").setAttribute("aria-hidden", "true");
+  }
+
+  function wrapCanvasLines(ctx, text, maxWidth, maxLines = 4) {
+    const isAscii = sumAsciiRatio(text) > 0.6 && text.includes(" ");
+    const lines = [];
+    if (isAscii) {
+      const words = text.split(/\s+/);
+      let cur = "";
+      for (const w of words) {
+        const cand = cur ? `${cur} ${w}` : w;
+        if (ctx.measureText(cand).width <= maxWidth || !cur) {
+          cur = cand;
+        } else {
+          lines.push(cur);
+          cur = w;
+        }
+      }
+      if (cur) lines.push(cur);
+    } else {
+      let cur = "";
+      for (const ch of text) {
+        const cand = cur + ch;
+        if (ctx.measureText(cand).width <= maxWidth || !cur) {
+          cur = cand;
+        } else {
+          lines.push(cur);
+          cur = ch;
+        }
+      }
+      if (cur) lines.push(cur);
+    }
+    if (lines.length > maxLines) {
+      const sliced = lines.slice(0, maxLines);
+      sliced[maxLines - 1] = sliced[maxLines - 1].slice(0, -1) + "…";
+      return sliced;
+    }
+    return lines;
+  }
+
+  function sumAsciiRatio(str) {
+    if (!str) return 0;
+    let c = 0;
+    for (let i = 0; i < str.length; i++) {
+      if (str.charCodeAt(i) < 128) c++;
+    }
+    return c / str.length;
+  }
+
+  async function renderAndDownloadFinisherPoster() {
+    const issue = state.currentIssue;
+    if (!issue) return;
+    haptic("light");
+
+    const { streak, totalDays, totalWords } = computeLearningStats();
+    const isStamped = Boolean(state.checkins[issue.date]);
+    const displayStreak = isStamped ? Math.max(1, streak) : streak;
+
+    const W = 1080;
+    const H = 1440;
+    const canvas = document.createElement("canvas");
+    canvas.width = W;
+    canvas.height = H;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    // Warm paper backdrop
+    ctx.fillStyle = "#f4f0e6";
+    ctx.fillRect(0, 0, W, H);
+
+    // Inner cream sheet
+    const pad = 64;
+    const cw = W - pad * 2;
+    const ch = H - pad * 2;
+    ctx.fillStyle = "#fffdf9";
+    ctx.fillRect(pad, pad, cw, ch);
+    ctx.strokeStyle = "rgba(28, 27, 24, 0.14)";
+    ctx.lineWidth = 2;
+    ctx.strokeRect(pad, pad, cw, ch);
+
+    // Top forest-ink ribbon
+    ctx.fillStyle = "#1d5b47";
+    ctx.fillRect(pad, pad, cw, 10);
+
+    const mx = pad + 68;
+    const innerW = cw - 136;
+
+    // Top date & edition
+    const [yr, mo, da] = issue.date.split("-");
+    ctx.fillStyle = "#8c8579";
+    ctx.font = '500 26px -apple-system, "PingFang SC", sans-serif';
+    ctx.fillText(`${yr}.${mo}.${da}`, mx, pad + 82);
+    const rightMeta = `NO.${String(issue.issue_number || 1).padStart(2, "0")} · ${issue.category || "晨读"}`;
+    ctx.fillText(rightMeta, mx + innerW - ctx.measureText(rightMeta).width, pad + 82);
+
+    ctx.strokeStyle = "rgba(28, 27, 24, 0.1)";
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(mx, pad + 114);
+    ctx.lineTo(mx + innerW, pad + 114);
+    ctx.stroke();
+
+    // Streak Hero
+    ctx.fillStyle = "#5e5a52";
+    ctx.font = '600 28px -apple-system, "PingFang SC", sans-serif';
+    ctx.fillText(isStamped ? "连续晨读" : "晨读记录", mx, pad + 188);
+
+    ctx.fillStyle = "#1c1b18";
+    ctx.font = '700 132px Georgia, "New York", serif';
+    const numTxt = String(displayStreak);
+    ctx.fillText(numTxt, mx, pad + 316);
+    const numW = ctx.measureText(numTxt).width;
+    ctx.fillStyle = "#5e5a52";
+    ctx.font = '600 36px -apple-system, "PingFang SC", sans-serif';
+    ctx.fillText("天", mx + numW + 16, pad + 310);
+
+    // Vermilion Square Stamp
+    ctx.save();
+    ctx.translate(mx + innerW - 92, pad + 244);
+    ctx.rotate(-0.12);
+    ctx.fillStyle = "rgba(198, 65, 43, 0.08)";
+    ctx.fillRect(-74, -74, 148, 148);
+    ctx.strokeStyle = "#c6412b";
+    ctx.lineWidth = 5;
+    ctx.strokeRect(-74, -74, 148, 148);
+    ctx.strokeRect(-64, -64, 128, 128);
+    ctx.fillStyle = "#c6412b";
+    ctx.font = '700 40px "Songti SC", "STSong", serif';
+    ctx.textAlign = "center";
+    ctx.fillText("晨 读", 0, -12);
+    ctx.fillText("完 卷", 0, 42);
+    ctx.restore();
+    ctx.textAlign = "left";
+
+    // Encouragement line
+    ctx.fillStyle = "#5e5a52";
+    ctx.font = '400 30px -apple-system, "PingFang SC", sans-serif';
+    const encLines = wrapCanvasLines(ctx, getEncouragementCopy(displayStreak, totalDays, isStamped), innerW, 2);
+    let yCur = pad + 382;
+    for (const ln of encLines) {
+      ctx.fillText(ln, mx, yCur);
+      yCur += 44;
+    }
+
+    // Stats strip
+    yCur += 24;
+    ctx.fillStyle = "#f4f0e6";
+    ctx.fillRect(mx, yCur, innerW, 136);
+    const colW = innerW / 3;
+    const stats = [
+      ["本篇精读", `+${issue.word_count_en || 320} 词`],
+      ["累计读完", `${totalWords.toLocaleString()} 词`],
+      ["收入词本", `${state.vocab.length} 项`]
+    ];
+    stats.forEach(([lbl, val], idx) => {
+      const cx = mx + colW * idx + colW / 2;
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#8c8579";
+      ctx.font = '500 24px -apple-system, "PingFang SC", sans-serif';
+      ctx.fillText(lbl, cx, yCur + 52);
+      ctx.fillStyle = "#1c1b18";
+      ctx.font = '700 34px -apple-system, "PingFang SC", sans-serif';
+      ctx.fillText(val, cx, yCur + 100);
+    });
+    ctx.textAlign = "left";
+
+    // Quote block
+    yCur += 210;
+    ctx.fillStyle = "#1d5b47";
+    ctx.font = '700 64px Georgia, serif';
+    ctx.fillText("“", mx - 8, yCur + 10);
+
+    const quote = pickTakeawaySentence(issue);
+    ctx.fillStyle = "#1c1b18";
+    ctx.font = 'italic 34px Georgia, "New York", serif';
+    const enLines = wrapCanvasLines(ctx, quote.en, innerW, 4);
+    yCur += 34;
+    for (const eln of enLines) {
+      ctx.fillText(eln, mx, yCur);
+      yCur += 50;
+    }
+
+    yCur += 14;
+    ctx.fillStyle = "#5e5a52";
+    ctx.font = '400 29px -apple-system, "PingFang SC", sans-serif';
+    const zhLines = wrapCanvasLines(ctx, quote.zh, innerW, 3);
+    for (const zln of zhLines) {
+      ctx.fillText(zln, mx, yCur);
+      yCur += 44;
+    }
+
+    // Footer book title & brand
+    const footY = pad + ch - 68;
+    ctx.strokeStyle = "rgba(28, 27, 24, 0.1)";
+    ctx.beginPath();
+    ctx.moveTo(mx, footY - 46);
+    ctx.lineTo(mx + innerW, footY - 46);
+    ctx.stroke();
+
+    ctx.fillStyle = "#5e5a52";
+    ctx.font = '600 26px -apple-system, "PingFang SC", sans-serif';
+    const shortTitle = issue.title_zh.length > 20 ? issue.title_zh.slice(0, 20) + "…" : issue.title_zh;
+    ctx.fillText(`《${shortTitle}》`, mx, footY);
+
+    const brandRight = "Cadence · 晨读";
+    ctx.fillStyle = "#8c8579";
+    ctx.font = '500 24px -apple-system, "PingFang SC", sans-serif';
+    ctx.fillText(brandRight, mx + innerW - ctx.measureText(brandRight).width, footY);
+
+    canvas.toBlob(async (blob) => {
+      if (!blob) return;
+      const filename = `cadence-完卷签-${issue.date}.png`;
+      const file = new File([blob], filename, { type: "image/png" });
+      if (
+        /iPhone|iPad|Android/i.test(navigator.userAgent) &&
+        navigator.canShare &&
+        navigator.canShare({ files: [file] })
+      ) {
+        try {
+          await navigator.share({ files: [file], title: `晨读完卷签 · ${issue.date}` });
+          return;
+        } catch (_) {}
+      }
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 3000);
+      showToast("完卷日签图已保存");
+    }, "image/png");
+  }
+
+  // ── IndexedDB Voice Store & Microphone Capture ──────────────
   function openVoiceDb() {
     return new Promise((resolve, reject) => {
       if (!("indexedDB" in window)) {
@@ -626,7 +1076,7 @@
     return session;
   }
 
-  // WPM / CPM Speedometer Lab
+  // ── On-Demand Reading Speedometer ───────────────────────────
   async function refreshWpmReplayUI() {
     const replayBtn = $("btn-wpm-replay");
     if (!replayBtn || !state.currentIssue) return;
@@ -651,9 +1101,9 @@
   function renderWpmPanel() {
     const isEn = state.wpmLang === "en";
     const target = isEn
-      ? (state.currentIssue?.target_wpm_en || 135)
-      : (state.currentIssue?.target_cpm_zh || 230);
-    const unitLabel = isEn ? "WPM" : "字/分";
+      ? state.currentIssue?.target_wpm_en || 135
+      : state.currentIssue?.target_cpm_zh || 230;
+    const unitLabel = isEn ? "词/分" : "字/分";
     $("wpm-unit").textContent = unitLabel;
 
     const micBtn = $("btn-wpm-mic");
@@ -662,49 +1112,38 @@
       micBtn.setAttribute("aria-pressed", state.wpmMicEnabled ? "true" : "false");
     }
 
-    const history = state.wpmHistory.filter((h) => h.lang === state.wpmLang).slice(-7);
+    const history = state.wpmHistory.filter((h) => h.lang === state.wpmLang);
     const latest = history[history.length - 1];
 
     if (latest) {
       $("wpm-value").textContent = String(latest.rate);
       const diff = latest.rate - target;
-      const diffText = diff >= 0 ? `超越目标 +${diff}` : `距目标流利线差 ${Math.abs(diff)}`;
-      $("wpm-sub").textContent = `${diffText}（基准 ${target} ${unitLabel}）`;
-      const pct = Math.min(100, Math.round((latest.rate / (target * 1.25)) * 100));
-      $("wpm-gauge-fill").style.width = `${pct}%`;
+      $("wpm-sub").textContent = diff >= 0 ? `达标 +${diff}` : `目标 ${target}`;
     } else {
       $("wpm-value").textContent = "--";
-      $("wpm-sub").textContent = isEn ? `目标流利线 ${target} 词/分` : `目标流利线 ${target} 字/分`;
-      $("wpm-gauge-fill").style.width = "0%";
+      $("wpm-sub").textContent = `目标 ${target}`;
+    }
+
+    // Update top trigger button label cleanly
+    const todayEn = [...state.wpmHistory]
+      .reverse()
+      .find((h) => state.currentIssue && h.date === state.currentIssue.date && h.lang === "en");
+    if (!state.wpmRecording && $("wpm-trigger-label")) {
+      $("wpm-trigger-label").textContent = todayEn ? `${todayEn.rate} WPM` : "测语速";
     }
 
     refreshWpmReplayUI();
-
-    // Sparkline SVG
-    const svg = $("wpm-sparkline");
-    if (history.length < 2) {
-      svg.innerHTML = latest
-        ? `<circle cx="76" cy="17" r="3.5" fill="var(--coral)" />`
-        : `<line x1="6" y1="24" x2="78" y2="24" stroke="var(--hairline-strong)" stroke-dasharray="3 3" />`;
-      return;
-    }
-    const vals = history.map((h) => h.rate);
-    const minV = Math.min(...vals) * 0.9;
-    const maxV = Math.max(...vals) * 1.08 || 1;
-    const pts = vals.map((v, idx) => {
-      const x = 6 + (idx / (vals.length - 1)) * 72;
-      const y = 28 - ((v - minV) / (maxV - minV)) * 22;
-      return [x.toFixed(1), y.toFixed(1)];
-    });
-    const pathD = pts.map((p, i) => `${i === 0 ? "M" : "L"}${p[0]},${p[1]}`).join(" ");
-    const lastPt = pts[pts.length - 1];
-    svg.innerHTML = `
-      <path d="${pathD}" fill="none" stroke="var(--coral)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-      <circle cx="${lastPt[0]}" cy="${lastPt[1]}" r="3.2" fill="var(--coral)" />
-    `;
   }
 
   function initWpmEvents() {
+    $("btn-toggle-wpm").addEventListener("click", () => {
+      haptic("selection");
+      state.wpmDrawerOpen = !state.wpmDrawerOpen;
+      $("wpm-drawer").classList.toggle("hidden", !state.wpmDrawerOpen);
+      $("btn-toggle-wpm").classList.toggle("open", state.wpmDrawerOpen);
+      $("btn-toggle-wpm").setAttribute("aria-expanded", state.wpmDrawerOpen ? "true" : "false");
+    });
+
     document.querySelectorAll(".wpm-lang-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         if (state.wpmRecording) return;
@@ -717,49 +1156,46 @@
       });
     });
 
-    const micBtn = $("btn-wpm-mic");
-    if (micBtn) {
-      micBtn.addEventListener("click", () => {
-        if (state.wpmRecording) return;
-        haptic("selection");
-        state.wpmMicEnabled = !state.wpmMicEnabled;
-        localStorage.setItem("reading_wpm_mic", state.wpmMicEnabled ? "1" : "0");
-        micBtn.classList.toggle("active", state.wpmMicEnabled);
-        micBtn.setAttribute("aria-pressed", state.wpmMicEnabled ? "true" : "false");
-        showToast(state.wpmMicEnabled ? "已开启测速同步录音：读完可回听自检" : "已关闭测速同步录音（仅计时）");
-      });
-    }
+    $("btn-wpm-mic").addEventListener("click", () => {
+      if (state.wpmRecording) return;
+      haptic("selection");
+      state.wpmMicEnabled = !state.wpmMicEnabled;
+      localStorage.setItem("reading_wpm_mic", state.wpmMicEnabled ? "1" : "0");
+      renderWpmPanel();
+      showToast(state.wpmMicEnabled ? "已开启同步录音：测完可回听" : "已切换为仅计时");
+    });
 
     const replayBtn = $("btn-wpm-replay");
-    if (replayBtn) {
-      state.wpmReplayAudio.onended = () => {
-        replayBtn.classList.remove("playing");
-        $("wpm-replay-label").textContent = "▶ 回听";
-      };
-      replayBtn.addEventListener("click", () => {
-        if (!state.wpmReplayUrl) return;
-        haptic("light");
-        if (state.wpmReplayAudio.paused) {
-          stopAllSecondaryAudio(true);
-          state.wpmReplayAudio.play().then(() => {
+    state.wpmReplayAudio.onended = () => {
+      replayBtn.classList.remove("playing");
+      $("wpm-replay-label").textContent = "▶ 回听";
+    };
+    replayBtn.addEventListener("click", () => {
+      if (!state.wpmReplayUrl) return;
+      haptic("light");
+      if (state.wpmReplayAudio.paused) {
+        stopAllSecondaryAudio(true);
+        state.wpmReplayAudio
+          .play()
+          .then(() => {
             replayBtn.classList.add("playing");
             $("wpm-replay-label").textContent = "⏸ 暂停";
-          }).catch(() => {});
-        } else {
-          state.wpmReplayAudio.pause();
-          replayBtn.classList.remove("playing");
-          $("wpm-replay-label").textContent = "▶ 回听";
-        }
-      });
-    }
+          })
+          .catch(() => {});
+      } else {
+        state.wpmReplayAudio.pause();
+        replayBtn.classList.remove("playing");
+        $("wpm-replay-label").textContent = "▶ 回听";
+      }
+    });
 
     $("btn-wpm-test").addEventListener("click", async () => {
       if (!state.currentIssue) return;
       const btn = $("btn-wpm-test");
       const label = $("wpm-btn-label");
+      const trigBtn = $("btn-toggle-wpm");
 
       if (!state.wpmRecording) {
-        // Stop Retell recording first if active
         if (state.voiceCapture && state.voiceCapture.kind === "retell") {
           await finishRetellRecording(false);
         }
@@ -770,29 +1206,32 @@
             await startVoiceCapture({ kind: "wpm" });
             recordingWithMic = true;
           } catch (_) {
-            showToast("麦克风未授权，本次自动切换为纯计时测速");
+            showToast("未开启麦克风权限，本次按纯计时测速");
           }
         }
         state.wpmRecording = true;
         state.wpmStartTime = Date.now();
         btn.classList.add("recording");
-        const countInfo = state.wpmLang === "en"
-          ? `${state.currentIssue.word_count_en} 英文词`
-          : `${state.currentIssue.char_count_zh} 中文字`;
-        label.textContent = "00:00 · 读完点击结算";
+        trigBtn.classList.add("recording-live");
+        label.textContent = "00:00 · 读完点此";
+        $("wpm-trigger-label").textContent = "00:00";
+
         if (!state.wpmMicEnabled || recordingWithMic) {
-          showToast(`配速${recordingWithMic ? "录音" : "计时"}已开启：请出声读完本篇（共 ${countInfo}）`);
+          showToast("开始计时，出声读完全文后点击结算");
         }
 
         state.wpmTickInterval = setInterval(() => {
           const sec = Math.floor((Date.now() - state.wpmStartTime) / 1000);
-          label.textContent = `${formatSec(sec)} · 读完点击结算`;
+          const fmt = formatSec(sec);
+          label.textContent = `${fmt} · 读完点此`;
+          $("wpm-trigger-label").textContent = fmt;
         }, 500);
       } else {
         clearInterval(state.wpmTickInterval);
         state.wpmRecording = false;
         btn.classList.remove("recording");
-        label.textContent = "开始全文朗读测速";
+        trigBtn.classList.remove("recording-live");
+        label.textContent = "开始计时";
 
         const elapsedSec = (Date.now() - state.wpmStartTime) / 1000;
         let captured = null;
@@ -806,12 +1245,15 @@
 
         if (elapsedSec < 8) {
           haptic("warning");
-          showToast("计时不足 8 秒，已取消本次测速记录");
+          renderWpmPanel();
+          showToast("不足 8 秒，未计入成绩");
           return;
         }
-        const totalUnits = state.wpmLang === "en"
-          ? (state.currentIssue.word_count_en || 350)
-          : (state.currentIssue.char_count_zh || 640);
+
+        const totalUnits =
+          state.wpmLang === "en"
+            ? state.currentIssue.word_count_en || 320
+            : state.currentIssue.char_count_zh || 600;
         const rate = Math.round(totalUnits / (elapsedSec / 60));
 
         if (captured && captured.blob && captured.blob.size > 0) {
@@ -829,14 +1271,14 @@
         localStorage.setItem("reading_wpm_history_v1", JSON.stringify(state.wpmHistory));
         haptic("success");
         bumpTelemetry("scan", 100);
-        bumpTelemetry("read", 50);
+        bumpTelemetry("read", 70);
         renderWpmPanel();
-        showToast(`测速完成：${rate} ${state.wpmLang === "en" ? "WPM" : "字/分"}（用时 ${formatSec(elapsedSec)}）`);
+        showToast(`本次配速：${rate} ${state.wpmLang === "en" ? "WPM" : "字/分"}`);
       }
     });
   }
 
-  // Retell Studio Recorder & Persistent Playback Pod
+  // ── Retell Voice Studio ─────────────────────────────────────
   function getRetellEffectiveDuration() {
     const audioEl = $("retell-audio");
     if (audioEl && isFinite(audioEl.duration) && audioEl.duration > 0) {
@@ -870,11 +1312,11 @@
       audioEl.src = state.retellBlobUrl;
       audioEl.playbackRate = RETELL_SPEEDS[state.retellSpeedIdx];
       $("retell-time").textContent = `00:00 / ${formatSec(state.retellTakeDuration)}`;
-      $("retell-rec-label").textContent = "重新录制复述";
+      $("retell-rec-label").textContent = "重录复述";
       bar.classList.remove("hidden");
     } else {
       audioEl.removeAttribute("src");
-      $("retell-rec-label").textContent = "录制 60s 复述";
+      $("retell-rec-label").textContent = "录 60 秒复述";
       bar.classList.add("hidden");
     }
   }
@@ -896,16 +1338,16 @@
     const res = await state.voiceCapture.stop();
     if (!res || !res.blob || res.blob.size === 0 || res.durationSec < 2) {
       haptic("warning");
-      showToast("录音时间过短，未保存");
+      showToast("录音太短，未保存");
       await refreshRetellTakeUI();
       return;
     }
 
     await saveVoiceTake(`retell:${state.currentIssue.date}`, res.blob, res.durationSec, res.mimeType);
     haptic("success");
-    bumpTelemetry("retell", 50);
+    bumpTelemetry("retell", 100);
     await refreshRetellTakeUI();
-    showToast("复述录音已生成！可切回「双语对照」边看原文边回听自检");
+    showToast("复述已录好，可切回双语对照回听");
   }
 
   function initRetellStudioEvents() {
@@ -924,7 +1366,6 @@
         await finishRetellRecording(true);
         return;
       }
-      // Cancel WPM recording if active
       if (state.wpmRecording) {
         $("btn-wpm-test").click();
       }
@@ -936,15 +1377,14 @@
           onMeter(levels) {
             const els = barsContainer ? barsContainer.children : [];
             for (let i = 0; i < els.length; i++) {
-              const px = Math.round(4 + (levels[i] || 0.2) * 18);
+              const px = Math.round(4 + (levels[i] || 0.2) * 16);
               els[i].style.height = `${px}px`;
             }
           },
           onTick(sec) {
             const secInt = Math.floor(sec);
-            $("retell-rec-timer").textContent = secInt <= 60
-              ? `${formatSec(secInt)} / 01:00`
-              : `${formatSec(secInt)} · 可收尾结算`;
+            $("retell-rec-timer").textContent =
+              secInt <= 60 ? `${formatSec(secInt)} / 01:00` : `${formatSec(secInt)} · 可收尾`;
             if (secInt >= 60 && !notified60s) {
               notified60s = true;
               haptic("selection");
@@ -958,9 +1398,9 @@
         $("retell-rec-label").textContent = "完成录音";
         $("retell-rec-timer").textContent = "00:00 / 01:00";
         $("retell-live-meter").classList.remove("hidden");
-      } catch (err) {
+      } catch (_) {
         haptic("error");
-        showToast("无法开启麦克风，请检查浏览器录音权限或直接在 Telegram 发送语音");
+        showToast("无法开启麦克风，请检查录音权限");
       }
     });
 
@@ -1031,11 +1471,11 @@
       haptic("light");
       await deleteVoiceTake(`retell:${state.currentIssue.date}`);
       await refreshRetellTakeUI();
-      showToast("已清除本篇复述录音");
+      showToast("已删除本条录音");
     });
   }
 
-  // Word Stemming & Lookup
+  // ── Word Lookup & Vocabulary Bank ───────────────────────────
   function stemWord(w) {
     const lower = w.toLowerCase();
     const candidates = [lower];
@@ -1073,7 +1513,7 @@
           word: s,
           ipa: BASE_DICT[s].ipa,
           pos: BASE_DICT[s].pos,
-          level: "CET-4 常用",
+          level: "常用",
           zh_context: BASE_DICT[s].zh,
           chunk: "",
           isCurated: false
@@ -1084,7 +1524,7 @@
       word: clean.toLowerCase(),
       ipa: "",
       pos: "",
-      level: "在线词典",
+      level: "词典",
       zh_context: "",
       chunk: "",
       isCurated: false
@@ -1193,7 +1633,7 @@
       if (state.readingMode !== "retell" && Date.now() - state.lastManualScrollTs > 2800) {
         const rect = rowEl.getBoundingClientRect();
         const vh = window.innerHeight || document.documentElement.clientHeight;
-        if (rect.top < 110 || rect.bottom > vh - 120) {
+        if (rect.top < 110 || rect.bottom > vh - 110) {
           rowEl.scrollIntoView({ behavior: "smooth", block: "center" });
         }
       }
@@ -1350,9 +1790,9 @@
 
     $("ws-word").textContent = info.word;
     $("ws-pos").textContent = info.pos || "";
-    $("ws-level").textContent = info.level || "词汇查询";
-    $("ws-ipa").textContent = info.ipa || "正在获取音标...";
-    $("ws-zh").textContent = info.zh_context || "正在查询释义...";
+    $("ws-level").textContent = info.level || "词汇";
+    $("ws-ipa").textContent = info.ipa || "查询音标中…";
+    $("ws-zh").textContent = info.zh_context || "查询释义中…";
 
     if (info.chunk) {
       $("ws-chunk-wrap").classList.remove("hidden");
@@ -1432,7 +1872,7 @@
     const exists = state.vocab.some((v) => v.word === state.activeWordObj.word);
     const btn = $("btn-ws-save");
     btn.classList.toggle("saved", exists);
-    btn.textContent = exists ? "已入词库" : "收藏生词";
+    btn.textContent = exists ? "✓ 已在词本" : "+ 收入词本";
   }
 
   function updatePatternSaveButtons() {
@@ -1443,7 +1883,7 @@
       if (!exp) return;
       const saved = state.vocab.some((v) => v.word === exp.en);
       btn.classList.toggle("saved", saved);
-      btn.textContent = saved ? "✓ 已入库" : "+ 收藏语块";
+      btn.textContent = saved ? "已收" : "+ 收藏";
     });
   }
 
@@ -1453,10 +1893,10 @@
     const idx = state.vocab.findIndex((v) => v.word === state.activeWordObj.word);
     if (idx >= 0) {
       state.vocab.splice(idx, 1);
-      showToast(`已从词库移除 ${state.activeWordObj.word}`);
+      showToast(`已移除 ${state.activeWordObj.word}`);
     } else {
       state.vocab.unshift({ ...state.activeWordObj, kind: "word", savedAt: new Date().toISOString() });
-      showToast(`已收藏「${state.activeWordObj.word}」到个人词库`);
+      showToast(`已收入「${state.activeWordObj.word}」`);
     }
     localStorage.setItem("reading_vocab_v1", JSON.stringify(state.vocab));
     updateSaveStarButton();
@@ -1473,20 +1913,20 @@
     const existingIdx = state.vocab.findIndex((v) => v.word === exp.en);
     if (existingIdx >= 0) {
       state.vocab.splice(existingIdx, 1);
-      showToast("已从词库移除该表达语块");
+      showToast("已从词本移除");
     } else {
       state.vocab.unshift({
         kind: "pattern",
         word: exp.en,
         ipa: "",
-        pos: exp.intent || "高分语块",
+        pos: exp.intent || "句式",
         zh: exp.zh,
         usage: exp.usage || "",
         sentence: exp.example_en ? `${exp.example_en}（${exp.example_zh || ""}）` : "",
         date: state.currentIssue.date,
         savedAt: new Date().toISOString()
       });
-      showToast("已收藏高分表达语块到个人词库");
+      showToast("已收入句式本");
     }
     localStorage.setItem("reading_vocab_v1", JSON.stringify(state.vocab));
     updatePatternSaveButtons();
@@ -1509,13 +1949,13 @@
       item.srsStage = nextStage;
       item.nextReview = addDaysLocalISO(days);
       item.reviewedAt = new Date().toISOString();
-      showToast(`已标记掌握 · ${days} 天后（${item.nextReview.slice(5)}）再次抽检`);
+      showToast(`${days} 天后再巩固`);
     } else {
       haptic("selection");
       item.srsStage = 0;
       item.nextReview = toLocalDateISO();
       item.reviewedAt = new Date().toISOString();
-      showToast("已归入「待复习」重点巩固队列");
+      showToast("已留在待复习列表");
     }
     localStorage.setItem("reading_vocab_v1", JSON.stringify(state.vocab));
     renderVocabList();
@@ -1535,8 +1975,8 @@
       btn.classList.toggle("active", f === state.vocabFilter);
       if (f === "all") btn.textContent = `全部 ${state.vocab.length}`;
       else if (f === "due") btn.textContent = `待复习 ${dueCount}`;
-      else if (f === "word") btn.textContent = `生词 ${wordCount}`;
-      else if (f === "pattern") btn.textContent = `语块 ${patternCount}`;
+      else if (f === "word") btn.textContent = `单词 ${wordCount}`;
+      else if (f === "pattern") btn.textContent = `句式 ${patternCount}`;
     });
 
     const recallBtn = $("btn-vocab-recall");
@@ -1554,11 +1994,12 @@
     });
 
     if (filtered.length === 0) {
-      const emptyHint = state.vocab.length === 0
-        ? "词库为空。阅读时轻点任意英文单词或句末「+ 收藏语块」，即可沉淀在此并开启艾宾浩斯遮罩自测。"
-        : state.vocabFilter === "due"
-          ? "太棒了！今日待复习词条已全部通关。"
-          : "当前分类下暂无收藏项。";
+      const emptyHint =
+        state.vocab.length === 0
+          ? "阅读时点任意英文单词或句式旁的「+ 收藏」，会自动收录在这里。"
+          : state.vocabFilter === "due"
+            ? "今日待复习词条已全部过完。"
+            : "当前分类下暂无内容。";
       listEl.innerHTML = `<p style="color:var(--ink-tertiary);font-size:13px;padding:8px 2px;">${emptyHint}</p>`;
       return;
     }
@@ -1568,13 +2009,14 @@
         const isPattern = item.kind === "pattern";
         const stage = item.srsStage || 0;
         const due = isVocabItemDue(item, todayIso);
-        const srsBadge = stage >= 3 && !due
-          ? `<span class="vocab-srs-badge mastered">✓ 已内化</span>`
-          : due
-            ? `<span class="vocab-srs-badge due">待复习</span>`
-            : `<span class="vocab-srs-badge scheduled">${escapeHtml((item.nextReview || "").slice(5))} 复习</span>`;
+        const srsBadge =
+          stage >= 3 && !due
+            ? `<span class="vocab-srs-badge mastered">已熟</span>`
+            : due
+              ? `<span class="vocab-srs-badge due">待复习</span>`
+              : `<span class="vocab-srs-badge scheduled">${escapeHtml((item.nextReview || "").slice(5))}</span>`;
         const metaBadge = isPattern
-          ? `<span class="vocab-kind-pill">${escapeHtml(item.pos || "高分语块")}</span>`
+          ? `<span class="vocab-kind-pill">${escapeHtml(item.pos || "句式")}</span>`
           : `<span class="vocab-ipa">${escapeHtml(item.ipa || "")}</span>`;
         const nextInterval = SRS_INTERVAL_DAYS[Math.min(SRS_INTERVAL_DAYS.length - 1, stage)];
 
@@ -1586,21 +2028,21 @@
             ${metaBadge}
             ${srsBadge}
           </div>
-          <div style="display:flex;gap:6px;flex-shrink:0;">
-            <button class="btn-apple-subtle" data-speak-vocab="${escapeAttr(item.word)}">发音</button>
-            <button class="btn-apple-subtle" data-del-word="${escapeAttr(item.word)}">移除</button>
+          <div style="display:flex;gap:4px;flex-shrink:0;">
+            <button class="text-action-btn" data-speak-vocab="${escapeAttr(item.word)}">读音</button>
+            <button class="text-action-btn" data-del-word="${escapeAttr(item.word)}">删</button>
           </div>
         </div>
-        <span class="vocab-recall-hint">先试着开口回忆 · 轻点卡片显义评分</span>
+        <span class="vocab-recall-hint">先回想中文意思 · 轻点显义</span>
         <div class="vocab-maskable">
           <div class="vocab-zh">${escapeHtml(item.zh || "")}</div>
           ${item.sentence ? `<p class="vocab-ctx">“${escapeHtml(item.sentence)}”</p>` : ""}
         </div>
         <div class="vocab-srs-bar">
-          <span class="vocab-srs-info">记忆阶段 Lv.${stage}/4</span>
+          <span class="vocab-srs-info">熟悉度 ${stage}/4</span>
           <div class="vocab-srs-btns">
-            <button type="button" class="btn-srs-again" data-srs-word="${escapeAttr(item.word)}" data-srs-good="0">需巩固 ↻</button>
-            <button type="button" class="btn-srs-good" data-srs-word="${escapeAttr(item.word)}" data-srs-good="1">秒懂 +${nextInterval}d ✓</button>
+            <button type="button" class="btn-srs-again" data-srs-word="${escapeAttr(item.word)}" data-srs-good="0">再记</button>
+            <button type="button" class="btn-srs-good" data-srs-word="${escapeAttr(item.word)}" data-srs-good="1">记住了 +${nextInterval}d</button>
           </div>
         </div>
       </div>
@@ -1611,12 +2053,12 @@
 
   function exportVocabMarkdown() {
     if (state.vocab.length === 0) {
-      showToast("词库目前为空");
+      showToast("词本目前为空");
       return;
     }
-    const lines = ["# Cadence · 晨读个人生词与语块库", ""];
+    const lines = ["# 晨读生词与句式本", ""];
     state.vocab.forEach((v, idx) => {
-      const tag = v.kind === "pattern" ? ` *[${v.pos || "语块"}]*` : (v.ipa ? " `" + v.ipa + "`" : "");
+      const tag = v.kind === "pattern" ? ` *[${v.pos || "句式"}]*` : v.ipa ? " `" + v.ipa + "`" : "";
       lines.push(`${idx + 1}. **${v.word}**${tag} — ${v.zh || ""}`);
       if (v.sentence) lines.push(`   - 例句：*${v.sentence}* (${v.date || ""})`);
     });
@@ -1632,8 +2074,8 @@
     try {
       navigator.mediaSession.metadata = new MediaMetadata({
         title: issue.title_zh,
-        artist: `Cadence · Issue #${String(issue.issue_number || 1).padStart(2, "0")}`,
-        album: issue.category || "Cadence 晨读 Studio",
+        artist: `Cadence · 第 ${String(issue.issue_number || 1).padStart(2, "0")} 期`,
+        album: issue.category || "晨读",
         artwork: [
           {
             src: `assets/cards/${issue.date}-thumb.jpg`,
@@ -1645,7 +2087,26 @@
     } catch (_) {}
   }
 
-  // Render Issue
+  // ── Clean Human Text Helpers (De-AI Formatting) ─────────────
+  function cleanModelTitle(rawName) {
+    if (!rawName) return "";
+    return rawName.replace(/\s*[\(（][^\)）]*[\)）]\s*$/, "").trim();
+  }
+
+  function cleanSectionHeading(rawLabel, idx) {
+    const cn = CN_NUMS[idx] || String(idx + 1);
+    if (!rawLabel) return `${cn}`;
+    // Strip meta-template prefixes like "现象与钩子 · " if a real subtitle follows
+    if (rawLabel.includes("·")) {
+      const parts = rawLabel.split("·").map((s) => s.trim()).filter(Boolean);
+      if (parts.length >= 2) {
+        return `${cn} · ${parts[parts.length - 1]}`;
+      }
+    }
+    return `${cn} · ${rawLabel.trim()}`;
+  }
+
+  // ── Render Issue ────────────────────────────────────────────
   function renderIssue(issue) {
     if (state.voiceCapture) {
       state.voiceCapture.cancel();
@@ -1656,15 +2117,19 @@
       clearInterval(state.wpmTickInterval);
       state.wpmRecording = false;
       $("btn-wpm-test")?.classList.remove("recording");
-      if ($("wpm-btn-label")) $("wpm-btn-label").textContent = "开始全文朗读测速";
+      $("btn-toggle-wpm")?.classList.remove("recording-live");
+      if ($("wpm-btn-label")) $("wpm-btn-label").textContent = "开始计时";
     }
 
     state.currentIssue = issue;
     const [, mm, dd] = issue.date.split("-");
-    $("current-date-label").textContent = `${mm}月${dd}日`;
-    $("issue-category").textContent = `${issue.category || "精选"} · NO.${String(issue.issue_number || 1).padStart(2, "0")}`;
-    $("issue-level").textContent = issue.cefr_level || "CET-4 进阶";
-    $("issue-stats").textContent = `${issue.word_count_en || "-"} EN 词 · ${issue.char_count_zh || "-"} 中文字`;
+    $("current-date-label").textContent = `${Number(mm)}月${Number(dd)}日`;
+
+    const wc = issue.word_count_en || 320;
+    const readMin = Math.max(2, Math.round(wc / 110));
+    const issueNo = String(issue.issue_number || 1).padStart(2, "0");
+    $("issue-kicker").textContent = `第 ${issueNo} 期  ·  ${issue.category || "晨读"}  ·  ${wc} 词  ·  约 ${readMin} 分钟`;
+
     $("issue-title-zh").textContent = issue.title_zh;
     $("issue-title-en").textContent = issue.title_en;
 
@@ -1679,50 +2144,46 @@
       }
     }
 
-    $("issue-source").textContent = issue.source_inspiration || "";
+    $("issue-source").textContent = issue.source_inspiration ? `延伸自 ${issue.source_inspiration}` : "";
 
-    // Thinking Architecture Blueprint (with both ZH & EN cues)
-    $("model-name").textContent = issue.mental_model.name;
-    $("model-formula").textContent = issue.mental_model.formula;
-    $("model-summary").textContent = issue.mental_model.summary_zh;
-    $("model-nodes").innerHTML = issue.mental_model.nodes
-      .map(
-        (n) => `
-      <div class="bp-node">
-        <div class="bp-node-head">
-          <span>${escapeHtml(n.step)}</span>
-          <span>${escapeHtml(n.part_ref || "")}</span>
-        </div>
-        <div class="bp-node-cue">${escapeHtml(n.cue_zh)}</div>
-        ${n.cue_en ? `<div class="bp-node-cue-en">${escapeHtml(n.cue_en)}</div>` : ""}
-        <div class="bp-node-conn">
-          <div>中：${escapeHtml(n.connector_zh)}</div>
-          <div>EN：${escapeHtml(n.connector_en)}</div>
-        </div>
+    // 3-Step Outline
+    $("model-name").textContent = cleanModelTitle(issue.mental_model?.name || "");
+    $("model-formula").textContent = issue.mental_model?.formula || "";
+    $("model-summary").textContent = issue.mental_model?.summary_zh || "";
+    $("model-nodes").innerHTML = (issue.mental_model?.nodes || [])
+      .map((n, idx) => {
+        const cn = CN_NUMS[idx] || String(idx + 1);
+        const stepTitle = (n.step || "").includes("·")
+          ? n.step.split("·")[1].trim()
+          : n.step || "";
+        return `
+      <div class="outline-node">
+        <span class="node-step">${cn} · ${escapeHtml(stepTitle)}</span>
+        <div class="node-cue-zh">${escapeHtml(n.cue_zh || "")}</div>
+        ${n.cue_en ? `<div class="node-cue-en">${escapeHtml(n.cue_en)}</div>` : ""}
+        ${n.connector_en ? `<div class="node-conn">衔接词：${escapeHtml(n.connector_en)}</div>` : ""}
       </div>
-    `
-      )
+    `;
+      })
       .join("");
 
-    // 3-Part Progressive Reading Canvas
+    // Flowing Essay Sections (No line-number clutter, no nested box borders)
     let globalSentNum = 0;
-    const speakerSvg = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>`;
+    const speakerSvg = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>`;
 
-    $("capsules-container").innerHTML = issue.capsules
+    $("capsules-container").innerHTML = (issue.capsules || [])
       .map((cap, capIdx) => {
-        const partCode = cap.part_code || `PART 0${capIdx + 1}`;
-        const rowsHtml = cap.sentences
+        const cleanHeading = cleanSectionHeading(cap.label, capIdx);
+        const rowsHtml = (cap.sentences || [])
           .map((s) => {
             const flatIdx = globalSentNum;
             globalSentNum += 1;
-            const numLabel = String(globalSentNum).padStart(2, "0");
             return `
             <div class="sentence-row" data-flat-idx="${flatIdx}">
               <div class="sentence-body">
                 <div class="sentence-en-wrap">
-                  <span class="sent-idx tabular" data-seek-sent="${flatIdx}" title="点击从此句开始伴听">${numLabel}</span>
                   <p class="sentence-en">${tokenizeEnglishHtml(s.en, s.en_chunked, s.en)}</p>
-                  <button type="button" class="btn-speak-sent" title="单句真人跟读示范" data-flat-idx="${flatIdx}" data-sent-en="${escapeAttr(s.en)}">${speakerSvg}</button>
+                  <button type="button" class="btn-speak-sent" title="听本句原声" data-flat-idx="${flatIdx}" data-sent-en="${escapeAttr(s.en)}">${speakerSvg}</button>
                 </div>
                 <p class="sentence-zh">${escapeHtml(s.zh)}</p>
               </div>
@@ -1732,14 +2193,10 @@
           .join("");
 
         return `
-        <section class="part-card" data-part-idx="${capIdx}">
+        <section class="part-section" data-part-idx="${capIdx}">
           <div class="part-header">
-            <div>
-              <span class="part-code">${escapeHtml(partCode)} · ${cap.sentences.length} SENTENCES</span>
-              <h3 class="part-title">${escapeHtml(cap.label)}</h3>
-              <p class="part-focus">${escapeHtml(cap.focus)}</p>
-            </div>
-            <button type="button" class="btn-peek-part">按住对照本段</button>
+            <h3 class="part-title">${escapeHtml(cleanHeading)}</h3>
+            <button type="button" class="btn-peek-part">按住对照</button>
           </div>
           <div class="part-sentences">
             ${rowsHtml}
@@ -1749,25 +2206,27 @@
       })
       .join("");
 
-    // 5 Transferable Speaking Patterns (with Intent Badge + Bookmark to Vocab Bank)
+    // Clean Expressions List
     $("expressions-list").innerHTML = (issue.expressions || [])
       .map((exp, idx) => {
         const isSaved = state.vocab.some((v) => v.word === exp.en);
         return `
-      <div class="pattern-card">
-        <div class="pattern-top-meta">
-          <span class="pattern-intent-pill">${escapeHtml(exp.intent || "核心语块")}</span>
+      <div class="pattern-row">
+        <div class="pattern-main">
+          <div class="pattern-title-line">
+            <span class="pattern-en">${tokenizeEnglishHtml(exp.en, null, exp.example_en)}</span>
+            <span class="pattern-zh">${escapeHtml(exp.zh)}</span>
+          </div>
           <div class="pattern-actions">
-            <button type="button" class="btn-save-pattern ${isSaved ? "saved" : ""}" data-save-pattern="${idx}">${isSaved ? "✓ 已入库" : "+ 收藏语块"}</button>
-            <button type="button" class="btn-speak-sent" title="播放语块发音" data-exp-idx="${idx}" data-sent-en="${escapeAttr(exp.en)}">${speakerSvg}</button>
+            <button type="button" class="btn-speak-sent" title="播放发音" data-exp-idx="${idx}" data-sent-en="${escapeAttr(exp.en)}">${speakerSvg}</button>
+            <button type="button" class="btn-save-pattern ${isSaved ? "saved" : ""}" data-save-pattern="${idx}">${isSaved ? "已收" : "+ 收藏"}</button>
           </div>
         </div>
-        <div class="pattern-head">
-          <span class="pattern-en">${tokenizeEnglishHtml(exp.en, null, exp.example_en)}</span>
-        </div>
-        <div class="pattern-zh">${escapeHtml(exp.zh)}</div>
-        <p class="pattern-usage">${escapeHtml(exp.usage)}</p>
-        <p class="pattern-example">${tokenizeEnglishHtml(exp.example_en, null, exp.example_en)}<br/>${escapeHtml(exp.example_zh)}</p>
+        ${
+          exp.example_en
+            ? `<p class="pattern-example">${tokenizeEnglishHtml(exp.example_en, null, exp.example_en)}<br/><span class="pattern-example-zh">${escapeHtml(exp.example_zh || "")}</span></p>`
+            : ""
+        }
       </div>
     `;
       })
@@ -1778,7 +2237,6 @@
     loadAudioTrack(state.currentTrack, false);
     syncMediaSessionMetadata(issue);
     refreshRetellTakeUI();
-    updateCheckinUI();
     updateDashboardUI();
     renderWpmPanel();
     renderArchiveList();
@@ -1804,7 +2262,7 @@
     container.classList.add(`mode-${state.readingMode}`);
   }
 
-  // Audio Companion Dock
+  // ── Audio Companion Pill ────────────────────────────────────
   function formatSec(sec) {
     if (!isFinite(sec) || sec < 0) return "00:00";
     const m = Math.floor(sec / 60);
@@ -1853,7 +2311,7 @@
       haptic("light");
       stopAllSecondaryAudio(false);
       if (audioEl.paused) {
-        audioEl.play().catch(() => showToast("音频正在准备中，请稍候重试"));
+        audioEl.play().catch(() => showToast("音频加载中，请稍候"));
       } else {
         audioEl.pause();
       }
@@ -1889,7 +2347,7 @@
         state.lastAudioLoggedSec = wholeSec;
       } else if (wholeSec - state.lastAudioLoggedSec >= 10) {
         state.lastAudioLoggedSec = wholeSec;
-        bumpTelemetry("read", 12);
+        bumpTelemetry("read", 15);
       }
     });
     audioEl.addEventListener("ended", () => {
@@ -1910,7 +2368,7 @@
       const spd = SPEEDS[state.speedIdx];
       audioEl.playbackRate = spd;
       $("btn-audio-speed").textContent = `${spd}×`;
-      showToast(`跟读倍速已切换为 ${spd}×`);
+      showToast(`倍速 ${spd}×`);
     });
 
     document.querySelectorAll(".dock-track").forEach((tab) => {
@@ -1939,110 +2397,7 @@
     }
   }
 
-  // 12-Minute Deliberate Practice Session Timer
-  function playGentleChime() {
-    try {
-      const ctx = new (window.AudioContext || window.webkitAudioContext)();
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = "sine";
-      osc.frequency.setValueAtTime(587.33, ctx.currentTime);
-      osc.frequency.exponentialRampToValueAtTime(880, ctx.currentTime + 0.2);
-      gain.gain.setValueAtTime(0.1, ctx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.5);
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start();
-      osc.stop(ctx.currentTime + 0.5);
-    } catch (_) {}
-  }
-
-  function selectStage(idx, keepRunning = false) {
-    state.stageIdx = idx;
-    const st = STAGES[idx];
-    state.timerSeconds = st.seconds;
-    $("timer-display").textContent = formatSec(state.timerSeconds);
-    $("timer-hint").textContent = st.hint;
-
-    document.querySelectorAll(".stage-chip").forEach((el, i) => {
-      el.classList.toggle("active", i === idx);
-    });
-
-    setReadingMode(st.mode);
-
-    if (!keepRunning && state.timerInterval) {
-      clearInterval(state.timerInterval);
-      state.timerInterval = null;
-      $("btn-timer-toggle").textContent = "开始训练";
-      $("live-session-dot").classList.remove("live");
-    }
-  }
-
-  function initTimerEvents() {
-    document.querySelectorAll(".stage-chip").forEach((chip) => {
-      chip.addEventListener("click", () => {
-        haptic("selection");
-        selectStage(Number(chip.dataset.stage), false);
-      });
-    });
-
-    $("btn-timer-toggle").addEventListener("click", () => {
-      haptic("light");
-      if (state.timerInterval) {
-        clearInterval(state.timerInterval);
-        state.timerInterval = null;
-        $("btn-timer-toggle").textContent = "继续";
-        $("live-session-dot").classList.remove("live");
-      } else {
-        $("btn-timer-toggle").textContent = "暂停";
-        $("live-session-dot").classList.add("live");
-        state.timerInterval = setInterval(() => {
-          state.timerSeconds -= 1;
-          $("timer-display").textContent = formatSec(state.timerSeconds);
-
-          // Passive ring progression every 15s of deliberate practice
-          if (state.timerSeconds % 15 === 0) {
-            const ringKey = state.stageIdx === 0 ? "scan" : state.stageIdx === 1 ? "read" : "retell";
-            bumpTelemetry(ringKey, 15);
-          }
-
-          if (state.timerSeconds <= 0) {
-            playGentleChime();
-            haptic("success");
-            const finishedKey = state.stageIdx === 0 ? "scan" : state.stageIdx === 1 ? "read" : "retell";
-            bumpTelemetry(finishedKey, 100);
-
-            if (state.stageIdx < STAGES.length - 1) {
-              selectStage(state.stageIdx + 1, true);
-              showToast(`进入阶段 0${state.stageIdx + 1}`);
-            } else {
-              clearInterval(state.timerInterval);
-              state.timerInterval = null;
-              $("live-session-dot").classList.remove("live");
-              $("btn-timer-toggle").textContent = "训练完成";
-              $("timer-hint").textContent = "今日三阶段闭环已达成，点击页面底部按钮记录打卡！";
-              showToast("太棒了！今日三环训练全部完成");
-            }
-          }
-        }, 1000);
-      }
-    });
-
-    $("btn-timer-reset").addEventListener("click", () => {
-      haptic("selection");
-      selectStage(state.stageIdx, false);
-    });
-  }
-
-  // Check-in & Side Sheets
-  function updateCheckinUI() {
-    if (!state.currentIssue) return;
-    const done = Boolean(state.checkins[state.currentIssue.date]);
-    const btn = $("btn-checkin");
-    btn.classList.toggle("done", done);
-    btn.textContent = done ? "✓ 今日训练已达成" : "完成今日打卡";
-  }
-
+  // ── Archive & Side Sheets ───────────────────────────────────
   function renderArchiveCategories() {
     const cats = ["全部", ...new Set(state.manifest.map((m) => m.category).filter(Boolean))];
     $("archive-categories").innerHTML = cats
@@ -2067,15 +2422,15 @@
     $("archive-list").innerHTML = filtered
       .map((item) => {
         const isCurr = state.currentIssue && state.currentIssue.date === item.date;
-        const checked = state.checkins[item.date] ? "✓ " : "";
+        const checked = state.checkins[item.date] ? "完卷 · " : "";
         return `
         <div class="archive-item ${isCurr ? "current" : ""}" data-date="${escapeAttr(item.date)}">
           <div class="archive-item-top">
-            <span class="tabular">${checked}${escapeHtml(item.date)} · ${item.word_count_en || 350}词</span>
+            <span class="tabular">${checked}${escapeHtml(item.date)} · ${item.word_count_en || 320}词</span>
             <span>${escapeHtml(item.category || "")}</span>
           </div>
           <div class="archive-item-title">${escapeHtml(item.title_zh)}</div>
-          <div class="archive-item-model">${escapeHtml(item.mental_model_name || "")}</div>
+          <div class="archive-item-model">${escapeHtml(cleanModelTitle(item.mental_model_name || ""))}</div>
         </div>
       `;
       })
@@ -2102,8 +2457,10 @@
     url.searchParams.set("date", dateStr);
     window.history.replaceState({}, "", url);
     renderIssue(issue);
+    window.scrollTo({ top: 0, behavior: "instant" in window ? "instant" : "auto" });
   }
 
+  // ── Global Event Delegation ─────────────────────────────────
   function bindGlobalEvents() {
     document.body.addEventListener("click", (e) => {
       const srsBtn = e.target.closest("[data-srs-word]");
@@ -2111,30 +2468,6 @@
         e.stopPropagation();
         gradeVocabSRS(srsBtn.dataset.srsWord, srsBtn.dataset.srsGood === "1");
         return;
-      }
-
-      const seekSentEl = e.target.closest("[data-seek-sent]");
-      if (seekSentEl && state.currentIssue) {
-        const flat = getFlatSentences();
-        const sObj = flat[Number(seekSentEl.dataset.seekSent)];
-        const markKey = state.currentTrack === "en" ? "audio_en" : state.currentTrack === "zh" ? "audio_zh" : "audio_bi";
-        const range = sObj && sObj[markKey];
-        if (Array.isArray(range) && range.length === 2) {
-          haptic("selection");
-          stopAllSecondaryAudio(false);
-          const audioEl = $("main-audio");
-          const jumpPlay = () => {
-            audioEl.currentTime = range[0];
-            audioEl.play().catch(() => {});
-          };
-          if (audioEl.readyState >= 1) {
-            jumpPlay();
-          } else {
-            audioEl.addEventListener("loadedmetadata", jumpPlay, { once: true });
-            audioEl.load();
-          }
-          return;
-        }
       }
 
       const savePatBtn = e.target.closest("[data-save-pattern]");
@@ -2165,14 +2498,26 @@
         if (state.currentIssue && sentBtn.dataset.flatIdx !== undefined) {
           const sObj = getFlatSentences()[Number(sentBtn.dataset.flatIdx)];
           if (sObj && Array.isArray(sObj.audio_en)) {
-            playNeuralSlice(`audio/${state.currentIssue.date}-en.mp3`, sObj.audio_en, sentBtn.dataset.sentEn, rowEl, true);
+            playNeuralSlice(
+              `audio/${state.currentIssue.date}-en.mp3`,
+              sObj.audio_en,
+              sentBtn.dataset.sentEn,
+              rowEl,
+              true
+            );
             return;
           }
         }
         if (state.currentIssue && sentBtn.dataset.expIdx !== undefined) {
           const expObj = (state.currentIssue.expressions || [])[Number(sentBtn.dataset.expIdx)];
           if (expObj && Array.isArray(expObj.audio_bi_en)) {
-            playNeuralSlice(`audio/${state.currentIssue.date}-bilingual.mp3`, expObj.audio_bi_en, sentBtn.dataset.sentEn, null, false);
+            playNeuralSlice(
+              `audio/${state.currentIssue.date}-bilingual.mp3`,
+              expObj.audio_bi_en,
+              sentBtn.dataset.sentEn,
+              null,
+              false
+            );
             return;
           }
         }
@@ -2236,19 +2581,15 @@
       }
     });
 
-    const recallBtn = $("btn-vocab-recall");
-    if (recallBtn) {
-      recallBtn.addEventListener("click", () => {
-        haptic("selection");
-        state.vocabRecallMode = !state.vocabRecallMode;
-        renderVocabList();
-        if (state.vocabRecallMode) {
-          showToast("已开启遮罩自测：先试着开口说中文与造句，轻点卡片显义");
-        }
-      });
-    }
+    $("btn-vocab-recall")?.addEventListener("click", () => {
+      haptic("selection");
+      state.vocabRecallMode = !state.vocabRecallMode;
+      renderVocabList();
+      if (state.vocabRecallMode) {
+        showToast("已遮住释义，轻点词卡查看");
+      }
+    });
 
-    // Segmented Mode Buttons
     document.querySelectorAll(".seg-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         haptic("selection");
@@ -2256,7 +2597,6 @@
       });
     });
 
-    // Display switches (persisted)
     const onAidChange = () => {
       haptic("selection");
       applyAidClasses();
@@ -2282,41 +2622,23 @@
       });
     }
 
-    // Per-part Hold-to-Peek in Retell Mode
+    // Hold-to-Peek in Retell Mode
     const startPartPeek = (e) => {
       const btn = e.target.closest(".btn-peek-part");
       if (!btn) return;
       if (e.type === "touchstart") e.preventDefault();
       haptic("light");
-      btn.closest(".part-card")?.classList.add("peeking-part");
+      btn.closest(".part-section")?.classList.add("peeking-part");
     };
     const endPartPeek = () => {
-      document.querySelectorAll(".part-card.peeking-part").forEach((c) => c.classList.remove("peeking-part"));
+      document.querySelectorAll(".part-section.peeking-part").forEach((c) => c.classList.remove("peeking-part"));
     };
     document.body.addEventListener("mousedown", startPartPeek);
     document.body.addEventListener("touchstart", startPartPeek, { passive: false });
     window.addEventListener("mouseup", endPartPeek);
     window.addEventListener("touchend", endPartPeek);
 
-    // Retell Fluency Self-Checkboxes -> Ring 3
-    document.querySelectorAll(".retell-check").forEach((chk) => {
-      chk.addEventListener("change", () => {
-        if (!state.currentIssue) return;
-        haptic("selection");
-        const t = getIssueTelemetry(state.currentIssue.date);
-        t.checks = t.checks || {};
-        t.checks[chk.dataset.check] = chk.checked;
-        const count = Object.values(t.checks).filter(Boolean).length;
-        const checkPct = Math.round((count / 3) * 100);
-        const minFromAudio = state.retellBlob ? 50 : 0;
-        t.retell = state.checkins[state.currentIssue.date] ? 100 : Math.max(checkPct, minFromAudio);
-        localStorage.setItem("reading_telemetry_v2", JSON.stringify(state.telemetry));
-        updateDashboardUI();
-        scheduleCloudPush();
-      });
-    });
-
-    // Word Sheet Controls
+    // Word Sheet
     $("btn-ws-close").addEventListener("click", closeWordSheet);
     $("word-sheet-backdrop").addEventListener("click", closeWordSheet);
     $("btn-ws-us").addEventListener("click", () => {
@@ -2342,7 +2664,7 @@
     $("archive-search").addEventListener("input", renderArchiveList);
     $("btn-export-vocab").addEventListener("click", exportVocabMarkdown);
 
-    // Cloud Sync Form Events
+    // Cloud Sync Form
     $("btn-toggle-sync-form").addEventListener("click", () => {
       $("input-gist-id").value = state.gistId;
       $("input-gist-token").value = state.gistToken;
@@ -2352,7 +2674,7 @@
       const gid = $("input-gist-id").value.trim();
       const tok = $("input-gist-token").value.trim();
       if (!gid || !tok) {
-        showToast("请填写私密 Gist ID 与 Token");
+        showToast("请填写 Gist ID 与 Token");
         return;
       }
       state.gistId = gid;
@@ -2370,35 +2692,57 @@
       localStorage.removeItem("reading_gist_token");
       $("sync-form").classList.add("hidden");
       updateSyncStatusUI();
-      showToast("已解绑本机云同步配置");
+      showToast("已解绑云同步");
     });
 
-    // Complete Session Check-in
+    // Completion Ritual & Collectible Finisher Modal
     $("btn-checkin").addEventListener("click", () => {
       if (!state.currentIssue) return;
       const d = state.currentIssue.date;
-      if (state.checkins[d]) {
-        haptic("light");
-        delete state.checkins[d];
-        showToast("已取消今日打卡标记");
-      } else {
-        haptic("success");
-        state.checkins[d] = new Date().toISOString();
-        const t = getIssueTelemetry(d);
-        t.scan = 100;
-        t.read = 100;
-        t.retell = 100;
-        localStorage.setItem("reading_telemetry_v2", JSON.stringify(state.telemetry));
-        showToast("今日双语训练三环已合拢！");
-      }
+      state.checkins[d] = new Date().toISOString();
+      const t = getIssueTelemetry(d);
+      t.scan = 100;
+      t.read = 100;
+      t.retell = 100;
+      localStorage.setItem("reading_telemetry_v2", JSON.stringify(state.telemetry));
       localStorage.setItem("reading_checkins_v1", JSON.stringify(state.checkins));
-      updateCheckinUI();
+
+      haptic("success");
+      playCompletionChord();
       updateDashboardUI();
       renderArchiveList();
       scheduleCloudPush();
+      openFinisherModal(true);
+      launchPaperConfetti();
     });
 
-    // Keyboard Ergonomics for Mac / iPad
+    $("btn-open-finisher").addEventListener("click", () => {
+      haptic("light");
+      openFinisherModal(false);
+    });
+
+    $("btn-streak-pill").addEventListener("click", () => {
+      haptic("light");
+      openFinisherModal(false);
+    });
+
+    $("btn-undo-checkin").addEventListener("click", () => {
+      if (!state.currentIssue) return;
+      const d = state.currentIssue.date;
+      delete state.checkins[d];
+      localStorage.setItem("reading_checkins_v1", JSON.stringify(state.checkins));
+      haptic("selection");
+      updateDashboardUI();
+      renderArchiveList();
+      scheduleCloudPush();
+      showToast("已撤销本篇完卷记录");
+    });
+
+    $("btn-close-finisher").addEventListener("click", closeFinisherModal);
+    $("finisher-backdrop").addEventListener("click", closeFinisherModal);
+    $("btn-save-poster").addEventListener("click", renderAndDownloadFinisherPoster);
+
+    // Keyboard Shortcuts
     window.addEventListener("keydown", (e) => {
       const tag = (e.target && e.target.tagName) || "";
       if (tag === "INPUT" || tag === "TEXTAREA" || e.target?.isContentEditable) {
@@ -2410,6 +2754,7 @@
       if (e.key === "Escape") {
         closeWordSheet();
         closeSideSheets();
+        closeFinisherModal();
         $("aa-popover")?.classList.add("hidden");
       } else if (e.key === "1") {
         setReadingMode("bilingual");
@@ -2426,14 +2771,14 @@
     });
   }
 
-  // GitHub Gist Private Cloud Sync
+  // ── Private Gist Cloud Sync ─────────────────────────────────
   function updateSyncStatusUI(customNote = "") {
     const el = $("sync-status-text");
     if (!el) return;
     if (state.gistId && state.gistToken) {
-      el.textContent = customNote || `已连接私密 Gist (${state.gistId.slice(0, 8)}…) · 自动多端同步`;
+      el.textContent = customNote || `已连接 (${state.gistId.slice(0, 8)}…) · 多端自动同步`;
     } else {
-      el.textContent = "未绑定 · 绑定后手机/Mac/Obsidian实时互通";
+      el.textContent = "未绑定 · 绑定后与电脑 Obsidian 自动互通";
     }
   }
 
@@ -2449,7 +2794,7 @@
       localStorage.setItem("reading_gist_token", state.gistToken);
       const cleanUrl = window.location.pathname + window.location.search;
       window.history.replaceState({}, "", cleanUrl);
-      showToast("已自动配对 GitHub Gist 云同步！");
+      showToast("已绑定多端云同步");
       return true;
     }
     return false;
@@ -2470,7 +2815,6 @@
       if (!fileObj || !fileObj.content) return;
       const remote = JSON.parse(fileObj.content);
 
-      // Merge vocab by word (keeping latest SRS review timestamp)
       const vocabMap = new Map();
       [...(remote.vocab || []), ...state.vocab].forEach((v) => {
         if (!v || !v.word) return;
@@ -2485,17 +2829,14 @@
       });
       state.vocab = Array.from(vocabMap.values());
 
-      // Merge checkins
       state.checkins = { ...(remote.checkins || {}), ...state.checkins };
 
-      // Merge WPM history by timestamp
       const wpmMap = new Map();
       [...(remote.wpm_history || []), ...state.wpmHistory].forEach((h) => {
         if (h && h.ts) wpmMap.set(h.ts, h);
       });
       state.wpmHistory = Array.from(wpmMap.values()).sort((a, b) => String(a.ts).localeCompare(String(b.ts)));
 
-      // Merge telemetry taking max per ring
       const rTel = remote.telemetry || {};
       Object.keys(rTel).forEach((d) => {
         const loc = state.telemetry[d] || { scan: 0, read: 0, retell: 0, checks: {} };
@@ -2515,18 +2856,19 @@
 
       renderVocabList();
       updatePatternSaveButtons();
-      updateCheckinUI();
       updateDashboardUI();
       renderWpmPanel();
       renderArchiveList();
-      updateSyncStatusUI(`已与云端同步 · ${new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}`);
+      updateSyncStatusUI(
+        `已同步 · ${new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}`
+      );
       if (notify) {
         haptic("success");
-        showToast("云端数据拉取合并成功！");
+        showToast("云端记录已同步");
       }
     } catch (err) {
       console.warn("Cloud pull failed:", err);
-      if (notify) showToast("云同步连接失败，请检查 Gist ID 或 Token 权限");
+      if (notify) showToast("同步失败，请检查 Gist 设置");
     }
   }
 
@@ -2561,7 +2903,9 @@
         body: JSON.stringify(payload)
       });
       if (resp.ok) {
-        updateSyncStatusUI(`已自动保存至云端 · ${new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}`);
+        updateSyncStatusUI(
+          `已保存 · ${new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}`
+        );
       }
     } catch (err) {
       console.warn("Cloud push failed:", err);
@@ -2578,7 +2922,6 @@
     initTelegramMiniApp();
     initThemeAndPrefs();
     initAudioEvents();
-    initTimerEvents();
     initWpmEvents();
     initRetellStudioEvents();
     bindGlobalEvents();
@@ -2586,7 +2929,12 @@
     updateSyncStatusUI();
     renderVocabList();
 
-    if ("serviceWorker" in navigator && (window.location.protocol === "https:" || window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1")) {
+    if (
+      "serviceWorker" in navigator &&
+      (window.location.protocol === "https:" ||
+        window.location.hostname === "localhost" ||
+        window.location.hostname === "127.0.0.1")
+    ) {
       navigator.serviceWorker.register("./sw.js").catch(() => {});
     }
 
@@ -2598,7 +2946,8 @@
 
       const tgStartParam = window.Telegram?.WebApp?.initDataUnsafe?.start_param || "";
       const tgDateMatch = tgStartParam.match(/\d{4}-\d{2}-\d{2}/);
-      const urlDate = new URLSearchParams(window.location.search).get("date") || (tgDateMatch && tgDateMatch[0]);
+      const urlDate =
+        new URLSearchParams(window.location.search).get("date") || (tgDateMatch && tgDateMatch[0]);
       const targetDate = urlDate || (state.manifest[0] && state.manifest[0].date);
       if (targetDate) {
         await loadIssueByDate(targetDate);
@@ -2606,8 +2955,8 @@
       await pullAndMergeCloudState(pairedNow);
       if (pairedNow) await pushCloudState();
     } catch (err) {
-      $("issue-title-zh").textContent = "无法读取早读数据";
-      $("issue-title-en").textContent = "请通过 HTTP 地址访问（http://localhost:8765）。";
+      $("issue-title-zh").textContent = "无法读取晨读内容";
+      $("issue-title-en").textContent = "请通过本地或线上 HTTP 地址打开。";
       console.error(err);
     }
   }
