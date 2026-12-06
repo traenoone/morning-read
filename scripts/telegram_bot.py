@@ -142,19 +142,31 @@ def pick_challenge_sentence(issue: dict) -> dict | None:
     return None
 
 
+def pick_closing_quote(issue: dict) -> dict | None:
+    capsules = issue.get("capsules", [])
+    if not capsules:
+        return None
+    last_sents = capsules[-1].get("sentences", [])
+    if last_sents:
+        return last_sents[-1]
+    return pick_challenge_sentence(issue)
+
+
 def format_daily_card(issue: dict, web_url: str, has_cover: bool = True) -> tuple[str, dict | None]:
+    """
+    Xiaohongshu / Instagram Editorial Feed Caption:
+    - Zero AI HUD jargon, zero walls of blockquotes, zero spoiler dumps.
+    - 1 sharp rhetorical question + 1 concise contrast insight + 1 italic English golden line + clean tags.
+    """
     d = issue["date"]
     raw_hook = (issue.get("hook_zh") or issue["mental_model"].get("summary_zh") or "").strip()
-    expressions = issue.get("expressions", [])
+    cat = issue.get("category", "每日精读")
+    tags = [t for t in issue.get("tags", [])[:3] if t]
 
     text_parts: list[str] = []
     if not has_cover:
-        cat = html.escape(issue.get("category", "每日精读"))
-        issue_no = issue.get("issue_number", 1)
         text_parts.extend(
             [
-                f"<b>CADENCE  //  ISSUE #{issue_no:02d}  ·  {cat}</b>",
-                "",
                 f"<b>{html.escape(issue['title_zh'])}</b>",
                 f"<i>{html.escape(issue['title_en'])}</i>",
                 "",
@@ -164,54 +176,46 @@ def format_daily_card(issue: dict, web_url: str, has_cover: bool = True) -> tupl
     if raw_hook:
         if "？" in raw_hook:
             q_part, rest_part = raw_hook.split("？", 1)
-            text_parts.append(f"<b>{html.escape(q_part + '？')}</b>")
+            text_parts.append(f"<b>{html.escape(q_part.strip() + '？')}</b>")
             if rest_part.strip():
+                text_parts.append("")
                 text_parts.append(html.escape(rest_part.strip()))
         else:
             text_parts.append(f"<b>{html.escape(raw_hook)}</b>")
 
-    challenge = pick_challenge_sentence(issue)
-    if challenge:
-        en_chunk = html.escape(challenge.get("en_chunked") or challenge["en"])
-        zh_line = html.escape(challenge["zh"])
+    closing = pick_closing_quote(issue)
+    if closing and closing.get("en"):
         text_parts.append("")
-        text_parts.append(
-            "<blockquote>"
-            "<b>今日 10 秒开口挑战 · 试试一口气顺下来</b>\n"
-            f"<b>{en_chunk}</b>\n"
-            f"<i>{zh_line}</i>"
-            "</blockquote>"
-        )
+        text_parts.append(f"<i>“{html.escape(closing['en'])}”</i>")
 
-    if expressions:
-        exp_blocks = [f"<b>解锁今日 {len(expressions)} 组高分表达语块 · 点此预习</b>"]
-        for exp in expressions:
-            en_txt = html.escape(exp["en"])
-            zh_txt = html.escape(exp["zh"])
-            exp_blocks.append(f"\n<b>{en_txt}</b>\n{zh_txt}")
-        drawer_inner = "\n".join(exp_blocks)
-        tag = "blockquote expandable" if len(expressions) > 2 else "blockquote"
+    tag_tokens = [f"#{html.escape(t)}" for t in [*tags, cat]]
+    if tag_tokens:
         text_parts.append("")
-        text_parts.append(f"<{tag}>{drawer_inner}</blockquote>")
+        text_parts.append("  ".join(dict.fromkeys(tag_tokens)))
 
     reply_markup = None
     if web_url:
         sep = "&" if "?" in web_url else "?"
-        full_link = f"{web_url}{sep}date={d}"
-        if full_link.startswith("https://"):
+        read_link = f"{web_url}{sep}date={d}"
+        deck_link = f"{web_url}{sep}deck=1"
+        if read_link.startswith("https://"):
             reply_markup = {
                 "inline_keyboard": [
                     [
                         {
-                            "text": "⚡️ 进入交互精读 · 测测今日语速  →",
-                            "web_app": {"url": full_link},
-                        }
+                            "text": "展开本篇精读",
+                            "web_app": {"url": read_link},
+                        },
+                        {
+                            "text": "随心翻牌换一篇",
+                            "web_app": {"url": deck_link},
+                        },
                     ]
                 ]
             }
         else:
             text_parts.append("")
-            text_parts.append(f"早读地址：{html.escape(full_link)}")
+            text_parts.append(f"早读地址：{html.escape(read_link)}")
 
     return "\n".join(text_parts), reply_markup
 

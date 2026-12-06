@@ -36,6 +36,14 @@
             <polyline points="6 9 12 15 18 9" />
           </svg>
         </button>
+
+        <button id="btn-open-deck" class="lg-capsule nav-deck-pill" title="随心情翻牌选篇 (快捷键 F)" aria-label="随心情翻牌选篇">
+          <svg class="nav-ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="7" y="3.5" width="13" height="16.5" rx="2.8" />
+            <path d="M4 7.5v10.2a2.8 2.8 0 0 0 2.8 2.8H15" />
+          </svg>
+          <span class="deck-pill-txt">翻牌</span>
+        </button>
       </div>
 
       <div class="lg-capsule nav-glass-cluster">
@@ -273,6 +281,7 @@
               <div class="dcn-head">篇章速跳</div>
               <nav id="desktop-toc-list" class="desktop-toc-list"></nav>
               <div class="dcn-shortcuts" aria-label="键盘快捷键提示">
+                <span><kbd>F</kbd> 翻牌</span>
                 <span><kbd>Space</kbd> 播放</span>
                 <span><kbd>←</kbd><kbd>→</kbd> ±10秒</span>
                 <span><kbd>[</kbd><kbd>]</kbd> 倍速</span>
@@ -434,6 +443,49 @@
       <button type="button" id="btn-save-poster" class="btn-poster-save">保存完卷日签图</button>
       <button type="button" id="btn-close-finisher" class="btn-poster-close">收起</button>
     </div>
+  </aside>
+
+  <!-- Interactive Magazine Poker Swipe Deck ("随心情翻牌") -->
+  <div id="deck-backdrop" class="deck-backdrop"></div>
+  <aside id="deck-modal" class="deck-modal" role="dialog" aria-modal="true" aria-label="随心情翻牌选篇" aria-hidden="true">
+    <div class="deck-topbar">
+      <div class="deck-topbar-left">
+        <h2 class="deck-heading">随心翻牌</h2>
+        <span id="deck-counter" class="deck-counter tabular">1 / 5</span>
+      </div>
+      <button type="button" id="btn-close-deck" class="deck-close-btn" aria-label="关闭翻牌台">✕</button>
+    </div>
+
+    <div id="deck-mood-bar" class="deck-mood-bar" role="tablist" aria-label="心情筛选">
+      <button type="button" class="deck-mood-chip active" data-mood="all">全部</button>
+      <button type="button" class="deck-mood-chip" data-mood="unread">未读</button>
+      <button type="button" class="deck-mood-chip" data-mood="商业">⚡️ 商业</button>
+      <button type="button" class="deck-mood-chip" data-mood="科技">🔭 科技</button>
+      <button type="button" class="deck-mood-chip" data-mood="人文心理">☕️ 人文</button>
+    </div>
+
+    <div id="deck-stage" class="deck-stage">
+      <div id="deck-stack" class="deck-stack"></div>
+    </div>
+
+    <div class="deck-controls">
+      <button type="button" id="btn-deck-pass" class="deck-ctrl-btn deck-ctrl-sub" title="换下一张 (←)">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+        <span>换一张</span>
+      </button>
+
+      <button type="button" id="btn-deck-open" class="deck-ctrl-btn deck-ctrl-primary" title="翻开精读本篇 (Enter / →)">
+        <span>翻开这篇</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </button>
+
+      <button type="button" id="btn-deck-random" class="deck-ctrl-btn deck-ctrl-sub" title="随机抽一张惊喜">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
+        <span>随手抽</span>
+      </button>
+    </div>
+
+    <p class="deck-gesture-hint">左划换一张 · 右划或点按翻开精读</p>
   </aside>
 
   <!-- Toast -->

@@ -1,0 +1,689 @@
+{
+  "date": "2026-12-03",
+  "issue_number": 2,
+  "category": "奇妙心理",
+  "mood_tag": "🌱 卸下包袱",
+  "tags": [
+    "聚光灯效应",
+    "脱敏练习",
+    "社交松弛感",
+    "开口自信"
+  ],
+  "title_en": "The Spotlight Effect: Why Nobody Remembers Your Awkward Moment",
+  "title_zh": "聚光灯效应：其实根本没人在意你刚才的小失误",
+  "hook_zh": "说错一个英文词、会上卡壳两秒，回家还要反复懊恼一整晚？康奈尔大学的实验早就证明：别人注意到你出糗的概率，连你以为的一半都不到。",
+  "source_inspiration": "Thomas Gilovich · Cornell University Psychology Study (2000)",
+  "cefr_level": "CET-4 进阶 · 18 句精编",
+  "word_count_en": 278,
+  "char_count_zh": 524,
+  "target_wpm_en": 135,
+  "target_cpm_zh": 230,
+  "mental_model": {
+    "slug": "spotlight-effect-calibration",
+    "domain": "认知心理学",
+    "name": "聚光灯脱敏模型 (Spotlight Calibration)",
+    "formula": "内心戏放大 → 康奈尔T恤实验 → 借隐身自由大胆开口",
+    "summary_zh": "我们总是自己世界里的绝对主角，误以为头顶时刻打着一束舞台追光。看穿“大家都在忙着担心自己”的真相，就能瞬间卸下完美主义包袱。",
+    "nodes": [
+      {
+        "step": "01 · 内心错觉",
+        "part_ref": "Part 01",
+        "cue_zh": "咖啡洒在衬衫或发音卡壳，总觉得全屋人的眼睛都盯着自己",
+        "cue_en": "spill coffee or stumble over a word → feel every eye in the room staring",
+        "connector_zh": "你一定有过这种时刻……瞬间觉得……仿佛头顶打着……",
+        "connector_en": "We all know that sudden panic ... You feel certain that ... It feels as if ..."
+      },
+      {
+        "step": "02 · 经典实验",
+        "part_ref": "Part 02",
+        "cue_zh": "康奈尔尴尬T恤测试：穿衣者以为半数人看见，实际不到四分之一留意",
+        "cue_en": "awkward T-shirt test → guessed 50% noticed, fewer than 25% actually did",
+        "connector_zh": "为了验证这种直觉……结果令人大吃一惊……原因很简单……",
+        "connector_en": "To test whether this fear is real ... The result surprised everyone ... Simply put ..."
+      },
+      {
+        "step": "03 · 松弛自由",
+        "part_ref": "Part 03",
+        "cue_zh": "没人拿放大镜审视你；把“没人盯着我”当成通行证，开口犯错才长本事",
+        "cue_en": "nobody is keeping score → treat this invisibility as freedom to speak boldly",
+        "connector_zh": "这并不是坏消息，恰恰相反……下次再卡壳时……说到底……",
+        "connector_en": "Far from being sad news, this truth is ... Next time you slip up ... Ultimately ..."
+      }
+    ]
+  },
+  "capsules": [
+    {
+      "id": "part-1",
+      "part_code": "PART 01",
+      "label": "日常窘境 · 头顶那束想象出来的追光",
+      "focus": "练情绪共鸣：stumble 与 bright stage spotlight 略带自嘲的轻快语调，不要读得沉重。",
+      "sentences": [
+        {
+          "en": "We all know that sudden flash of embarrassment in public.",
+          "en_chunked": "We all know / that sudden flash of embarrassment / in public.",
+          "zh": "我们都体会过那种在公共场合突然涌上心头的窘迫感。",
+          "audio_en": [
+            4.056,
+            7.464
+          ],
+          "audio_zh": [
+            6.144,
+            11.808
+          ],
+          "audio_bi": [
+            10.2,
+            19.272
+          ]
+        },
+        {
+          "en": "Maybe you spill a drop of coffee on your white shirt before an important lunch.",
+          "en_chunked": "Maybe you spill a drop of coffee / on your white shirt / before an important lunch.",
+          "zh": "也许是在重要午餐前，你不小心在白衬衫上溅了一滴咖啡。",
+          "audio_en": [
+            7.464,
+            12.0
+          ],
+          "audio_zh": [
+            11.808,
+            17.64
+          ],
+          "audio_bi": [
+            19.272,
+            29.64
+          ]
+        },
+        {
+          "en": "Or maybe you stumble over an English word during a team call and your face turns warm.",
+          "en_chunked": "Or maybe you stumble over an English word / during a team call / and your face turns warm.",
+          "zh": "又或者在团队电话会上，你读一个英文单词卡了壳，脸颊瞬间发烫。",
+          "audio_en": [
+            12.0,
+            16.752
+          ],
+          "audio_zh": [
+            17.64,
+            24.768
+          ],
+          "audio_bi": [
+            29.64,
+            41.52
+          ]
+        },
+        {
+          "en": "In that moment, you feel certain that every single person in the room noticed your slip.",
+          "en_chunked": "In that moment, / you feel certain / that every single person in the room / noticed your slip.",
+          "zh": "在那一秒，你无比确信屋里的每一个人都注意到了你的小失误。",
+          "audio_en": [
+            16.752,
+            21.672
+          ],
+          "audio_zh": [
+            24.768,
+            31.152
+          ],
+          "audio_bi": [
+            41.52,
+            52.824
+          ]
+        },
+        {
+          "en": "It feels as if a bright stage spotlight is following every awkward move you make.",
+          "en_chunked": "It feels as if / a bright stage spotlight / is following every awkward move you make.",
+          "zh": "就好像头顶有一束刺眼的舞台聚光灯，正死死追着你的每一个尴尬动作。",
+          "audio_en": [
+            21.672,
+            26.496
+          ],
+          "audio_zh": [
+            31.152,
+            38.832
+          ],
+          "audio_bi": [
+            52.824,
+            65.328
+          ]
+        },
+        {
+          "en": "Hours later, you still replay the scene in bed, wishing you could erase it.",
+          "en_chunked": "Hours later, / you still replay the scene in bed, / wishing you could erase it.",
+          "zh": "哪怕过了好几个小时，你躺在床上还在反复回放那一幕，恨不得把它一键抹掉。",
+          "audio_en": [
+            26.496,
+            31.248
+          ],
+          "audio_zh": [
+            38.832,
+            46.488
+          ],
+          "audio_bi": [
+            65.328,
+            77.736
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-2",
+      "part_code": "PART 02",
+      "label": "心理实验 · 康奈尔大学的“丑T恤测试”",
+      "focus": "练数字反差：fifty percent 上扬铺垫，fewer than a quarter 轻巧落下，突出认知偏差。",
+      "sentences": [
+        {
+          "en": "To test whether this fear is real, psychologists at Cornell University ran a clever experiment.",
+          "en_chunked": "To test whether this fear is real, / psychologists at Cornell University / ran a clever experiment.",
+          "zh": "为了验证这种担忧到底是不是真的，康奈尔大学的心理学家做了一个巧妙的实验。",
+          "audio_en": [
+            31.248,
+            37.32
+          ],
+          "audio_zh": [
+            46.488,
+            54.888
+          ],
+          "audio_bi": [
+            77.736,
+            92.208
+          ]
+        },
+        {
+          "en": "They asked a student to put on a loud, awkward T-shirt with a giant retro portrait on the front.",
+          "en_chunked": "They asked a student / to put on a loud, awkward T-shirt / with a giant retro portrait on the front.",
+          "zh": "他们让一名学生穿上一件极其扎眼、印着巨大老派头像的尴尬 T 恤。",
+          "audio_en": [
+            37.32,
+            43.44
+          ],
+          "audio_zh": [
+            54.888,
+            62.016
+          ],
+          "audio_bi": [
+            92.208,
+            105.456
+          ]
+        },
+        {
+          "en": "The nervous student walked into a room full of peers and stayed for a few minutes.",
+          "en_chunked": "The nervous student / walked into a room full of peers / and stayed for a few minutes.",
+          "zh": "这名紧张的学生走进坐满同龄人的教室，在里面待了几分钟。",
+          "audio_en": [
+            43.44,
+            48.024
+          ],
+          "audio_zh": [
+            62.016,
+            68.328
+          ],
+          "audio_bi": [
+            105.456,
+            116.352
+          ]
+        },
+        {
+          "en": "Afterward, he guessed that at least half the room had stared at his funny shirt.",
+          "en_chunked": "Afterward, / he guessed that at least half the room / had stared at his funny shirt.",
+          "zh": "出来之后，他猜测教室里至少有一半人盯着他那件滑稽的衣服看了。",
+          "audio_en": [
+            48.024,
+            52.56
+          ],
+          "audio_zh": [
+            68.328,
+            75.336
+          ],
+          "audio_bi": [
+            116.352,
+            127.896
+          ]
+        },
+        {
+          "en": "In truth, fewer than a quarter of the students could even recall what was on his chest.",
+          "en_chunked": "In truth, / fewer than a quarter of the students / could even recall / what was on his chest.",
+          "zh": "但事实是，真正能回忆起他胸前印了什么的同学，连四分之一都不到。",
+          "audio_en": [
+            52.56,
+            57.456
+          ],
+          "audio_zh": [
+            75.336,
+            82.416
+          ],
+          "audio_bi": [
+            127.896,
+            139.872
+          ]
+        },
+        {
+          "en": "Simply put, everyone else was too busy worrying about their own hair, notes, and replies.",
+          "en_chunked": "Simply put, / everyone else was too busy / worrying about their own hair, notes, and replies.",
+          "zh": "说白了，其他所有人都在忙着操心自己的发型、笔记和下一句该怎么接话。",
+          "audio_en": [
+            57.456,
+            63.816
+          ],
+          "audio_zh": [
+            82.416,
+            90.144
+          ],
+          "audio_bi": [
+            139.872,
+            153.96
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-3",
+      "part_code": "PART 03",
+      "label": "松弛哲学 · 把“没人看你”当成自由通行证",
+      "focus": "练豁达松弛的收尾：gift of freedom 读得舒展温暖，给自己积极的开口暗示。",
+      "sentences": [
+        {
+          "en": "Far from being sad news, this psychological truth is actually a tremendous gift of freedom.",
+          "en_chunked": "Far from being sad news, / this psychological truth / is actually a tremendous gift of freedom.",
+          "zh": "这绝不是什么令人失落的坏消息；恰恰相反，它是心理学送给我们的一份巨大自由。",
+          "audio_en": [
+            63.816,
+            69.6
+          ],
+          "audio_zh": [
+            90.144,
+            98.472
+          ],
+          "audio_bi": [
+            153.96,
+            168.072
+          ]
+        },
+        {
+          "en": "Many people hold back from speaking English or sharing fresh ideas because they dread looking foolish.",
+          "en_chunked": "Many people hold back / from speaking English or sharing fresh ideas / because they dread looking foolish.",
+          "zh": "很多人不敢开口说英语，也不敢分享新点子，就是怕自己出丑显得很笨。",
+          "audio_en": [
+            69.6,
+            75.6
+          ],
+          "audio_zh": [
+            98.472,
+            105.936
+          ],
+          "audio_bi": [
+            168.072,
+            181.536
+          ]
+        },
+        {
+          "en": "Once you realize nobody is keeping a strict score of your tiny slips, the pressure melts away.",
+          "en_chunked": "Once you realize / nobody is keeping a strict score / of your tiny slips, / the pressure melts away.",
+          "zh": "可一旦你意识到，根本没人拿小本子记你的微小口误，那种紧绷感就会瞬间融化。",
+          "audio_en": [
+            75.6,
+            81.408
+          ],
+          "audio_zh": [
+            105.936,
+            113.784
+          ],
+          "audio_bi": [
+            181.536,
+            195.192
+          ]
+        },
+        {
+          "en": "Next time you mispronounce a phrase, just smile, correct it, and keep your story moving.",
+          "en_chunked": "Next time you mispronounce a phrase, / just smile, correct it, / and keep your story moving.",
+          "zh": "下次再读错哪个词组，微微笑一下，顺手纠正过来，继续往下讲你的故事就好。",
+          "audio_en": [
+            81.408,
+            87.024
+          ],
+          "audio_zh": [
+            113.784,
+            121.656
+          ],
+          "audio_bi": [
+            195.192,
+            208.68
+          ]
+        },
+        {
+          "en": "Five minutes after the conversation ends, people will only remember your warmth, not your grammar.",
+          "en_chunked": "Five minutes after the conversation ends, / people will only remember your warmth, / not your grammar.",
+          "zh": "对话结束五分钟后，大家只会记得你的真诚与温度，绝不会记得你的某处语法。",
+          "audio_en": [
+            87.024,
+            93.12
+          ],
+          "audio_zh": [
+            121.656,
+            129.696
+          ],
+          "audio_bi": [
+            208.68,
+            222.816
+          ]
+        },
+        {
+          "en": "Ultimately, turning off the imaginary spotlight in your head is the real secret to effortless confidence.",
+          "en_chunked": "Ultimately, / turning off the imaginary spotlight in your head / is the real secret / to effortless confidence.",
+          "zh": "归根结底，关掉脑海里那束想象出来的聚光灯，才是松弛自信的真正秘密。",
+          "audio_en": [
+            93.12,
+            99.264
+          ],
+          "audio_zh": [
+            129.696,
+            137.28
+          ],
+          "audio_bi": [
+            222.816,
+            236.544
+          ]
+        }
+      ]
+    }
+  ],
+  "expressions": [
+    {
+      "intent": "破题与反差",
+      "en": "stumble over a word",
+      "zh": "说话结巴了一下，读某个词卡了壳",
+      "usage": "比 make a speaking mistake 自然得多，用来形容口语里无伤大雅的小卡顿。",
+      "example_en": "Even native hosts occasionally stumble over a word on live radio.",
+      "example_zh": "哪怕是母语电台主持人，直播时偶尔也会嘴瓢卡壳。",
+      "audio_bi_en": [
+        238.176,
+        240.048
+      ],
+      "audio_bi_example_en": [
+        243.744,
+        248.208
+      ],
+      "audio_bi": [
+        238.176,
+        248.208
+      ]
+    },
+    {
+      "intent": "转折与反驳",
+      "en": "In truth, fewer than ... could even recall ...",
+      "zh": "但事实是，能想起来的人连……都不到",
+      "usage": "用客观事实轻轻戳破主观焦虑的经典对比句。",
+      "example_en": "We worried about that tiny typo, yet in truth, fewer than three readers noticed it.",
+      "example_zh": "我们为那个小错字担心半天，其实注意到的读者连三个都不到。",
+      "audio_bi_en": [
+        248.208,
+        251.496
+      ],
+      "audio_bi_example_en": [
+        255.312,
+        260.832
+      ],
+      "audio_bi": [
+        248.208,
+        260.832
+      ]
+    },
+    {
+      "intent": "转折与反驳",
+      "en": "Far from being A, this is actually B.",
+      "zh": "这绝非 A，恰恰相反，它是 B。",
+      "usage": "极其高明的视角反转句型，把看似负面的事重新定义为优势。",
+      "example_en": "Far from being a weakness, admitting what you don't know builds credibility.",
+      "example_zh": "坦承自己不知道绝非软弱，恰恰相反，这能建立信任感。",
+      "audio_bi_en": [
+        260.832,
+        263.688
+      ],
+      "audio_bi_example_en": [
+        266.736,
+        271.008
+      ],
+      "audio_bi": [
+        260.832,
+        271.008
+      ]
+    },
+    {
+      "intent": "框架与推进",
+      "en": "hold back from doing ...",
+      "zh": "缩手缩脚、忍住不敢去做……",
+      "usage": "精准描述因为顾虑、害羞或怕出错而自我设限的状态。",
+      "example_en": "Don't hold back from asking a simple question early in the project.",
+      "example_zh": "项目早期千万别因为不好意思，而不敢提简单的问题。",
+      "audio_bi_en": [
+        271.008,
+        272.88
+      ],
+      "audio_bi_example_en": [
+        275.448,
+        279.504
+      ],
+      "audio_bi": [
+        271.008,
+        279.504
+      ]
+    },
+    {
+      "intent": "行动与收尾",
+      "en": "nobody is keeping a strict score of ...",
+      "zh": "根本没人拿记分牌死盯着你的……",
+      "usage": "安慰队友或给自己松绑的地道口语，瞬间化解紧绷气氛。",
+      "example_en": "Relax and enjoy the talk; nobody is keeping a strict score of every pause.",
+      "example_zh": "放轻松享受交流吧，没人拿记分牌盯着你的每一次停顿。",
+      "audio_bi_en": [
+        279.504,
+        282.36
+      ],
+      "audio_bi_example_en": [
+        285.288,
+        290.4
+      ],
+      "audio_bi": [
+        279.504,
+        290.4
+      ]
+    }
+  ],
+  "glossary": {
+    "embarrassment": {
+      "word": "embarrassment",
+      "ipa": "/ɪmˈbærəsmənt/",
+      "pos": "n.",
+      "level": "CET-4 核心",
+      "zh_context": "窘迫，难为情，尴尬",
+      "zh_general": "尴尬；难堪",
+      "chunk": "sudden flash of embarrassment（突然涌上的窘迫感）"
+    },
+    "spill": {
+      "word": "spill",
+      "ipa": "/spɪl/",
+      "pos": "v.",
+      "level": "CET-4 核心",
+      "zh_context": "洒出，溅出",
+      "zh_general": "溢出；泼洒",
+      "chunk": "spill a drop of coffee（溅了一滴咖啡）"
+    },
+    "stumble": {
+      "word": "stumble",
+      "ipa": "/ˈstʌmbl/",
+      "pos": "v.",
+      "level": "CET-4 活用",
+      "zh_context": "（说话或朗读时）卡壳，结巴",
+      "zh_general": "绊倒；结巴；偶然遇到",
+      "chunk": "stumble over an English word（读英文词卡了壳）"
+    },
+    "slip": {
+      "word": "slip",
+      "ipa": "/slɪp/",
+      "pos": "n. / v.",
+      "level": "CET-4 地道活用",
+      "zh_context": "小差错，口误，疏漏",
+      "zh_general": "滑倒；小错误；溜走",
+      "chunk": "noticed your slip（注意到你的小失误）"
+    },
+    "spotlight": {
+      "word": "spotlight",
+      "ipa": "/ˈspɑːtlaɪt/",
+      "pos": "n.",
+      "level": "CET-4 核心",
+      "zh_context": "聚光灯，公众注意的中心",
+      "zh_general": "聚光灯；焦点",
+      "chunk": "a bright stage spotlight（一束刺眼的舞台聚光灯）"
+    },
+    "awkward": {
+      "word": "awkward",
+      "ipa": "/ˈɔːkwərd/",
+      "pos": "adj.",
+      "level": "CET-4 核心",
+      "zh_context": "尴尬的，笨拙不自然的",
+      "zh_general": "尴尬的；笨拙的；棘手的",
+      "chunk": "every awkward move（每一个尴尬动作）"
+    },
+    "erase": {
+      "word": "erase",
+      "ipa": "/ɪˈreɪs/",
+      "pos": "v.",
+      "level": "CET-4 核心",
+      "zh_context": "抹去，擦除",
+      "zh_general": "擦掉；消除；抹去记忆",
+      "chunk": "wishing you could erase it（恨不得把它抹掉）"
+    },
+    "psychologists": {
+      "word": "psychologist",
+      "ipa": "/saɪˈkɑːlədʒɪst/",
+      "pos": "n.",
+      "level": "CET-4 核心",
+      "zh_context": "心理学家",
+      "zh_general": "心理学家；心理学研究者",
+      "chunk": "psychologists at Cornell（康奈尔心理学家）"
+    },
+    "loud": {
+      "word": "loud",
+      "ipa": "/laʊd/",
+      "pos": "adj.",
+      "level": "CET-4 熟词生义",
+      "zh_context": "（衣服颜色图案）扎眼的，花哨的",
+      "zh_general": "大声的；喧闹的；花哨刺眼的",
+      "chunk": "a loud, awkward T-shirt（一件扎眼尴尬的T恤）"
+    },
+    "portrait": {
+      "word": "portrait",
+      "ipa": "/ˈpɔːrtrət/",
+      "pos": "n.",
+      "level": "CET-4 核心",
+      "zh_context": "肖像，人像图案",
+      "zh_general": "肖像；画像；描写",
+      "chunk": "giant retro portrait（巨大的复古头像）"
+    },
+    "peers": {
+      "word": "peer",
+      "ipa": "/pɪr/",
+      "pos": "n.",
+      "level": "CET-4 核心",
+      "zh_context": "同龄人，同辈，同学",
+      "zh_general": "同辈；同行；凝视",
+      "chunk": "a room full of peers（满屋同龄人）"
+    },
+    "stared": {
+      "word": "stare",
+      "ipa": "/ster/",
+      "pos": "v.",
+      "level": "CET-4 核心",
+      "zh_context": "盯着看，凝视",
+      "zh_general": "盯；凝视",
+      "chunk": "stared at his funny shirt（盯着他的滑稽衬衫）"
+    },
+    "quarter": {
+      "word": "quarter",
+      "ipa": "/ˈkwɔːrtər/",
+      "pos": "n.",
+      "level": "CET-4 基础",
+      "zh_context": "四分之一",
+      "zh_general": "四分之一；一刻钟；季度",
+      "chunk": "fewer than a quarter（不到四分之一）"
+    },
+    "recall": {
+      "word": "recall",
+      "ipa": "/rɪˈkɔːl/",
+      "pos": "v.",
+      "level": "CET-4 核心",
+      "zh_context": "回忆起，记起",
+      "zh_general": "回想；召回",
+      "chunk": "could even recall（能回忆起来）"
+    },
+    "tremendous": {
+      "word": "tremendous",
+      "ipa": "/trəˈmendəs/",
+      "pos": "adj.",
+      "level": "CET-4 进阶",
+      "zh_context": "巨大的，极宝贵的",
+      "zh_general": "巨大的；极好的；惊人的",
+      "chunk": "a tremendous gift of freedom（一份巨大的自由礼物）"
+    },
+    "dread": {
+      "word": "dread",
+      "ipa": "/dred/",
+      "pos": "v. / n.",
+      "level": "CET-4 进阶",
+      "zh_context": "害怕，极其担心",
+      "zh_general": "畏惧；担心",
+      "chunk": "dread looking foolish（害怕显得很傻）"
+    },
+    "foolish": {
+      "word": "foolish",
+      "ipa": "/ˈfuːlɪʃ/",
+      "pos": "adj.",
+      "level": "CET-4 基础",
+      "zh_context": "愚蠢的，出丑的",
+      "zh_general": "愚蠢的；傻的",
+      "chunk": "looking foolish（显得笨拙出丑）"
+    },
+    "melts": {
+      "word": "melt",
+      "ipa": "/melt/",
+      "pos": "v.",
+      "level": "CET-4 活用",
+      "zh_context": "消散，烟消云散",
+      "zh_general": "融化；消散；心软",
+      "chunk": "the pressure melts away（压力瞬间融化消散）"
+    },
+    "mispronounce": {
+      "word": "mispronounce",
+      "ipa": "/ˌmɪsprəˈnaʊns/",
+      "pos": "v.",
+      "level": "CET-4 实用构词",
+      "zh_context": "发错音，读错音",
+      "zh_general": "发错……的音",
+      "chunk": "mispronounce a phrase（读错一个词组）"
+    },
+    "warmth": {
+      "word": "warmth",
+      "ipa": "/wɔːrmθ/",
+      "pos": "n.",
+      "level": "CET-4 核心",
+      "zh_context": "温暖，真诚亲切感",
+      "zh_general": "温暖；热情；亲切",
+      "chunk": "remember your warmth（记得你的真诚温度）"
+    },
+    "imaginary": {
+      "word": "imaginary",
+      "ipa": "/ɪˈmædʒɪneri/",
+      "pos": "adj.",
+      "level": "CET-4 核心",
+      "zh_context": "想象出来的，虚构的",
+      "zh_general": "虚构的；假想的",
+      "chunk": "imaginary spotlight（假想出来的聚光灯）"
+    },
+    "effortless": {
+      "word": "effortless",
+      "ipa": "/ˈefərtləs/",
+      "pos": "adj.",
+      "level": "CET-4 进阶",
+      "zh_context": "松弛自如的，毫不费力的",
+      "zh_general": "轻松的；自然流露的",
+      "chunk": "effortless confidence（松弛自如的自信）"
+    }
+  },
+  "zh_voice": "PPT 9秒醇厚男中音精修版"
+}

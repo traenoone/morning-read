@@ -3,8 +3,9 @@
   "issues": [
     {
       "date": "2026-12-06",
-      "issue_number": 2,
+      "issue_number": 5,
       "category": "商业洞察",
+      "mood_tag": "⚡️ 破除纠结",
       "tags": [
         "决策速度",
         "组织效率",
@@ -13,11 +14,35 @@
       ],
       "title_zh": "单向门与双向门：高效团队如何破解决策拖延症？",
       "title_en": "One-Way vs. Two-Way Doors: How High-Velocity Teams Make Decisions",
+      "hook_zh": "为什么团队越大，改个按钮颜色也要连开三场会？商业世界里最致命的往往不是走错一步，而是把九成随时能撤回的小事，统统当成生死豪赌。",
       "mental_model_slug": "reversible-vs-irreversible-decisions",
       "mental_model_name": "可逆性二分决策模型 (Reversibility Matrix & 70% Rule)",
       "mental_model_formula": "组织陷阱 → 风险重定义 → 单双向门拆解 → 70%果断出手",
+      "steps": [
+        {
+          "step": "破题现象",
+          "cue_zh": "公司变大后掉进隐蔽陷阱：小事当豪赌，改个按钮也开三场会"
+        },
+        {
+          "step": "核心二分",
+          "cue_zh": "单向门（不可逆，需慢思）vs. 双向门（超九成日常事，推错可退回）"
+        },
+        {
+          "step": "实战法则",
+          "cue_zh": "先问撤回代价；双向门有 70% 信息就出手，迅速纠错远胜寸步难行"
+        }
+      ],
       "word_count_en": 283,
       "char_count_zh": 491,
+      "cover": "assets/cards/2026-12-06-cover.png",
+      "preview_sent": {
+        "en": "After all, being quick to correct a mistake beats being too scared to start.",
+        "zh": "说到底，迅速纠错的能力，远胜过因害怕犯错而寸步难行。",
+        "audio_en": [
+          100.392,
+          105.096
+        ]
+      },
       "audio": {
         "bilingual": "audio/2026-12-06-bilingual.mp3",
         "en": "audio/2026-12-06-en.mp3",
@@ -27,8 +52,9 @@
     },
     {
       "date": "2026-12-05",
-      "issue_number": 1,
+      "issue_number": 4,
       "category": "科技人文",
+      "mood_tag": "🔭 认知升级",
       "tags": [
         "工具与心智",
         "人工智能",
@@ -37,17 +63,188 @@
       ],
       "title_zh": "心智的脚踏车：为什么好工具反而让人类思考更敏锐？",
       "title_en": "A Bicycle for the Mind: Why Great Tools Sharpen Human Thought",
+      "hook_zh": "徒步时能耗平平无奇的人类，为何骑上一辆单车就能超越高山雄鹰？在答案廉价的 AI 时代，拉开差距的是把它当「拐杖」还是「脚踏车」。",
       "mental_model_slug": "surface-to-deep-and-contrast",
       "mental_model_name": "表里递进与正反对比模型 (Surface-to-Deep & Crutch vs. Bicycle)",
       "mental_model_formula": "反差故事 → 表里两层意义 → 拐杖vs单车对比 → 终极洞察",
+      "steps": [
+        {
+          "step": "实验反差",
+          "cue_zh": "动物能耗测试：徒步人类仅居中游，骑上单车后一举超越雄鹰夺冠"
+        },
+        {
+          "step": "表里递进",
+          "cue_zh": "表面省时间汗水，深层是“心智脚踏车”，将人类好奇心放大百倍"
+        },
+        {
+          "step": "正反升华",
+          "cue_zh": "把AI当拐杖会退化，当脚踏车则更敏锐；答案廉价时，提问最稀缺"
+        }
+      ],
       "word_count_en": 247,
       "char_count_zh": 476,
+      "cover": "assets/cards/2026-12-05-cover.png",
+      "preview_sent": {
+        "en": "Ultimately, when answers become cheap and instant, the rarest skill is knowing which question is worth asking.",
+        "zh": "归根结底，当标准答案变得廉价且唾手可得，最稀缺的能力，是知道哪一个问题真正值得追问。",
+        "audio_en": [
+          88.896,
+          95.4
+        ]
+      },
       "audio": {
         "bilingual": "audio/2026-12-05-bilingual.mp3",
         "en": "audio/2026-12-05-en.mp3",
         "zh": "audio/2026-12-05-zh.mp3"
       },
       "archive_md": "archive/2026-12-05.md"
+    },
+    {
+      "date": "2026-12-04",
+      "issue_number": 3,
+      "category": "生活哲思",
+      "mood_tag": "☕️ 松弛反内耗",
+      "tags": [
+        "留白哲学",
+        "系统余量",
+        "反忙碌陷阱",
+        "深度思考"
+      ],
+      "title_zh": "留白的复利：为什么真正厉害的人从不把日程排满？",
+      "title_en": "The Power of Slack: Why Full Schedules Kill Great Ideas",
+      "hook_zh": "把每一小时都塞得满满当当，为什么年底回头看反而原地踏步？就像塞满百分之百车流的高速公路，只要前车轻踩一脚刹车，整条路就会彻底瘫痪。",
+      "mental_model_slug": "system-slack-80-rule",
+      "mental_model_name": "系统余量法则 (80% Capacity Rule)",
+      "mental_model_formula": "满载幻觉 → 高速公路隐喻 → 主动留出20%空白",
+      "steps": [
+        {
+          "step": "忙碌幻觉",
+          "cue_zh": "现代人把日历填满当勋章，一有空闲就焦虑，结果只剩机械应付"
+        },
+        {
+          "step": "交通隐喻",
+          "cue_zh": "高速路达到 100% 利用率就是大堵车；没有余量，一个小意外就拖垮全天"
+        },
+        {
+          "step": "留白实践",
+          "cue_zh": "只排八成满，保护每天半小时不带目的的散步或发呆，好想法自己会浮现"
+        }
+      ],
+      "word_count_en": 265,
+      "char_count_zh": 523,
+      "cover": "assets/cards/2026-12-04-cover.png",
+      "preview_sent": {
+        "en": "After all, beautiful music does not come from cramming notes together, but from the pauses between them.",
+        "zh": "说到底，动听的音乐从来不是把音符挤成一团，而是诞生于音符之间的留白。",
+        "audio_en": [
+          91.032,
+          97.32
+        ]
+      },
+      "audio": {
+        "bilingual": "audio/2026-12-04-bilingual.mp3",
+        "en": "audio/2026-12-04-en.mp3",
+        "zh": "audio/2026-12-04-zh.mp3"
+      },
+      "archive_md": "archive/2026-12-04.md"
+    },
+    {
+      "date": "2026-12-03",
+      "issue_number": 2,
+      "category": "奇妙心理",
+      "mood_tag": "🌱 卸下包袱",
+      "tags": [
+        "聚光灯效应",
+        "脱敏练习",
+        "社交松弛感",
+        "开口自信"
+      ],
+      "title_zh": "聚光灯效应：其实根本没人在意你刚才的小失误",
+      "title_en": "The Spotlight Effect: Why Nobody Remembers Your Awkward Moment",
+      "hook_zh": "说错一个英文词、会上卡壳两秒，回家还要反复懊恼一整晚？康奈尔大学的实验早就证明：别人注意到你出糗的概率，连你以为的一半都不到。",
+      "mental_model_slug": "spotlight-effect-calibration",
+      "mental_model_name": "聚光灯脱敏模型 (Spotlight Calibration)",
+      "mental_model_formula": "内心戏放大 → 康奈尔T恤实验 → 借隐身自由大胆开口",
+      "steps": [
+        {
+          "step": "内心错觉",
+          "cue_zh": "咖啡洒在衬衫或发音卡壳，总觉得全屋人的眼睛都盯着自己"
+        },
+        {
+          "step": "经典实验",
+          "cue_zh": "康奈尔尴尬T恤测试：穿衣者以为半数人看见，实际不到四分之一留意"
+        },
+        {
+          "step": "松弛自由",
+          "cue_zh": "没人拿放大镜审视你；把“没人盯着我”当成通行证，开口犯错才长本事"
+        }
+      ],
+      "word_count_en": 278,
+      "char_count_zh": 524,
+      "cover": "assets/cards/2026-12-03-cover.png",
+      "preview_sent": {
+        "en": "Ultimately, turning off the imaginary spotlight in your head is the real secret to effortless confidence.",
+        "zh": "归根结底，关掉脑海里那束想象出来的聚光灯，才是松弛自信的真正秘密。",
+        "audio_en": [
+          93.12,
+          99.264
+        ]
+      },
+      "audio": {
+        "bilingual": "audio/2026-12-03-bilingual.mp3",
+        "en": "audio/2026-12-03-en.mp3",
+        "zh": "audio/2026-12-03-zh.mp3"
+      },
+      "archive_md": "archive/2026-12-03.md"
+    },
+    {
+      "date": "2026-12-02",
+      "issue_number": 1,
+      "category": "沟通表达",
+      "mood_tag": "🎯 开口不绕弯",
+      "tags": [
+        "结论先行",
+        "高效沟通",
+        "金字塔表达",
+        "职场汇报"
+      ],
+      "title_zh": "电梯三十秒：为什么聪明人汇报反而爱绕弯子？",
+      "title_en": "Bottom Line Up Front: Why Smart People Bury Their Best Point",
+      "hook_zh": "辛辛苦苦铺垫了五分钟背景，听众却早已悄悄走神？真正让人一听就懂的表达，从来不是按时间顺序讲苦劳，而是先亮底牌，再补证据。",
+      "mental_model_slug": "bluf-bottom-line-up-front",
+      "mental_model_name": "结论先行模型 (BLUF Pyramid)",
+      "mental_model_formula": "叙事误区 → 脑力机制 → 底牌先行三步法",
+      "steps": [
+        {
+          "step": "常见误区",
+          "cue_zh": "聪明人习惯按探索过程从头铺垫，把最重要的结论藏在最后"
+        },
+        {
+          "step": "认知真相",
+          "cue_zh": "大脑讨厌悬着装零碎信息；先给屋顶（结论），细节才有地方挂靠"
+        },
+        {
+          "step": "实战句式",
+          "cue_zh": "第一句亮底牌（My short answer is），紧跟两点理由，收尾明确下一步"
+        }
+      ],
+      "word_count_en": 268,
+      "char_count_zh": 481,
+      "cover": "assets/cards/2026-12-02-cover.png",
+      "preview_sent": {
+        "en": "After all, true clarity is the fastest way to earn trust.",
+        "zh": "说到底，干净利落的清晰感，才是赢得信任最快的捷径。",
+        "audio_en": [
+          88.728,
+          92.688
+        ]
+      },
+      "audio": {
+        "bilingual": "audio/2026-12-02-bilingual.mp3",
+        "en": "audio/2026-12-02-en.mp3",
+        "zh": "audio/2026-12-02-zh.mp3"
+      },
+      "archive_md": "archive/2026-12-02.md"
     }
   ]
 }

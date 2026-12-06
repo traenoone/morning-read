@@ -758,19 +758,45 @@ def build_all(
                 "zh": f"audio/{date_str}-zh.mp3" if (AUDIO_DIR / f"{date_str}-zh.mp3").exists() else None,
             }
 
+        # Pick the punchiest closing sentence for 5-second card-deck audio preview
+        preview_sent = None
+        caps = issue.get("capsules", [])
+        if caps:
+            last_sents = caps[-1].get("sentences", [])
+            cand = last_sents[-1] if last_sents else (caps[0].get("sentences") or [None])[0]
+            if cand:
+                preview_sent = {
+                    "en": cand.get("en", ""),
+                    "zh": cand.get("zh", ""),
+                    "audio_en": cand.get("audio_en"),
+                }
+
+        steps_brief = [
+            {
+                "step": (n.get("step", "").split("·", 1)[1].strip() if "·" in n.get("step", "") else n.get("step", "")),
+                "cue_zh": n.get("cue_zh", ""),
+            }
+            for n in (issue.get("mental_model", {}).get("nodes") or [])[:3]
+        ]
+
         manifest_items.append(
             {
                 "date": date_str,
                 "issue_number": issue.get("issue_number"),
                 "category": issue.get("category"),
+                "mood_tag": issue.get("mood_tag", ""),
                 "tags": issue.get("tags", []),
                 "title_zh": issue["title_zh"],
                 "title_en": issue["title_en"],
+                "hook_zh": issue.get("hook_zh", ""),
                 "mental_model_slug": issue["mental_model"].get("slug", ""),
                 "mental_model_name": issue["mental_model"]["name"],
                 "mental_model_formula": issue["mental_model"]["formula"],
+                "steps": steps_brief,
                 "word_count_en": issue.get("word_count_en"),
                 "char_count_zh": issue.get("char_count_zh"),
+                "cover": f"assets/cards/{date_str}-cover.png",
+                "preview_sent": preview_sent,
                 "audio": audio_info,
                 "archive_md": f"archive/{date_str}.md",
             }
