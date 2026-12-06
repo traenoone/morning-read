@@ -766,6 +766,7 @@ def render_bot_avatar() -> Path:
 def main() -> None:
     parser = argparse.ArgumentParser(description="Render tech-HUD cover cards for Cadence Studio.")
     parser.add_argument("--date", help="Specific YYYY-MM-DD issue to render (default: all issues)")
+    parser.add_argument("--avatar", action="store_true", help="Force regenerate programmatic fallback bot-avatar.png")
     args = parser.parse_args()
 
     if args.date:
@@ -781,8 +782,10 @@ def main() -> None:
         cover, thumb = render_issue_cards(issue)
         print(f"[Card] Rendered {cover.relative_to(ROOT)} & {thumb.relative_to(ROOT)}")
 
-    av = render_bot_avatar()
-    print(f"[Avatar] Rendered {av.relative_to(ROOT)}")
+    avatar_path = ROOT / "assets" / "bot-avatar.png"
+    if args.avatar or not avatar_path.exists():
+        av = render_bot_avatar()
+        print(f"[Avatar] Rendered {av.relative_to(ROOT)}")
 
 
 if __name__ == "__main__":

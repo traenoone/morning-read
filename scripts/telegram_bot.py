@@ -19,6 +19,7 @@ import os
 import re
 import subprocess
 import sys
+import tempfile
 import time
 import urllib.error
 import urllib.parse
@@ -297,6 +298,42 @@ def save_chat_id_if_empty(cid: str | int) -> bool:
     return False
 
 
+def set_bot_avatar(token: str, avatar_path: Path | None = None) -> None:
+    target = avatar_path or (ROOT / "assets" / "bot-avatar.png")
+    if not target.exists():
+        raise FileNotFoundError(f"Avatar file not found: {target}")
+
+    me = tg_api(token, "getMe")
+    with tempfile.TemporaryDirectory() as tmp_dir:
+        upload_file = target
+        if target.suffix.lower() != ".jpg" and target.suffix.lower() != ".jpeg":
+            jpg_tmp = Path(tmp_dir) / "bot-avatar.jpg"
+            sips_bin = Path("/usr/bin/sips")
+            if sips_bin.exists():
+                subprocess.run(
+                    [str(sips_bin), "-s", "format", "jpeg", "-s", "formatOptions", "95", str(target), "--out", str(jpg_tmp)],
+                    capture_output=True,
+                    check=True,
+                )
+                upload_file = jpg_tmp
+            else:
+                try:
+                    from PIL import Image  # type: ignore
+
+                    Image.open(target).convert("RGB").save(jpg_tmp, format="JPEG", quality=95)
+                    upload_file = jpg_tmp
+                except Exception:
+                    upload_file = target
+
+        tg_upload_multipart(
+            token,
+            "setMyProfilePhoto",
+            fields={"photo": json.dumps({"type": "static", "photo": "attach://avatar_file"})},
+            files={"avatar_file": upload_file},
+        )
+    print(f"✅ 已将 @{me.get('username')} 的线上头像更新为 {target.relative_to(ROOT) if target.is_relative_to(ROOT) else target}", flush=True)
+
+
 def configure_bot_profile(token: str, web_url: str) -> None:
     me = tg_api(token, "getMe")
     tg_api(
@@ -343,6 +380,12 @@ def configure_bot_profile(token: str, web_url: str) -> None:
                 }
             },
         )
+    default_avatar = ROOT / "assets" / "bot-avatar.png"
+    if default_avatar.exists():
+        try:
+            set_bot_avatar(token, default_avatar)
+        except Exception as exc:
+            print(f"[Warn] 自动更新 Bot 头像失败: {exc}", file=sys.stderr, flush=True)
     print(f"✅ 已完成 @{me.get('username')} 菜单按钮、指令列表与欢迎页配置", flush=True)
 
 
@@ -866,7 +909,9 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Telegram Bot for Daily Bilingual Reading.")
     sub = parser.add_subparsers(dest="cmd", required=True)
 
-    sub.add_parser("setup", help="Configure bot commands, welcome description, and Mini App menu button")
+    sub.add_parser("setup", help="Configure bot commands, welcome description, avatar, and Mini App menu button")
+    p_avatar = sub.add_parser("avatar", help="Upload and replace bot profile photo via setMyProfilePhoto")
+    p_avatar.add_argument("--file", help="Custom avatar image path (defaults to assets/bot-avatar.png)")
     sub.add_parser("whoami", help="Verify bot token and print your TELEGRAM_CHAT_ID")
     p_push = sub.add_parser("push", help="Push daily reading card + MP3 audio")
     p_push.add_argument("--date", help="Issue date YYYY-MM-DD (defaults to latest)")
@@ -886,6 +931,8 @@ def main() -> None:
 
     if args.cmd == "setup":
         configure_bot_profile(token, web_url)
+    elif args.cmd == "avatar":
+        set_bot_avatar(token, Path(args.file).expanduser().resolve() if args.file else None)
     elif args.cmd == "whoami":
         cmd_whoami(token)
     elif args.cmd == "push":
