@@ -343,6 +343,8 @@ def configure_bot_profile(token: str, web_url: str) -> None:
             "commands": [
                 {"command": "today", "description": "获取最新一期双语精读海报与伴听音频"},
                 {"command": "history", "description": "浏览往期归档并点选重温"},
+                {"command": "topic", "description": "预约下一期想读的选题或外刊链接"},
+                {"command": "source", "description": "查看当前信息源、题材池与选题队列"},
                 {"command": "stats", "description": "查看打卡天数、WPM 配速与词库成绩单"},
                 {"command": "sync", "description": "一键配对手机端私密 GitHub Gist 云同步"},
                 {"command": "help", "description": "使用指南：点词发音 · 60秒语音AI复盘"},
@@ -585,6 +587,62 @@ def append_voice_note_to_obsidian(issue_date: str, rel_rec_path: str, duration: 
     updated = raw.replace(end_marker, "\n".join(entry_lines) + f"\n{end_marker}")
     target_md.write_text(updated, encoding="utf-8")
     return target_md
+
+
+def format_source_and_queue_info() -> str:
+    cfg_path = CONTENT_DIR / "topics_config.json"
+    if not cfg_path.exists():
+        return "⚠️ 未找到 <code>content/topics_config.json</code>。"
+    cfg = json.loads(cfg_path.read_text(encoding="utf-8"))
+    lines = [
+        "📡 <b>晨读信息源与选题配置</b>",
+        f"难度定标：<code>{html.escape(cfg.get('cefr_target', 'CET-4'))}</code> ｜ 篇幅：<code>{cfg.get('word_count_range_en', [280, 360])[0]}–{cfg.get('word_count_range_en', [280, 360])[1]} 词</code>",
+        "",
+    ]
+    for c in cfg.get("categories", []):
+        ins = " · ".join(c.get("inspirations", [])[:4])
+        feeds_cnt = len(c.get("rss_feeds") or [])
+        lines.append(f"• <b>{html.escape(c['name'])}</b>（订阅 {feeds_cnt} 个外刊 RSS）")
+        lines.append(f"  {html.escape(c.get('description', ''))}")
+        lines.append(f"  <i>思想源：{html.escape(ins)}</i>")
+
+    q = cfg.get("upcoming_queue") or []
+    lines.append("")
+    if q:
+        lines.append(f"📌 <b>待出刊点单队列（共 {len(q)} 项，下期优先使用）：</b>")
+        for i, item in enumerate(q, 1):
+            lines.append(f"  {i}. {html.escape(str(item))}")
+    else:
+        lines.append("📌 <b>待出刊点单队列：</b>当前为空（按领域轮替 + RSS 最新外刊自动选题）")
+
+    lines.extend([
+        "",
+        "💡 <b>如何随时点单：</b>",
+        "直接发送 <code>/topic 你想看的话题或英文文章链接</code>（如 <code>/topic 供应链牛鞭效应</code>），即可排入下一期首优队列；发送 <code>/topic clear</code> 可清空队列。",
+    ])
+    return "\n".join(lines)
+
+
+def update_topic_queue(arg_str: str) -> str:
+    cfg_path = CONTENT_DIR / "topics_config.json"
+    cfg = json.loads(cfg_path.read_text(encoding="utf-8"))
+    q: list[str] = list(cfg.get("upcoming_queue") or [])
+
+    if not arg_str:
+        return format_source_and_queue_info()
+    if arg_str.lower() in ("clear", "清空"):
+        cfg["upcoming_queue"] = []
+        cfg_path.write_text(json.dumps(cfg, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        return "✅ 已清空手动点单队列，恢复按领域与外刊 RSS 自动轮替。"
+
+    q.append(arg_str)
+    cfg["upcoming_queue"] = q
+    cfg_path.write_text(json.dumps(cfg, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return (
+        f"✅ <b>已加入晨读选题队列（第 {len(q)} 顺位）：</b>\n"
+        f"<code>{html.escape(arg_str)}</code>\n\n"
+        "下一期自动生成时将优先围绕该主题（或链接原文）编写双语精读。"
+    )
 
 
 def format_stats_report() -> str:
@@ -849,6 +907,29 @@ def cmd_serve(token: str, allowed_chat_id: str | None, web_url: str) -> None:
                                 "• 发送<b>单个英文词</b>（如 <code>reversible</code>）— 聊天窗极速查词\n"
                                 "• 发送<b>语音消息</b> — 自动归档至 Obsidian 并生成流利度诊断"
                             ),
+                        },
+                    )
+                elif text.startswith("/source"):
+                    tg_api(
+                        token,
+                        "sendMessage",
+                        {
+                            "chat_id": cid,
+                            "parse_mode": "HTML",
+                            "text": format_source_and_queue_info(),
+                            "disable_web_page_preview": True,
+                        },
+                    )
+                elif text.startswith("/topic"):
+                    arg_val = re.sub(r"^/topic(@\S+)?", "", text).strip()
+                    tg_api(
+                        token,
+                        "sendMessage",
+                        {
+                            "chat_id": cid,
+                            "parse_mode": "HTML",
+                            "text": update_topic_queue(arg_val),
+                            "disable_web_page_preview": True,
                         },
                     )
                 elif text.startswith("/stats"):

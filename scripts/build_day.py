@@ -11,12 +11,14 @@ from __future__ import annotations
 
 import argparse
 import asyncio
+import base64
 import json
 import os
 import re
 import shutil
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -408,6 +410,49 @@ async def _tts_clip_bytes(text: str, voice: str, rate: str, sem: asyncio.Semapho
     return bytes(buf)
 
 
+def _try_clone_zh_clips(zh_texts: list[str]) -> tuple[list[bytes], str] | None:
+    if os.environ.get("CADENCE_NO_VOICE_CLONE") == "1":
+        return None
+    profile_path = ROOT / "data" / "voice" / "voice_profile.json"
+    worker_script = ROOT / "scripts" / "clone_zh_batch.py"
+    if not profile_path.exists() or not worker_script.exists():
+        return None
+    try:
+        cfg = json.loads(profile_path.read_text(encoding="utf-8"))
+        if not cfg.get("enabled", True):
+            return None
+        ref_rel = cfg.get("ref_audio", "data/voice/ppt_ref_9s.wav")
+        ref_audio = Path(ref_rel) if Path(ref_rel).is_absolute() else (ROOT / ref_rel)
+        py_bin = Path(os.environ.get("F5_PYTHON_BIN") or cfg.get("python_bin", ""))
+        if not ref_audio.exists() or not py_bin.exists():
+            return None
+
+        with tempfile.TemporaryDirectory() as tmp:
+            in_json = Path(tmp) / "in.json"
+            out_json = Path(tmp) / "out.json"
+            in_json.write_text(
+                json.dumps(
+                    {
+                        "ref_audio": str(ref_audio),
+                        "ref_text": cfg["ref_text"],
+                        "speed": cfg.get("speed", 1.16),
+                        "nfe_step": cfg.get("nfe_step", 20),
+                        "cfg_strength": cfg.get("cfg_strength", 2.0),
+                        "texts": zh_texts,
+                    },
+                    ensure_ascii=False,
+                ),
+                encoding="utf-8",
+            )
+            subprocess.run([str(py_bin), str(worker_script), "--input", str(in_json), "--output", str(out_json)], check=True)
+            res = json.loads(out_json.read_text(encoding="utf-8"))
+            clips = [base64.b64decode(b64) for b64 in res["clips_b64"]]
+            return clips, cfg.get("name", "Custom Voice Clone")
+    except Exception as exc:
+        print(f"[Warn] Local voice clone failed, falling back to {VOICE_ZH}: {exc}", file=sys.stderr, flush=True)
+        return None
+
+
 async def _synthesize_issue_tracks_with_marks(issue: dict, en_path: Path, zh_path: Path, bi_path: Path) -> None:
     AUDIO_DIR.mkdir(parents=True, exist_ok=True)
     sem = asyncio.Semaphore(5)
@@ -415,19 +460,49 @@ async def _synthesize_issue_tracks_with_marks(issue: dict, en_path: Path, zh_pat
     flat_sents: list[dict] = [s for cap in issue.get("capsules", []) for s in cap.get("sentences", [])]
     exps: list[dict] = list(issue.get("expressions") or [])
 
-    zh_intro_task = asyncio.create_task(_tts_clip_bytes(f"今日早读：{issue['title_zh']}。", VOICE_ZH, "+0%", sem))
+    zh_intro_text = f"今日晨读：{issue['title_zh']}。"
+    exp_intro_text = "值得带走的表达："
+
+    # Synthesize English clips concurrently via edge-tts
     en_intro_task = asyncio.create_task(_tts_clip_bytes(f"{issue['title_en']}.", VOICE_EN, "-5%", sem))
     sent_en_tasks = [asyncio.create_task(_tts_clip_bytes(s["en"], VOICE_EN, "-5%", sem)) for s in flat_sents]
-    sent_zh_tasks = [asyncio.create_task(_tts_clip_bytes(s["zh"], VOICE_ZH, "+0%", sem)) for s in flat_sents]
-    exp_intro_task = asyncio.create_task(_tts_clip_bytes("今日核心可迁移表达句式：", VOICE_ZH, "+0%", sem))
     exp_en_tasks = [asyncio.create_task(_tts_clip_bytes(e["en"], VOICE_EN, "-5%", sem)) for e in exps]
-    exp_zh_tasks = [asyncio.create_task(_tts_clip_bytes(e["zh"], VOICE_ZH, "+0%", sem)) for e in exps]
+    exp_ex_tasks = [
+        asyncio.create_task(_tts_clip_bytes(e.get("example_en") or e["en"], VOICE_EN, "-5%", sem))
+        for e in exps
+    ]
 
-    zh_intro_b, en_intro_b, exp_intro_b = await asyncio.gather(zh_intro_task, en_intro_task, exp_intro_task)
+    # Prefer 9-second PPT cloned Chinese voice if configured locally; otherwise fallback to edge-tts VOICE_ZH
+    all_zh_texts = [zh_intro_text] + [s["zh"] for s in flat_sents] + ([exp_intro_text] + [e["zh"] for e in exps] if exps else [])
+    cloned = _try_clone_zh_clips(all_zh_texts)
+
+    if cloned is not None:
+        zh_all_clips, voice_label = cloned
+        zh_intro_b = zh_all_clips[0]
+        n_sents = len(flat_sents)
+        sent_zh_clips = zh_all_clips[1 : 1 + n_sents]
+        if exps:
+            exp_intro_b = zh_all_clips[1 + n_sents]
+            exp_zh_clips = zh_all_clips[2 + n_sents :]
+        else:
+            exp_intro_b = b""
+            exp_zh_clips = []
+        issue["zh_voice"] = voice_label
+    else:
+        zh_intro_task = asyncio.create_task(_tts_clip_bytes(zh_intro_text, VOICE_ZH, "+0%", sem))
+        sent_zh_tasks = [asyncio.create_task(_tts_clip_bytes(s["zh"], VOICE_ZH, "+0%", sem)) for s in flat_sents]
+        exp_intro_task = asyncio.create_task(_tts_clip_bytes(exp_intro_text, VOICE_ZH, "+0%", sem)) if exps else None
+        exp_zh_tasks = [asyncio.create_task(_tts_clip_bytes(e["zh"], VOICE_ZH, "+0%", sem)) for e in exps]
+        zh_intro_b = await zh_intro_task
+        sent_zh_clips = await asyncio.gather(*sent_zh_tasks)
+        exp_intro_b = await exp_intro_task if exp_intro_task else b""
+        exp_zh_clips = await asyncio.gather(*exp_zh_tasks) if exp_zh_tasks else []
+        issue["zh_voice"] = VOICE_ZH
+
+    en_intro_b = await en_intro_task
     sent_en_clips = await asyncio.gather(*sent_en_tasks)
-    sent_zh_clips = await asyncio.gather(*sent_zh_tasks)
     exp_en_clips = await asyncio.gather(*exp_en_tasks) if exp_en_tasks else []
-    exp_zh_clips = await asyncio.gather(*exp_zh_tasks) if exp_zh_tasks else []
+    exp_ex_clips = await asyncio.gather(*exp_ex_tasks) if exp_ex_tasks else []
 
     # 1. Pure English Track ({date}-en.mp3) + exact sentence [start, end] markers
     en_buf = bytearray(en_intro_b)
@@ -447,7 +522,7 @@ async def _synthesize_issue_tracks_with_marks(issue: dict, en_path: Path, zh_pat
         s_obj["audio_zh"] = [t0, t1]
     zh_path.write_bytes(bytes(zh_buf))
 
-    # 3. 1:1 Sentence-Interleaved Bilingual Track ({date}-bilingual.mp3) + sentence & expression markers
+    # 3. 1:1 Sentence-Interleaved Bilingual Track ({date}-bilingual.mp3) + sentence, phrase & full example markers
     bi_buf = bytearray(zh_intro_b)
     bi_buf.extend(en_intro_b)
     for s_obj, clip_en, clip_zh in zip(flat_sents, sent_en_clips, sent_zh_clips):
@@ -459,14 +534,17 @@ async def _synthesize_issue_tracks_with_marks(issue: dict, en_path: Path, zh_pat
 
     if exps:
         bi_buf.extend(exp_intro_b)
-        for e_obj, clip_en, clip_zh in zip(exps, exp_en_clips, exp_zh_clips):
+        for e_obj, clip_en, clip_zh, clip_ex in zip(exps, exp_en_clips, exp_zh_clips, exp_ex_clips):
             e_en_start = round(len(bi_buf) / CBR_BYTES_PER_SEC, 3)
             bi_buf.extend(clip_en)
             e_en_end = round(len(bi_buf) / CBR_BYTES_PER_SEC, 3)
             bi_buf.extend(clip_zh)
-            e_zh_end = round(len(bi_buf) / CBR_BYTES_PER_SEC, 3)
+            ex_start = round(len(bi_buf) / CBR_BYTES_PER_SEC, 3)
+            bi_buf.extend(clip_ex)
+            ex_end = round(len(bi_buf) / CBR_BYTES_PER_SEC, 3)
             e_obj["audio_bi_en"] = [e_en_start, e_en_end]
-            e_obj["audio_bi"] = [e_en_start, e_zh_end]
+            e_obj["audio_bi_example_en"] = [ex_start, ex_end]
+            e_obj["audio_bi"] = [e_en_start, ex_end]
 
     bi_path.write_bytes(bytes(bi_buf))
 
@@ -481,7 +559,7 @@ def generate_audio_for_issue(issue: dict, jf_path: Path, force: bool = False) ->
         "audio_en" in s and "audio_bi" in s
         for c in issue.get("capsules", [])
         for s in c.get("sentences", [])
-    )
+    ) and all("audio_bi_example_en" in e for e in issue.get("expressions", []))
 
     if not force and has_marks and en_path.exists() and zh_path.exists() and bi_path.exists():
         return {

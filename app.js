@@ -156,6 +156,9 @@
     confettiRafId: 0,
     sliceAudioPlayer: new Audio(),
     archiveCategoryFilter: "全部",
+    archiveTagFilter: "",
+    archiveOpenMonths: {},
+    speakingBtnEl: null,
     wordAudioPlayer: new Audio(),
     toastTimer: null,
     syncPushTimer: null,
@@ -1577,6 +1580,10 @@
       cancelAnimationFrame(state.sliceRafId);
       state.sliceRafId = 0;
     }
+    if (state.speakingBtnEl) {
+      state.speakingBtnEl.classList.remove("active-clip");
+      state.speakingBtnEl = null;
+    }
     if (state.speakingRowEl) {
       state.speakingRowEl.classList.remove("is-speaking");
       state.speakingRowEl = null;
@@ -1656,7 +1663,9 @@
     if (rowEl) {
       state.speakingRowEl = rowEl;
       rowEl.classList.add("is-speaking");
-      $("issue-container").classList.add("has-speaking-row");
+      if (rowEl.classList.contains("sentence-row")) {
+        $("issue-container").classList.add("has-speaking-row");
+      }
     }
 
     const player = state.sliceAudioPlayer;
@@ -1731,7 +1740,9 @@
     if (rowEl) {
       state.speakingRowEl = rowEl;
       rowEl.classList.add("is-speaking");
-      $("issue-container").classList.add("has-speaking-row");
+      if (rowEl.classList.contains("sentence-row")) {
+        $("issue-container").classList.add("has-speaking-row");
+      }
     }
 
     const handleEnded = () => {
@@ -2122,13 +2133,13 @@
     }
 
     state.currentIssue = issue;
-    const [, mm, dd] = issue.date.split("-");
-    $("current-date-label").textContent = `${Number(mm)}月${Number(dd)}日`;
+    const [yr, mm, dd] = issue.date.split("-");
+    $("current-date-label").textContent = `${yr}.${mm}.${dd}`;
 
     const wc = issue.word_count_en || 320;
     const readMin = Math.max(2, Math.round(wc / 110));
     const issueNo = String(issue.issue_number || 1).padStart(2, "0");
-    $("issue-kicker").textContent = `第 ${issueNo} 期  ·  ${issue.category || "晨读"}  ·  ${wc} 词  ·  约 ${readMin} 分钟`;
+    $("issue-kicker").textContent = `${yr}年${Number(mm)}月${Number(dd)}日  ·  第 ${issueNo} 期  ·  ${issue.category || "晨读"}  ·  ${wc} 词  ·  约 ${readMin} 分钟`;
 
     $("issue-title-zh").textContent = issue.title_zh;
     $("issue-title-en").textContent = issue.title_en;
@@ -2145,6 +2156,15 @@
     }
 
     $("issue-source").textContent = issue.source_inspiration ? `延伸自 ${issue.source_inspiration}` : "";
+
+    const tagsEl = $("issue-tags");
+    if (tagsEl) {
+      const tags = issue.tags || [];
+      tagsEl.innerHTML = tags
+        .map((tg) => `<button type="button" class="issue-tag-btn" data-jump-tag="${escapeAttr(tg)}">#${escapeHtml(tg)}</button>`)
+        .join("");
+      tagsEl.classList.toggle("hidden", tags.length === 0);
+    }
 
     // 3-Step Outline
     $("model-name").textContent = cleanModelTitle(issue.mental_model?.name || "");
@@ -2206,7 +2226,7 @@
       })
       .join("");
 
-    // Clean Expressions List
+    // Clean Expressions List (both phrase & full example sentence playable)
     $("expressions-list").innerHTML = (issue.expressions || [])
       .map((exp, idx) => {
         const isSaved = state.vocab.some((v) => v.word === exp.en);
@@ -2218,13 +2238,16 @@
             <span class="pattern-zh">${escapeHtml(exp.zh)}</span>
           </div>
           <div class="pattern-actions">
-            <button type="button" class="btn-speak-sent" title="播放发音" data-exp-idx="${idx}" data-sent-en="${escapeAttr(exp.en)}">${speakerSvg}</button>
+            <button type="button" class="btn-speak-sent" title="播放短语读音" data-exp-idx="${idx}" data-sent-en="${escapeAttr(exp.en)}">${speakerSvg}</button>
             <button type="button" class="btn-save-pattern ${isSaved ? "saved" : ""}" data-save-pattern="${idx}">${isSaved ? "已收" : "+ 收藏"}</button>
           </div>
         </div>
         ${
           exp.example_en
-            ? `<p class="pattern-example">${tokenizeEnglishHtml(exp.example_en, null, exp.example_en)}<br/><span class="pattern-example-zh">${escapeHtml(exp.example_zh || "")}</span></p>`
+            ? `<div class="pattern-example-block">
+                <p class="pattern-example">${tokenizeEnglishHtml(exp.example_en, null, exp.example_en)}<br/><span class="pattern-example-zh">${escapeHtml(exp.example_zh || "")}</span></p>
+                <button type="button" class="btn-speak-sent btn-speak-example" title="播放整句例句原声" data-exp-ex-idx="${idx}" data-sent-en="${escapeAttr(exp.example_en)}">${speakerSvg}</button>
+              </div>`
             : ""
         }
       </div>
@@ -2406,6 +2429,32 @@
           `<button type="button" class="cat-pill ${state.archiveCategoryFilter === c ? "active" : ""}" data-cat="${escapeAttr(c)}">${escapeHtml(c)}</button>`
       )
       .join("");
+    renderArchiveTags();
+  }
+
+  function renderArchiveTags() {
+    const tagBox = $("archive-tags");
+    if (!tagBox) return;
+    const counts = new Map();
+    state.manifest.forEach((item) => {
+      if (state.archiveCategoryFilter !== "全部" && item.category !== state.archiveCategoryFilter) return;
+      (item.tags || []).forEach((tg) => {
+        counts.set(tg, (counts.get(tg) || 0) + 1);
+      });
+    });
+    const sorted = Array.from(counts.entries()).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+    if (sorted.length === 0) {
+      tagBox.innerHTML = "";
+      tagBox.classList.add("hidden");
+      return;
+    }
+    tagBox.classList.remove("hidden");
+    tagBox.innerHTML = sorted
+      .map(([tg, cnt]) => {
+        const isActive = state.archiveTagFilter === tg;
+        return `<button type="button" class="tag-filter-chip ${isActive ? "active" : ""}" data-filter-tag="${escapeAttr(tg)}">#${escapeHtml(tg)}${cnt > 1 ? ` ${cnt}` : ""}</button>`;
+      })
+      .join("");
   }
 
   function renderArchiveList() {
@@ -2414,27 +2463,96 @@
       if (state.archiveCategoryFilter !== "全部" && item.category !== state.archiveCategoryFilter) {
         return false;
       }
+      if (state.archiveTagFilter && !(item.tags || []).includes(state.archiveTagFilter)) {
+        return false;
+      }
       if (!q) return true;
       const hay = `${item.date} ${item.title_zh} ${item.title_en} ${item.mental_model_name} ${(item.tags || []).join(" ")}`.toLowerCase();
       return hay.includes(q);
     });
 
-    $("archive-list").innerHTML = filtered
-      .map((item) => {
-        const isCurr = state.currentIssue && state.currentIssue.date === item.date;
-        const checked = state.checkins[item.date] ? "完卷 · " : "";
+    if (filtered.length === 0) {
+      $("archive-list").innerHTML = `<p style="color:var(--ink-tertiary);font-size:13px;padding:8px 4px;">没有匹配的往期文章。</p>`;
+      return;
+    }
+
+    // Group by YYYY-MM in chronological descending order
+    const monthGroups = [];
+    const groupMap = new Map();
+    filtered.forEach((item) => {
+      const ym = (item.date || "").slice(0, 7) || "其他";
+      if (!groupMap.has(ym)) {
+        const grp = { ym, items: [] };
+        groupMap.set(ym, grp);
+        monthGroups.push(grp);
+      }
+      groupMap.get(ym).items.push(item);
+    });
+
+    const isSearchingOrTagging = Boolean(q || state.archiveTagFilter);
+    const currYm = state.currentIssue ? state.currentIssue.date.slice(0, 7) : "";
+
+    $("archive-list").innerHTML = monthGroups
+      .map((grp, gIdx) => {
+        const [yr, mo] = grp.ym.split("-");
+        const monthTitle = yr && mo ? `${yr} 年 ${Number(mo)} 月` : grp.ym;
+        let shouldOpen = true;
+        if (!isSearchingOrTagging) {
+          if (typeof state.archiveOpenMonths[grp.ym] === "boolean") {
+            shouldOpen = state.archiveOpenMonths[grp.ym];
+          } else {
+            // Auto-expand latest month & active issue's month; auto-collapse older months/years
+            shouldOpen = gIdx === 0 || grp.ym === currYm;
+          }
+        }
+
+        const cardsHtml = grp.items
+          .map((item) => {
+            const isCurr = state.currentIssue && state.currentIssue.date === item.date;
+            const checked = state.checkins[item.date] ? "完卷 · " : "";
+            const tagsHtml = (item.tags || []).length
+              ? `<div class="archive-item-tags">${(item.tags || [])
+                  .map(
+                    (tg) =>
+                      `<span class="archive-mini-tag ${state.archiveTagFilter === tg ? "matched" : ""}">#${escapeHtml(tg)}</span>`
+                  )
+                  .join("")}</div>`
+              : "";
+            return `
+            <div class="archive-item ${isCurr ? "current" : ""}" data-date="${escapeAttr(item.date)}">
+              <div class="archive-item-top">
+                <span class="tabular">${checked}${escapeHtml(item.date)} · ${item.word_count_en || 320}词</span>
+                <span>${escapeHtml(item.category || "")}</span>
+              </div>
+              <div class="archive-item-title">${escapeHtml(item.title_zh)}</div>
+              <div class="archive-item-model">${escapeHtml(cleanModelTitle(item.mental_model_name || ""))}</div>
+              ${tagsHtml}
+            </div>
+          `;
+          })
+          .join("");
+
         return `
-        <div class="archive-item ${isCurr ? "current" : ""}" data-date="${escapeAttr(item.date)}">
-          <div class="archive-item-top">
-            <span class="tabular">${checked}${escapeHtml(item.date)} · ${item.word_count_en || 320}词</span>
-            <span>${escapeHtml(item.category || "")}</span>
+        <details class="archive-month-group" data-ym="${escapeAttr(grp.ym)}" ${shouldOpen ? "open" : ""}>
+          <summary class="archive-month-summary">
+            <span class="archive-month-title"><span class="archive-month-chevron">▸</span>${escapeHtml(monthTitle)}</span>
+            <span class="archive-month-count tabular">${grp.items.length} 期</span>
+          </summary>
+          <div class="archive-month-items">
+            ${cardsHtml}
           </div>
-          <div class="archive-item-title">${escapeHtml(item.title_zh)}</div>
-          <div class="archive-item-model">${escapeHtml(cleanModelTitle(item.mental_model_name || ""))}</div>
-        </div>
+        </details>
       `;
       })
       .join("");
+
+    document.querySelectorAll(".archive-month-group").forEach((det) => {
+      det.addEventListener("toggle", () => {
+        if (!q && !state.archiveTagFilter && det.dataset.ym) {
+          state.archiveOpenMonths[det.dataset.ym] = det.open;
+        }
+      });
+    });
   }
 
   function openSideSheet(sheetId) {
@@ -2486,8 +2604,8 @@
       if (sentBtn) {
         haptic("light");
         $("main-audio").pause();
-        const rowEl = sentBtn.closest(".sentence-row");
-        if (rowEl && rowEl.classList.contains("is-speaking")) {
+        const rowEl = sentBtn.closest(".sentence-row, .pattern-row");
+        if (state.speakingBtnEl === sentBtn && rowEl && rowEl.classList.contains("is-speaking")) {
           state.wordAudioPlayer.pause();
           state.sliceAudioPlayer.pause();
           if ("speechSynthesis" in window) window.speechSynthesis.cancel();
@@ -2505,6 +2623,8 @@
               rowEl,
               true
             );
+            state.speakingBtnEl = sentBtn;
+            sentBtn.classList.add("active-clip");
             return;
           }
         }
@@ -2515,13 +2635,53 @@
               `audio/${state.currentIssue.date}-bilingual.mp3`,
               expObj.audio_bi_en,
               sentBtn.dataset.sentEn,
-              null,
+              rowEl,
               false
             );
+            state.speakingBtnEl = sentBtn;
+            sentBtn.classList.add("active-clip");
             return;
           }
         }
-        pronounceText(sentBtn.dataset.sentEn, "us", rowEl, true);
+        if (state.currentIssue && sentBtn.dataset.expExIdx !== undefined) {
+          const expObj = (state.currentIssue.expressions || [])[Number(sentBtn.dataset.expExIdx)];
+          if (expObj && Array.isArray(expObj.audio_bi_example_en)) {
+            playNeuralSlice(
+              `audio/${state.currentIssue.date}-bilingual.mp3`,
+              expObj.audio_bi_example_en,
+              sentBtn.dataset.sentEn,
+              rowEl,
+              false
+            );
+            state.speakingBtnEl = sentBtn;
+            sentBtn.classList.add("active-clip");
+            return;
+          }
+        }
+        pronounceText(sentBtn.dataset.sentEn, "us", rowEl, Boolean(sentBtn.dataset.flatIdx !== undefined));
+        state.speakingBtnEl = sentBtn;
+        sentBtn.classList.add("active-clip");
+        return;
+      }
+
+      const jumpTagBtn = e.target.closest("[data-jump-tag]");
+      if (jumpTagBtn) {
+        haptic("selection");
+        state.archiveCategoryFilter = "全部";
+        state.archiveTagFilter = jumpTagBtn.dataset.jumpTag;
+        renderArchiveCategories();
+        renderArchiveList();
+        openSideSheet("archive-drawer");
+        return;
+      }
+
+      const filterTagBtn = e.target.closest("[data-filter-tag]");
+      if (filterTagBtn) {
+        haptic("selection");
+        const clickedTag = filterTagBtn.dataset.filterTag;
+        state.archiveTagFilter = state.archiveTagFilter === clickedTag ? "" : clickedTag;
+        renderArchiveTags();
+        renderArchiveList();
         return;
       }
 
@@ -2537,6 +2697,7 @@
       if (catPill) {
         haptic("selection");
         state.archiveCategoryFilter = catPill.dataset.cat;
+        state.archiveTagFilter = "";
         renderArchiveCategories();
         renderArchiveList();
         return;

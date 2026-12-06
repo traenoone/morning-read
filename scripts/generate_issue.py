@@ -16,6 +16,7 @@ import shutil
 import subprocess
 import sys
 import urllib.request
+import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -309,6 +310,47 @@ def _assemble_issue_dict(raw_data: dict, date_str: str, issue_num: int, cat_name
     }
 
 
+def _fetch_live_rss_candidates(feed_urls: list[str], max_items: int = 6) -> list[str]:
+    """Fetch latest essay titles & snippets from curated RSS/Atom feeds as fresh external source material."""
+    items: list[str] = []
+    for url in feed_urls[:3]:
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "CadenceMorningRead/1.0"})
+            with urllib.request.urlopen(req, timeout=6) as resp:
+                raw_xml = resp.read()
+            root = ET.fromstring(raw_xml)
+            # Support both RSS <item> and Atom <entry>
+            for node in list(root.findall(".//item"))[:3] + list(root.findall(".//{http://www.w3.org/2005/Atom}entry"))[:3]:
+                title_el = node.find("title")
+                if title_el is None:
+                    title_el = node.find("{http://www.w3.org/2005/Atom}title")
+                title = (title_el.text or "").strip() if title_el is not None else ""
+                if title and title not in items:
+                    items.append(title)
+                if len(items) >= max_items:
+                    return items
+        except Exception:
+            continue
+    return items
+
+
+def _fetch_url_excerpt(text_or_url: str, max_chars: int = 2400) -> str:
+    m = re.search(r"https?://\S+", text_or_url)
+    if not m:
+        return ""
+    target_url = m.group(0).rstrip(".,;) ")
+    try:
+        req = urllib.request.Request(target_url, headers={"User-Agent": "Mozilla/5.0 CadenceMorningRead/1.0"})
+        with urllib.request.urlopen(req, timeout=10) as resp:
+            raw_html = resp.read().decode("utf-8", errors="ignore")
+        cleaned = re.sub(r"<script[\s\S]*?</script>|<style[\s\S]*?</style>", " ", raw_html, flags=re.IGNORECASE)
+        cleaned = re.sub(r"<[^>]+>", " ", cleaned)
+        cleaned = re.sub(r"\s+", " ", cleaned).strip()
+        return f"\n【用户指定参考原文摘录 ({target_url})】：\n{cleaned[:max_chars]}\n"
+    except Exception:
+        return ""
+
+
 def generate_daily_issue(date_str: str, custom_category: str | None = None, custom_topic: str | None = None, force: bool = False) -> Path:
     load_dotenv()
     out_file = CONTENT_DIR / f"{date_str}.json"
@@ -333,17 +375,36 @@ def generate_daily_issue(date_str: str, custom_category: str | None = None, cust
         max_no = max((int(it.get("issue_number") or 0) for it in existing_issues), default=0)
         issue_num = max_no + 1
 
-    cfg = json.loads((CONTENT_DIR / "topics_config.json").read_text(encoding="utf-8"))
+    cfg_path = CONTENT_DIR / "topics_config.json"
+    cfg = json.loads(cfg_path.read_text(encoding="utf-8"))
     cats = cfg["categories"]
     chosen_cat_obj = next((c for c in cats if c["name"] == custom_category), cats[issue_num % len(cats)])
     cat_name = custom_category or chosen_cat_obj["name"]
+
+    # Consume priority queued topic from upcoming_queue if custom_topic was not explicitly passed
+    queued_used = False
+    if not custom_topic and cfg.get("upcoming_queue"):
+        custom_topic = str(cfg["upcoming_queue"][0]).strip()
+        queued_used = True
 
     avoid_models = [
         f"{it.get('title_zh')} ({it.get('mental_model_name')})"
         for it in existing_issues[:30]
         if it.get("date") != date_str
     ]
-    topic_hint = f"指定具体选题：{custom_topic}" if custom_topic else f"领域方向：{chosen_cat_obj['description']}（参考风格：{', '.join(chosen_cat_obj['inspirations'])}）"
+
+    url_context = _fetch_url_excerpt(custom_topic) if custom_topic else ""
+    rss_candidates = [] if custom_topic else _fetch_live_rss_candidates(chosen_cat_obj.get("rss_feeds") or [])
+    rss_block = (
+        f"\n- 外部信息源最新文章参考（可从中挑选最有启发性的一篇进行思想提炼与四级重构，也可结合经典框架）：{' / '.join(rss_candidates)}"
+        if rss_candidates
+        else ""
+    )
+    topic_hint = (
+        f"指定具体选题：{custom_topic}{url_context}"
+        if custom_topic
+        else f"领域方向：{chosen_cat_obj['description']}（思想源流：{', '.join(chosen_cat_obj['inspirations'])}）{rss_block}"
+    )
 
     prompt = f"""你是一位顶尖的双语演讲教练、思维模型研究者与《经济学人》/ Morgan Housel 风格的专栏主编。
 请为一位「英语水平为大学四级（CET-4），目标是提高阅读速度、解决中英文开口说话卡顿、训练结构化思维模式」的学习者，创作一期晨间双语精读训练稿。
@@ -390,6 +451,9 @@ def generate_daily_issue(date_str: str, custom_category: str | None = None, cust
         print(f"⚠️ Warning: Remaining minor quality notes after repair: {'; '.join(errors)}", file=sys.stderr)
 
     out_file.write_text(json.dumps(final_issue, ensure_ascii=False, indent=2), encoding="utf-8")
+    if queued_used and cfg.get("upcoming_queue"):
+        cfg["upcoming_queue"] = cfg["upcoming_queue"][1:]
+        cfg_path.write_text(json.dumps(cfg, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"✅ Generated {out_file.relative_to(ROOT)} ({final_issue['word_count_en']} EN words, {final_issue['char_count_zh']} ZH chars)")
 
     subprocess.run([sys.executable, str(ROOT / "scripts" / "build_day.py"), "--date", date_str, "--force-audio"], check=True)

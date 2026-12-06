@@ -20,7 +20,7 @@
     <div class="nav-inner">
       <div class="nav-left">
         <button id="btn-open-archive" class="nav-text-btn" aria-label="打开往期目录">
-          <span id="current-date-label">今日</span>
+          <span id="current-date-label" class="tabular">今日</span>
           <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
         </button>
       </div>
@@ -98,6 +98,7 @@
           <p id="issue-title-en" class="editorial-title-en"></p>
           <p id="issue-hook" class="editorial-hook hidden"></p>
           <p id="issue-source" class="editorial-source"></p>
+          <div id="issue-tags" class="issue-tags-row"></div>
         </header>
 
         <!-- Single Unified Reading & Speed Bar -->
@@ -380,8 +381,9 @@
       <button id="btn-close-archive" class="ws-close-btn">✕</button>
     </div>
     <div class="sheet-search-box">
-      <input type="search" id="archive-search" placeholder="搜索标题、日期或主题…" />
+      <input type="search" id="archive-search" placeholder="搜索标题、日期或标签…" />
       <div id="archive-categories" class="filter-chips"></div>
+      <div id="archive-tags" class="tag-index-strip"></div>
     </div>
     <div id="archive-list" class="sheet-scroll-list"></div>
   </aside>
