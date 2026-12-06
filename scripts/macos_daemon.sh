@@ -123,28 +123,54 @@ EOF
   launchctl bootout "gui/${UID_VAL}/${SYNC_LABEL}" 2>/dev/null || true
   # 清理任何手动遗留的 telegram_bot.py serve 进程，避免 Telegram getUpdates 409 冲突
   pkill -f "scripts/telegram_bot.py serve" 2>/dev/null || true
+  rm -f "${LOG_DIR}/telegram-bot.err.log"
   sleep 1
 
   launchctl bootstrap "gui/${UID_VAL}" "${BOT_PLIST}"
   launchctl bootstrap "gui/${UID_VAL}" "${SYNC_PLIST}"
+  sleep 2
 
-  echo "✅ 已安装并启动 macOS 后台守护服务："
+  # 检测 macOS TCC 桌面/文稿目录保护（仓库位于 ~/Desktop 或 ~/Documents 时 launchd 默认无读取权限）
+  if grep -q "Operation not permitted" "${LOG_DIR}/telegram-bot.err.log" 2>/dev/null; then
+    launchctl bootout "gui/${UID_VAL}/${BOT_LABEL}" 2>/dev/null || true
+    launchctl bootout "gui/${UID_VAL}/${SYNC_LABEL}" 2>/dev/null || true
+    rm -f "${BOT_PLIST}" "${SYNC_PLIST}"
+    echo "⚠️ 检测到当前仓库位于 macOS TCC 受保护目录（${REPO_ROOT}），launchd 无法直接读取 ~/Desktop。"
+    echo "   → 已自动切换为当前会话后台守护模式（nohup）启动 Telegram 监听！"
+    echo "   💡 若需开机自启 LaunchAgent，可将仓库移至 ~/Projects/reading（非 Desktop/Documents 目录）后重新运行 install。"
+    start_bg
+    return 0
+  fi
+
+  echo "✅ 已安装并启动 macOS LaunchAgents 后台守护服务："
   echo "   • ${BOT_LABEL}（24h 静默监听 Telegram 查词与 60s 复述语音入库 Obsidian）"
   echo "   • ${SYNC_LABEL}（每日 07:10 自动拉取 GitHub 新刊与 Gist 词库至本地 Obsidian）"
   echo "   • 日志目录：${LOG_DIR}"
+}
+
+start_bg() {
+  pkill -f "scripts/telegram_bot.py serve" 2>/dev/null || true
+  sleep 1
+  cd "${REPO_ROOT}"
+  nohup "${PYTHON_BIN}" -u "${REPO_ROOT}/scripts/telegram_bot.py" serve >> "${LOG_DIR}/telegram-bot.log" 2>> "${LOG_DIR}/telegram-bot.err.log" < /dev/null &
+  BG_PID=$!
+  echo "${BG_PID}" > "${LOG_DIR}/telegram-bot.pid"
+  echo "✅ Telegram 后台监听守护已启动 (PID: ${BG_PID})，日志：${LOG_DIR}/telegram-bot.log"
 }
 
 uninstall_agents() {
   UID_VAL="$(id -u)"
   launchctl bootout "gui/${UID_VAL}/${BOT_LABEL}" 2>/dev/null || true
   launchctl bootout "gui/${UID_VAL}/${SYNC_LABEL}" 2>/dev/null || true
-  rm -f "${BOT_PLIST}" "${SYNC_PLIST}"
+  rm -f "${BOT_PLIST}" "${SYNC_PLIST}" "${LOG_DIR}/telegram-bot.pid"
+  pkill -f "scripts/telegram_bot.py serve" 2>/dev/null || true
   echo "✅ 已停止并移除 Cadence 后台守护服务。"
 }
 
 show_status() {
-  echo "=== Cadence LaunchAgents 状态 ==="
-  launchctl list | grep -E "com\.cadence\." || echo "（当前未安装或未运行）"
+  echo "=== Cadence 守护进程状态 ==="
+  launchctl list | grep -E "com\.cadence\." || echo "• LaunchAgents: 未挂载"
+  pgrep -fl "scripts/telegram_bot.py serve" || echo "• 后台进程 (nohup): 未运行"
   echo ""
   if [ -f "${LOG_DIR}/telegram-bot.log" ]; then
     echo "--- telegram-bot.log (最近 5 行) ---"
@@ -159,11 +185,12 @@ show_status() {
 ACTION="${1:-status}"
 case "${ACTION}" in
   install)   install_agents ;;
-  uninstall) uninstall_agents ;;
+  start)     start_bg ;;
+  uninstall|stop) uninstall_agents ;;
   status)    show_status ;;
   sync-now)  run_sync_now ;;
   *)
-    echo "用法: bash scripts/macos_daemon.sh {install|uninstall|status|sync-now}"
+    echo "用法: bash scripts/macos_daemon.sh {install|start|stop|uninstall|status|sync-now}"
     exit 1
     ;;
 esac
