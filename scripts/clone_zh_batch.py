@@ -14,7 +14,11 @@ import math
 import os
 import re
 import sys
+import warnings
 from pathlib import Path
+
+warnings.filterwarnings("ignore", message=".*Couldn't find ffmpeg or avconv.*", category=RuntimeWarning)
+warnings.filterwarnings("ignore", message=".*torch.jit.script.*", category=FutureWarning)
 
 os.environ.setdefault("HF_ENDPOINT", "https://hf-mirror.com")
 os.environ.setdefault("HF_HUB_OFFLINE", "1")

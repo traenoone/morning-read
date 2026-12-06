@@ -18,18 +18,25 @@
   <!-- iOS 27 Liquid Glass Floating Top Bar -->
   <header class="nav-bar">
     <div class="nav-inner">
-      <button id="btn-open-archive" class="lg-capsule nav-date-pill" aria-label="打开往期目录">
-        <svg class="nav-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <rect x="3" y="4" width="18" height="17" rx="3.5" />
-          <line x1="16" y1="2.5" x2="16" y2="6" />
-          <line x1="8" y1="2.5" x2="8" y2="6" />
-          <line x1="3" y1="9.5" x2="21" y2="9.5" />
-        </svg>
-        <span id="current-date-label" class="tabular">今日</span>
-        <svg class="nav-chevron" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <polyline points="6 9 12 15 18 9" />
-        </svg>
-      </button>
+      <div class="nav-left-group">
+        <div class="nav-brand" aria-hidden="true">
+          <img src="assets/bot-avatar.png" alt="" class="nav-brand-logo" width="26" height="26" />
+          <span class="nav-brand-name">Cadence<span class="nav-brand-dot">·</span>晨读</span>
+        </div>
+
+        <button id="btn-open-archive" class="lg-capsule nav-date-pill" title="打开往期目录 (快捷键 D)" aria-label="打开往期目录">
+          <svg class="nav-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="17" rx="3.5" />
+            <line x1="16" y1="2.5" x2="16" y2="6" />
+            <line x1="8" y1="2.5" x2="8" y2="6" />
+            <line x1="3" y1="9.5" x2="21" y2="9.5" />
+          </svg>
+          <span id="current-date-label" class="tabular">今日</span>
+          <svg class="nav-chevron" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9" />
+          </svg>
+        </button>
+      </div>
 
       <div class="lg-capsule nav-glass-cluster">
         <!-- Milestone & Streak Record (Icon + Status, replacing ambiguous "晨读") -->
@@ -45,7 +52,7 @@
         <span class="cluster-sep" aria-hidden="true"></span>
 
         <!-- Vocabulary Bank -->
-        <button id="btn-open-vocab" class="nav-cluster-btn" title="生词与句式本" aria-label="打开词本">
+        <button id="btn-open-vocab" class="nav-cluster-btn" title="生词与句式本 (快捷键 V)" aria-label="打开词本">
           <svg class="nav-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
             <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
@@ -178,11 +185,46 @@
           </div>
         </div>
 
-        <!-- Flexible Body Flow -->
+        <!-- Flexible Body Flow (Single-Col Mobile, Spread Tablet, 2-Col Studio Desktop) -->
         <div class="issue-body-flow">
-          <div id="capsules-container" class="capsules-canvas"></div>
+          <div class="editorial-primary-col">
+            <div id="capsules-container" class="capsules-canvas"></div>
 
-          <!-- Clean 3-Step Logic Outline & Retell Studio -->
+            <!-- Distilled Expressions -->
+            <section class="patterns-section" id="patterns-section">
+              <div class="section-heading-row">
+                <h2 class="section-heading">值得带走的表达</h2>
+              </div>
+              <div id="expressions-list" class="patterns-list"></div>
+            </section>
+
+            <!-- End-of-Article Completion Ritual -->
+            <section id="completion-section" class="completion-altar">
+              <div id="completion-unchecked" class="completion-prompt">
+                <p id="completion-footnote" class="completion-lead">读到这里，今天最难的启动关已经过了。</p>
+                <button type="button" id="btn-checkin" class="btn-seal-checkin">
+                  <span class="seal-btn-glyph">印</span>
+                  <span>完成今日晨读</span>
+                </button>
+              </div>
+
+              <div id="completion-checked" class="completion-stamped hidden">
+                <div class="stamped-left">
+                  <div class="vermilion-mini-seal">完卷</div>
+                  <div>
+                    <strong id="stamped-headline">今日晨读已完卷</strong>
+                    <p id="stamped-meta" class="tabular"></p>
+                  </div>
+                </div>
+                <div class="stamped-actions">
+                  <button type="button" id="btn-open-finisher" class="btn-view-card">查看完卷日签</button>
+                  <button type="button" id="btn-undo-checkin" class="btn-undo-link">撤销</button>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <!-- Clean 3-Step Logic Outline & Retell Studio (Sticky Right Rail on Desktop) -->
           <section class="outline-section" id="mental-model-section">
             <div class="section-heading-row">
               <div>
@@ -196,7 +238,7 @@
 
             <div id="retell-workbench" class="retell-workbench hidden">
               <div class="workbench-bar">
-                <span class="workbench-tip">正文已隐去，试着顺着上面三步用自己的话讲一遍（卡壳可按住下方段落偷看）。</span>
+                <span class="workbench-tip">正文已隐去，试着顺着上面三步用自己的话讲一遍（卡壳可按住段落旁「按住对照」偷看）。</span>
                 <button type="button" id="btn-retell-record" class="btn-retell-rec">
                   <span class="rec-live-dot"></span>
                   <span id="retell-rec-label">录 60 秒复述</span>
@@ -225,37 +267,18 @@
               </div>
               <audio id="retell-audio" preload="metadata"></audio>
             </div>
-          </section>
 
-          <!-- Distilled Expressions -->
-          <section class="patterns-section">
-            <div class="section-heading-row">
-              <h2 class="section-heading">值得带走的表达</h2>
-            </div>
-            <div id="expressions-list" class="patterns-list"></div>
-          </section>
-
-          <!-- End-of-Article Completion Ritual -->
-          <section id="completion-section" class="completion-altar">
-            <div id="completion-unchecked" class="completion-prompt">
-              <p id="completion-footnote" class="completion-lead">读到这里，今天最难的启动关已经过了。</p>
-              <button type="button" id="btn-checkin" class="btn-seal-checkin">
-                <span class="seal-btn-glyph">印</span>
-                <span>完成今日晨读</span>
-              </button>
-            </div>
-
-            <div id="completion-checked" class="completion-stamped hidden">
-              <div class="stamped-left">
-                <div class="vermilion-mini-seal">完卷</div>
-                <div>
-                  <strong id="stamped-headline">今日晨读已完卷</strong>
-                  <p id="stamped-meta" class="tabular"></p>
-                </div>
-              </div>
-              <div class="stamped-actions">
-                <button type="button" id="btn-open-finisher" class="btn-view-card">查看完卷日签</button>
-                <button type="button" id="btn-undo-checkin" class="btn-undo-link">撤销</button>
+            <!-- Desktop Companion Navigation & Shortcut Reference -->
+            <div id="desktop-companion-nav" class="desktop-companion-nav" aria-label="篇章导览与快捷键">
+              <div class="dcn-head">篇章速跳</div>
+              <nav id="desktop-toc-list" class="desktop-toc-list"></nav>
+              <div class="dcn-shortcuts" aria-label="键盘快捷键提示">
+                <span><kbd>Space</kbd> 播放</span>
+                <span><kbd>←</kbd><kbd>→</kbd> ±10秒</span>
+                <span><kbd>[</kbd><kbd>]</kbd> 倍速</span>
+                <span><kbd>1-4</kbd> 模式</span>
+                <span><kbd>D</kbd> 目录</span>
+                <span><kbd>V</kbd> 词本</span>
               </div>
             </div>
           </section>

@@ -18,8 +18,13 @@ SYNC_LABEL="com.cadence.morning-sync"
 BOT_PLIST="${LAUNCH_DIR}/${BOT_LABEL}.plist"
 SYNC_PLIST="${LAUNCH_DIR}/${SYNC_LABEL}.plist"
 
-PYTHON_BIN="$(command -v python3 || echo "/usr/bin/python3")"
-PATH_ENV="/opt/homebrew/bin:/usr/local/bin:${HOME}/.local/bin:/usr/bin:/bin:/usr/sbin:/sbin"
+F5_PY="${HOME}/.local/share/cadence/f5venv/bin/python"
+if [ -x "${F5_PY}" ]; then
+  PYTHON_BIN="${F5_PY}"
+else
+  PYTHON_BIN="$(command -v python3 || echo "/usr/bin/python3")"
+fi
+PATH_ENV="${HOME}/.local/share/cadence/f5venv/bin:/opt/homebrew/bin:/usr/local/bin:${HOME}/.local/bin:/usr/bin:/bin:/usr/sbin:/sbin"
 
 mkdir -p "${LOG_DIR}" "${LAUNCH_DIR}"
 
@@ -36,8 +41,19 @@ run_sync_now() {
     "${PYTHON_BIN}" "${REPO_ROOT}/scripts/sync_cloud.py" pull || echo "[Warn] Gist pull skipped"
   fi
 
-  # 3. Rebuild local Obsidian 4D Vault & link any unlinked voice notes
+  # 3. Rebuild local Obsidian 4D Vault, link voice notes & auto-upgrade any cloud issue to cloned Baritone Studio voice
   "${PYTHON_BIN}" "${REPO_ROOT}/scripts/build_day.py"
+
+  # 4. If a newly pulled cloud issue had its audio upgraded to local Baritone Studio voice, push upgraded MP3s & marks to GitHub Pages
+  if [ -n "$(git status --porcelain -- audio/ content/ archive/)" ]; then
+    echo "[$(date '+%Y-%m-%d %H:%M:%S')] Detected Baritone Studio audio upgrade; syncing to GitHub Pages..."
+    git add -- audio/ content/ archive/
+    if ! git diff --cached --quiet; then
+      git commit -m "chore(audio): auto-upgrade new issue to Chinese baritone studio voice" || true
+      git push origin main || echo "[Warn] git push of upgraded baritone audio skipped"
+    fi
+  fi
+
   echo "[$(date '+%Y-%m-%d %H:%M:%S')] Cadence sync complete."
 }
 

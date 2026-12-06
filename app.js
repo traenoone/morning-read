@@ -361,14 +361,33 @@
 
     const updateScrollProgress = () => {
       const bar = $("reading-progress-bar");
-      if (!bar) return;
-      const docEl = document.documentElement;
-      const maxScroll = Math.max(1, docEl.scrollHeight - window.innerHeight);
-      const pct = Math.max(0, Math.min(100, (window.scrollY / maxScroll) * 100));
-      bar.style.width = `${pct.toFixed(1)}%`;
+      if (bar) {
+        const docEl = document.documentElement;
+        const maxScroll = Math.max(1, docEl.scrollHeight - window.innerHeight);
+        const pct = Math.max(0, Math.min(100, (window.scrollY / maxScroll) * 100));
+        bar.style.width = `${pct.toFixed(1)}%`;
+      }
+      if (window.innerWidth >= 1180) {
+        updateDesktopTocSpy();
+      }
     };
     window.addEventListener("scroll", updateScrollProgress, { passive: true });
     updateScrollProgress();
+  }
+
+  function updateDesktopTocSpy() {
+    const tocList = $("desktop-toc-list");
+    if (!tocList || !tocList.children.length) return;
+    const btns = Array.from(tocList.querySelectorAll(".toc-jump-btn"));
+    let activeId = btns[0]?.dataset.tocTarget || "";
+    const threshold = 155;
+    for (const btn of btns) {
+      const targetEl = $(btn.dataset.tocTarget);
+      if (targetEl && targetEl.getBoundingClientRect().top <= threshold) {
+        activeId = btn.dataset.tocTarget;
+      }
+    }
+    btns.forEach((b) => b.classList.toggle("active", b.dataset.tocTarget === activeId));
   }
 
   function setFontScale(scale, persist = true) {
@@ -1836,6 +1855,31 @@
     });
   }
 
+  function positionWordSheetForViewport(tokenEl) {
+    const ws = $("word-sheet");
+    if (!ws) return;
+    ws.style.transform = "";
+    if (window.innerWidth >= 768 && tokenEl && typeof tokenEl.getBoundingClientRect === "function") {
+      const rect = tokenEl.getBoundingClientRect();
+      const cardW = Math.min(384, window.innerWidth - 32);
+      const estH = Math.max(255, ws.offsetHeight || 276);
+      const left = Math.max(16, Math.min(window.innerWidth - cardW - 16, Math.round(rect.left + rect.width / 2 - cardW / 2)));
+      const fitsBelow = rect.bottom + 12 + estH <= window.innerHeight - 92;
+      const top = fitsBelow
+        ? Math.round(rect.bottom + 10)
+        : Math.max(72, Math.round(rect.top - estH - 10));
+      ws.classList.add("anchored");
+      ws.style.left = `${left}px`;
+      ws.style.top = `${top}px`;
+      ws.style.setProperty("--ws-origin", fitsBelow ? "top center" : "bottom center");
+    } else {
+      ws.classList.remove("anchored");
+      ws.style.left = "";
+      ws.style.top = "";
+      ws.style.removeProperty("--ws-origin");
+    }
+  }
+
   async function openWordSheet(rawWord, sentenceContext, tokenEl) {
     haptic("light");
     document.querySelectorAll(".word-token.active-word").forEach((el) => el.classList.remove("active-word"));
@@ -1871,6 +1915,7 @@
     $("ws-en-def-wrap").classList.add("hidden");
 
     updateSaveStarButton();
+    positionWordSheetForViewport(tokenEl);
 
     $("word-sheet-backdrop").classList.add("open");
     $("word-sheet").classList.add("open");
@@ -1929,10 +1974,69 @@
   }
 
   function closeWordSheet() {
+    const ws = $("word-sheet");
     $("word-sheet-backdrop").classList.remove("open");
-    $("word-sheet").classList.remove("open");
-    $("word-sheet").setAttribute("aria-hidden", "true");
+    if (ws) {
+      ws.classList.remove("open", "anchored");
+      ws.style.transform = "";
+      ws.setAttribute("aria-hidden", "true");
+    }
     document.querySelectorAll(".word-token.active-word").forEach((el) => el.classList.remove("active-word"));
+  }
+
+  function initWordSheetSwipe() {
+    const ws = $("word-sheet");
+    if (!ws) return;
+    let startY = 0;
+    let deltaY = 0;
+    let swiping = false;
+
+    ws.addEventListener(
+      "touchstart",
+      (ev) => {
+        if (window.innerWidth >= 768 || !ws.classList.contains("open")) return;
+        if (ev.target.closest("button")) return;
+        startY = ev.touches[0].clientY;
+        deltaY = 0;
+        swiping = true;
+        ws.style.transition = "none";
+      },
+      { passive: true }
+    );
+
+    ws.addEventListener(
+      "touchmove",
+      (ev) => {
+        if (!swiping) return;
+        const dy = ev.touches[0].clientY - startY;
+        if (dy > 0) {
+          deltaY = dy;
+          ws.style.transform = `translate3d(-50%, ${Math.round(dy)}px, 0)`;
+        }
+      },
+      { passive: true }
+    );
+
+    const endSwipe = () => {
+      if (!swiping) return;
+      swiping = false;
+      ws.style.transition = "";
+      if (deltaY > 62) {
+        haptic("selection");
+        closeWordSheet();
+      } else {
+        ws.style.transform = "";
+      }
+    };
+    ws.addEventListener("touchend", endSwipe, { passive: true });
+    ws.addEventListener("touchcancel", endSwipe, { passive: true });
+
+    window.addEventListener("resize", () => {
+      if (ws.classList.contains("open")) {
+        const activeToken = document.querySelector(".word-token.active-word");
+        positionWordSheetForViewport(activeToken);
+      }
+    });
   }
 
   function updateSaveStarButton() {
@@ -2247,10 +2351,15 @@
     // Flowing Essay Sections (No line-number clutter, no nested box borders)
     let globalSentNum = 0;
     const speakerSvg = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>`;
+    const tocItems = [];
 
     $("capsules-container").innerHTML = (issue.capsules || [])
       .map((cap, capIdx) => {
         const cleanHeading = cleanSectionHeading(cap.label, capIdx);
+        const partFirstIdx = globalSentNum;
+        const secId = `part-sec-${capIdx}`;
+        tocItems.push({ id: secId, title: cleanHeading });
+
         const rowsHtml = (cap.sentences || [])
           .map((s) => {
             const flatIdx = globalSentNum;
@@ -2260,7 +2369,7 @@
               <div class="sentence-body">
                 <div class="sentence-en-wrap">
                   <p class="sentence-en">${tokenizeEnglishHtml(s.en, s.en_chunked, s.en)}</p>
-                  <button type="button" class="btn-speak-sent" title="听本句原声" data-flat-idx="${flatIdx}" data-sent-en="${escapeAttr(s.en)}">${speakerSvg}</button>
+                  <button type="button" class="btn-speak-sent" title="听本句原声（双击整句可从此处伴听）" data-flat-idx="${flatIdx}" data-sent-en="${escapeAttr(s.en)}">${speakerSvg}</button>
                 </div>
                 <p class="sentence-zh">${escapeHtml(s.zh)}</p>
               </div>
@@ -2270,10 +2379,13 @@
           .join("");
 
         return `
-        <section class="part-section" data-part-idx="${capIdx}">
+        <section id="${secId}" class="part-section" data-part-idx="${capIdx}">
           <div class="part-header">
             <h3 class="part-title">${escapeHtml(cleanHeading)}</h3>
-            <button type="button" class="btn-peek-part">按住对照</button>
+            <div class="part-header-actions">
+              <button type="button" class="btn-play-part" data-play-part-start="${partFirstIdx}" title="从本节第一句开始连续伴听">▶ 伴听本节</button>
+              <button type="button" class="btn-peek-part">按住对照</button>
+            </div>
           </div>
           <div class="part-sentences">
             ${rowsHtml}
@@ -2282,6 +2394,22 @@
       `;
       })
       .join("");
+
+    // Populate Desktop Companion Quick-Jump TOC
+    const tocEl = $("desktop-toc-list");
+    if (tocEl) {
+      const expCount = (issue.expressions || []).length;
+      if (expCount > 0) {
+        tocItems.push({ id: "patterns-section", title: `四 · 值得带走的表达 (${expCount})` });
+      }
+      tocItems.push({ id: "completion-section", title: "五 · 晨读完卷盖印" });
+      tocEl.innerHTML = tocItems
+        .map(
+          (it, i) =>
+            `<button type="button" class="toc-jump-btn ${i === 0 ? "active" : ""}" data-toc-target="${escapeAttr(it.id)}"><span>${escapeHtml(it.title)}</span><span>↵</span></button>`
+        )
+        .join("");
+    }
 
     // Clean Expressions List (both phrase & full example sentence playable)
     $("expressions-list").innerHTML = (issue.expressions || [])
@@ -2553,6 +2681,15 @@
         btnPtrActive = false;
         $("speed-dial")?.classList.remove("dragging");
       });
+
+      // Mouse wheel / trackpad scroll on speed pill or dial steps speed on PC/Tablet
+      const onSpeedWheel = (ev) => {
+        ev.preventDefault();
+        const dir = ev.deltaY < 0 || ev.deltaX > 0 ? 1 : -1;
+        setPlaybackSpeed(state.playbackSpeed + dir * SPEED_STEP, { persist: true, feedback: true });
+      };
+      speedBtn.addEventListener("wheel", onSpeedWheel, { passive: false });
+      dialEl?.addEventListener("wheel", onSpeedWheel, { passive: false });
     }
 
     // Close popover when tapping outside
@@ -2564,7 +2701,67 @@
     });
   }
 
-  function loadAudioTrack(trackKey, autoPlay = false) {
+  function getMarkKeyForTrack(trackKey) {
+    return trackKey === "en" ? "audio_en" : trackKey === "zh" ? "audio_zh" : "audio_bi";
+  }
+
+  function findSentenceIdxForTime(trackKey, sec) {
+    if (!isFinite(sec) || sec < 2.5) return -1;
+    const flat = getFlatSentences();
+    const markKey = getMarkKeyForTrack(trackKey);
+    let bestIdx = -1;
+    for (let i = 0; i < flat.length; i++) {
+      const range = flat[i][markKey];
+      if (!Array.isArray(range) || range.length !== 2) continue;
+      if (sec >= range[0] - 0.12 && sec < range[1]) return i;
+      if (sec >= range[0] - 0.12) bestIdx = i;
+    }
+    return bestIdx;
+  }
+
+  function seekMainAudioToSentence(flatIdx) {
+    const flat = getFlatSentences();
+    const sObj = flat[flatIdx];
+    if (!sObj) return;
+    const markKey = getMarkKeyForTrack(state.currentTrack);
+    const range = sObj[markKey];
+    if (!Array.isArray(range) || range.length !== 2) return;
+
+    const audioEl = $("main-audio");
+    stopAllSecondaryAudio(false);
+    applyPitchPreservation(audioEl);
+    audioEl.playbackRate = state.playbackSpeed;
+
+    const applySeekAndPlay = () => {
+      try {
+        audioEl.currentTime = Math.max(0, range[0]);
+      } catch (_) {}
+      audioEl
+        .play()
+        .then(() => {
+          syncLiveLyricHighlight(audioEl.currentTime);
+        })
+        .catch(() => showToast("音频加载中，请稍候"));
+    };
+
+    if (audioEl.readyState >= 1) {
+      applySeekAndPlay();
+    } else {
+      audioEl.addEventListener("loadedmetadata", applySeekAndPlay, { once: true });
+      audioEl.load();
+    }
+  }
+
+  function loadAudioTrack(trackKey, autoPlay = false, preserveSentence = false) {
+    const audioEl = $("main-audio");
+    const prevTrack = state.currentTrack;
+    const prevSec = audioEl ? audioEl.currentTime : 0;
+    const prevDur = audioEl && isFinite(audioEl.duration) ? audioEl.duration : 0;
+    let resumeSentIdx = -1;
+    if (preserveSentence && prevTrack !== trackKey && prevSec > 2.5 && (!prevDur || prevSec < prevDur - 1.5)) {
+      resumeSentIdx = findSentenceIdxForTime(prevTrack, prevSec);
+    }
+
     state.currentTrack = trackKey;
     state.lastAudioLoggedSec = 0;
     clearLiveSyncHighlight();
@@ -2572,7 +2769,6 @@
       t.classList.toggle("active", t.dataset.track === trackKey);
     });
 
-    const audioEl = $("main-audio");
     const dateStr = state.currentIssue ? state.currentIssue.date : "";
     audioEl.pause();
     audioEl.src = `audio/${dateStr}-${trackKey}.mp3`;
@@ -2581,6 +2777,30 @@
     syncPlayIcons(false);
     updateSeekVisualPct(0);
     $("audio-current").textContent = "00:00";
+
+    if (resumeSentIdx >= 0) {
+      const flat = getFlatSentences();
+      const targetRange = flat[resumeSentIdx]?.[getMarkKeyForTrack(trackKey)];
+      if (Array.isArray(targetRange) && targetRange.length === 2) {
+        const trackNames = { bilingual: "双语", en: "纯英", zh: "纯中" };
+        const seekOnReady = () => {
+          try {
+            audioEl.currentTime = Math.max(0, targetRange[0]);
+            if (audioEl.duration) {
+              updateSeekVisualPct((audioEl.currentTime / audioEl.duration) * 100);
+            }
+            $("audio-current").textContent = formatSec(audioEl.currentTime);
+          } catch (_) {}
+          if (autoPlay) {
+            stopAllSecondaryAudio(false);
+            audioEl.play().catch(() => {});
+          }
+          showToast(`已切至${trackNames[trackKey] || trackKey} · 续播第 ${resumeSentIdx + 1} 句`);
+        };
+        audioEl.addEventListener("loadedmetadata", seekOnReady, { once: true });
+        return;
+      }
+    }
 
     if (autoPlay) {
       stopAllSecondaryAudio(false);
@@ -2676,7 +2896,7 @@
     document.querySelectorAll(".dock-track").forEach((tab) => {
       tab.addEventListener("click", () => {
         haptic("selection");
-        loadAudioTrack(tab.dataset.track, true);
+        loadAudioTrack(tab.dataset.track, true, true);
       });
     });
 
@@ -2865,7 +3085,34 @@
 
   // ── Global Event Delegation ─────────────────────────────────
   function bindGlobalEvents() {
+    document.body.addEventListener("dblclick", (e) => {
+      if (e.target.closest(".word-token, button, a, input")) return;
+      const sentRow = e.target.closest(".sentence-row[data-flat-idx]");
+      if (sentRow && state.readingMode !== "retell") {
+        haptic("selection");
+        seekMainAudioToSentence(Number(sentRow.dataset.flatIdx));
+      }
+    });
+
     document.body.addEventListener("click", (e) => {
+      const tocBtn = e.target.closest("[data-toc-target]");
+      if (tocBtn) {
+        haptic("selection");
+        const targetEl = $(tocBtn.dataset.tocTarget);
+        if (targetEl) {
+          const y = targetEl.getBoundingClientRect().top + window.scrollY - 82;
+          window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
+        }
+        return;
+      }
+
+      const playPartBtn = e.target.closest("[data-play-part-start]");
+      if (playPartBtn) {
+        haptic("selection");
+        seekMainAudioToSentence(Number(playPartBtn.dataset.playPartStart));
+        return;
+      }
+
       const srsBtn = e.target.closest("[data-srs-word]");
       if (srsBtn) {
         e.stopPropagation();
@@ -3204,7 +3451,7 @@
     $("finisher-backdrop").addEventListener("click", closeFinisherModal);
     $("btn-save-poster").addEventListener("click", renderAndDownloadFinisherPoster);
 
-    // Keyboard Shortcuts
+    // Keyboard Shortcuts (Desktop PC & External Keyboard Support)
     window.addEventListener("keydown", (e) => {
       const tag = (e.target && e.target.tagName) || "";
       if (tag === "INPUT" || tag === "TEXTAREA" || e.target?.isContentEditable) {
@@ -3227,7 +3474,35 @@
         setReadingMode("zh-only");
       } else if (e.key === "4") {
         setReadingMode("retell");
-      } else if (e.code === "Space" && e.target === document.body) {
+      } else if (e.key === "d" || e.key === "D") {
+        if ($("archive-drawer")?.classList.contains("open")) {
+          closeSideSheets();
+        } else {
+          closeSideSheets();
+          openSideSheet("archive-drawer");
+        }
+      } else if (e.key === "v" || e.key === "V") {
+        if ($("vocab-drawer")?.classList.contains("open")) {
+          closeSideSheets();
+        } else {
+          closeSideSheets();
+          renderVocabList();
+          updateSyncStatusUI();
+          openSideSheet("vocab-drawer");
+        }
+      } else if (e.key === "[") {
+        setPlaybackSpeed(state.playbackSpeed - SPEED_STEP, { persist: true, feedback: true });
+        showToast(`播放语速 ${formatSpeedLabel(state.playbackSpeed)}`);
+      } else if (e.key === "]") {
+        setPlaybackSpeed(state.playbackSpeed + SPEED_STEP, { persist: true, feedback: true });
+        showToast(`播放语速 ${formatSpeedLabel(state.playbackSpeed)}`);
+      } else if (e.key === "ArrowLeft" && !e.target.closest('[role="slider"]')) {
+        e.preventDefault();
+        $("btn-audio-rewind")?.click();
+      } else if (e.key === "ArrowRight" && !e.target.closest('[role="slider"]')) {
+        e.preventDefault();
+        $("btn-audio-forward")?.click();
+      } else if (e.code === "Space" && !e.target.closest('button, a, summary, [role="slider"]')) {
         e.preventDefault();
         $("btn-audio-play")?.click();
       }
@@ -3385,6 +3660,7 @@
     initViewportKeyboardGuard();
     initTelegramMiniApp();
     initThemeAndPrefs();
+    initWordSheetSwipe();
     initAudioEvents();
     initWpmEvents();
     initRetellStudioEvents();

@@ -410,7 +410,7 @@ async def _tts_clip_bytes(text: str, voice: str, rate: str, sem: asyncio.Semapho
     return bytes(buf)
 
 
-def _try_clone_zh_clips(zh_texts: list[str]) -> tuple[list[bytes], str] | None:
+def _resolve_local_clone_cfg() -> dict | None:
     if os.environ.get("CADENCE_NO_VOICE_CLONE") == "1":
         return None
     profile_path = ROOT / "data" / "voice" / "voice_profile.json"
@@ -423,9 +423,36 @@ def _try_clone_zh_clips(zh_texts: list[str]) -> tuple[list[bytes], str] | None:
             return None
         ref_rel = cfg.get("ref_audio", "data/voice/ppt_ref_9s.wav")
         ref_audio = Path(ref_rel) if Path(ref_rel).is_absolute() else (ROOT / ref_rel)
-        py_bin = Path(os.environ.get("F5_PYTHON_BIN") or cfg.get("python_bin", ""))
-        if not ref_audio.exists() or not py_bin.exists():
+        if not ref_audio.exists():
             return None
+
+        py_candidates = [
+            os.environ.get("F5_PYTHON_BIN"),
+            str(Path.home() / ".local" / "share" / "cadence" / "f5venv" / "bin" / "python"),
+            cfg.get("python_bin"),
+        ]
+        py_bin = next((Path(p) for p in py_candidates if p and Path(p).exists()), None)
+        if py_bin is None:
+            return None
+
+        return {
+            **cfg,
+            "_ref_audio_path": ref_audio,
+            "_py_bin_path": py_bin,
+            "_worker_path": worker_script,
+        }
+    except Exception:
+        return None
+
+
+def _try_clone_zh_clips(zh_texts: list[str]) -> tuple[list[bytes], str] | None:
+    cfg = _resolve_local_clone_cfg()
+    if cfg is None:
+        return None
+    try:
+        ref_audio: Path = cfg["_ref_audio_path"]
+        py_bin: Path = cfg["_py_bin_path"]
+        worker_script: Path = cfg["_worker_path"]
 
         with tempfile.TemporaryDirectory() as tmp:
             in_json = Path(tmp) / "in.json"
@@ -454,7 +481,44 @@ def _try_clone_zh_clips(zh_texts: list[str]) -> tuple[list[bytes], str] | None:
         return None
 
 
-async def _synthesize_issue_tracks_with_marks(issue: dict, en_path: Path, zh_path: Path, bi_path: Path) -> None:
+def _slice_existing_english_clips(issue: dict, en_path: Path, bi_path: Path) -> tuple[bytes, list[bytes], list[bytes], list[bytes]] | None:
+    """Offline fallback: slice already-built English CBR MP3 frames if edge-tts network is unreachable."""
+    try:
+        if not en_path.exists():
+            return None
+        en_raw = en_path.read_bytes()
+        flat_sents = [s for cap in issue.get("capsules", []) for s in cap.get("sentences", [])]
+        if not flat_sents or not all("audio_en" in s for s in flat_sents):
+            return None
+        first_t0 = int(round(flat_sents[0]["audio_en"][0] * CBR_BYTES_PER_SEC))
+        en_intro_b = en_raw[:first_t0]
+        sent_en_clips = [
+            en_raw[int(round(s["audio_en"][0] * CBR_BYTES_PER_SEC)) : int(round(s["audio_en"][1] * CBR_BYTES_PER_SEC))]
+            for s in flat_sents
+        ]
+        exps = list(issue.get("expressions") or [])
+        exp_en_clips: list[bytes] = []
+        exp_ex_clips: list[bytes] = []
+        if exps:
+            if not bi_path.exists() or not all("audio_bi_en" in e and "audio_bi_example_en" in e for e in exps):
+                return None
+            bi_raw = bi_path.read_bytes()
+            exp_en_clips = [
+                bi_raw[int(round(e["audio_bi_en"][0] * CBR_BYTES_PER_SEC)) : int(round(e["audio_bi_en"][1] * CBR_BYTES_PER_SEC))]
+                for e in exps
+            ]
+            exp_ex_clips = [
+                bi_raw[int(round(e["audio_bi_example_en"][0] * CBR_BYTES_PER_SEC)) : int(round(e["audio_bi_example_en"][1] * CBR_BYTES_PER_SEC))]
+                for e in exps
+            ]
+        return en_intro_b, sent_en_clips, exp_en_clips, exp_ex_clips
+    except Exception:
+        return None
+
+
+async def _synthesize_issue_tracks_with_marks(
+    issue: dict, en_path: Path, zh_path: Path, bi_path: Path, force_en: bool = False
+) -> None:
     AUDIO_DIR.mkdir(parents=True, exist_ok=True)
     sem = asyncio.Semaphore(5)
 
@@ -469,14 +533,21 @@ async def _synthesize_issue_tracks_with_marks(issue: dict, en_path: Path, zh_pat
     )
     exp_intro_text = "值得带走的表达："
 
-    # Synthesize English clips concurrently via edge-tts
-    en_intro_task = asyncio.create_task(_tts_clip_bytes(f"{issue['title_en']}.", VOICE_EN, "-5%", sem))
-    sent_en_tasks = [asyncio.create_task(_tts_clip_bytes(s["en"], VOICE_EN, "-5%", sem)) for s in flat_sents]
-    exp_en_tasks = [asyncio.create_task(_tts_clip_bytes(e["en"], VOICE_EN, "-5%", sem)) for e in exps]
-    exp_ex_tasks = [
-        asyncio.create_task(_tts_clip_bytes(e.get("example_en") or e["en"], VOICE_EN, "-5%", sem))
-        for e in exps
-    ]
+    # Reuse already-built English CBR slices when upgrading Chinese voice offline/fast, or synthesize via edge-tts
+    reused_en = None if force_en else _slice_existing_english_clips(issue, en_path, bi_path)
+
+    en_intro_task = None
+    sent_en_tasks: list[asyncio.Task[bytes]] = []
+    exp_en_tasks: list[asyncio.Task[bytes]] = []
+    exp_ex_tasks: list[asyncio.Task[bytes]] = []
+    if reused_en is None:
+        en_intro_task = asyncio.create_task(_tts_clip_bytes(f"{issue['title_en']}.", VOICE_EN, "-5%", sem))
+        sent_en_tasks = [asyncio.create_task(_tts_clip_bytes(s["en"], VOICE_EN, "-5%", sem)) for s in flat_sents]
+        exp_en_tasks = [asyncio.create_task(_tts_clip_bytes(e["en"], VOICE_EN, "-5%", sem)) for e in exps]
+        exp_ex_tasks = [
+            asyncio.create_task(_tts_clip_bytes(e.get("example_en") or e["en"], VOICE_EN, "-5%", sem))
+            for e in exps
+        ]
 
     # Prefer 9-second PPT cloned Chinese voice if configured locally; otherwise fallback to edge-tts VOICE_ZH
     all_zh_texts = [zh_intro_text] + [s["zh"] for s in flat_sents] + ([exp_intro_text] + [e["zh"] for e in exps] if exps else [])
@@ -505,10 +576,14 @@ async def _synthesize_issue_tracks_with_marks(issue: dict, en_path: Path, zh_pat
         exp_zh_clips = await asyncio.gather(*exp_zh_tasks) if exp_zh_tasks else []
         issue["zh_voice"] = VOICE_ZH
 
-    en_intro_b = await en_intro_task
-    sent_en_clips = await asyncio.gather(*sent_en_tasks)
-    exp_en_clips = await asyncio.gather(*exp_en_tasks) if exp_en_tasks else []
-    exp_ex_clips = await asyncio.gather(*exp_ex_tasks) if exp_ex_tasks else []
+    if reused_en is not None:
+        en_intro_b, sent_en_clips, exp_en_clips, exp_ex_clips = reused_en
+    else:
+        assert en_intro_task is not None
+        en_intro_b = await en_intro_task
+        sent_en_clips = await asyncio.gather(*sent_en_tasks)
+        exp_en_clips = await asyncio.gather(*exp_en_tasks) if exp_en_tasks else []
+        exp_ex_clips = await asyncio.gather(*exp_ex_tasks) if exp_ex_tasks else []
 
     # 1. Pure English Track ({date}-en.mp3) + exact sentence [start, end] markers
     en_buf = bytearray(en_intro_b)
@@ -567,26 +642,50 @@ def generate_audio_for_issue(issue: dict, jf_path: Path, force: bool = False) ->
         for s in c.get("sentences", [])
     ) and all("audio_bi_example_en" in e for e in issue.get("expressions", []))
 
-    if not force and has_marks and en_path.exists() and zh_path.exists() and bi_path.exists():
+    clone_cfg = _resolve_local_clone_cfg()
+    desired_zh_voice = clone_cfg.get("name", "Custom Voice Clone") if clone_cfg else None
+    needs_voice_upgrade = bool(desired_zh_voice and issue.get("zh_voice") != desired_zh_voice)
+
+    if not force and not needs_voice_upgrade and has_marks and en_path.exists() and zh_path.exists() and bi_path.exists():
         return {
             "bilingual": f"audio/{bi_path.name}",
             "en": f"audio/{en_path.name}",
             "zh": f"audio/{zh_path.name}",
         }
 
-    try:
-        import edge_tts  # noqa: F401
+    if needs_voice_upgrade and not force:
+        print(
+            f"[VoiceSync] Upgrading {date_str} Chinese voice ({issue.get('zh_voice') or 'cloud-default'} -> {desired_zh_voice})...",
+            flush=True,
+        )
 
-        asyncio.run(_synthesize_issue_tracks_with_marks(issue, en_path, zh_path, bi_path))
+    try:
+        if not force and needs_voice_upgrade and has_marks and en_path.exists() and bi_path.exists():
+            # Pure local MPS voice upgrade: reuses cloud English slices without needing edge_tts import
+            asyncio.run(_synthesize_issue_tracks_with_marks(issue, en_path, zh_path, bi_path, force_en=False))
+        else:
+            import edge_tts  # noqa: F401
+
+            asyncio.run(_synthesize_issue_tracks_with_marks(issue, en_path, zh_path, bi_path, force_en=force))
         jf_path.write_text(json.dumps(issue, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     except ImportError:
+        f5_py = Path.home() / ".local" / "share" / "cadence" / "f5venv" / "bin" / "python"
         uv_candidates = [
             shutil.which("uv"),
             str(Path.home() / ".local" / "bin" / "uv"),
             "/opt/homebrew/bin/uv",
         ]
         uv_bin = next((c for c in uv_candidates if c and Path(c).exists()), None)
-        if uv_bin:
+        if f5_py.exists():
+            cmd = [str(f5_py), str(__file__), "--date", date_str]
+            if force:
+                cmd.append("--force-audio")
+            cmd.append("--audio-only")
+            subprocess.run(cmd, check=True)
+            reloaded = json.loads(jf_path.read_text(encoding="utf-8"))
+            issue.clear()
+            issue.update(reloaded)
+        elif uv_bin:
             cmd = [str(uv_bin), "run", "--with", "edge-tts", "python3", str(__file__), "--date", date_str]
             if force or not has_marks:
                 cmd.append("--force-audio")
