@@ -40,6 +40,7 @@ ISSUE_JSON_SCHEMA = {
     "properties": {
         "title_en": {"type": "string"},
         "title_zh": {"type": "string"},
+        "hook_zh": {"type": "string"},
         "source_inspiration": {"type": "string"},
         "tags": {"type": "array", "items": {"type": "string"}},
         "mental_model": {
@@ -129,7 +130,7 @@ ISSUE_JSON_SCHEMA = {
             },
         },
     },
-    "required": ["title_en", "title_zh", "source_inspiration", "tags", "mental_model", "capsules", "expressions", "glossary_items"],
+    "required": ["title_en", "title_zh", "hook_zh", "source_inspiration", "tags", "mental_model", "capsules", "expressions", "glossary_items"],
 }
 
 
@@ -176,6 +177,7 @@ def generate_daily_issue(date_str: str, custom_category: str | None = None, cust
 5. 思维脚手架（mental_model）：提炼 3 个对应 PART 01-03 的逻辑推进节点（step 为 `01 · ...`, `02 · ...`, `03 · ...`），给出中英文衔接路标词（connector_zh / connector_en）。
 6. 5 组可迁移表达句式（expressions）：标注 intent（破题与反差 / 转折与反驳 / 框架与推进 / 行动与收尾），可直接套入职场汇报或日常深度讨论。
 7. 词汇速查表（glossary_items）：精选文中 22-28 个核心或亮点英文词，surface_key 填文中实际出现的词形（小写，如 `shifts`），word 填原形（如 `shift`），附标准美式音标 ipa（如 `/ʃɪft/`）及本句精准释义 zh_context。
+8. 强好奇心导读钩子（hook_zh）：写 45-70 字的反常识提问 + 认知悬念（必须以一个扎心的真实场景反问句开头，以 `？` 分隔后半句痛点揭示，切忌写成死板的教科书摘要，目的是让人看一眼就忍不住点进全文）。
 """
 
     from google import genai
@@ -212,6 +214,7 @@ def generate_daily_issue(date_str: str, custom_category: str | None = None, cust
         "tags": raw_data["tags"],
         "title_en": raw_data["title_en"],
         "title_zh": raw_data["title_zh"],
+        "hook_zh": raw_data["hook_zh"],
         "source_inspiration": raw_data["source_inspiration"],
         "cefr_level": f"CET-4 进阶 · {total_sents} 句精编",
         "word_count_en": word_count_en,

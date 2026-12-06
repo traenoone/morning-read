@@ -126,19 +126,29 @@ def ensure_issue_art(date_str: str) -> tuple[Path | None, Path | None]:
     )
 
 
+def pick_challenge_sentence(issue: dict) -> dict | None:
+    capsules = issue.get("capsules", [])
+    if not capsules:
+        return None
+    part1_sents = capsules[0].get("sentences", [])
+    if part1_sents:
+        # Climax sentence of Part 01 carries the sharpest contrast & spoken rhythm
+        return part1_sents[-1]
+    return None
+
+
 def format_daily_card(issue: dict, web_url: str, has_cover: bool = True) -> tuple[str, dict | None]:
     d = issue["date"]
-    summary = html.escape(issue["mental_model"].get("summary_zh", "").strip())
+    raw_hook = (issue.get("hook_zh") or issue["mental_model"].get("summary_zh") or "").strip()
     expressions = issue.get("expressions", [])
 
     text_parts: list[str] = []
     if not has_cover:
-        # Clean typographic fallback only when PIL cover is unavailable
         cat = html.escape(issue.get("category", "每日精读"))
         issue_no = issue.get("issue_number", 1)
         text_parts.extend(
             [
-                f"<b>CADENCE  ·  NO.{issue_no:02d}  ·  {cat}</b>",
+                f"<b>CADENCE  //  ISSUE #{issue_no:02d}  ·  {cat}</b>",
                 "",
                 f"<b>{html.escape(issue['title_zh'])}</b>",
                 f"<i>{html.escape(issue['title_en'])}</i>",
@@ -146,11 +156,30 @@ def format_daily_card(issue: dict, web_url: str, has_cover: bool = True) -> tupl
             ]
         )
 
-    if summary:
-        text_parts.append(summary)
+    if raw_hook:
+        if "？" in raw_hook:
+            q_part, rest_part = raw_hook.split("？", 1)
+            text_parts.append(f"<b>{html.escape(q_part + '？')}</b>")
+            if rest_part.strip():
+                text_parts.append(html.escape(rest_part.strip()))
+        else:
+            text_parts.append(f"<b>{html.escape(raw_hook)}</b>")
+
+    challenge = pick_challenge_sentence(issue)
+    if challenge:
+        en_chunk = html.escape(challenge.get("en_chunked") or challenge["en"])
+        zh_line = html.escape(challenge["zh"])
+        text_parts.append("")
+        text_parts.append(
+            "<blockquote>"
+            "<b>今日 10 秒开口挑战 · 试试一口气顺下来</b>\n"
+            f"<b>{en_chunk}</b>\n"
+            f"<i>{zh_line}</i>"
+            "</blockquote>"
+        )
 
     if expressions:
-        exp_blocks = [f"<b>地道语块预习 · {len(expressions)} 组</b>"]
+        exp_blocks = [f"<b>解锁今日 {len(expressions)} 组高分表达语块 · 点此预习</b>"]
         for exp in expressions:
             en_txt = html.escape(exp["en"])
             zh_txt = html.escape(exp["zh"])
@@ -169,7 +198,7 @@ def format_daily_card(issue: dict, web_url: str, has_cover: bool = True) -> tupl
                 "inline_keyboard": [
                     [
                         {
-                            "text": "开始今日晨读  ·  12 min",
+                            "text": "⚡️ 进入交互精读 · 测测今日语速  →",
                             "web_app": {"url": full_link},
                         }
                     ]

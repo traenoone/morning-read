@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """
-Editorial Cover & Audio Artwork Renderer for Cadence · 晨读 Studio.
+High-Precision Tech HUD & VisionOS Glass Card Renderer for Cadence · 晨读 Studio.
 
 Generates:
-  - assets/cards/{date}-cover.png  (1440x960 3:2 Retina Editorial Card for Telegram sendPhoto)
-  - assets/cards/{date}-thumb.jpg  (320x320 JPEG <=200KB Album Cover for Telegram sendAudio)
-  - assets/bot-avatar.png          (640x640 Minimalist Bot Avatar for @BotFather)
+  - assets/cards/{date}-cover.png  (1440x960 3:2 Retina Tech-HUD Card for Telegram sendPhoto)
+  - assets/cards/{date}-thumb.jpg  (320x320 JPEG <=200KB Neon Acoustic Cover for Telegram sendAudio)
+  - assets/bot-avatar.png          (640x640 Cyber-Glass Bot Avatar for @BotFather)
 
 Automatically re-invokes via `uv run --with pillow` if Pillow is not installed in the system Python.
 """
@@ -14,8 +14,8 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import os
-import random
 import shutil
 import subprocess
 import sys
@@ -34,7 +34,7 @@ def ensure_pillow() -> None:
         pass
 
     if os.environ.get("_CADENCE_UV_REEXEC") == "1":
-        raise RuntimeError("Pillow is required to render editorial cards. Install via `pip install pillow`.")
+        raise RuntimeError("Pillow is required to render cards. Install via `pip install pillow`.")
 
     uv_candidates = [
         shutil.which("uv"),
@@ -53,33 +53,42 @@ def ensure_pillow() -> None:
 
 ensure_pillow()
 
-from PIL import Image, ImageDraw, ImageFont  # noqa: E402
+from PIL import Image, ImageDraw, ImageFilter, ImageFont  # noqa: E402
 
 
 THEMES: dict[str, dict[str, tuple[int, int, int]]] = {
     "商业洞察": {
-        "bg": (18, 19, 23),
-        "glow": (58, 43, 26),
-        "card_bg": (28, 30, 36),
-        "card_border": (49, 52, 62),
-        "accent": (218, 168, 106),       # Champagne Brass
-        "accent_soft": (48, 39, 28),
+        "bg": (6, 9, 18),
+        "beam_primary": (14, 116, 204),      # Deep Electric Cobalt-Cyan
+        "beam_secondary": (79, 70, 229),     # Ultraviolet Indigo
+        "card_bg": (13, 20, 36),
+        "card_border": (42, 63, 98),
+        "neon": (56, 189, 248),              # #38BDF8 Sky Neon
+        "neon_alt": (129, 140, 248),         # #818CF8 Indigo Neon
+        "neon_tri": (52, 211, 153),          # #34D399 Emerald Ring
+        "pill_bg": (12, 36, 62),
     },
     "科技人文": {
-        "bg": (17, 20, 23),
-        "glow": (26, 48, 46),
-        "card_bg": (26, 31, 35),
-        "card_border": (45, 55, 60),
-        "accent": (132, 185, 168),       # Celadon Sage
-        "accent_soft": (27, 43, 40),
+        "bg": (6, 12, 18),
+        "beam_primary": (13, 138, 114),      # Cyber Emerald-Teal
+        "beam_secondary": (14, 116, 184),    # Deep Cyan-Blue
+        "card_bg": (12, 23, 33),
+        "card_border": (38, 72, 86),
+        "neon": (52, 211, 153),              # #34D399 Cyber Mint
+        "neon_alt": (56, 189, 248),          # #38BDF8 Electric Cyan
+        "neon_tri": (167, 139, 250),         # #A78BFA Violet Ring
+        "pill_bg": (11, 42, 40),
     },
     "default": {
-        "bg": (19, 19, 23),
-        "glow": (52, 34, 30),
-        "card_bg": (29, 29, 35),
-        "card_border": (50, 50, 60),
-        "accent": (214, 142, 112),       # Warm Terracotta
-        "accent_soft": (46, 33, 29),
+        "bg": (7, 10, 20),
+        "beam_primary": (37, 99, 235),
+        "beam_secondary": (124, 58, 237),
+        "card_bg": (15, 22, 38),
+        "card_border": (46, 64, 102),
+        "neon": (96, 165, 250),
+        "neon_alt": (167, 139, 250),
+        "neon_tri": (52, 211, 153),
+        "pill_bg": (16, 34, 68),
     },
 }
 
@@ -87,8 +96,7 @@ THEMES: dict[str, dict[str, tuple[int, int, int]]] = {
 def find_pingfang() -> str | None:
     assets_root = Path("/System/Library/AssetsV2")
     if assets_root.exists():
-        matches = list(assets_root.glob("com_apple_MobileAsset_Font*/**/*.ttc"))
-        for m in matches:
+        for m in assets_root.glob("com_apple_MobileAsset_Font*/**/*.ttc"):
             if m.name == "PingFang.ttc":
                 return str(m)
     return None
@@ -111,29 +119,22 @@ def load_font(candidates: list[tuple[str | None, int]], size: int) -> ImageFont.
 
 
 def get_fonts() -> dict[str, callable]:
-    cjk_serif_bold = [
-        ("/System/Library/Fonts/Supplemental/Songti.ttc", 1),  # Songti SC Bold
-        ("/usr/share/fonts/opentype/noto/NotoSerifCJK-Bold.ttc", 2),
-        ("/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc", 2),
-        ("/System/Library/Fonts/Hiragino Sans GB.ttc", 2),
-    ]
-    cjk_sans_bold = [
-        ("/System/Library/Fonts/Hiragino Sans GB.ttc", 2),     # Hiragino Sans GB W6
+    cjk_heavy = [
+        ("/System/Library/Fonts/Hiragino Sans GB.ttc", 2),     # Hiragino W6 (crisp modern geometric CJK)
         (PINGFANG_PATH, 2),
         ("/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc", 2),
         ("/usr/share/fonts/truetype/noto/NotoSansCJK-Bold.ttc", 2),
     ]
-    cjk_sans_reg = [
-        ("/System/Library/Fonts/Hiragino Sans GB.ttc", 0),     # Hiragino Sans GB W3
+    cjk_reg = [
+        ("/System/Library/Fonts/Hiragino Sans GB.ttc", 0),     # Hiragino W3
         (PINGFANG_PATH, 0),
         ("/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc", 2),
         ("/usr/share/fonts/truetype/noto/NotoSansCJK-Regular.ttc", 2),
     ]
-    en_serif_italic = [
-        ("/System/Library/Fonts/Supplemental/Georgia Italic.ttf", 0),
-        ("/System/Library/Fonts/Baskerville.ttc", 2),
-        ("/usr/share/fonts/truetype/dejavu/DejaVuSerif-Italic.ttf", 0),
-        ("/usr/share/fonts/opentype/noto/NotoSerifCJK-Regular.ttc", 2),
+    en_sans = [
+        ("/System/Library/Fonts/SFNS.ttf", 0),
+        ("/System/Library/Fonts/HelveticaNeue.ttc", 0),
+        ("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 0),
     ]
     en_sans_bold = [
         ("/System/Library/Fonts/SFNS.ttf", 0),
@@ -146,51 +147,73 @@ def get_fonts() -> dict[str, callable]:
     ]
 
     return {
-        "cjk_display": lambda sz: load_font(cjk_serif_bold, sz),
-        "cjk_bold": lambda sz: load_font(cjk_sans_bold, sz),
-        "cjk_reg": lambda sz: load_font(cjk_sans_reg, sz),
-        "en_italic": lambda sz: load_font(en_serif_italic, sz),
-        "en_sans": lambda sz: load_font(en_sans_bold, sz),
+        "cjk_bold": lambda sz: load_font(cjk_heavy, sz),
+        "cjk_reg": lambda sz: load_font(cjk_reg, sz),
+        "en_sans": lambda sz: load_font(en_sans, sz),
+        "en_bold": lambda sz: load_font(en_sans_bold, sz),
         "mono": lambda sz: load_font(en_mono, sz),
     }
 
 
-def make_editorial_canvas(
-    width: int,
-    height: int,
-    bg_rgb: tuple[int, int, int],
-    glow_rgb: tuple[int, int, int],
-) -> Image.Image:
-    """Create a deep matte editorial canvas with smooth atmospheric top-right illumination and subtle grain."""
-    # Render gradient at 1/4 resolution and bilinearly upscale for silky zero-banding smoothness
-    sw, sh = max(1, width // 4), max(1, height // 4)
-    small = Image.new("RGB", (sw, sh), bg_rgb)
-    px = small.load()
-    cx, cy = sw * 0.84, sh * 0.14
-    max_r = sw * 0.72
+def make_tech_canvas(width: int, height: int, theme: dict[str, tuple[int, int, int]]) -> Image.Image:
+    """Create a deep-space HUD canvas with dual volumetric aurora beams, radial tech grid, and fiducials."""
+    bg = theme["bg"]
+    b1 = theme["beam_primary"]
+    b2 = theme["beam_secondary"]
+    neon = theme["neon"]
 
-    rng = random.Random(42)
+    sw, sh = max(1, width // 4), max(1, height // 4)
+    small = Image.new("RGB", (sw, sh), bg)
+    px = small.load()
+
+    # Beam 1: Top-right HUD illumination; Beam 2: Bottom-left ambient depth
+    c1x, c1y, r1 = sw * 0.82, sh * 0.16, sw * 0.62
+    c2x, c2y, r2 = sw * 0.14, sh * 0.88, sw * 0.56
+
     for y in range(sh):
         for x in range(sw):
-            dx = x - cx
-            dy = (y - cy) * 1.18
-            dist = (dx * dx + dy * dy) ** 0.5
-            t = max(0.0, 1.0 - dist / max_r)
-            t = t * t * (3.0 - 2.0 * t)  # smoothstep
-            r = int(bg_rgb[0] + (glow_rgb[0] - bg_rgb[0]) * t)
-            g = int(bg_rgb[1] + (glow_rgb[1] - bg_rgb[1]) * t)
-            b = int(bg_rgb[2] + (glow_rgb[2] - bg_rgb[2]) * t)
+            d1 = math.hypot(x - c1x, (y - c1y) * 1.2)
+            t1 = max(0.0, 1.0 - d1 / r1)
+            t1 = (t1 * t1 * (3.0 - 2.0 * t1)) * 0.52
+
+            d2 = math.hypot(x - c2x, (y - c2y) * 1.2)
+            t2 = max(0.0, 1.0 - d2 / r2)
+            t2 = (t2 * t2 * (3.0 - 2.0 * t2)) * 0.30
+
+            r = min(255, int(bg[0] + (b1[0] - bg[0]) * t1 + (b2[0] - bg[0]) * t2))
+            g = min(255, int(bg[1] + (b1[1] - bg[1]) * t1 + (b2[1] - bg[1]) * t2))
+            b = min(255, int(bg[2] + (b1[2] - bg[2]) * t1 + (b2[2] - bg[2]) * t2))
             px[x, y] = (r, g, b)
 
-    canvas = small.resize((width, height), resample=Image.Resampling.BICUBIC)
+    canvas = small.resize((width, height), resample=Image.Resampling.BICUBIC).convert("RGBA")
 
-    # Add subtle micro-grain so dark tones feel like matte editorial paper, not flat plastic
-    grain = Image.effect_noise((width // 2, height // 2), 6.0).resize(
+    # Precision architectural 48px coordinate grid (masked so text zones stay ultra-clean)
+    grid_layer = Image.new("RGBA", (width, height), (0, 0, 0, 0))
+    gd = ImageDraw.Draw(grid_layer)
+    step = 48
+    for gx in range(40, width, step):
+        # Brighter on right HUD side, subtler on left headline side
+        alpha = 18 if gx > width * 0.58 else 9
+        gd.line([(gx, 0), (gx, height)], fill=(*neon, alpha), width=1)
+    for gy in range(40, height, step):
+        alpha = 15 if gy < height * 0.55 else 8
+        gd.line([(0, gy), (width, gy)], fill=(*neon, alpha), width=1)
+
+    # Corner & HUD fiducial crosshairs (+) on full landscape canvas only
+    if width >= 1000:
+        fiducials = [(84, 132), (width - 84, 132), (84, 536), (width - 84, 536)]
+        for fx, fy in fiducials:
+            gd.line([(fx - 7, fy), (fx + 7, fy)], fill=(*neon, 110), width=1)
+            gd.line([(fx, fy - 7), (fx, fy + 7)], fill=(*neon, 110), width=1)
+
+    canvas = Image.alpha_composite(canvas, grid_layer)
+
+    # Subtle micro-grain for tactile depth
+    grain = Image.effect_noise((width // 2, height // 2), 5.0).resize(
         (width, height), resample=Image.Resampling.BILINEAR
     )
-    grain_rgb = Image.merge("RGB", (grain, grain, grain))
-    canvas = Image.blend(canvas, grain_rgb, alpha=0.022)
-    return canvas
+    grain_rgba = Image.merge("RGBA", (grain, grain, grain, Image.new("L", (width, height), 5)))
+    return Image.alpha_composite(canvas, grain_rgba)
 
 
 def draw_tracked_text(
@@ -198,7 +221,7 @@ def draw_tracked_text(
     xy: tuple[float, float],
     text: str,
     font: ImageFont.FreeTypeFont,
-    fill: tuple[int, int, int],
+    fill: tuple[int, ...],
     tracking: float = 0.0,
 ) -> float:
     x, y = xy
@@ -220,7 +243,6 @@ def wrap_by_pixel_width(
     max_width: float,
     max_lines: int = 3,
 ) -> list[str]:
-    """Pixel-accurate line wrapper supporting both CJK character streams and English words."""
     text = text.strip()
     if not text:
         return []
@@ -276,12 +298,121 @@ def split_chinese_headline(title_zh: str) -> tuple[str, str]:
 
 
 def clean_model_short_name(raw_name: str) -> str:
-    # e.g. "可逆性二分决策模型 (Reversibility Matrix & 70% Rule)" -> "可逆性二分决策模型"
     if "(" in raw_name:
         return raw_name.split("(", 1)[0].strip()
     if "（" in raw_name:
         return raw_name.split("（", 1)[0].strip()
     return raw_name.strip()
+
+
+def draw_activity_rings_widget(
+    base_rgba: Image.Image,
+    box: tuple[int, int, int, int],
+    theme: dict[str, tuple[int, int, int]],
+    fonts: dict[str, callable],
+    target_wpm: int,
+) -> None:
+    """Render a glowing VisionOS / Apple Fitness+ 3-Ring Sprint HUD module with 2x supersampling."""
+    x0, y0, x1, y1 = box
+    w, h = x1 - x0, y1 - y0
+    SS = 2
+    sw, sh = w * SS, h * SS
+
+    neon1 = theme["neon"]
+    neon2 = theme["neon_alt"]
+    neon3 = theme["neon_tri"]
+
+    panel = Image.new("RGBA", (sw, sh), (0, 0, 0, 0))
+    pd = ImageDraw.Draw(panel)
+
+    # Frosted dark-glass container
+    pd.rounded_rectangle(
+        (0, 0, sw - 1, sh - 1),
+        radius=28 * SS,
+        fill=(*theme["card_bg"], 215),
+        outline=(*theme["card_border"], 220),
+        width=SS,
+    )
+    # Top glowing specular light rim
+    pd.rounded_rectangle(
+        (28 * SS, 0, sw - 28 * SS, 2 * SS),
+        radius=SS,
+        fill=(*neon1, 210),
+    )
+
+    # Top HUD micro-header inside widget
+    f_hdr = fonts["mono"](15 * SS)
+    draw_tracked_text(pd, (24 * SS, 20 * SS), "SPRINT HUD", f_hdr, (148, 163, 184, 255), tracking=1.6 * SS)
+    wpm_txt = f"{target_wpm} WPM"
+    ww = f_hdr.getlength(wpm_txt)
+    pd.rounded_rectangle(
+        (sw - ww - 42 * SS, 16 * SS, sw - 20 * SS, 42 * SS),
+        radius=12 * SS,
+        fill=(*theme["pill_bg"], 240),
+        outline=(*neon1, 110),
+        width=1,
+    )
+    pd.text((sw - ww - 31 * SS, 20 * SS), wpm_txt, font=f_hdr, fill=(*neon1, 255))
+
+    # 3 Concentric Neon Rings
+    cx, cy = sw // 2, 174 * SS
+    rings = [
+        (92 * SS, 11 * SS, neon1, 305),   # Outer: Scan
+        (73 * SS, 11 * SS, neon2, 265),   # Mid: Read Aloud
+        (54 * SS, 11 * SS, neon3, 225),   # Inner: Retell
+    ]
+
+    glow_layer = Image.new("RGBA", (sw, sh), (0, 0, 0, 0))
+    gd = ImageDraw.Draw(glow_layer)
+
+    for rad, stroke, col, sweep_deg in rings:
+        bbox = (cx - rad, cy - rad, cx + rad, cy + rad)
+        # Dim track ring
+        pd.arc(bbox, start=0, end=360, fill=(col[0], col[1], col[2], 38), width=stroke)
+        # Active luminous arc (starting at -90 deg top)
+        start_a = -90
+        end_a = start_a + sweep_deg
+        gd.arc(bbox, start=start_a, end=end_a, fill=(*col, 165), width=stroke + 4 * SS)
+        pd.arc(bbox, start=start_a, end=end_a, fill=(*col, 255), width=stroke)
+
+        # Rounded endcaps for crisp Apple Fitness+ ring finish
+        for ang in (start_a, end_a):
+            rad_a = math.radians(ang)
+            ex = cx + rad * math.cos(rad_a)
+            ey = cy + rad * math.sin(rad_a)
+            r_cap = (stroke - 1) / 2.0
+            pd.ellipse((ex - r_cap, ey - r_cap, ex + r_cap, ey + r_cap), fill=(*col, 255))
+
+    glow_blurred = glow_layer.filter(ImageFilter.GaussianBlur(radius=8 * SS))
+    panel = Image.alpha_composite(glow_blurred, panel)
+    pd = ImageDraw.Draw(panel)
+
+    # Center Metric inside rings: "12" / "MIN"
+    f_big = fonts["en_bold"](38 * SS)
+    num_str = "12"
+    nw = f_big.getlength(num_str)
+    pd.text((cx - nw / 2, cy - 28 * SS), num_str, font=f_big, fill=(255, 255, 255, 255))
+
+    f_unit = fonts["mono"](13 * SS)
+    uw = measure_tracked_text("MIN", f_unit, tracking=2.0 * SS)
+    draw_tracked_text(pd, (cx - uw / 2, cy + 16 * SS), "MIN", f_unit, (*neon1, 240), tracking=2.0 * SS)
+
+    # Bottom 3 legend pills inside widget
+    legends = [
+        (neon1, "扫读 3'"),
+        (neon2, "跟读 5'"),
+        (neon3, "复述 4'"),
+    ]
+    f_leg = fonts["cjk_reg"](16 * SS)
+    leg_y = 296 * SS
+    slot_w = (sw - 32 * SS) // 3
+    for i, (col, lbl) in enumerate(legends):
+        lx = 16 * SS + i * slot_w
+        pd.ellipse((lx + 8 * SS, leg_y + 6 * SS, lx + 18 * SS, leg_y + 16 * SS), fill=(*col, 255))
+        pd.text((lx + 24 * SS, leg_y - 2 * SS), lbl, font=f_leg, fill=(203, 213, 225, 255))
+
+    panel_small = panel.resize((w, h), resample=Image.Resampling.LANCZOS)
+    base_rgba.alpha_composite(panel_small, dest=(x0, y0))
 
 
 def render_issue_cards(issue: dict) -> tuple[Path, Path]:
@@ -291,229 +422,294 @@ def render_issue_cards(issue: dict) -> tuple[Path, Path]:
     date_str = issue["date"]
     cat = issue.get("category", "每日精读")
     theme = THEMES.get(cat, THEMES["default"])
-    accent = theme["accent"]
+    neon = theme["neon"]
+    neon_alt = theme["neon_alt"]
 
     W, H = 1440, 960
-    MX = 88  # Horizontal Swiss grid margin
-    INNER_W = W - MX * 2  # 1264px
+    MX = 84
+    INNER_W = W - MX * 2  # 1272px
 
-    canvas = make_editorial_canvas(W, H, theme["bg"], theme["glow"]).convert("RGBA")
+    canvas = make_tech_canvas(W, H, theme)
     overlay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     draw = ImageDraw.Draw(overlay)
 
-    # ── 1. TOP MASTHEAD (y = 66 .. 130) ──────────────────────────
-    # Dual cadence rhythm bars icon
-    bar_x, bar_y = MX, 72
-    draw.rounded_rectangle((bar_x, bar_y + 4, bar_x + 5, bar_y + 26), radius=2, fill=(*accent, 255))
-    draw.rounded_rectangle((bar_x + 10, bar_y, bar_x + 15, bar_y + 30), radius=2, fill=(246, 242, 234, 255))
-    draw.rounded_rectangle((bar_x + 20, bar_y + 7, bar_x + 25, bar_y + 23), radius=2, fill=(*accent, 195))
+    # ── 1. TOP PRECISION HUD MASTHEAD (y = 54 .. 124) ────────────
+    # Glowing live pulse dot + CADENCE // FLUENCY OS
+    glow_dot = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    gdd = ImageDraw.Draw(glow_dot)
+    gdd.ellipse((MX - 4, 68, MX + 20, 92), fill=(*neon, 150))
+    canvas = Image.alpha_composite(canvas, glow_dot.filter(ImageFilter.GaussianBlur(radius=8)))
 
-    f_brand = fonts["en_sans"](22)
-    cur_x = draw_tracked_text(
+    draw.ellipse((MX + 2, 74, MX + 14, 86), fill=(*neon, 255))
+    f_brand = fonts["mono"](20)
+    bx = draw_tracked_text(
         draw,
-        (bar_x + 40, 74),
-        "CADENCE STUDIO",
+        (MX + 26, 68),
+        "CADENCE // BILINGUAL OS",
         f_brand,
-        (244, 240, 232),
-        tracking=3.8,
+        (241, 245, 249, 255),
+        tracking=2.2,
     )
 
-    # Category pill
-    f_cat = fonts["cjk_bold"](20)
+    # Neon Category Chip
+    f_cat = fonts["cjk_bold"](19)
     cat_w = f_cat.getlength(cat)
-    pill_x = cur_x + 24
-    pill_y = 68
-    pill_w = cat_w + 34
-    pill_h = 38
+    px0 = bx + 22
+    py0 = 61
+    pw = cat_w + 34
+    ph = 38
     draw.rounded_rectangle(
-        (pill_x, pill_y, pill_x + pill_w, pill_y + pill_h),
+        (px0, py0, px0 + pw, py0 + ph),
         radius=19,
-        fill=(*theme["accent_soft"], 220),
-        outline=(*accent, 105),
+        fill=(*theme["pill_bg"], 235),
+        outline=(*neon, 150),
         width=1,
     )
-    draw.text((pill_x + 17, pill_y + 7), cat, font=f_cat, fill=(*accent, 255))
+    draw.text((px0 + 17, py0 + 7), cat, font=f_cat, fill=(*neon, 255))
 
-    # Right issue number & date
+    # Right telemetry coordinates
     issue_no = issue.get("issue_number", 1)
-    right_meta = f"ISSUE {issue_no:02d}  ·  {date_str.replace('-', '.')}"
-    f_meta = fonts["mono"](20)
-    meta_w = measure_tracked_text(right_meta, f_meta, tracking=1.2)
+    wc_en = issue.get("word_count_en", 350)
+    cc_zh = issue.get("char_count_zh", 650)
+    right_hud = f"ISSUE #{issue_no:02d}   //   {wc_en} EN · {cc_zh} ZH   //   {date_str}"
+    f_rhud = fonts["mono"](18)
+    rw_hud = measure_tracked_text(right_hud, f_rhud, tracking=0.8)
+    draw_tracked_text(draw, (W - MX - rw_hud, 70), right_hud, f_rhud, (148, 163, 184, 255), tracking=0.8)
+
+    # Top laser hairline
+    draw.line([(MX, 132), (W - MX, 132)], fill=(148, 163, 184, 38), width=1)
+    draw.line([(MX, 132), (MX + 220, 132)], fill=(*neon, 185), width=2)
+
+    # ── 2. ASYMMETRIC HERO SPLIT: LEFT HEADLINE + RIGHT 3-RING HUD ──
+    LEFT_W = 900
+    main_zh, sub_zh = split_chinese_headline(issue["title_zh"])
+
+    # Kicker tag
+    f_kick = fonts["mono"](17)
     draw_tracked_text(
         draw,
-        (W - MX - meta_w, 75),
-        right_meta,
-        f_meta,
-        (152, 147, 138),
-        tracking=1.2,
-    )
-
-    # Top hairline divider
-    draw.line([(MX, 134), (W - MX, 134)], fill=(255, 255, 255, 24), width=1)
-
-    # ── 2. HERO HEADLINE & ENGLISH DECK (y = 182 .. 520) ─────────
-    main_zh, sub_zh = split_chinese_headline(issue["title_zh"])
-    y_cursor = 182
-
-    if sub_zh:
-        # Crisp two-deck Chinese headline
-        hero_size = 76 if len(main_zh) <= 10 else 64
-        f_hero = fonts["cjk_display"](hero_size)
-        hero_lines = wrap_by_pixel_width(main_zh, f_hero, INNER_W, max_lines=2)
-        for line in hero_lines:
-            draw.text((MX, y_cursor), line, font=f_hero, fill=(250, 247, 240, 255))
-            y_cursor += int(hero_size * 1.24)
-
-        y_cursor += 8
-        f_sub_zh = fonts["cjk_reg"](42)
-        sub_lines = wrap_by_pixel_width(sub_zh, f_sub_zh, INNER_W, max_lines=2)
-        for line in sub_lines:
-            draw.text((MX, y_cursor), line, font=f_sub_zh, fill=(214, 208, 198, 255))
-            y_cursor += 56
-    else:
-        f_hero = fonts["cjk_display"](62)
-        hero_lines = wrap_by_pixel_width(main_zh, f_hero, INNER_W, max_lines=2)
-        for line in hero_lines:
-            draw.text((MX, y_cursor), line, font=f_hero, fill=(250, 247, 240, 255))
-            y_cursor += 80
-
-    # English Serif Italic Subtitle
-    y_cursor += 20
-    f_en_deck = fonts["en_italic"](33)
-    en_lines = wrap_by_pixel_width(issue["title_en"], f_en_deck, INNER_W - 40, max_lines=2)
-    for line in en_lines:
-        draw.text((MX, y_cursor), line, font=f_en_deck, fill=(162, 156, 146, 255))
-        y_cursor += 44
-
-    # Source inspiration subtle line
-    src = issue.get("source_inspiration", "").strip()
-    if src and y_cursor <= 500:
-        y_cursor += 14
-        f_src = fonts["mono"](18)
-        draw.text((MX, y_cursor), f"SOURCE  ·  {src}", font=f_src, fill=(112, 108, 100, 255))
-
-    # ── 3. MENTAL MODEL 3-COLUMN BENTO (y = 576 .. 830) ──────────
-    model_short = clean_model_short_name(issue["mental_model"]["name"])
-    eyebrow_y = 574
-    f_eyebrow_en = fonts["mono"](18)
-    ex = draw_tracked_text(
-        draw,
-        (MX, eyebrow_y + 3),
-        "THINKING MODEL",
-        f_eyebrow_en,
-        accent,
+        (MX, 168),
+        "DAILY COGNITIVE & FLUENCY UPGRADE",
+        f_kick,
+        (*neon, 235),
         tracking=2.4,
     )
-    f_eyebrow_zh = fonts["cjk_bold"](22)
-    draw.text((ex + 18, eyebrow_y - 1), f"·   {model_short}", font=f_eyebrow_zh, fill=(196, 190, 180, 255))
+
+    y_cur = 210
+    if sub_zh:
+        hero_sz = 72 if len(main_zh) <= 9 else 60
+        f_hero = fonts["cjk_bold"](hero_sz)
+        h_lines = wrap_by_pixel_width(main_zh, f_hero, LEFT_W, max_lines=2)
+        for hl in h_lines:
+            draw.text((MX, y_cur), hl, font=f_hero, fill=(255, 255, 255, 255))
+            y_cur += int(hero_sz * 1.22)
+
+        y_cur += 6
+        f_sub = fonts["cjk_reg"](40)
+        s_lines = wrap_by_pixel_width(sub_zh, f_sub, LEFT_W, max_lines=2)
+        for sl in s_lines:
+            draw.text((MX, y_cur), sl, font=f_sub, fill=(226, 232, 240, 255))
+            y_cur += 54
+    else:
+        f_hero = fonts["cjk_bold"](58)
+        h_lines = wrap_by_pixel_width(main_zh, f_hero, LEFT_W, max_lines=2)
+        for hl in h_lines:
+            draw.text((MX, y_cur), hl, font=f_hero, fill=(255, 255, 255, 255))
+            y_cur += 74
+
+    # Clean geometric English subtitle
+    y_cur += 16
+    f_en = fonts["en_sans"](27)
+    en_lines = wrap_by_pixel_width(issue["title_en"], f_en, LEFT_W, max_lines=2)
+    for el in en_lines:
+        draw.text((MX, y_cur), el, font=f_en, fill=(148, 163, 184, 255))
+        y_cur += 36
+
+    # Tags row as sleek dark-tech chips
+    tags = issue.get("tags", [])[:4]
+    if tags and y_cur <= 468:
+        tx = MX
+        ty = max(y_cur + 16, 444)
+        f_tag = fonts["cjk_reg"](18)
+        for tg in tags:
+            lbl = f"# {tg}"
+            tw = f_tag.getlength(lbl) + 26
+            draw.rounded_rectangle(
+                (tx, ty, tx + tw, ty + 34),
+                radius=10,
+                fill=(15, 23, 42, 200),
+                outline=(71, 85, 105, 130),
+                width=1,
+            )
+            draw.text((tx + 13, ty + 6), lbl, font=f_tag, fill=(186, 230, 253, 235))
+            tx += tw + 12
+
+    # Composite headline overlay before drawing supersampled right-side HUD widget
+    canvas = Image.alpha_composite(canvas, overlay)
+    overlay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(overlay)
+
+    # Right 3-Ring VisionOS Telemetry Module (x = 1028 .. 1356, y = 164 .. 504)
+    draw_activity_rings_widget(
+        canvas,
+        box=(1028, 164, 1356, 504),
+        theme=theme,
+        fonts=fonts,
+        target_wpm=issue.get("target_wpm_en", 135),
+    )
+
+    # ── 3. 3-STAGE LUMINOUS PIPELINE CARDS (y = 548 .. 796) ──────
+    model_short = clean_model_short_name(issue["mental_model"]["name"])
+    eyebrow_y = 546
+    f_pipe = fonts["mono"](17)
+    px_end = draw_tracked_text(
+        draw,
+        (MX, eyebrow_y + 4),
+        "THINKING ARCHITECTURE",
+        f_pipe,
+        (*neon, 255),
+        tracking=2.2,
+    )
+    f_mname = fonts["cjk_bold"](22)
+    draw.text((px_end + 18, eyebrow_y), f"//   {model_short}", font=f_mname, fill=(226, 232, 240, 255))
 
     nodes = issue["mental_model"].get("nodes", [])[:3]
-    gap = 28
-    card_w = (INNER_W - gap * 2) // 3  # 402px
-    card_h = 208
-    card_y = 620
+    gap = 24
+    card_w = (INNER_W - gap * 2) // 3  # 408px
+    card_h = 196
+    card_y = 592
 
-    f_num = fonts["mono"](22)
-    f_step_title = fonts["cjk_bold"](25)
-    f_cue = fonts["cjk_reg"](22)
+    # Subtle glowing horizontal laser beam behind the 3 pipeline cards
+    beam_y = card_y + card_h // 2
+    draw.line([(MX + 40, beam_y), (W - MX - 40, beam_y)], fill=(*neon, 75), width=2)
+
+    f_step_chip = fonts["mono"](16)
+    f_step_title = fonts["cjk_bold"](24)
+    f_cue = fonts["cjk_reg"](21)
 
     for idx, node in enumerate(nodes):
         cx = MX + idx * (card_w + gap)
-        # Subtle glass card
+        # Card glass panel
         draw.rounded_rectangle(
             (cx, card_y, cx + card_w, card_y + card_h),
-            radius=22,
-            fill=(*theme["card_bg"], 225),
-            outline=(*theme["card_border"], 230),
+            radius=20,
+            fill=(*theme["card_bg"], 232),
+            outline=(*theme["card_border"], 235),
             width=1,
         )
-        # Top subtle accent bar on left corner
+        # Specular neon top edge
+        bar_col = neon if idx != 1 else neon_alt
         draw.rounded_rectangle(
-            (cx + 28, card_y, cx + 84, card_y + 3),
+            (cx + 22, card_y, cx + 112, card_y + 3),
             radius=1,
-            fill=(*accent, 210),
+            fill=(*bar_col, 235),
         )
 
-        # Parse "01 · 破题现象" -> ("01", "破题现象")
         raw_step = node.get("step", f"0{idx + 1}")
         if "·" in raw_step:
             s_num, s_label = [p.strip() for p in raw_step.split("·", 1)]
         else:
             s_num, s_label = f"0{idx + 1}", raw_step.strip()
 
-        draw.text((cx + 28, card_y + 26), s_num, font=f_num, fill=(*accent, 255))
-        draw.text((cx + 72, card_y + 23), s_label, font=f_step_title, fill=(244, 240, 232, 255))
+        # Neon STEP pill
+        chip_txt = f"0{idx + 1}"
+        draw.rounded_rectangle(
+            (cx + 24, card_y + 24, cx + 70, card_y + 54),
+            radius=8,
+            fill=(*theme["pill_bg"], 250),
+            outline=(*bar_col, 140),
+            width=1,
+        )
+        draw.text((cx + 35, card_y + 29), chip_txt, font=f_step_chip, fill=(*bar_col, 255))
+        draw.text((cx + 82, card_y + 24), s_label, font=f_step_title, fill=(248, 250, 252, 255))
 
-        # Cue text cleanly wrapped
-        cue_lines = wrap_by_pixel_width(node.get("cue_zh", ""), f_cue, card_w - 56, max_lines=3)
-        cy_text = card_y + 78
+        cue_lines = wrap_by_pixel_width(node.get("cue_zh", ""), f_cue, card_w - 48, max_lines=3)
+        cy_txt = card_y + 72
         for cl in cue_lines:
-            draw.text((cx + 28, cy_text), cl, font=f_cue, fill=(176, 170, 160, 255))
-            cy_text += 36
+            draw.text((cx + 24, cy_txt), cl, font=f_cue, fill=(186, 198, 216, 255))
+            cy_txt += 34
 
-        # Subtle connector chevron in gap
-        if idx < len(nodes) - 1:
-            mid_gx = cx + card_w + gap // 2 - 6
-            mid_gy = card_y + card_h // 2 - 12
-            draw.text((mid_gx, mid_gy), "›", font=fonts["en_sans"](26), fill=(*accent, 140))
+    # ── 4. BOTTOM INTERACTIVE LAUNCH DOCK (y = 824 .. 898) ───────
+    dock_y0, dock_y1 = 824, 900
+    draw.rounded_rectangle(
+        (MX, dock_y0, W - MX, dock_y1),
+        radius=20,
+        fill=(*theme["pill_bg"], 185),
+        outline=(*neon, 115),
+        width=1,
+    )
 
-    # ── 4. BOTTOM MICRO-SPEC FOOTER (y = 876) ────────────────────
-    draw.line([(MX, 864), (W - MX, 864)], fill=(255, 255, 255, 20), width=1)
+    # Interactive studio feature highlights on left
+    features = ["点任意英文词即刻发音", "意群切分导读", "实时 WPM 语速仪", "按住偷看脱稿复述"]
+    fx_cur = MX + 28
+    f_feat = fonts["cjk_reg"](20)
+    for i, feat in enumerate(features):
+        # Crisp glowing neon diamond bullet
+        dy_mid = (dock_y0 + dock_y1) // 2
+        draw.polygon(
+            [(fx_cur, dy_mid - 5), (fx_cur + 5, dy_mid), (fx_cur, dy_mid + 5), (fx_cur - 5, dy_mid)],
+            fill=(*neon, 245),
+        )
+        draw.text((fx_cur + 13, dock_y0 + 25), feat, font=f_feat, fill=(226, 232, 240, 255))
+        fx_cur += int(f_feat.getlength(feat)) + 42
 
-    wc_en = issue.get("word_count_en", 350)
-    cc_zh = issue.get("char_count_zh", 650)
-    left_spec = f"1:1 BILINGUAL   ·   {wc_en} EN WORDS   ·   {cc_zh} ZH CHARS"
-    draw_tracked_text(draw, (MX, 886), left_spec, fonts["mono"](19), (132, 127, 118), tracking=1.0)
-
-    right_spec = "3' 扫读   ·   5' 测速   ·   4' 复述"
-    f_rspec = fonts["cjk_reg"](20)
-    rw = f_rspec.getlength(right_spec)
-    draw.text((W - MX - rw, 884), right_spec, font=f_rspec, fill=(*accent, 225))
+    # Right high-contrast glowing CTA pill pointing straight to Telegram's inline button
+    cta_w = 278
+    cta_x0 = W - MX - cta_w - 14
+    cta_y0 = dock_y0 + 13
+    cta_y1 = dock_y1 - 13
+    draw.rounded_rectangle(
+        (cta_x0, cta_y0, cta_x0 + cta_w, cta_y1),
+        radius=14,
+        fill=(*neon, 255),
+    )
+    f_cta = fonts["cjk_bold"](20)
+    cta_lbl = "点下方按钮开启训练 ↓"
+    clw = f_cta.getlength(cta_lbl)
+    draw.text((cta_x0 + (cta_w - clw) / 2, cta_y0 + 12), cta_lbl, font=f_cta, fill=(4, 12, 24, 255))
 
     final_cover = Image.alpha_composite(canvas, overlay).convert("RGB")
     cover_path = CARDS_DIR / f"{date_str}-cover.png"
     final_cover.save(cover_path, format="PNG", optimize=True)
 
-    # ── 5. AUDIO THUMBNAIL (2x supersampled -> 320x320 JPEG <= 200KB) ──
+    # ── 5. AUDIO THUMBNAIL (2x supersampled -> 320x320 Cyber-Neon Cover) ──
     SS = 2
     TW = 320 * SS
-    thumb_bg = make_editorial_canvas(TW, TW, theme["bg"], theme["glow"]).convert("RGBA")
+    thumb_bg = make_tech_canvas(TW, TW, theme)
     thumb_ov = Image.new("RGBA", (TW, TW), (0, 0, 0, 0))
     td = ImageDraw.Draw(thumb_ov)
 
-    # Subtle concentric vinyl/acoustic ring safe inside circular crop
-    td.ellipse((28 * SS, 28 * SS, TW - 28 * SS, TW - 28 * SS), outline=(255, 255, 255, 26), width=SS)
+    # Dual concentric HUD rings
+    td.ellipse((24 * SS, 24 * SS, TW - 24 * SS, TW - 24 * SS), outline=(*neon, 75), width=SS)
+    td.arc((24 * SS, 24 * SS, TW - 24 * SS, TW - 24 * SS), start=-60, end=140, fill=(*neon, 220), width=2 * SS)
 
-    # Top centered issue tag
-    top_tag = f"NO.{issue_no:02d}"
-    f_ttag = fonts["mono"](16 * SS)
-    tt_w = measure_tracked_text(top_tag, f_ttag, tracking=2.2 * SS)
-    draw_tracked_text(td, ((TW - tt_w) / 2, 66 * SS), top_tag, f_ttag, accent, tracking=2.2 * SS)
+    top_tag = f"ISSUE #{issue_no:02d}"
+    f_ttag = fonts["mono"](15 * SS)
+    tt_w = measure_tracked_text(top_tag, f_ttag, tracking=2.0 * SS)
+    draw_tracked_text(td, ((TW - tt_w) / 2, 64 * SS), top_tag, f_ttag, (*neon, 255), tracking=2.0 * SS)
 
-    # Center 5-bar Cadence acoustic emblem (silky anti-aliased capsule bars)
     bars = [
-        (-48, 38, (*accent, 195)),
-        (-24, 74, (248, 244, 236, 255)),
-        (0, 108, (*accent, 255)),
-        (24, 68, (248, 244, 236, 255)),
-        (48, 34, (*accent, 195)),
+        (-48, 38, (*neon_alt, 210)),
+        (-24, 76, (248, 250, 252, 255)),
+        (0, 112, (*neon, 255)),
+        (24, 70, (248, 250, 252, 255)),
+        (48, 34, (*neon_alt, 210)),
     ]
     cx_t, cy_t = TW // 2, 158 * SS
     for dx, bh, col in bars:
-        bx = cx_t + dx * SS
+        bx_bar = cx_t + dx * SS
         bh_px = bh * SS
         bw_half = 6 * SS
         td.rounded_rectangle(
-            (bx - bw_half, cy_t - bh_px // 2, bx + bw_half, cy_t + bh_px // 2),
+            (bx_bar - bw_half, cy_t - bh_px // 2, bx_bar + bw_half, cy_t + bh_px // 2),
             radius=bw_half,
             fill=col,
         )
 
-    # Bottom centered CADENCE wordmark
     btm_lbl = "CADENCE"
-    f_blbl = fonts["en_sans"](17 * SS)
-    bl_w = measure_tracked_text(btm_lbl, f_blbl, tracking=4.0 * SS)
-    draw_tracked_text(td, ((TW - bl_w) / 2, 236 * SS), btm_lbl, f_blbl, (226, 220, 210), tracking=4.0 * SS)
+    f_blbl = fonts["en_bold"](17 * SS)
+    bl_w = measure_tracked_text(btm_lbl, f_blbl, tracking=4.2 * SS)
+    draw_tracked_text(td, ((TW - bl_w) / 2, 236 * SS), btm_lbl, f_blbl, (241, 245, 249, 255), tracking=4.2 * SS)
 
     thumb_path = CARDS_DIR / f"{date_str}-thumb.jpg"
     thumb_final = (
@@ -527,45 +723,48 @@ def render_issue_cards(issue: dict) -> tuple[Path, Path]:
 
 
 def render_bot_avatar() -> Path:
-    """Render a clean 640x640 minimalist avatar for @BotFather (/setuserpic)."""
     CARDS_DIR.parent.mkdir(parents=True, exist_ok=True)
     fonts = get_fonts()
     S = 640
     theme = THEMES["商业洞察"]
-    accent = theme["accent"]
+    neon = theme["neon"]
+    neon_alt = theme["neon_alt"]
 
-    av = make_editorial_canvas(S, S, (16, 17, 20), theme["glow"]).convert("RGBA")
-    d = ImageDraw.Draw(av)
+    av = make_tech_canvas(S, S, theme)
+    ov = Image.new("RGBA", (S, S), (0, 0, 0, 0))
+    d = ImageDraw.Draw(ov)
 
-    # Minimalist acoustic cadence emblem in center
+    d.ellipse((44, 44, S - 44, S - 44), outline=(*neon, 70), width=2)
+    d.arc((44, 44, S - 44, S - 44), start=-70, end=135, fill=(*neon, 235), width=4)
+
     bars = [
-        (-84, 76, (*accent, 185)),
-        (-42, 144, (248, 244, 236, 255)),
-        (0, 208, (*accent, 255)),
-        (42, 132, (248, 244, 236, 255)),
-        (84, 68, (*accent, 185)),
+        (-88, 76, (*neon_alt, 220)),
+        (-44, 148, (248, 250, 252, 255)),
+        (0, 214, (*neon, 255)),
+        (44, 136, (248, 250, 252, 255)),
+        (88, 68, (*neon_alt, 220)),
     ]
     cy = 276
     cx = S // 2
     for dx, bh, col in bars:
         d.rounded_rectangle(
-            (cx + dx - 10, cy - bh // 2, cx + dx + 10, cy + bh // 2),
-            radius=10,
+            (cx + dx - 11, cy - bh // 2, cx + dx + 11, cy + bh // 2),
+            radius=11,
             fill=col,
         )
 
     label = "CADENCE"
-    f_lbl = fonts["en_sans"](32)
+    f_lbl = fonts["en_bold"](32)
     lw = measure_tracked_text(label, f_lbl, tracking=8.0)
-    draw_tracked_text(d, ((S - lw) / 2, 444), label, f_lbl, (244, 240, 232), tracking=8.0)
+    draw_tracked_text(d, ((S - lw) / 2, 444), label, f_lbl, (241, 245, 249, 255), tracking=8.0)
 
     out = ROOT / "assets" / "bot-avatar.png"
-    av.convert("RGB").save(out, format="PNG", optimize=True)
+    Image.alpha_composite(av, ov).convert("RGB").save(out, format="PNG", optimize=True)
     return out
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Render editorial cover cards for Cadence Studio.")
+    parser = argparse.ArgumentParser(description="Render tech-HUD cover cards for Cadence Studio.")
     parser.add_argument("--date", help="Specific YYYY-MM-DD issue to render (default: all issues)")
     args = parser.parse_args()
 
