@@ -1,0 +1,418 @@
+{
+  "date": "2026-12-05",
+  "issue_number": 1,
+  "category": "科技人文",
+  "tags": ["工具与心智", "人工智能", "表里递进模型", "提问力"],
+  "title_en": "A Bicycle for the Mind: Why Great Tools Sharpen Human Thought",
+  "title_zh": "心智的脚踏车：为什么好工具反而让人类思考更敏锐？",
+  "source_inspiration": "Steve Jobs 1990 Memory & Imagination · Scientific American Condor Study",
+  "cefr_level": "CET-4 进阶 · 17 句精编",
+  "word_count_en": 348,
+  "char_count_zh": 642,
+  "target_wpm_en": 135,
+  "target_cpm_zh": 230,
+  "mental_model": {
+    "slug": "surface-to-deep-and-contrast",
+    "domain": "深度归因与思辨",
+    "name": "表里递进与正反对比模型 (Surface-to-Deep & Crutch vs. Bicycle)",
+    "formula": "反差故事 → 表里两层意义 → 拐杖vs单车对比 → 终极洞察",
+    "summary_zh": "当你想把一个科技或社会话题讲出深度时，可以组合使用「表层 vs. 深层」与「错误用法 vs. 正确用法」两套思维脚手架：先用故事吸引注意，再剥开表层效率谈心智放大，最后对比“当拐杖”与“当脚踏车”的截然不同结局。",
+    "nodes": [
+      {
+        "step": "01 · 实验反差",
+        "part_ref": "Part 01",
+        "cue_zh": "动物能耗测试：徒步人类仅居中游，骑上单车后一举超越雄鹰夺冠",
+        "cue_en": "energy per km → eagle won → human on a humble bicycle blew past every species",
+        "connector_zh": "起初……不借助工具时……随后科学家加测了……整张榜单瞬间改写……",
+        "connector_en": "Without tools ... Then scientists tested ... The chart changed overnight ..."
+      },
+      {
+        "step": "02 · 表里递进",
+        "part_ref": "Part 02",
+        "cue_zh": "表面省时间汗水，深层是“心智脚踏车”，将人类好奇心放大百倍",
+        "cue_en": "On the surface, save time & sweat → At a deeper level, multiply curiosity",
+        "connector_zh": "表面上看，……只是……但往深处看，……其实是……",
+        "connector_en": "On the surface, ... merely ... At a deeper level, however, ..."
+      },
+      {
+        "step": "03 · 正反升华",
+        "part_ref": "Part 03",
+        "cue_zh": "把AI当拐杖会退化，当脚踏车则更敏锐；答案廉价时，提问最稀缺",
+        "cue_en": "crutch (skip thinking) vs. bicycle (handle routine) → rarest skill is asking",
+        "connector_zh": "如果当成拐杖……相反，如果当成单车……归根结底，当……最稀缺的是……",
+        "connector_en": "If you use AI as a crutch ... By contrast, ... Ultimately, when ..."
+      }
+    ]
+  },
+  "capsules": [
+    {
+      "id": "part-1",
+      "part_code": "PART 01",
+      "label": "经典实验 · 一辆单车如何改写自然榜单",
+      "focus": "练叙事张力：前四句平稳铺垫人类的“平平无奇（fairly ordinary）”，第五六句借 overnight 与 blew past 扬起语调。",
+      "sentences": [
+        {
+          "en": "In the early nineteen seventies, a science magazine published an unusual study on movement.",
+          "en_chunked": "In the early nineteen seventies, / a science magazine published / an unusual study on movement.",
+          "zh": "二十世纪七十年代初，一本科学杂志发表了一项关于动物移动效率的奇特研究。"
+        },
+        {
+          "en": "Researchers measured how much body energy dozens of species spent to travel a single kilometer.",
+          "en_chunked": "Researchers measured / how much body energy / dozens of species spent / to travel a single kilometer.",
+          "zh": "研究人员测量了数十种动物每行进一公里所消耗的身体能量。"
+        },
+        {
+          "en": "The mountain eagle won by a wide margin, while a walking human landed in a disappointing middle spot.",
+          "en_chunked": "The mountain eagle won / by a wide margin, / while a walking human / landed in a disappointing middle spot.",
+          "zh": "高山雄鹰以巨大优势夺冠，而徒步前行的人类只排在令人失望的中游。"
+        },
+        {
+          "en": "Without tools, the human body looked fairly ordinary.",
+          "en_chunked": "Without tools, / the human body / looked fairly ordinary.",
+          "zh": "不借助任何工具时，人类的身体机能看起来平平无奇。"
+        },
+        {
+          "en": "Then the scientists tested one extra case: a person riding a humble bicycle.",
+          "en_chunked": "Then the scientists tested / one extra case: / a person riding a humble bicycle.",
+          "zh": "随后，科学家加测了一个特别的样本：一个骑着普通自行车的人。"
+        },
+        {
+          "en": "The chart changed overnight, as that rider blew past the eagle and became the most efficient traveler on the entire planet.",
+          "en_chunked": "The chart changed overnight, / as that rider blew past the eagle / and became the most efficient traveler / on the entire planet.",
+          "zh": "整张榜单瞬间改写，这位骑行者一举甩开雄鹰，成了整个星球上效率最高的行者。"
+        }
+      ]
+    },
+    {
+      "id": "part-2",
+      "part_code": "PART 02",
+      "label": "表里推演 · 从节省汗水到放大好奇心",
+      "focus": "练层进重音：merely（仅仅）轻读带过表层功能，At a deeper level, however 停顿半拍后清晰亮出核心比喻。",
+      "sentences": [
+        {
+          "en": "Young Steve Jobs read that chart and never forgot its lesson.",
+          "en_chunked": "Young Steve Jobs read that chart / and never forgot its lesson.",
+          "zh": "年轻时的乔布斯读到这张图表，从此对背后的启示念念不忘。"
+        },
+        {
+          "en": "To him, it revealed the deepest purpose of human invention.",
+          "en_chunked": "To him, / it revealed the deepest purpose / of human invention.",
+          "zh": "在他看来，这恰恰道破了人类发明工具的最深层使命。"
+        },
+        {
+          "en": "On the surface, tools like computers and AI merely save us time and sweat.",
+          "en_chunked": "On the surface, / tools like computers and AI / merely save us time and sweat.",
+          "zh": "表面上看，电脑和人工智能这类工具，只是帮我们省下时间和汗水。"
+        },
+        {
+          "en": "They help us write faster, calculate numbers, and organize messy files.",
+          "en_chunked": "They help us write faster, / calculate numbers, / and organize messy files.",
+          "zh": "它们帮我们更快地敲字、计算数据、整理杂乱的文档。"
+        },
+        {
+          "en": "At a deeper level, however, a great tool is a bicycle for the mind.",
+          "en_chunked": "At a deeper level, however, / a great tool is / a bicycle for the mind.",
+          "zh": "但往深处看，真正伟大的工具，其实是“人类心智的脚踏车”。"
+        },
+        {
+          "en": "It takes our natural curiosity and multiplies its reach by ten or a hundred times.",
+          "en_chunked": "It takes our natural curiosity / and multiplies its reach / by ten or a hundred times.",
+          "zh": "它接住我们与生俱来的好奇心，把探索的边界放大十倍甚至百倍。"
+        }
+      ]
+    },
+    {
+      "id": "part-3",
+      "part_code": "PART 03",
+      "label": "时代启示 · 拐杖还是脚踏车？",
+      "focus": "练正反论证：crutch（拐杖）与 bicycle（脚踏车）通过 By contrast 强力对撞，最后用 Ultimately 沉稳收束全文。",
+      "sentences": [
+        {
+          "en": "Today, as AI enters every office, many people worry that machines will make us lazy thinkers.",
+          "en_chunked": "Today, / as AI enters every office, / many people worry / that machines will make us lazy thinkers.",
+          "zh": "今天，随着人工智能走进每间办公室，不少人担心机器会让我们变成懒于思考的人。"
+        },
+        {
+          "en": "That fear is understandable, yet it misses a crucial distinction.",
+          "en_chunked": "That fear is understandable, / yet it misses / a crucial distinction.",
+          "zh": "这种担忧不难理解，但它忽略了一个关键区别。"
+        },
+        {
+          "en": "If you use AI as a crutch to skip thinking, your judgment will indeed grow weak.",
+          "en_chunked": "If you use AI as a crutch / to skip thinking, / your judgment will indeed grow weak.",
+          "zh": "如果你把人工智能当成逃避思考的拐杖，你的判断力确实会日渐退化。"
+        },
+        {
+          "en": "By contrast, if you use it as a bicycle, letting it handle routine drafts while you challenge the core logic, your mind grows sharper.",
+          "en_chunked": "By contrast, / if you use it as a bicycle, / letting it handle routine drafts / while you challenge the core logic, / your mind grows sharper.",
+          "zh": "相反，如果你把它当成脚踏车，让它接管机械的初稿，自己专注推敲核心逻辑，你的头脑反而会愈发敏锐。"
+        },
+        {
+          "en": "Ultimately, when answers become cheap and instant, the rarest skill is knowing which question is worth asking.",
+          "en_chunked": "Ultimately, / when answers become cheap and instant, / the rarest skill is knowing / which question is worth asking.",
+          "zh": "归根结底，当标准答案变得廉价且唾手可得，最稀缺的能力，是知道哪一个问题真正值得追问。"
+        }
+      ]
+    }
+  ],
+  "expressions": [
+    {
+      "intent": "框架与推进",
+      "en": "win by a wide margin",
+      "zh": "以巨大优势胜出 / 遥遥领先",
+      "usage": "描述数据、竞品对比或比赛结果远超对手的地道表达，比 win easily 更有分量。",
+      "example_en": "In user retention, simple products often win by a wide margin.",
+      "example_zh": "在用户留存率上，简洁的产品往往会以巨大优势胜出。"
+    },
+    {
+      "intent": "破题与反差",
+      "en": "On the surface ... At a deeper level, however ...",
+      "zh": "表面上看……但往深处看……",
+      "usage": "发表评论时最实用的“二层递进”结构，先说常识，再挖本质，告别平铺直叙。",
+      "example_en": "On the surface, it is a design tweak. At a deeper level, however, it reshapes user habits.",
+      "example_zh": "表面上看这只是个设计微调；但往深处看，它重塑了用户习惯。"
+    },
+    {
+      "intent": "转折与反驳",
+      "en": "That fear is understandable, yet it misses a crucial distinction.",
+      "zh": "这种担忧不难理解，但它忽略了一个关键区别。",
+      "usage": "高情商反驳模板！先共情认可对方的顾虑（understandable），再温和切入核心盲点（crucial distinction）。",
+      "example_en": "Your concern is understandable, yet it misses a crucial distinction between speed and haste.",
+      "example_zh": "你的顾虑不难理解，但忽略了“高效”与“仓促”之间的关键区别。"
+    },
+    {
+      "intent": "转折与反驳",
+      "en": "By contrast, if you ...",
+      "zh": "相反，如果你……",
+      "usage": "正反对比论证的标准路标词，比口语里反复说 but 更有条理和说服力。",
+      "example_en": "Passive reading fades fast. By contrast, if you retell aloud, ideas stick.",
+      "example_zh": "被动默读忘得很快；相反，如果你开口复述，观点就会扎根。"
+    },
+    {
+      "intent": "行动与收尾",
+      "en": "Ultimately, when A becomes cheap, the rarest skill is B.",
+      "zh": "归根结底，当 A 变得廉价，最稀缺的能力就是 B。",
+      "usage": "极具洞察力的商业与科技演讲压轴句型。",
+      "example_en": "Ultimately, when information becomes cheap, the rarest skill is clear focus.",
+      "example_zh": "归根结底，当信息变得廉价，最稀缺的能力就是清晰的专注力。"
+    }
+  ],
+  "glossary": {
+    "published": {
+      "word": "publish",
+      "ipa": "/ˈpʌblɪʃ/",
+      "pos": "v.",
+      "level": "CET-4 核心",
+      "zh_context": "发表，刊登",
+      "zh_general": "出版；发表；公布",
+      "chunk": "published an unusual study（发表了一项奇特的研究）"
+    },
+    "species": {
+      "word": "species",
+      "ipa": "/ˈspiːʃiːz/",
+      "pos": "n.",
+      "level": "CET-4 核心",
+      "zh_context": "物种，动物种类",
+      "zh_general": "物种（单复数同形）",
+      "chunk": "dozens of species（数十个物种）"
+    },
+    "margin": {
+      "word": "margin",
+      "ipa": "/ˈmɑːrdʒɪn/",
+      "pos": "n.",
+      "level": "CET-4 核心",
+      "zh_context": "领先幅度，差距",
+      "zh_general": "差额；利润率；页边空白",
+      "chunk": "won by a wide margin（以巨大优势获胜）"
+    },
+    "disappointing": {
+      "word": "disappointing",
+      "ipa": "/ˌdɪsəˈpɔɪntɪŋ/",
+      "pos": "adj.",
+      "level": "CET-4 核心",
+      "zh_context": "令人失望的",
+      "zh_general": "令人失望的（修饰事物；人感到失望用 disappointed）",
+      "chunk": "a disappointing middle spot（令人失望的中游名次）"
+    },
+    "ordinary": {
+      "word": "ordinary",
+      "ipa": "/ˈɔːrdneri/",
+      "pos": "adj.",
+      "level": "CET-4 核心",
+      "zh_context": "平平无奇的，普通的",
+      "zh_general": "普通的；平凡的",
+      "chunk": "looked fairly ordinary（看起来相当普通）"
+    },
+    "humble": {
+      "word": "humble",
+      "ipa": "/ˈhʌmbl/",
+      "pos": "adj.",
+      "level": "CET-4 进阶亮点词",
+      "zh_context": "朴实无华的，不起眼的",
+      "zh_general": "谦逊的；简朴的；不起眼的",
+      "chunk": "a humble bicycle（一辆不起眼的普通单车）"
+    },
+    "overnight": {
+      "word": "overnight",
+      "ipa": "/ˌoʊvərˈnaɪt/",
+      "pos": "adv. / adj.",
+      "level": "CET-4 核心",
+      "zh_context": "一夜之间，瞬间",
+      "zh_general": "一夜之间；突然；通宵的",
+      "chunk": "changed overnight（瞬间改写）"
+    },
+    "efficient": {
+      "word": "efficient",
+      "ipa": "/ɪˈfɪʃnt/",
+      "pos": "adj.",
+      "level": "CET-4 核心",
+      "zh_context": "效率最高的，低耗高能的",
+      "zh_general": "高效的；有能力的",
+      "chunk": "the most efficient traveler（效率最高的行者）"
+    },
+    "revealed": {
+      "word": "reveal",
+      "ipa": "/rɪˈviːl/",
+      "pos": "v.",
+      "level": "CET-4 核心",
+      "zh_context": "道破，揭示",
+      "zh_general": "揭示；显露；透露",
+      "chunk": "revealed the deepest purpose（道破了最深层的使命）"
+    },
+    "invention": {
+      "word": "invention",
+      "ipa": "/ɪnˈvenʃn/",
+      "pos": "n.",
+      "level": "CET-4 核心",
+      "zh_context": "发明，创造",
+      "zh_general": "发明；创造力（动词 invent）",
+      "chunk": "human invention（人类的发明创造）"
+    },
+    "merely": {
+      "word": "merely",
+      "ipa": "/ˈmɪrli/",
+      "pos": "adv.",
+      "level": "CET-4 核心",
+      "zh_context": "仅仅，只不过",
+      "zh_general": "仅仅；只不过（语气比 only 更具书面与演讲质感）",
+      "chunk": "merely save us time and sweat（只是帮我们省下时间和汗水）"
+    },
+    "calculate": {
+      "word": "calculate",
+      "ipa": "/ˈkælkjuleɪt/",
+      "pos": "v.",
+      "level": "CET-4 核心",
+      "zh_context": "计算，核算",
+      "zh_general": "计算；估算",
+      "chunk": "calculate numbers（计算数据）"
+    },
+    "messy": {
+      "word": "messy",
+      "ipa": "/ˈmesi/",
+      "pos": "adj.",
+      "level": "CET-4 核心",
+      "zh_context": "杂乱的，凌乱的",
+      "zh_general": "凌乱的；棘手混乱的",
+      "chunk": "organize messy files（整理杂乱的文档）"
+    },
+    "curiosity": {
+      "word": "curiosity",
+      "ipa": "/ˌkjʊriˈɑːsəti/",
+      "pos": "n.",
+      "level": "CET-4 核心",
+      "zh_context": "好奇心",
+      "zh_general": "好奇心；求知欲",
+      "chunk": "natural curiosity（与生俱来的好奇心）"
+    },
+    "multiplies": {
+      "word": "multiply",
+      "ipa": "/ˈmʌltɪplaɪ/",
+      "pos": "v.",
+      "level": "CET-4 核心",
+      "zh_context": "成倍放大，倍增",
+      "zh_general": "乘；成倍增加；繁殖",
+      "chunk": "multiplies its reach（成倍放大探索边界）"
+    },
+    "crucial": {
+      "word": "crucial",
+      "ipa": "/ˈkruːʃl/",
+      "pos": "adj.",
+      "level": "CET-4 核心",
+      "zh_context": "至关重要的，关键的",
+      "zh_general": "关键性的；决定性的",
+      "chunk": "a crucial distinction（一个关键区别）"
+    },
+    "distinction": {
+      "word": "distinction",
+      "ipa": "/dɪˈstɪŋkʃn/",
+      "pos": "n.",
+      "level": "CET-4 进阶亮点词",
+      "zh_context": "区别，差别",
+      "zh_general": "差别；区分；卓越",
+      "chunk": "misses a crucial distinction（忽略了一个关键区别）"
+    },
+    "crutch": {
+      "word": "crutch",
+      "ipa": "/krʌtʃ/",
+      "pos": "n.",
+      "level": "CET-4 进阶亮点词",
+      "zh_context": "拐杖（比喻过度依赖的借口或工具）",
+      "zh_general": "拐杖；精神寄托；依赖物",
+      "chunk": "use AI as a crutch（把 AI 当成逃避思考的拐杖）"
+    },
+    "judgment": {
+      "word": "judgment",
+      "ipa": "/ˈdʒʌdʒmənt/",
+      "pos": "n.",
+      "level": "CET-4 核心",
+      "zh_context": "判断力",
+      "zh_general": "判断力；评价；裁决",
+      "chunk": "your judgment will grow weak（判断力会退化）"
+    },
+    "contrast": {
+      "word": "contrast",
+      "ipa": "/ˈkɑːntræst/",
+      "pos": "n. / v.",
+      "level": "CET-4 核心",
+      "zh_context": "对比，对照",
+      "zh_general": "对比；反差",
+      "chunk": "By contrast（相反，相比之下）"
+    },
+    "routine": {
+      "word": "routine",
+      "ipa": "/ruːˈtiːn/",
+      "pos": "adj. / n.",
+      "level": "CET-4 核心",
+      "zh_context": "机械常规的，例行的",
+      "zh_general": "常规的；日常惯例",
+      "chunk": "handle routine drafts（接管常规机械的初稿）"
+    },
+    "ultimately": {
+      "word": "ultimately",
+      "ipa": "/ˈʌltɪmətli/",
+      "pos": "adv.",
+      "level": "CET-4 进阶亮点词",
+      "zh_context": "归根结底，最终",
+      "zh_general": "最终；归根结底（总结升华神器）",
+      "chunk": "Ultimately, when answers become cheap...（归根结底……）"
+    },
+    "instant": {
+      "word": "instant",
+      "ipa": "/ˈɪnstənt/",
+      "pos": "adj. / n.",
+      "level": "CET-4 核心",
+      "zh_context": "即时的，唾手可得的",
+      "zh_general": "立即的；速溶的；瞬间",
+      "chunk": "cheap and instant（廉价且即时可得）"
+    },
+    "rarest": {
+      "word": "rare",
+      "ipa": "/rer/",
+      "pos": "adj.",
+      "level": "CET-4 核心",
+      "zh_context": "最稀缺的，最珍贵的",
+      "zh_general": "稀有的；罕见的",
+      "chunk": "the rarest skill（最稀缺的能力）"
+    }
+  }
+}

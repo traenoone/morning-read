@@ -1,0 +1,74 @@
+name: Daily Morning Read & Telegram Push
+
+on:
+  schedule:
+    # 每天北京时间早上 07:00 自动运行 (UTC 23:00)
+    - cron: "0 23 * * *"
+  workflow_dispatch:
+    inputs:
+      category:
+        description: "可选指定题材分类（如：商业洞察 / 科技人文）"
+        required: false
+        default: ""
+      topic:
+        description: "可选指定具体话题"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+jobs:
+  daily-issue:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Gemini SDK & Neural TTS
+        run: pip install -U "google-genai>=3.5.0" edge-tts
+
+      - name: Generate Today's Issue & Build Audio + Obsidian Graph
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          if [ -n "$GEMINI_API_KEY" ]; then
+            ARGS=()
+            if [ -n "${{ github.event.inputs.category }}" ]; then
+              ARGS+=(--category "${{ github.event.inputs.category }}")
+            fi
+            if [ -n "${{ github.event.inputs.topic }}" ]; then
+              ARGS+=(--topic "${{ github.event.inputs.topic }}")
+            fi
+            python3 scripts/generate_issue.py "${ARGS[@]}"
+          else
+            echo "GEMINI_API_KEY secret not set yet; rebuilding existing issues."
+            python3 scripts/build_day.py
+          fi
+
+      - name: Commit & Push to GitHub Pages
+        run: |
+          git config user.name "morning-read-bot"
+          git config user.email "actions@github.com"
+          git add content/ archive/ obsidian/ audio/
+          if ! git diff --staged --quiet; then
+            git commit -m "chore(daily): publish morning read $(TZ=Asia/Shanghai date +%Y-%m-%d)"
+            git push
+          fi
+
+      - name: Push Daily Card & Audio to Telegram
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          WEB_APP_URL: ${{ vars.WEB_APP_URL || format('https://{0}.github.io/{1}/', github.repository_owner, github.event.repository.name) }}
+        run: |
+          if [ -n "$TELEGRAM_BOT_TOKEN" ] && [ -n "$TELEGRAM_CHAT_ID" ]; then
+            python3 scripts/telegram_bot.py push
+          else
+            echo "Telegram secrets not configured yet; skipping push."
+          fi

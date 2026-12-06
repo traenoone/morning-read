@@ -1,0 +1,446 @@
+{
+  "date": "2026-12-06",
+  "issue_number": 2,
+  "category": "商业洞察",
+  "tags": ["决策速度", "组织效率", "二分法模型", "70%原则"],
+  "title_en": "One-Way vs. Two-Way Doors: How High-Velocity Teams Make Decisions",
+  "title_zh": "单向门与双向门：高效团队如何破解决策拖延症？",
+  "source_inspiration": "Jeff Bezos Shareholder Letters · Amazon Leadership Principles",
+  "cefr_level": "CET-4 进阶 · 19 句精编",
+  "word_count_en": 352,
+  "char_count_zh": 656,
+  "target_wpm_en": 135,
+  "target_cpm_zh": 230,
+  "mental_model": {
+    "slug": "reversible-vs-irreversible-decisions",
+    "domain": "决策与效率",
+    "name": "可逆性二分决策模型 (Reversibility Matrix & 70% Rule)",
+    "formula": "组织陷阱 → 风险重定义 → 单双向门拆解 → 70%果断出手",
+    "summary_zh": "面对复杂决策或开口论证时，先破除“求稳=零失误”的错觉，再用“可逆性（能不能退回来）”把问题一分为二，最后给出可立即执行的量化行动标准（70%信息法则）。",
+    "nodes": [
+      {
+        "step": "01 · 破题现象",
+        "part_ref": "Part 01",
+        "cue_zh": "公司变大后掉进隐蔽陷阱：小事当豪赌，改个按钮也开三场会",
+        "cue_en": "young company grows → quiet trap → treat tiny choices like life-or-death bets",
+        "connector_zh": "创业初期……可随着……表面上看……但实际上……",
+        "connector_en": "In the early days ... Yet as ... On the surface ... In reality ..."
+      },
+      {
+        "step": "02 · 核心二分",
+        "part_ref": "Part 02",
+        "cue_zh": "单向门（不可逆，需慢思）vs. 双向门（超九成日常事，推错可退回）",
+        "cue_en": "one-way doors (irreversible) vs. over 90% two-way doors (step back & fix)",
+        "connector_zh": "第一类叫……然而超过九成其实是……真正的悲剧在于……",
+        "connector_en": "First, a few are ... However, over 90% are ... The tragedy happens when ..."
+      },
+      {
+        "step": "03 · 实战法则",
+        "part_ref": "Part 03",
+        "cue_zh": "先问撤回代价；双向门有 70% 信息就出手，迅速纠错远胜寸步难行",
+        "cue_en": "ask cost of reversing → act at 70% info → quick correction beats fear",
+        "connector_zh": "每当面对……先问……只要能……说到底，……远胜过……",
+        "connector_en": "Whenever you face ... If you can undo it ... After all, A beats B."
+      }
+    ]
+  },
+  "capsules": [
+    {
+      "id": "part-1",
+      "part_code": "PART 01",
+      "label": "现象与钩子 · 大团队的隐形减速带",
+      "focus": "练对比语调：On the surface（表面稳妥）语调平缓，In reality（实则危险）重音下沉，突出 rarely 与 moving too slowly 的反差。",
+      "sentences": [
+        {
+          "en": "When a young company grows large, it almost always falls into a quiet trap.",
+          "en_chunked": "When a young company grows large, / it almost always falls into / a quiet trap.",
+          "zh": "一家年轻的公司一旦做大，几乎都会掉进一个隐蔽的陷阱。"
+        },
+        {
+          "en": "In the early days, three people could test a bold idea over a single afternoon.",
+          "en_chunked": "In the early days, / three people could test a bold idea / over a single afternoon.",
+          "zh": "创业初期，三个人凑在一起，一个下午就能把大胆的点子试出来。"
+        },
+        {
+          "en": "Yet as the team expands, people start treating every tiny choice like a life-or-death bet.",
+          "en_chunked": "Yet as the team expands, / people start treating every tiny choice / like a life-or-death bet.",
+          "zh": "可随着团队扩张，大家开始把每一个微小的决定，都当成生死攸关的豪赌。"
+        },
+        {
+          "en": "They schedule three meetings and write ten-page reports just to change a button color, hoping to avoid any mistake.",
+          "en_chunked": "They schedule three meetings / and write ten-page reports / just to change a button color, / hoping to avoid any mistake.",
+          "zh": "哪怕只是改个按钮颜色，也要连开三场会、写十页报告，生怕出半点差错。"
+        },
+        {
+          "en": "On the surface, this process looks professional and safe.",
+          "en_chunked": "On the surface, / this process looks / professional and safe.",
+          "zh": "表面上看，这套流程显得既专业又稳妥。"
+        },
+        {
+          "en": "In reality, the biggest risk in business is rarely making a wrong move; it is moving too slowly while the market shifts around you.",
+          "en_chunked": "In reality, / the biggest risk in business / is rarely making a wrong move; / it is moving too slowly / while the market shifts around you.",
+          "zh": "但实际上，商业世界里最大的风险，很少是走错一步，而是市场早已变天，你却迟迟迈不出腿。"
+        }
+      ]
+    },
+    {
+      "id": "part-2",
+      "part_code": "PART 02",
+      "label": "核心模型 · 单向门与双向门的本质分野",
+      "focus": "练结构路标感：First → However → The tragedy happens when，把两类决策的边界讲得干净利落。",
+      "sentences": [
+        {
+          "en": "To break this habit, Amazon founder Jeff Bezos divides all decisions into two clear types.",
+          "en_chunked": "To break this habit, / Amazon founder Jeff Bezos / divides all decisions / into two clear types.",
+          "zh": "为了打破这种惯性，亚马逊创始人贝佐斯把所有决策清晰地一分为二。"
+        },
+        {
+          "en": "First, a few decisions are like one-way doors.",
+          "en_chunked": "First, / a few decisions / are like one-way doors.",
+          "zh": "第一类叫“单向门决策”，数量其实很少。"
+        },
+        {
+          "en": "Once you walk through, you cannot easily return to where you started, such as selling your business or building a costly factory.",
+          "en_chunked": "Once you walk through, / you cannot easily return / to where you started, / such as selling your business / or building a costly factory.",
+          "zh": "一旦推门走过去，就很难再退回原点，比如卖掉公司，或者斥巨资建一座工厂。"
+        },
+        {
+          "en": "These heavy choices truly deserve slow debate and deep data analysis.",
+          "en_chunked": "These heavy choices / truly deserve slow debate / and deep data analysis.",
+          "zh": "这类重大抉择，确实值得反复推敲、深入做数据分析。"
+        },
+        {
+          "en": "However, over ninety percent of daily choices are actually two-way doors.",
+          "en_chunked": "However, / over ninety percent of daily choices / are actually two-way doors.",
+          "zh": "然而，日常工作中超过九成的决定，其实都只是“双向门”。"
+        },
+        {
+          "en": "If you walk through and dislike what you see, you can simply step back, fix the flaw, and try another path.",
+          "en_chunked": "If you walk through / and dislike what you see, / you can simply step back, / fix the flaw, / and try another path.",
+          "zh": "推门进去要是发现效果不理想，大可以退回来，修补漏洞，换条路再试。"
+        },
+        {
+          "en": "The tragedy happens when teams apply one-way rules to two-way problems.",
+          "en_chunked": "The tragedy happens / when teams apply one-way rules / to two-way problems.",
+          "zh": "真正的悲剧在于，许多团队总拿管“单向门”的死规矩，去卡“双向门”的小问题。"
+        }
+      ]
+    },
+    {
+      "id": "part-3",
+      "part_code": "PART 03",
+      "label": "实战迁移 · 七成信息出手原则",
+      "focus": "练说服力收尾：用自问自答切入个人行动，最后一句 After all, A beats B 读出果断有力的节奏。",
+      "sentences": [
+        {
+          "en": "So how can we apply this model in our own work and life?",
+          "en_chunked": "So how can we apply this model / in our own work and life?",
+          "zh": "那么，我们该怎么把这个模型用到自己的工作和生活中呢？"
+        },
+        {
+          "en": "Whenever you face a tough choice, ask one simple question first: What is the real cost of reversing this next week?",
+          "en_chunked": "Whenever you face a tough choice, / ask one simple question first: / What is the real cost / of reversing this next week?",
+          "zh": "每当你面对棘手的选择，先问自己一个简单的问题：如果下周撤回重来，真实代价有多大？"
+        },
+        {
+          "en": "If you can undo it easily, stop waiting for perfect certainty.",
+          "en_chunked": "If you can undo it easily, / stop waiting for / perfect certainty.",
+          "zh": "只要能轻松撤回，就别再苦等所谓的“百分之百把握”。"
+        },
+        {
+          "en": "Bezos suggests acting as soon as you have around seventy percent of the information you wish you had.",
+          "en_chunked": "Bezos suggests acting / as soon as you have / around seventy percent of the information / you wish you had.",
+          "zh": "贝佐斯建议，只要掌握了大约七成你想要的信息，就该果断出手。"
+        },
+        {
+          "en": "Waiting for ninety percent usually means you have waited too long.",
+          "en_chunked": "Waiting for ninety percent / usually means / you have waited too long.",
+          "zh": "非要等到九成把握才行动，往往意味着你已经错失良机。"
+        },
+        {
+          "en": "After all, being quick to correct a mistake beats being too scared to start.",
+          "en_chunked": "After all, / being quick to correct a mistake / beats being too scared to start.",
+          "zh": "说到底，迅速纠错的能力，远胜过因害怕犯错而寸步难行。"
+        }
+      ]
+    }
+  ],
+  "expressions": [
+    {
+      "intent": "破题与反差",
+      "en": "On the surface ... In reality ...",
+      "zh": "表面上看……但实际上……",
+      "usage": "打破表象错觉的黄金开场对子，适合在讨论方案风险时一针见血地指出盲点。",
+      "example_en": "On the surface, adding more checks reduces errors. In reality, it slows everyone down.",
+      "example_zh": "表面上看，增加审批能减少失误；但实际上，它拖慢了所有人的节奏。"
+    },
+    {
+      "intent": "破题与反差",
+      "en": "is rarely A; it is B",
+      "zh": "很少是 A，真正的问题其实是 B",
+      "usage": "重新定义问题本质的高阶句式，瞬间让你的观点从常规分析中脱颖而出。",
+      "example_en": "Speaking disfluency is rarely a vocabulary problem; it is a structure problem.",
+      "example_zh": "说话卡顿很少是因为词汇量不够，真正的问题是缺乏表达框架。"
+    },
+    {
+      "intent": "框架与推进",
+      "en": "apply one-way rules to two-way problems",
+      "zh": "拿管大事的死规矩，去卡可撤回的小问题",
+      "usage": "推进项目受阻时极具说服力的沟通金句，温和而有力地提醒团队抓住重点。",
+      "example_en": "Let's not apply one-way rules to a small test we can undo tomorrow.",
+      "example_zh": "咱们别拿单向门的繁琐流程，去卡一个明天随时能回滚的小测试。"
+    },
+    {
+      "intent": "行动与收尾",
+      "en": "stop waiting for perfect certainty",
+      "zh": "别再苦等所谓的“百分之百把握”",
+      "usage": "推动团队或自己克服拖延、先跑通最小闭环时的有力号召。",
+      "example_en": "In fast markets, we must stop waiting for perfect certainty and test early.",
+      "example_zh": "在快速变化的市场里，我们不能苦等十足把握，而要尽早测试。"
+    },
+    {
+      "intent": "行动与收尾",
+      "en": "After all, A beats B",
+      "zh": "说到底，A 远胜过 B",
+      "usage": "极其地道的英语动词驱动收尾句，用简短的 beats 代替冗长的 is much more effective than。",
+      "example_en": "After all, ten minutes of daily practice beats three hours once a month.",
+      "example_zh": "说到底，每天坚持练十分钟，远胜过一个月突击三小时。"
+    }
+  ],
+  "glossary": {
+    "trap": {
+      "word": "trap",
+      "ipa": "/træp/",
+      "pos": "n. / v.",
+      "level": "CET-4 核心",
+      "zh_context": "陷阱，误区",
+      "zh_general": "陷阱；圈套；困住",
+      "chunk": "fall into a quiet trap（掉进隐蔽的陷阱）"
+    },
+    "bold": {
+      "word": "bold",
+      "ipa": "/boʊld/",
+      "pos": "adj.",
+      "level": "CET-4 核心",
+      "zh_context": "大胆的，敢于突破的",
+      "zh_general": "大胆的；醒目的；粗体的",
+      "chunk": "test a bold idea（测试一个大胆的想法）"
+    },
+    "expands": {
+      "word": "expand",
+      "ipa": "/ɪkˈspænd/",
+      "pos": "v.",
+      "level": "CET-4 核心",
+      "zh_context": "扩张，壮大",
+      "zh_general": "扩大；扩展；膨胀",
+      "chunk": "as the team expands（随着团队扩张）"
+    },
+    "treating": {
+      "word": "treat",
+      "ipa": "/triːt/",
+      "pos": "v.",
+      "level": "CET-4 核心",
+      "zh_context": "把……当作，对待",
+      "zh_general": "对待；治疗；款待",
+      "chunk": "treat every tiny choice like...（把每个小选择当成……）"
+    },
+    "bet": {
+      "word": "bet",
+      "ipa": "/bet/",
+      "pos": "n. / v.",
+      "level": "CET-4 核心",
+      "zh_context": "赌注，豪赌",
+      "zh_general": "打赌；赌注",
+      "chunk": "a life-or-death bet（生死攸关的豪赌）"
+    },
+    "schedule": {
+      "word": "schedule",
+      "ipa": "/ˈskedʒuːl/",
+      "pos": "v. / n.",
+      "level": "CET-4 核心",
+      "zh_context": "安排，排期召开",
+      "zh_general": "日程表；安排时间",
+      "chunk": "schedule three meetings（排期连开三场会）"
+    },
+    "avoid": {
+      "word": "avoid",
+      "ipa": "/əˈvɔɪd/",
+      "pos": "v.",
+      "level": "CET-4 核心",
+      "zh_context": "避免，规避",
+      "zh_general": "避免；防止（后接名词或 doing）",
+      "chunk": "avoid any mistake（避免任何差错）"
+    },
+    "process": {
+      "word": "process",
+      "ipa": "/ˈprɑːses/",
+      "pos": "n. / v.",
+      "level": "CET-4 核心",
+      "zh_context": "流程，过程",
+      "zh_general": "过程；工序；处理",
+      "chunk": "this process looks professional（这套流程看似专业）"
+    },
+    "rarely": {
+      "word": "rarely",
+      "ipa": "/ˈrerli/",
+      "pos": "adv.",
+      "level": "CET-4 核心",
+      "zh_context": "很少，罕有",
+      "zh_general": "很少；难得",
+      "chunk": "is rarely making a wrong move（很少是走错一步）"
+    },
+    "shifts": {
+      "word": "shift",
+      "ipa": "/ʃɪft/",
+      "pos": "v. / n.",
+      "level": "CET-4 核心",
+      "zh_context": "转向，剧烈变化",
+      "zh_general": "转移；改变；轮班",
+      "chunk": "while the market shifts（当市场风向转变时）"
+    },
+    "founder": {
+      "word": "founder",
+      "ipa": "/ˈfaʊndər/",
+      "pos": "n.",
+      "level": "CET-4 核心",
+      "zh_context": "创始人",
+      "zh_general": "创立者；奠基人（注意动词原形 found 创立）",
+      "chunk": "Amazon founder Jeff Bezos（亚马逊创始人贝佐斯）"
+    },
+    "divides": {
+      "word": "divide",
+      "ipa": "/dɪˈvaɪd/",
+      "pos": "v.",
+      "level": "CET-4 核心",
+      "zh_context": "划分，分类",
+      "zh_general": "分成；划分",
+      "chunk": "divide all decisions into two types（把决策分为两类）"
+    },
+    "costly": {
+      "word": "costly",
+      "ipa": "/ˈkɔːstli/",
+      "pos": "adj.",
+      "level": "CET-4 核心",
+      "zh_context": "代价高昂的，耗资巨大的",
+      "zh_general": "昂贵的；损失惨重的（虽以 -ly 结尾但是形容词）",
+      "chunk": "building a costly factory（斥巨资建厂）"
+    },
+    "deserve": {
+      "word": "deserve",
+      "ipa": "/dɪˈzɜːrv/",
+      "pos": "v.",
+      "level": "CET-4 核心",
+      "zh_context": "值得，理应得到",
+      "zh_general": "值得；应得",
+      "chunk": "truly deserve slow debate（确实值得审慎讨论）"
+    },
+    "debate": {
+      "word": "debate",
+      "ipa": "/dɪˈbeɪt/",
+      "pos": "n. / v.",
+      "level": "CET-4 核心",
+      "zh_context": "反复推敲，讨论辩论",
+      "zh_general": "辩论；讨论；斟酌",
+      "chunk": "slow debate and deep analysis（反复推敲与深度分析）"
+    },
+    "analysis": {
+      "word": "analysis",
+      "ipa": "/əˈnæləsɪs/",
+      "pos": "n.",
+      "level": "CET-4 核心",
+      "zh_context": "分析",
+      "zh_general": "分析；剖析（动词 analyze）",
+      "chunk": "deep data analysis（深入的数据分析）"
+    },
+    "flaw": {
+      "word": "flaw",
+      "ipa": "/flɔː/",
+      "pos": "n.",
+      "level": "CET-4 进阶亮点词",
+      "zh_context": "漏洞，瑕疵",
+      "zh_general": "缺陷；裂痕；漏洞",
+      "chunk": "fix the flaw（修补漏洞）"
+    },
+    "tragedy": {
+      "word": "tragedy",
+      "ipa": "/ˈtrædʒədi/",
+      "pos": "n.",
+      "level": "CET-4 核心",
+      "zh_context": "悲剧，遗憾的困局",
+      "zh_general": "悲剧；惨事",
+      "chunk": "The tragedy happens when...（真正的悲剧在于……）"
+    },
+    "apply": {
+      "word": "apply",
+      "ipa": "/əˈplaɪ/",
+      "pos": "v.",
+      "level": "CET-4 核心",
+      "zh_context": "套用，应用",
+      "zh_general": "应用；申请；涂抹",
+      "chunk": "apply A to B（把 A 应用/套用到 B 上）"
+    },
+    "tough": {
+      "word": "tough",
+      "ipa": "/tʌf/",
+      "pos": "adj.",
+      "level": "CET-4 核心",
+      "zh_context": "棘手的，艰难的",
+      "zh_general": "艰难的；坚韧的；强硬的",
+      "chunk": "face a tough choice（面对棘手的选择）"
+    },
+    "reversing": {
+      "word": "reverse",
+      "ipa": "/rɪˈvɜːrs/",
+      "pos": "v. / n.",
+      "level": "CET-4 进阶亮点词",
+      "zh_context": "撤回，逆转，反悔",
+      "zh_general": "逆转；撤销；相反面",
+      "chunk": "the real cost of reversing this（撤回此事的真实代价）"
+    },
+    "undo": {
+      "word": "undo",
+      "ipa": "/ʌnˈduː/",
+      "pos": "v.",
+      "level": "CET-4 核心",
+      "zh_context": "撤销，恢复原状",
+      "zh_general": "撤销（如电脑 Ctrl+Z）；解开；消除影响",
+      "chunk": "undo it easily（轻松撤回）"
+    },
+    "certainty": {
+      "word": "certainty",
+      "ipa": "/ˈsɜːrtnti/",
+      "pos": "n.",
+      "level": "CET-4 核心",
+      "zh_context": "确定性，十足把握",
+      "zh_general": "确定性；必然的事（形容词 certain）",
+      "chunk": "waiting for perfect certainty（苦等百分之百的把握）"
+    },
+    "suggests": {
+      "word": "suggest",
+      "ipa": "/səˈdʒest/",
+      "pos": "v.",
+      "level": "CET-4 核心",
+      "zh_context": "建议，主张",
+      "zh_general": "建议（后接 doing）；表明；暗示",
+      "chunk": "suggests acting as soon as...（建议一旦……就果断行动）"
+    },
+    "correct": {
+      "word": "correct",
+      "ipa": "/kəˈrekt/",
+      "pos": "v. / adj.",
+      "level": "CET-4 核心",
+      "zh_context": "纠正，修正",
+      "zh_general": "纠正；批改；正确的",
+      "chunk": "quick to correct a mistake（迅速纠错）"
+    },
+    "beats": {
+      "word": "beat",
+      "ipa": "/biːt/",
+      "pos": "v.",
+      "level": "CET-4 地道活用",
+      "zh_context": "远胜过，强于",
+      "zh_general": "胜过；击败；跳动",
+      "chunk": "A beats B（A 远胜过 B）"
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "cefr_target": "CET-4",
+  "word_count_range_en": [320, 380],
+  "char_count_range_zh": [580, 700],
+  "categories": [
+    {
+      "name": "商业洞察",
+      "description": "组织效率、商业模式、高管决策框架、产品思维、金钱心理学",
+      "inspirations": ["Jeff Bezos Letters", "Morgan Housel", "Harvard Business Review", "Paul Graham", "Charlie Munger"]
+    },
+    {
+      "name": "科技人文",
+      "description": "AI与人类心智、工具哲学、设计美学、科学史经典实验、注意力经济",
+      "inspirations": ["Steve Jobs", "Kevin Kelly", "Derek Sivers", "Aeon Essays", "Farnam Street"]
+    }
+  ]
+}

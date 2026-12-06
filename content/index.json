@@ -1,0 +1,53 @@
+{
+  "updated_at": "2026-12-06",
+  "issues": [
+    {
+      "date": "2026-12-06",
+      "issue_number": 2,
+      "category": "商业洞察",
+      "tags": [
+        "决策速度",
+        "组织效率",
+        "二分法模型",
+        "70%原则"
+      ],
+      "title_zh": "单向门与双向门：高效团队如何破解决策拖延症？",
+      "title_en": "One-Way vs. Two-Way Doors: How High-Velocity Teams Make Decisions",
+      "mental_model_slug": "reversible-vs-irreversible-decisions",
+      "mental_model_name": "可逆性二分决策模型 (Reversibility Matrix & 70% Rule)",
+      "mental_model_formula": "组织陷阱 → 风险重定义 → 单双向门拆解 → 70%果断出手",
+      "word_count_en": 352,
+      "char_count_zh": 656,
+      "audio": {
+        "bilingual": "audio/2026-12-06-bilingual.mp3",
+        "en": "audio/2026-12-06-en.mp3",
+        "zh": "audio/2026-12-06-zh.mp3"
+      },
+      "archive_md": "archive/2026-12-06.md"
+    },
+    {
+      "date": "2026-12-05",
+      "issue_number": 1,
+      "category": "科技人文",
+      "tags": [
+        "工具与心智",
+        "人工智能",
+        "表里递进模型",
+        "提问力"
+      ],
+      "title_zh": "心智的脚踏车：为什么好工具反而让人类思考更敏锐？",
+      "title_en": "A Bicycle for the Mind: Why Great Tools Sharpen Human Thought",
+      "mental_model_slug": "surface-to-deep-and-contrast",
+      "mental_model_name": "表里递进与正反对比模型 (Surface-to-Deep & Crutch vs. Bicycle)",
+      "mental_model_formula": "反差故事 → 表里两层意义 → 拐杖vs单车对比 → 终极洞察",
+      "word_count_en": 348,
+      "char_count_zh": 642,
+      "audio": {
+        "bilingual": "audio/2026-12-05-bilingual.mp3",
+        "en": "audio/2026-12-05-en.mp3",
+        "zh": "audio/2026-12-05-zh.mp3"
+      },
+      "archive_md": "archive/2026-12-05.md"
+    }
+  ]
+}

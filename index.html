@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>晨读 · 双语流利度与思维训练</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Minimalist Apple Translucent Top Bar -->
+  <header class="nav-bar">
+    <div class="nav-inner">
+      <div class="nav-left">
+        <button id="btn-open-archive" class="nav-pill" aria-label="打开历史归档">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          <span id="current-date-label">归档</span>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+      </div>
+
+      <div class="nav-center">
+        <span class="brand-dot" id="live-session-dot"></span>
+        <span class="brand-title">晨读 · Studio</span>
+      </div>
+
+      <div class="nav-right">
+        <div class="popover-anchor">
+          <button id="btn-aa-menu" class="nav-icon-btn" title="阅读辅助与版式" aria-expanded="false">
+            <span class="aa-glyph">Aa</span>
+          </button>
+          <!-- Apple Books Style Display & Reading Aids Popover -->
+          <div id="aa-popover" class="aa-popover hidden" role="dialog" aria-label="阅读设置">
+            <div class="aa-row">
+              <span class="aa-label">正文字号</span>
+              <div class="font-stepper">
+                <button type="button" class="step-btn" data-font="sm">A-</button>
+                <button type="button" class="step-btn active" data-font="md">标准</button>
+                <button type="button" class="step-btn" data-font="lg">A+</button>
+              </div>
+            </div>
+            <div class="aa-divider"></div>
+            <label class="aa-switch-row">
+              <div>
+                <div class="aa-label">意群断句标尺 <code>/</code></div>
+                <div class="aa-sub">训练眼脑超前扫读，告别逐词卡顿</div>
+              </div>
+              <input type="checkbox" id="chk-chunks" class="ios-switch" checked />
+            </label>
+            <label class="aa-switch-row">
+              <div>
+                <div class="aa-label">核心进阶词提示</div>
+                <div class="aa-sub">标记 CET-4 核心与亮点表达</div>
+              </div>
+              <input type="checkbox" id="chk-highlights" class="ios-switch" checked />
+            </label>
+            <label class="aa-switch-row">
+              <div>
+                <div class="aa-label">点词自动美式发音</div>
+                <div class="aa-sub">轻点任意英文词即刻播放读音</div>
+              </div>
+              <input type="checkbox" id="chk-autoplay-word" class="ios-switch" checked />
+            </label>
+            <label class="aa-switch-row">
+              <div>
+                <div class="aa-label">单句跟读聚光灯</div>
+                <div class="aa-sub">单句播放时弱化其余行干扰</div>
+              </div>
+              <input type="checkbox" id="chk-spotlight" class="ios-switch" checked />
+            </label>
+          </div>
+        </div>
+
+        <button id="btn-open-vocab" class="nav-pill" title="我的生词与语块库">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+          <span id="vocab-count" class="tabular">0</span>
+        </button>
+
+        <button id="btn-theme" class="nav-icon-btn" title="切换外观" aria-label="切换深浅外观">
+          <svg id="icon-sun" class="hidden" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          <svg id="icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="app-shell">
+    <!-- Apple Health / Fitness+ Inspired Bento Telemetry Dashboard -->
+    <section class="bento-dashboard" aria-label="训练数据看板">
+      <!-- Bento 1: Activity Rings + 12-Min Deliberate Practice Controller -->
+      <div class="bento-card bento-session">
+        <div class="rings-row">
+          <div class="rings-visual" title="外环：速读输入 · 中环：双语朗读 · 内环：脱稿复述">
+            <svg width="72" height="72" viewBox="0 0 76 76" class="activity-rings">
+              <!-- Track backgrounds -->
+              <circle cx="38" cy="38" r="32" class="ring-bg ring-coral-bg" />
+              <circle cx="38" cy="38" r="23" class="ring-bg ring-blue-bg" />
+              <circle cx="38" cy="38" r="14" class="ring-bg ring-green-bg" />
+              <!-- Progress arcs -->
+              <circle id="ring-scan" cx="38" cy="38" r="32" class="ring-fg ring-coral" stroke-dasharray="201.06" stroke-dashoffset="201.06" />
+              <circle id="ring-read" cx="38" cy="38" r="23" class="ring-fg ring-blue" stroke-dasharray="144.51" stroke-dashoffset="144.51" />
+              <circle id="ring-retell" cx="38" cy="38" r="14" class="ring-fg ring-green" stroke-dasharray="87.96" stroke-dashoffset="87.96" />
+            </svg>
+            <span id="rings-pct" class="rings-pct tabular">0%</span>
+          </div>
+
+          <div class="session-info">
+            <div class="bento-eyebrow">今日刻意练习闭环 · 12 MIN</div>
+            <div class="stage-pills" role="tablist">
+              <button class="stage-chip active" data-stage="0">01 扫读 <span>3'</span></button>
+              <button class="stage-chip" data-stage="1">02 朗读 <span>5'</span></button>
+              <button class="stage-chip" data-stage="2">03 复述 <span>4'</span></button>
+            </div>
+            <div class="timer-bar-inline">
+              <span id="timer-display" class="timer-readout tabular">03:00</span>
+              <div class="timer-btns">
+                <button id="btn-timer-toggle" class="btn-apple-primary">开始训练</button>
+                <button id="btn-timer-reset" class="btn-apple-subtle" aria-label="重置计时">重置</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p id="timer-hint" class="session-microcopy">阶段 01：按 `/` 意群快速扫读全文，点查陌生词汇，理清三段式逻辑脉络。</p>
+      </div>
+
+      <!-- Bento 2: Live WPM / CPM Reading Speedometer -->
+      <div class="bento-card bento-wpm">
+        <div class="wpm-top">
+          <span class="bento-eyebrow">阅读与朗读配速</span>
+          <div class="wpm-lang-toggle" role="group" aria-label="测速语言">
+            <button type="button" class="wpm-lang-btn active" data-wpm-lang="en">EN</button>
+            <button type="button" class="wpm-lang-btn" data-wpm-lang="zh">中文</button>
+          </div>
+        </div>
+
+        <div class="wpm-metric-row">
+          <div>
+            <div class="wpm-value-wrap">
+              <span id="wpm-value" class="wpm-value tabular">--</span>
+              <span id="wpm-unit" class="wpm-unit">WPM</span>
+            </div>
+            <div id="wpm-sub" class="wpm-sub">目标流利线 135 词/分</div>
+          </div>
+          <svg id="wpm-sparkline" class="wpm-sparkline" width="84" height="34" viewBox="0 0 84 34" aria-hidden="true"></svg>
+        </div>
+
+        <div class="wpm-gauge">
+          <div class="wpm-gauge-track">
+            <div id="wpm-gauge-fill" class="wpm-gauge-fill" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <button id="btn-wpm-test" class="btn-wpm-action">
+          <span id="wpm-btn-dot" class="record-dot"></span>
+          <span id="wpm-btn-label">开始全文朗读测速</span>
+        </button>
+      </div>
+
+      <!-- Bento 3: 7-Day Consistency & Volume Strip -->
+      <div class="bento-card bento-streak">
+        <div class="streak-metrics">
+          <div class="mini-stat">
+            <span class="mini-stat-label">连续达成</span>
+            <strong id="stat-streak" class="mini-stat-val tabular">0 <small>天</small></strong>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="mini-stat">
+            <span class="mini-stat-label">累计输入规模</span>
+            <strong id="stat-volume" class="mini-stat-val tabular">0 <small>词</small></strong>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="mini-stat">
+            <span class="mini-stat-label">已收藏词库</span>
+            <strong id="stat-vocab" class="mini-stat-val tabular">0 <small>项</small></strong>
+          </div>
+        </div>
+        <div id="week-dots" class="week-dots" aria-label="近7日训练记录"></div>
+      </div>
+    </section>
+
+    <!-- Main Editorial Workspace -->
+    <main class="editorial-main">
+      <article id="issue-container" class="show-chunks show-highlights show-spotlight mode-bilingual">
+        <!-- Editorial Header -->
+        <header class="article-header">
+          <div class="meta-strip">
+            <span id="issue-category" class="pill-category">商业洞察</span>
+            <span id="issue-level" class="pill-neutral">CET-4 进阶</span>
+            <span id="issue-stats" class="pill-neutral tabular"></span>
+          </div>
+          <h1 id="issue-title-zh" class="editorial-title-zh">正在加载...</h1>
+          <p id="issue-title-en" class="editorial-title-en"></p>
+          <p id="issue-source" class="editorial-source"></p>
+        </header>
+
+        <!-- Sticky iOS Segmented Control with Sliding Glider -->
+        <div class="sticky-segmented-wrap">
+          <div class="ios-segmented" id="mode-segmented" role="tablist" aria-label="视图切换">
+            <div class="seg-glider" id="seg-glider"></div>
+            <button type="button" class="seg-btn active" data-mode="bilingual" data-idx="0">双语对照</button>
+            <button type="button" class="seg-btn" data-mode="en-only" data-idx="1">纯英速读</button>
+            <button type="button" class="seg-btn" data-mode="zh-only" data-idx="2">纯中母语</button>
+            <button type="button" class="seg-btn" data-mode="retell" data-idx="3">脱稿复述</button>
+          </div>
+        </div>
+
+        <!-- Mental Model Blueprint (Core Thinking Architecture) -->
+        <section class="blueprint-card" id="mental-model-section">
+          <div class="blueprint-top">
+            <div>
+              <span class="blueprint-eyebrow">THINKING ARCHITECTURE · 思维脚手架</span>
+              <h2 id="model-name" class="blueprint-title"></h2>
+            </div>
+            <span id="model-formula" class="blueprint-formula"></span>
+          </div>
+          <p id="model-summary" class="blueprint-summary"></p>
+          <div id="model-nodes" class="blueprint-nodes"></div>
+
+          <!-- Retell Mode Interactive Fluency Checklist (Revealed in Retell Mode) -->
+          <div id="retell-workbench" class="retell-workbench hidden">
+            <div class="workbench-head">
+              <div>
+                <strong>脱稿复述工作台 · 正文已安全遮罩</strong>
+                <p>请仅凭上方 3 个逻辑节点与路标连接词，用中文和英文各完整讲出一遍。若某一段卡壳，可按住该段落右上角的「按住对照」短暂提示。</p>
+              </div>
+            </div>
+            <div class="fluency-checks">
+              <label class="check-pill">
+                <input type="checkbox" class="retell-check" data-check="zh" />
+                <span>已完成中文结构化复述</span>
+              </label>
+              <label class="check-pill">
+                <input type="checkbox" class="retell-check" data-check="en" />
+                <span>已完成英文连贯复述</span>
+              </label>
+              <label class="check-pill">
+                <input type="checkbox" class="retell-check" data-check="connectors" />
+                <span>主动使用了至少 3 个转折/递进路标词</span>
+              </label>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3-Part Progressive Reading Canvas -->
+        <div id="capsules-container" class="capsules-canvas"></div>
+
+        <!-- 5 Transferable Speaking Patterns -->
+        <section class="patterns-section">
+          <div class="patterns-header">
+            <span class="blueprint-eyebrow">SPEAKING PATTERNS · 可迁移表达句式</span>
+            <h2>高复用语块：替换关键词即可用于日常汇报与讨论</h2>
+          </div>
+          <div id="expressions-list" class="patterns-grid"></div>
+        </section>
+
+        <!-- Session Completion Card -->
+        <section class="completion-card">
+          <div class="completion-copy">
+            <h3 id="checkin-title">完成今日双语刻意练习</h3>
+            <p>记录会同步更新上方「连续达成」与三环进度。你也可以在 Telegram 中向 Bot 发送 60 秒复述语音做声音留档。</p>
+          </div>
+          <button id="btn-checkin" class="btn-complete">完成今日打卡</button>
+        </section>
+      </article>
+    </main>
+  </div>
+
+  <!-- Apple Podcasts Style Floating Glassmorphic Audio Dock -->
+  <aside class="audio-dock" aria-label="双语音频伴听控制台">
+    <div class="dock-progress-row">
+      <input id="audio-seek" class="dock-slider" type="range" min="0" max="100" value="0" step="0.1" aria-label="音频进度" />
+    </div>
+    <div class="dock-main-row">
+      <div class="dock-left">
+        <div class="dock-tracks" role="tablist">
+          <button type="button" class="dock-track active" data-track="bilingual">双语导读</button>
+          <button type="button" class="dock-track" data-track="en">纯英</button>
+          <button type="button" class="dock-track" data-track="zh">纯中</button>
+        </div>
+        <span class="dock-time tabular"><span id="audio-current">00:00</span> / <span id="audio-duration">00:00</span></span>
+      </div>
+
+      <div class="dock-controls">
+        <button id="btn-audio-rewind" class="dock-icon-btn" title="后退 10 秒跟读" aria-label="后退10秒">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><text x="8.5" y="15.5" font-size="7.5" font-family="-apple-system,sans-serif" font-weight="700" stroke="none" fill="currentColor">10</text></svg>
+        </button>
+        <button id="btn-audio-play" class="dock-play-btn" aria-label="播放或暂停">
+          <svg id="icon-play" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+          <svg id="icon-pause" class="hidden" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+        </button>
+        <button id="btn-audio-speed" class="dock-speed-btn tabular" title="切换语速">1.0×</button>
+      </div>
+    </div>
+    <audio id="main-audio" preload="metadata"></audio>
+  </aside>
+
+  <!-- Toast Notification -->
+  <div id="app-toast" class="app-toast" role="status" aria-live="polite"></div>
+
+  <!-- iOS Look Up Style Spring Bottom Sheet -->
+  <div id="word-sheet-backdrop" class="sheet-backdrop"></div>
+  <aside id="word-sheet" class="word-sheet" aria-live="polite" aria-hidden="true">
+    <div class="sheet-grabber"></div>
+    <div class="ws-header">
+      <div>
+        <div class="ws-word-line">
+          <h3 id="ws-word" class="ws-word">word</h3>
+          <span id="ws-pos" class="ws-pos"></span>
+          <span id="ws-level" class="ws-badge"></span>
+        </div>
+        <div id="ws-ipa" class="ws-ipa tabular"></div>
+      </div>
+      <div class="ws-header-actions">
+        <button id="btn-ws-save" class="ws-save-btn">收藏生词</button>
+        <button id="btn-ws-close" class="ws-close-btn" aria-label="关闭">✕</button>
+      </div>
+    </div>
+
+    <div class="ws-audio-pills">
+      <button id="btn-ws-us" class="ws-voice-pill">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+        <span>美式发音 · US</span>
+      </button>
+      <button id="btn-ws-uk" class="ws-voice-pill">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+        <span>英式发音 · UK</span>
+      </button>
+    </div>
+
+    <div class="ws-inset-group">
+      <div class="ws-row">
+        <span class="ws-row-label">当前语境释义</span>
+        <p id="ws-zh" class="ws-row-primary"></p>
+      </div>
+      <div id="ws-chunk-wrap" class="ws-row hidden">
+        <span class="ws-row-label">文中地道语块</span>
+        <p id="ws-chunk" class="ws-row-secondary"></p>
+      </div>
+      <div id="ws-en-def-wrap" class="ws-row hidden">
+        <span class="ws-row-label">英英词典释义</span>
+        <p id="ws-en-def" class="ws-row-secondary"></p>
+      </div>
+    </div>
+  </aside>
+
+  <!-- History Archive Side Sheet -->
+  <div id="drawer-backdrop" class="drawer-backdrop"></div>
+  <aside id="archive-drawer" class="side-sheet" aria-label="历史早读归档">
+    <div class="sheet-header">
+      <h2>历史归档</h2>
+      <button id="btn-close-archive" class="ws-close-btn">✕</button>
+    </div>
+    <div class="sheet-search-box">
+      <input type="search" id="archive-search" placeholder="搜索日期、标题或思维模型..." />
+      <div id="archive-categories" class="filter-chips"></div>
+    </div>
+    <div id="archive-list" class="sheet-scroll-list"></div>
+  </aside>
+
+  <!-- Vocabulary Bank & Cloud Sync Side Sheet -->
+  <aside id="vocab-drawer" class="side-sheet side-sheet-right" aria-label="生词与语块库">
+    <div class="sheet-header">
+      <h2>个人词库与云同步</h2>
+      <div class="sheet-header-right">
+        <button id="btn-export-vocab" class="btn-apple-subtle">导出 .md</button>
+        <button id="btn-close-vocab" class="ws-close-btn">✕</button>
+      </div>
+    </div>
+    <div class="sync-panel">
+      <div class="sync-status-row">
+        <div>
+          <div class="sync-title">GitHub Gist 多端云同步</div>
+          <div id="sync-status-text" class="sync-sub">未绑定 · 绑定后手机/Mac/Obsidian实时互通</div>
+        </div>
+        <button id="btn-toggle-sync-form" class="btn-apple-subtle">配置</button>
+      </div>
+      <div id="sync-form" class="sync-form hidden">
+        <input type="text" id="input-gist-id" placeholder="私密 Gist ID" autocomplete="off" />
+        <input type="password" id="input-gist-token" placeholder="GitHub Token (需勾选 gist 权限)" autocomplete="off" />
+        <div class="sync-form-actions">
+          <button id="btn-save-sync" class="btn-apple-primary">保存并立即同步</button>
+          <button id="btn-clear-sync" class="btn-apple-subtle">解绑</button>
+        </div>
+      </div>
+    </div>
+    <div id="vocab-list" class="sheet-scroll-list"></div>
+  </aside>
+
+  <script src="app.js"></script>
+</body>
+</html>
