@@ -522,7 +522,12 @@ def generate_audio_for_issue(issue: dict, jf_path: Path, force: bool = False) ->
     }
 
 
-def build_all(target_date: str | None = None, force_audio: bool = False, audio_only: bool = False) -> None:
+def build_all(
+    target_date: str | None = None,
+    force_audio: bool = False,
+    force_cards: bool = False,
+    audio_only: bool = False,
+) -> None:
     json_files = sorted(
         [p for p in CONTENT_DIR.glob("*.json") if p.name not in ("index.json", "topics_config.json")],
         key=lambda p: p.stem,
@@ -539,7 +544,8 @@ def build_all(target_date: str | None = None, force_audio: bool = False, audio_o
         total_sents = sum(len(c.get("sentences", [])) for c in issue.get("capsules", []))
         exact_wc = len(re.findall(r"[A-Za-z0-9'-]+", all_en))
         exact_cc = len(re.sub(r"[^\u4e00-\u9fff0-9A-Za-z]", "", all_zh))
-        if issue.get("word_count_en") != exact_wc or issue.get("char_count_zh") != exact_cc:
+        counts_changed = (issue.get("word_count_en") != exact_wc or issue.get("char_count_zh") != exact_cc)
+        if counts_changed:
             issue["word_count_en"] = exact_wc
             issue["char_count_zh"] = exact_cc
             issue["cefr_level"] = f"CET-4 进阶 · {total_sents} 句精编"
@@ -554,7 +560,9 @@ def build_all(target_date: str | None = None, force_audio: bool = False, audio_o
                 md_file = export_markdown(issue)
                 print(f"[Archive]  Wrote {md_file.relative_to(ROOT)}")
                 card_script = ROOT / "scripts" / "render_card.py"
-                if card_script.exists():
+                cover_png = ROOT / "assets" / "cards" / f"{date_str}-cover.png"
+                thumb_jpg = ROOT / "assets" / "cards" / f"{date_str}-thumb.jpg"
+                if card_script.exists() and (force_cards or counts_changed or not cover_png.exists() or not thumb_jpg.exists()):
                     subprocess.run([sys.executable, str(card_script), "--date", date_str], check=False)
             audio_info = generate_audio_for_issue(issue, jf, force=force_audio)
             if audio_only:
@@ -605,6 +613,12 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Build daily bilingual reading archive, Obsidian vault, and audio.")
     parser.add_argument("--date", help="Only build a specific YYYY-MM-DD issue")
     parser.add_argument("--force-audio", action="store_true", help="Regenerate MP3 audio even if it exists")
+    parser.add_argument("--force-cards", action="store_true", help="Regenerate PNG/JPG HUD cards even if they exist")
     parser.add_argument("--audio-only", action="store_true", help="Internal flag: synthesize audio only")
     args = parser.parse_args()
-    build_all(target_date=args.date, force_audio=args.force_audio, audio_only=args.audio_only)
+    build_all(
+        target_date=args.date,
+        force_audio=args.force_audio,
+        force_cards=args.force_cards,
+        audio_only=args.audio_only,
+    )

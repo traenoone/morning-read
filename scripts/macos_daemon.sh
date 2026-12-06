@@ -28,12 +28,8 @@ run_sync_now() {
   cd "${REPO_ROOT}"
   echo "[$(date '+%Y-%m-%d %H:%M:%S')] Starting Cadence morning sync..."
 
-  # 1. Pull latest daily issue & MP3s published by GitHub Actions (only if working tree is clean on tracked files)
-  if git diff --quiet && git diff --cached --quiet; then
-    git pull --ff-only origin main || echo "[Warn] git pull skipped or offline"
-  else
-    echo "[Info] Local workspace has uncommitted changes; skipping git pull --ff-only."
-  fi
+  # 1. Pull latest daily issue & MP3s published by GitHub Actions (--autostash preserves local Obsidian notes/vocab)
+  git pull --rebase --autostash origin main || echo "[Warn] git pull skipped or offline"
 
   # 2. Pull mobile/web vocab, SRS progress & WPM records from Private Gist into Obsidian
   if grep -qE '^SYNC_GIST_ID=.+' "${REPO_ROOT}/.env" 2>/dev/null; then
