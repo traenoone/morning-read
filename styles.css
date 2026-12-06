@@ -554,11 +554,62 @@ button {
   margin-bottom: 20px;
 }
 
+.article-kicker-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  margin-bottom: 10px;
+}
+
 .article-kicker {
   font-size: 13px;
   color: var(--ink-tertiary);
   letter-spacing: 0.02em;
-  margin-bottom: 10px;
+  margin-bottom: 0;
+}
+
+.issue-status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1.45;
+}
+
+.issue-status-badge.is-stamped {
+  background: var(--seal-soft);
+  color: var(--seal);
+  border: 1px solid color-mix(in srgb, var(--seal) 26%, transparent);
+}
+
+.issue-status-badge.is-reading {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border: 1px solid color-mix(in srgb, var(--accent) 24%, transparent);
+}
+
+@keyframes issueEditorialUnfold {
+  0% {
+    opacity: 0.38;
+    transform: translate3d(0, 12px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+#issue-container.issue-entering .article-header,
+#issue-container.issue-entering .issue-body-flow {
+  animation: issueEditorialUnfold 0.36s var(--spring) both;
+}
+#issue-container.issue-entering .issue-body-flow {
+  animation-delay: 0.035s;
 }
 
 .editorial-title-zh {
@@ -2880,8 +2931,26 @@ button {
   padding-top: 6px;
 }
 
+.sheet-header-title-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.archive-progress-pill {
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 600;
+  background: var(--surface-secondary);
+  color: var(--ink-secondary);
+}
+
 .archive-item,
 .vocab-item {
+  position: relative;
+  overflow: hidden;
   padding: 13px 14px;
   border-radius: 15px;
   background: var(--lg-capsule-bg);
@@ -2895,12 +2964,69 @@ button {
   background: var(--accent-soft);
 }
 
+.archive-item.is-stamped:not(.current) {
+  border-color: color-mix(in srgb, var(--seal) 22%, var(--hairline));
+}
+
 .archive-item-top {
   display: flex;
+  align-items: center;
   justify-content: space-between;
+  gap: 8px;
   font-size: 12px;
   color: var(--ink-tertiary);
-  margin-bottom: 4px;
+  margin-bottom: 5px;
+}
+
+.archive-item-top-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.archive-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 1px 6.5px;
+  border-radius: 6px;
+  font-size: 10.5px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.archive-status-pill.is-stamped {
+  background: var(--seal-soft);
+  color: var(--seal);
+}
+
+.archive-status-pill.is-reading {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.archive-item-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2.5px;
+  background: transparent;
+  pointer-events: none;
+}
+
+.archive-item-progress > span {
+  display: block;
+  height: 100%;
+  border-radius: 0 2px 2px 0;
+  background: var(--accent);
+  opacity: 0.75;
+}
+
+.archive-item.is-stamped .archive-item-progress > span {
+  background: var(--seal);
+  opacity: 0.68;
 }
 
 .archive-item-title {
@@ -3673,13 +3799,14 @@ button {
 .deck-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(14, 13, 11, 0.56);
-  backdrop-filter: saturate(150%) blur(16px);
-  -webkit-backdrop-filter: saturate(150%) blur(16px);
+  background:
+    radial-gradient(circle at 50% 38%, rgba(42, 68, 56, 0.28), rgba(10, 10, 9, 0.72) 72%);
+  backdrop-filter: saturate(145%) blur(18px);
+  -webkit-backdrop-filter: saturate(145%) blur(18px);
   opacity: 0;
   pointer-events: none;
   z-index: 90;
-  transition: opacity 0.28s ease;
+  transition: opacity 0.26s ease;
 }
 
 .deck-backdrop.open {
@@ -3698,14 +3825,14 @@ button {
   padding: calc(14px + env(safe-area-inset-top, 0px)) 16px calc(16px + env(safe-area-inset-bottom, 0px));
   opacity: 0;
   pointer-events: none;
-  transform: scale(0.96) translateY(10px);
+  transform: scale(0.96) translate3d(0, 12px, 0);
   transition: opacity 0.24s ease, transform 0.34s var(--spring);
 }
 
 .deck-modal.open {
   opacity: 1;
   pointer-events: auto;
-  transform: scale(1) translateY(0);
+  transform: scale(1) translate3d(0, 0, 0);
 }
 
 .deck-topbar {
@@ -3718,7 +3845,7 @@ button {
 
 .deck-topbar-left {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   gap: 10px;
 }
 
@@ -3730,10 +3857,47 @@ button {
   letter-spacing: -0.01em;
 }
 
+.deck-stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.deck-step-arrow {
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: rgba(247, 244, 236, 0.85);
+  font-size: 15px;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s ease, transform 0.12s ease;
+}
+
+.deck-step-arrow:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.deck-step-arrow:active {
+  transform: scale(0.88);
+}
+
 .deck-counter {
-  font-size: 13px;
+  min-width: 38px;
+  text-align: center;
+  font-size: 12px;
   font-weight: 600;
-  color: rgba(247, 244, 236, 0.68);
+  color: rgba(247, 244, 236, 0.82);
 }
 
 .deck-close-btn {
@@ -3762,15 +3926,16 @@ button {
 }
 
 .deck-mood-bar {
-  width: auto;
-  max-width: calc(100vw - 28px);
+  width: max-content;
+  max-width: calc(100vw - 24px);
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
   gap: 6px;
   overflow-x: auto;
   padding: 2px 4px 12px;
   scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
 }
 
 .deck-mood-bar::-webkit-scrollbar {
@@ -3779,33 +3944,59 @@ button {
 
 .deck-mood-chip {
   flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
   height: 32px;
-  padding: 0 13px;
+  padding: 0 12px;
   border-radius: 999px;
   border: 1px solid rgba(255, 255, 255, 0.18);
   background: rgba(255, 255, 255, 0.1);
-  color: rgba(247, 244, 236, 0.84);
+  color: rgba(247, 244, 236, 0.86);
   font-size: 12.5px;
   font-weight: 600;
   cursor: pointer;
-  transition: all 0.18s ease;
+  transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.14s ease;
+}
+
+.deck-mood-chip:active {
+  transform: scale(0.95);
+}
+
+.deck-mood-chip .chip-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 17px;
+  height: 17px;
+  padding: 0 4.5px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.16);
+  color: inherit;
 }
 
 .deck-mood-chip.active {
   background: #f7f4ec;
   border-color: #f7f4ec;
   color: #181715;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.24);
 }
 
-/* 3D Poker Card Stage (First-Principles Vertical 3-Step Scannable Card) */
+.deck-mood-chip.active .chip-count {
+  background: rgba(24, 23, 21, 0.11);
+  color: #181715;
+}
+
+/* 3D Poker Card Stage (Hardware-Composited 120fps Stack) */
 .deck-stage {
   position: relative;
   width: min(calc(100vw - 36px), 384px);
   height: min(528px, calc(100dvh - 236px));
   min-height: 360px;
   margin: 2px 0 20px;
-  perspective: 1200px;
+  perspective: 1280px;
   user-select: none;
 }
 
@@ -3813,6 +4004,7 @@ button {
   position: relative;
   width: 100%;
   height: 100%;
+  transform-style: preserve-3d;
 }
 
 .deck-card {
@@ -3825,15 +4017,23 @@ button {
   justify-content: space-between;
   gap: 8px;
   box-shadow:
-    0 24px 60px rgba(0, 0, 0, 0.38),
-    0 4px 14px rgba(0, 0, 0, 0.18);
+    0 26px 64px rgba(0, 0, 0, 0.42),
+    0 6px 16px rgba(0, 0, 0, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
   border: 1px solid var(--dc-frame, rgba(255, 255, 255, 0.16));
   background: var(--dc-bg, #16382c);
   color: var(--dc-ink, #f6f1e7);
   overflow: hidden;
   touch-action: none;
+  contain: layout paint;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
   will-change: transform, opacity;
-  transition: transform 0.36s var(--spring), opacity 0.28s ease;
+  transform-origin: 50% 62%;
+  transition:
+    transform 0.42s cubic-bezier(0.2, 0.92, 0.22, 1),
+    opacity 0.28s ease,
+    box-shadow 0.28s ease;
 }
 
 .deck-card::after {
@@ -3843,12 +4043,49 @@ button {
   border-radius: 19px;
   border: 1px solid var(--dc-frame, rgba(255, 255, 255, 0.14));
   pointer-events: none;
+  z-index: 4;
+}
+
+/* Holographic Foil / Print-Paper Specular Glare Layer (Pure Transform + Opacity GPU Compositing) */
+.dc-glare {
+  position: absolute;
+  width: 190%;
+  height: 190%;
+  left: -45%;
+  top: -45%;
+  pointer-events: none;
+  z-index: 6;
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(255, 255, 255, 0.24) 0%,
+    rgba(255, 248, 232, 0.08) 32%,
+    transparent 64%
+  );
+  opacity: 0;
+  transform: translate3d(0, 0, 0);
+  will-change: transform, opacity;
+  transition: opacity 0.26s ease;
+}
+
+.deck-pal-ivory .dc-glare,
+.deck-pal-sage .dc-glare {
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(255, 255, 255, 0.56) 0%,
+    rgba(255, 250, 240, 0.18) 34%,
+    transparent 66%
+  );
 }
 
 .deck-card[data-depth="0"] {
-  z-index: 5;
+  z-index: 6;
   cursor: grab;
   transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+}
+
+.deck-card[data-depth="0"].tap-armed {
+  transform: translate3d(0, -2px, 0) scale(0.992);
+  transition: transform 0.12s ease;
 }
 
 .deck-card[data-depth="0"]:active {
@@ -3858,24 +4095,112 @@ button {
 .deck-card[data-depth="1"] {
   z-index: 4;
   pointer-events: none;
-  transform: translate3d(0, 14px, 0) scale(0.945) rotate(2.1deg);
+  transform: translate3d(0, 14px, -24px) scale(0.946) rotate(2.1deg);
   opacity: 0.94;
 }
 
 .deck-card[data-depth="2"] {
   z-index: 3;
   pointer-events: none;
-  transform: translate3d(0, 27px, 0) scale(0.89) rotate(-1.8deg);
+  transform: translate3d(0, 27px, -48px) scale(0.892) rotate(-1.9deg);
   opacity: 0.82;
 }
 
-.deck-card.dragging {
+.deck-card[data-depth="3"] {
+  z-index: 2;
+  pointer-events: none;
+  transform: translate3d(0, 36px, -70px) scale(0.84) rotate(0deg);
+  opacity: 0;
+}
+
+.deck-card.dragging,
+.deck-card.tilting {
   transition: none !important;
+}
+
+/* Deal-In Fan Cascade & Riffle Shuffle Animations */
+@keyframes deckDealIn0 {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 54px, -40px) scale(0.9) rotate(-4deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+  }
+}
+
+@keyframes deckDealIn1 {
+  0% {
+    opacity: 0;
+    transform: translate3d(18px, 68px, -60px) scale(0.86) rotate(7deg);
+  }
+  100% {
+    opacity: 0.94;
+    transform: translate3d(0, 14px, -24px) scale(0.946) rotate(2.1deg);
+  }
+}
+
+@keyframes deckDealIn2 {
+  0% {
+    opacity: 0;
+    transform: translate3d(-18px, 78px, -80px) scale(0.82) rotate(-7deg);
+  }
+  100% {
+    opacity: 0.82;
+    transform: translate3d(0, 27px, -48px) scale(0.892) rotate(-1.9deg);
+  }
+}
+
+.deck-stack.dealing .deck-card[data-depth="0"] {
+  animation: deckDealIn0 0.44s cubic-bezier(0.2, 0.9, 0.22, 1) both;
+}
+.deck-stack.dealing .deck-card[data-depth="1"] {
+  animation: deckDealIn1 0.46s cubic-bezier(0.2, 0.9, 0.22, 1) 0.045s both;
+}
+.deck-stack.dealing .deck-card[data-depth="2"] {
+  animation: deckDealIn2 0.48s cubic-bezier(0.2, 0.9, 0.22, 1) 0.09s both;
+}
+
+.deck-stack.shuffling .deck-card[data-depth="0"] {
+  transform: translate3d(-66px, -8px, 16px) scale(0.94) rotate(-11deg) !important;
+}
+.deck-stack.shuffling .deck-card[data-depth="1"] {
+  transform: translate3d(68px, 6px, 4px) scale(0.93) rotate(11deg) !important;
+  opacity: 0.98 !important;
+}
+.deck-stack.shuffling .deck-card[data-depth="2"] {
+  transform: translate3d(0, -20px, -18px) scale(0.92) rotate(-2deg) !important;
+  opacity: 0.92 !important;
+}
+
+@keyframes deckDrawnPulse {
+  0% {
+    box-shadow:
+      0 0 0 0 rgba(246, 212, 142, 0.65),
+      0 26px 64px rgba(0, 0, 0, 0.42);
+  }
+  100% {
+    box-shadow:
+      0 0 0 14px rgba(246, 212, 142, 0),
+      0 26px 64px rgba(0, 0, 0, 0.42);
+  }
+}
+
+.deck-card.just-drawn {
+  animation: deckDrawnPulse 0.62s ease-out;
+}
+
+/* Editorial Unfold Exit when Tapping / Clicking Open */
+.deck-card.unfolding {
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.23s ease !important;
+  transform: translate3d(0, -14px, 42px) scale(1.045) rotate(0deg) !important;
+  opacity: 0 !important;
 }
 
 /* 5 Print-Magazine Editorial Palettes */
 .deck-pal-forest {
-  --dc-bg: linear-gradient(165deg, #1d4637 0%, #143328 100%);
+  --dc-bg: linear-gradient(165deg, #1d4637 0%, #133025 100%);
   --dc-ink: #f6f1e7;
   --dc-sub: #c5d4cb;
   --dc-muted: #8ca698;
@@ -3886,7 +4211,7 @@ button {
 }
 
 .deck-pal-midnight {
-  --dc-bg: linear-gradient(165deg, #21334b 0%, #152132 100%);
+  --dc-bg: linear-gradient(165deg, #21334b 0%, #142030 100%);
   --dc-ink: #f6f2e9;
   --dc-sub: #becad9;
   --dc-muted: #8494a8;
@@ -3897,7 +4222,7 @@ button {
 }
 
 .deck-pal-ivory {
-  --dc-bg: linear-gradient(165deg, #f6f1e5 0%, #ebe3d1 100%);
+  --dc-bg: linear-gradient(165deg, #f7f2e7 0%, #ebe2cf 100%);
   --dc-ink: #1a1916;
   --dc-sub: #565148;
   --dc-muted: #8a8376;
@@ -3908,7 +4233,7 @@ button {
 }
 
 .deck-pal-terracotta {
-  --dc-bg: linear-gradient(165deg, #a23d2c 0%, #872e1f 100%);
+  --dc-bg: linear-gradient(165deg, #a43e2d 0%, #842c1d 100%);
   --dc-ink: #faf5ec;
   --dc-sub: #ecd4cb;
   --dc-muted: #cca498;
@@ -3919,7 +4244,7 @@ button {
 }
 
 .deck-pal-sage {
-  --dc-bg: linear-gradient(165deg, #e5eadf 0%, #d5ddd0 100%);
+  --dc-bg: linear-gradient(165deg, #e6ebe0 0%, #d4ddd0 100%);
   --dc-ink: #152a21;
   --dc-sub: #485a51;
   --dc-muted: #76867d;
@@ -3941,12 +4266,13 @@ button {
   opacity: 0;
   pointer-events: none;
   z-index: 8;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.24);
+  will-change: opacity, transform;
 }
 
 .deck-badge-pass {
   right: 20px;
-  background: rgba(24, 23, 20, 0.85);
+  background: rgba(24, 23, 20, 0.88);
   color: #f7f4ec;
   transform: rotate(7deg);
 }
@@ -3956,6 +4282,37 @@ button {
   background: #1b5e49;
   color: #fff;
   transform: rotate(-7deg);
+}
+
+/* Subtle Vermilion / Gold Corner Seal Watermark on Completed Cards */
+.dc-seal-watermark {
+  position: absolute;
+  right: 22px;
+  bottom: 54px;
+  width: 50px;
+  height: 50px;
+  border: 1.8px solid var(--dc-sec);
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  font-family: "Songti SC", "STSong", "Noto Serif CJK SC", ui-serif, serif;
+  font-size: 12.5px;
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: 0.06em;
+  color: var(--dc-sec);
+  opacity: 0.34;
+  transform: rotate(-11deg);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.deck-pal-ivory .dc-seal-watermark,
+.deck-pal-sage .dc-seal-watermark {
+  border-color: var(--dc-accent);
+  color: var(--dc-accent);
+  opacity: 0.24;
 }
 
 .dc-top {
@@ -3985,12 +4342,31 @@ button {
 }
 
 .dc-status-tag {
-  padding: 2.5px 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 3.5px;
+  padding: 2.5px 8.5px;
   border-radius: 999px;
   background: var(--dc-pill-bg);
   color: var(--dc-ink);
   font-size: 11px;
-  font-weight: 600;
+  font-weight: 700;
+}
+
+.dc-status-tag.status-stamped {
+  background: color-mix(in srgb, var(--dc-accent) 88%, #000 12%);
+  color: #fff9f2;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16);
+}
+
+.deck-pal-terracotta .dc-status-tag.status-stamped {
+  background: #f5cf86;
+  color: #41180f;
+}
+
+.dc-status-tag.status-reading {
+  border: 1px solid color-mix(in srgb, var(--dc-sec) 55%, transparent);
+  background: color-mix(in srgb, var(--dc-sec) 22%, var(--dc-pill-bg));
 }
 
 .dc-hero-row {
@@ -4012,6 +4388,8 @@ button {
   height: 58px;
   flex-shrink: 0;
   pointer-events: none;
+  will-change: transform;
+  transition: transform 0.25s ease-out;
 }
 
 .dc-art-svg {
@@ -4118,7 +4496,8 @@ button {
 }
 
 .dc-foot {
-  z-index: 3;
+  position: relative;
+  z-index: 5;
   flex-shrink: 0;
   display: flex;
   align-items: center;
@@ -4126,6 +4505,27 @@ button {
   gap: 8px;
   padding-top: 9px;
   border-top: 1px solid var(--dc-frame);
+}
+
+.dc-progress-rail {
+  position: absolute;
+  left: 20px;
+  right: 20px;
+  bottom: 9px;
+  height: 2px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: transparent;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.dc-progress-rail > span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--dc-accent);
+  opacity: 0.85;
 }
 
 .dc-audio-preview-btn {
@@ -4154,10 +4554,97 @@ button {
   color: #fff;
 }
 
+.dc-meta-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.dc-subtask-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.dc-subtask-pill {
+  padding: 1px 5.5px;
+  border-radius: 5px;
+  font-size: 10px;
+  font-weight: 700;
+  background: var(--dc-pill-bg);
+  color: var(--dc-ink);
+  opacity: 0.88;
+}
+
 .dc-meta-min {
   font-size: 11.5px;
   font-weight: 600;
   color: var(--dc-muted);
+}
+
+/* Empty Filter Celebration / Prompt Card */
+.deck-empty-card {
+  position: absolute;
+  inset: 0;
+  border-radius: 26px;
+  padding: 28px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 12px;
+  background: linear-gradient(165deg, #1d4637 0%, #122c22 100%);
+  color: #f6f1e7;
+  border: 1px solid rgba(246, 241, 231, 0.18);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.38);
+}
+
+.deck-empty-seal {
+  width: 58px;
+  height: 58px;
+  border-radius: 16px;
+  border: 2px solid #eac686;
+  color: #eac686;
+  display: grid;
+  place-items: center;
+  font-family: "Songti SC", "STSong", ui-serif, serif;
+  font-size: 18px;
+  font-weight: 900;
+  transform: rotate(-6deg);
+}
+
+.deck-empty-title {
+  margin: 4px 0 0;
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.deck-empty-desc {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: rgba(246, 241, 231, 0.78);
+  max-width: 270px;
+}
+
+.deck-empty-btn {
+  margin-top: 6px;
+  height: 40px;
+  padding: 0 20px;
+  border-radius: 999px;
+  border: none;
+  background: #f7f4ec;
+  color: #171614;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.15s var(--spring);
+}
+
+.deck-empty-btn:active {
+  transform: scale(0.95);
 }
 
 /* Bottom Poker Action Dock */
@@ -4169,6 +4656,11 @@ button {
   width: min(100%, 408px);
 }
 
+.deck-controls.is-empty .deck-ctrl-btn {
+  opacity: 0.42;
+  pointer-events: none;
+}
+
 .deck-ctrl-btn {
   display: inline-flex;
   align-items: center;
@@ -4178,8 +4670,23 @@ button {
   border-radius: 999px;
   font-size: 14px;
   font-weight: 600;
+  white-space: nowrap;
   cursor: pointer;
-  transition: transform 0.16s var(--spring), background 0.16s ease;
+  transition: transform 0.16s var(--spring), background 0.16s ease, box-shadow 0.18s ease;
+}
+
+@media (max-width: 380px) {
+  .deck-controls {
+    gap: 8px;
+  }
+  .deck-ctrl-sub {
+    padding: 0 13px;
+    font-size: 13px;
+  }
+  .deck-ctrl-primary {
+    padding: 0 16px;
+    font-size: 13.5px;
+  }
 }
 
 .deck-ctrl-btn:active {
@@ -4201,7 +4708,7 @@ button {
 
 .deck-ctrl-primary {
   flex: 1;
-  max-width: 176px;
+  max-width: 178px;
   padding: 0 20px;
   border: none;
   background: #f7f4ec;
@@ -4212,6 +4719,7 @@ button {
 
 .deck-ctrl-primary:hover {
   background: #fff;
+  transform: translateY(-1px);
 }
 
 .deck-gesture-hint {
@@ -4252,5 +4760,15 @@ button {
   }
   .deck-gesture-hint {
     display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .deck-card,
+  .deck-modal,
+  #issue-container.issue-entering .article-header,
+  #issue-container.issue-entering .issue-body-flow {
+    animation: none !important;
+    transition-duration: 0.12s !important;
   }
 }

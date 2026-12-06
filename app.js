@@ -158,6 +158,7 @@
     // Persistent Learning State
     vocab: JSON.parse(localStorage.getItem("reading_vocab_v1") || "[]"),
     checkins: JSON.parse(localStorage.getItem("reading_checkins_v1") || "{}"),
+    unchecked: JSON.parse(localStorage.getItem("reading_unchecked_v1") || "{}"),
     telemetry: JSON.parse(localStorage.getItem("reading_telemetry_v2") || "{}"),
 
     // UI & Audio State
@@ -180,6 +181,10 @@
     deckCursor: 0,
     deckAnimating: false,
     deckPreviewDate: "",
+    deckTiltRaf: 0,
+    issueDwellTimer: null,
+    scrollTelemetryTimer: null,
+    tgCloudAvailable: false,
     speakingBtnEl: null,
     wordAudioPlayer: new Audio(),
     toastTimer: null,
@@ -282,6 +287,16 @@
     if (!tg) return;
     tg.ready();
     tg.expand();
+    try {
+      state.tgCloudAvailable = Boolean(
+        tg.initData &&
+          tg.CloudStorage &&
+          typeof tg.isVersionAtLeast === "function" &&
+          tg.isVersionAtLeast("6.9")
+      );
+    } catch (_) {
+      state.tgCloudAvailable = false;
+    }
     if (!localStorage.getItem("reading_theme") && tg.colorScheme === "dark") {
       setTheme("dark", false);
     } else {
@@ -367,15 +382,18 @@
     });
 
     const updateScrollProgress = () => {
+      const docEl = document.documentElement;
+      const maxScroll = Math.max(1, docEl.scrollHeight - window.innerHeight);
+      const pct = Math.max(0, Math.min(100, (window.scrollY / maxScroll) * 100));
       const bar = $("reading-progress-bar");
       if (bar) {
-        const docEl = document.documentElement;
-        const maxScroll = Math.max(1, docEl.scrollHeight - window.innerHeight);
-        const pct = Math.max(0, Math.min(100, (window.scrollY / maxScroll) * 100));
         bar.style.width = `${pct.toFixed(1)}%`;
       }
       if (window.innerWidth >= 1180) {
         updateDesktopTocSpy();
+      }
+      if (!state.deckOpen && state.currentIssue && window.scrollY > 48) {
+        recordArticleScrollProgress(pct);
       }
     };
     window.addEventListener("scroll", updateScrollProgress, { passive: true });
@@ -405,21 +423,113 @@
     if (persist) localStorage.setItem("reading_font", scale);
   }
 
-  // ── Streak, Volume & Telemetry ──────────────────────────────
+  // ── Streak, Volume, Reading Progress & Telemetry ────────────
   function getIssueTelemetry(dateStr) {
-    if (!dateStr) return { scan: 0, read: 0, retell: 0, checks: {} };
+    if (!dateStr) return { scan: 0, read: 0, retell: 0, scroll: 0, opened: false, lastReadAt: "", checks: {} };
     if (!state.telemetry[dateStr]) {
-      state.telemetry[dateStr] = { scan: 0, read: 0, retell: 0, checks: {} };
+      state.telemetry[dateStr] = { scan: 0, read: 0, retell: 0, scroll: 0, opened: false, lastReadAt: "", checks: {} };
     }
     return state.telemetry[dateStr];
+  }
+
+  function getIssueStatusInfo(dateStr) {
+    if (!dateStr) {
+      return { status: "unread", isStamped: false, isReading: false, progressPct: 0, hasWpm: false, hasRetell: false };
+    }
+    const isStamped = Boolean(state.checkins[dateStr]);
+    const tel = state.telemetry[dateStr] || {};
+    const hasWpm = state.wpmHistory.some((h) => h && h.date === dateStr);
+    const hasRetell = (tel.retell || 0) >= 100;
+    const rawPct = Math.max(
+      Number(tel.scroll) || 0,
+      Number(tel.read) || 0,
+      Number(tel.scan) || 0,
+      tel.opened ? 16 : 0,
+      hasWpm ? 75 : 0,
+      hasRetell ? 90 : 0
+    );
+    const progressPct = isStamped ? 100 : Math.min(96, Math.round(rawPct));
+    const isReading = !isStamped && progressPct >= 15;
+    return {
+      status: isStamped ? "stamped" : isReading ? "reading" : "unread",
+      isStamped,
+      isReading,
+      progressPct,
+      hasWpm,
+      hasRetell
+    };
+  }
+
+  function persistTelemetryDebounced() {
+    clearTimeout(state.scrollTelemetryTimer);
+    state.scrollTelemetryTimer = setTimeout(() => {
+      localStorage.setItem("reading_telemetry_v2", JSON.stringify(state.telemetry));
+      scheduleCloudPush();
+    }, 650);
+  }
+
+  function armIssueDwellTracker() {
+    clearTimeout(state.issueDwellTimer);
+    if (!state.currentIssue || state.deckOpen) return;
+    const targetDate = state.currentIssue.date;
+    state.issueDwellTimer = setTimeout(() => {
+      if (!state.currentIssue || state.currentIssue.date !== targetDate || state.deckOpen) return;
+      const t = getIssueTelemetry(targetDate);
+      if (!t.opened) {
+        t.opened = true;
+        t.lastReadAt = new Date().toISOString();
+        t.scroll = Math.max(t.scroll || 0, 16);
+        localStorage.setItem("reading_telemetry_v2", JSON.stringify(state.telemetry));
+        updateIssueMastheadStatus();
+        renderArchiveList();
+        scheduleCloudPush();
+      }
+    }, 2400);
+  }
+
+  function recordArticleScrollProgress(viewportPct) {
+    if (!state.currentIssue) return;
+    const clamped = Math.min(96, Math.round(viewportPct));
+    if (clamped < 18) return;
+    const t = getIssueTelemetry(state.currentIssue.date);
+    if (clamped > (t.scroll || 0) + 3 || !t.opened) {
+      t.opened = true;
+      t.scroll = Math.max(t.scroll || 0, clamped);
+      t.lastReadAt = new Date().toISOString();
+      updateIssueMastheadStatus();
+      persistTelemetryDebounced();
+    }
   }
 
   function bumpTelemetry(field, delta, cap = 100) {
     if (!state.currentIssue) return;
     const t = getIssueTelemetry(state.currentIssue.date);
+    t.opened = true;
+    t.lastReadAt = new Date().toISOString();
     t[field] = Math.min(cap, Math.max(t[field] || 0, (t[field] || 0) + delta));
     localStorage.setItem("reading_telemetry_v2", JSON.stringify(state.telemetry));
+    updateIssueMastheadStatus();
     scheduleCloudPush();
+  }
+
+  function updateIssueMastheadStatus() {
+    const badgeEl = $("issue-status-badge");
+    if (!badgeEl || !state.currentIssue) return;
+    const info = getIssueStatusInfo(state.currentIssue.date);
+    badgeEl.classList.remove("hidden", "is-stamped", "is-reading");
+    if (info.isStamped) {
+      const extras = [];
+      if (info.hasWpm) extras.push("已测速");
+      if (info.hasRetell) extras.push("已复述");
+      badgeEl.classList.add("is-stamped");
+      badgeEl.textContent = extras.length ? `印 · 已完卷 · ${extras.join("/")}` : "印 · 已完卷";
+    } else if (info.isReading) {
+      badgeEl.classList.add("is-reading");
+      badgeEl.textContent = info.progressPct >= 88 ? "在读 · 待文末盖印" : `在读 ${info.progressPct}%`;
+    } else {
+      badgeEl.classList.add("hidden");
+      badgeEl.textContent = "";
+    }
   }
 
   function computeLearningStats() {
@@ -523,6 +633,31 @@
         $("stamped-meta").textContent = `本篇 +${wc} 词 · 累计读完 ${totalWords.toLocaleString()} 词`;
       }
     }
+    updateIssueMastheadStatus();
+  }
+
+  function playCardShuffleRustle() {
+    try {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return;
+      const ctx = new Ctx();
+      [0, 0.045, 0.092].forEach((offset, idx) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        const t0 = ctx.currentTime + offset;
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(220 + idx * 95, t0);
+        osc.frequency.exponentialRampToValueAtTime(90, t0 + 0.038);
+        gain.gain.setValueAtTime(0.0001, t0);
+        gain.gain.linearRampToValueAtTime(0.028, t0 + 0.006);
+        gain.gain.exponentialRampToValueAtTime(0.0005, t0 + 0.042);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(t0);
+        osc.stop(t0 + 0.048);
+      });
+      setTimeout(() => ctx.close().catch(() => {}), 320);
+    } catch (_) {}
   }
 
   // ── Celebration Acoustics & Paper-Leaf Confetti ─────────────
@@ -2455,6 +2590,7 @@
     updateDashboardUI();
     renderWpmPanel();
     renderArchiveList();
+    armIssueDwellTracker();
   }
 
   function setReadingMode(mode) {
@@ -3113,11 +3249,32 @@
     setTimeout(resetBtn, 4200);
   }
 
+  function updateDeckMoodCounts() {
+    const all = state.manifest || [];
+    const unreadCnt = all.filter((it) => !state.checkins[it.date]).length;
+    const doneCnt = all.filter((it) => Boolean(state.checkins[it.date])).length;
+
+    document.querySelectorAll(".deck-mood-chip").forEach((chip) => {
+      const mood = chip.dataset.mood || "all";
+      chip.classList.toggle("active", mood === state.deckMood);
+      if (mood === "all") {
+        chip.innerHTML = `<span>全部</span><span class="chip-count tabular">${all.length}</span>`;
+      } else if (mood === "unread") {
+        chip.innerHTML = `<span>待读</span><span class="chip-count tabular">${unreadCnt}</span>`;
+      } else if (mood === "done") {
+        chip.innerHTML = `<span>已完卷</span><span class="chip-count tabular">${doneCnt}</span>`;
+      }
+    });
+  }
+
   function rebuildDeckItems(preferFresh = false) {
     const all = state.manifest || [];
-    let list = all.filter((it) => {
+    updateDeckMoodCounts();
+
+    const list = all.filter((it) => {
       const cat = it.category || "";
       if (state.deckMood === "unread") return !state.checkins[it.date];
+      if (state.deckMood === "done") return Boolean(state.checkins[it.date]);
       if (state.deckMood === "商业") return cat.includes("商业");
       if (state.deckMood === "科技") return cat.includes("科技");
       if (state.deckMood === "人文心理") {
@@ -3127,10 +3284,12 @@
     });
 
     if (list.length === 0) {
-      list = [...all];
+      state.deckItems = [];
+      state.deckCursor = 0;
+      return;
     }
 
-    // Prioritize unread issues first so fresh discoveries surface naturally
+    // Prioritize unread & in-progress issues first so fresh discoveries surface naturally
     const unread = list.filter((it) => !state.checkins[it.date]);
     const stamped = list.filter((it) => Boolean(state.checkins[it.date]));
     let ordered = [...unread, ...stamped];
@@ -3144,239 +3303,658 @@
     state.deckCursor = 0;
   }
 
-  function renderDeckStack() {
-    const stackEl = $("deck-stack");
-    if (!stackEl) return;
-    stopDeckAudioPreview();
+  function buildDeckCardHtml(item, depth) {
+    const latestDate = state.manifest[0]?.date || "";
+    const palCls = getDeckPaletteClass(item);
+    const { main, sub } = splitDeckHeadline(item.title_zh);
+    const hookTxt = extractDeckHook(item);
+    const stInfo = getIssueStatusInfo(item.date);
+    const [, mm, dd] = (item.date || "").split("-");
 
+    let statusBadge = "";
+    let statusCls = "";
+    if (stInfo.isStamped) {
+      statusBadge = "印 · 已完卷";
+      statusCls = "status-stamped";
+    } else if (stInfo.isReading) {
+      statusBadge = stInfo.progressPct >= 88 ? "在读 · 待盖印" : `在读 ${stInfo.progressPct}%`;
+      statusCls = "status-reading";
+    } else if (item.date === latestDate) {
+      statusBadge = "今日新刊";
+    } else {
+      statusBadge = item.mood_tag || "未读精选";
+    }
+
+    const openVerb = stInfo.isStamped ? "重温精读 →" : stInfo.isReading ? "继续精读 →" : "翻开精读 →";
+    const readMin = Math.max(3, Math.round((item.word_count_en || 280) / 95));
+
+    const subtasks = [];
+    if (stInfo.hasWpm) subtasks.push(`<span class="dc-subtask-pill">测速✓</span>`);
+    if (stInfo.hasRetell) subtasks.push(`<span class="dc-subtask-pill">复述✓</span>`);
+
+    const stepsHtml = Array.isArray(item.steps) && item.steps.length
+      ? `<div class="dc-steps-list">${item.steps
+          .slice(0, 3)
+          .map(
+            (st, idx) => `
+            <div class="dc-step-item">
+              <span class="dc-step-num">0${idx + 1}</span>
+              <span class="dc-step-txt">${escapeHtml(st.cue_zh || st.step || "")}</span>
+            </div>`
+          )
+          .join("")}</div>`
+      : `<p class="dc-step-txt" style="margin-top:10px;">${escapeHtml(hookTxt)}</p>`;
+
+    const progressBarHtml =
+      stInfo.progressPct > 0 && !stInfo.isStamped
+        ? `<div class="dc-progress-rail" aria-hidden="true"><span style="width:${stInfo.progressPct}%"></span></div>`
+        : "";
+
+    const watermarkHtml = stInfo.isStamped
+      ? `<div class="dc-seal-watermark" aria-hidden="true"><span>晨读<br/>完卷</span></div>`
+      : "";
+
+    return `
+      <article class="deck-card ${palCls}" data-depth="${depth}" data-deck-date="${escapeAttr(item.date)}">
+        <div class="dc-glare" aria-hidden="true"></div>
+        <span class="deck-swipe-badge deck-badge-open">${escapeHtml(openVerb)}</span>
+        <span class="deck-swipe-badge deck-badge-pass">↺ 换下一张</span>
+        ${watermarkHtml}
+
+        <div class="dc-top">
+          <span class="dc-cat-pill">${escapeHtml(item.category || "晨读")}</span>
+          <div class="dc-top-right">
+            <span class="dc-status-tag ${statusCls}">${escapeHtml(statusBadge)}</span>
+            <span class="tabular">${escapeHtml(mm && dd ? `${mm}.${dd}` : item.date)}</span>
+          </div>
+        </div>
+
+        <div class="dc-hero-row">
+          <div class="dc-hero-titles">
+            <h3 class="dc-title-main">${escapeHtml(main)}</h3>
+            ${sub ? `<p class="dc-title-sub"><span>${escapeHtml(sub)}</span></p>` : ""}
+          </div>
+          <div class="dc-emblem-mini">
+            ${getDeckArtworkSvg(item)}
+          </div>
+        </div>
+
+        <div class="dc-body">
+          ${stepsHtml}
+          ${item.preview_sent?.en ? `<blockquote class="dc-quote-en"><p>“${escapeHtml(item.preview_sent.en)}”</p></blockquote>` : ""}
+        </div>
+
+        <div class="dc-foot">
+          <button type="button" class="dc-audio-preview-btn" data-preview-date="${escapeAttr(item.date)}">
+            <span aria-hidden="true">🎧</span><span>试听金句</span>
+          </button>
+          <div class="dc-meta-right">
+            ${subtasks.length ? `<span class="dc-subtask-dots">${subtasks.join("")}</span>` : ""}
+            <span class="dc-meta-min tabular">${readMin} 分钟 · ${item.word_count_en || 280} 词</span>
+          </div>
+        </div>
+        ${progressBarHtml}
+      </article>
+    `;
+  }
+
+  function syncDeckChromeForActiveCard() {
     const total = state.deckItems.length;
+    const controlsEl = $("deck-controls");
+    const openLabelEl = $("deck-open-label");
+
     if (total === 0) {
-      stackEl.innerHTML = "";
       if ($("deck-counter")) $("deck-counter").textContent = "0 / 0";
+      controlsEl?.classList.add("is-empty");
+      if (openLabelEl) openLabelEl.textContent = "翻开这篇";
       return;
     }
 
+    controlsEl?.classList.remove("is-empty");
     state.deckCursor = ((state.deckCursor % total) + total) % total;
     if ($("deck-counter")) {
       $("deck-counter").textContent = `${state.deckCursor + 1} / ${total}`;
     }
 
-    const visibleDepth = Math.min(3, total);
-    const cardsHtml = [];
-    const latestDate = state.manifest[0]?.date || "";
+    const activeItem = state.deckItems[state.deckCursor];
+    if (activeItem && openLabelEl) {
+      const stInfo = getIssueStatusInfo(activeItem.date);
+      openLabelEl.textContent = stInfo.isStamped ? "重温这篇" : stInfo.isReading ? "继续精读" : "翻开这篇";
+    }
+  }
 
-    // Render back-to-front so depth=0 is clean top interactive layer
-    for (let d = visibleDepth - 1; d >= 0; d--) {
-      const item = state.deckItems[(state.deckCursor + d) % total];
-      const palCls = getDeckPaletteClass(item);
-      const { main, sub } = splitDeckHeadline(item.title_zh);
-      const hookTxt = extractDeckHook(item);
-      const isStamped = Boolean(state.checkins[item.date]);
-      const [, mm, dd] = (item.date || "").split("-");
-      const statusBadge = isStamped
-        ? "✓ 已完卷"
-        : item.date === latestDate
-          ? "今日新刊"
-          : item.mood_tag || "未读精选";
-      const readMin = Math.max(3, Math.round((item.word_count_en || 280) / 95));
+  function renderDeckStack(animateDeal = false) {
+    const stackEl = $("deck-stack");
+    if (!stackEl) return;
+    stopDeckAudioPreview();
+    updateDeckMoodCounts();
 
-      const stepsHtml = Array.isArray(item.steps) && item.steps.length
-        ? `<div class="dc-steps-list">${item.steps
-            .slice(0, 3)
-            .map(
-              (st, idx) => `
-              <div class="dc-step-item">
-                <span class="dc-step-num">0${idx + 1}</span>
-                <span class="dc-step-txt">${escapeHtml(st.cue_zh || st.step || "")}</span>
-              </div>`
-            )
-            .join("")}</div>`
-        : `<p class="dc-step-txt" style="margin-top:10px;">${escapeHtml(hookTxt)}</p>`;
+    const total = state.deckItems.length;
+    syncDeckChromeForActiveCard();
 
-      cardsHtml.push(`
-        <article class="deck-card ${palCls}" data-depth="${d}" data-deck-date="${escapeAttr(item.date)}">
-          ${
-            d === 0
-              ? `<span class="deck-swipe-badge deck-badge-open">翻开精读 →</span>
-                 <span class="deck-swipe-badge deck-badge-pass">↺ 换下一张</span>`
-              : ""
-          }
-          <div class="dc-top">
-            <span class="dc-cat-pill">${escapeHtml(item.category || "晨读")}</span>
-            <div class="dc-top-right">
-              <span class="dc-status-tag">${escapeHtml(statusBadge)}</span>
-              <span class="tabular">${escapeHtml(mm && dd ? `${mm}.${dd}` : item.date)}</span>
-            </div>
-          </div>
-
-          <div class="dc-hero-row">
-            <div class="dc-hero-titles">
-              <h3 class="dc-title-main">${escapeHtml(main)}</h3>
-              ${sub ? `<p class="dc-title-sub"><span>${escapeHtml(sub)}</span></p>` : ""}
-            </div>
-            <div class="dc-emblem-mini">
-              ${getDeckArtworkSvg(item)}
-            </div>
-          </div>
-
-          <div class="dc-body">
-            ${stepsHtml}
-            ${item.preview_sent?.en ? `<blockquote class="dc-quote-en"><p>“${escapeHtml(item.preview_sent.en)}”</p></blockquote>` : ""}
-          </div>
-
-          <div class="dc-foot">
-            <button type="button" class="dc-audio-preview-btn" data-preview-date="${escapeAttr(item.date)}">
-              <span aria-hidden="true">🎧</span><span>试听金句</span>
-            </button>
-            <span class="dc-meta-min tabular">${readMin} 分钟 · ${item.word_count_en || 280} 词</span>
-          </div>
-        </article>
-      `);
+    if (total === 0) {
+      const isUnreadEmpty = state.deckMood === "unread";
+      const isDoneEmpty = state.deckMood === "done";
+      stackEl.classList.remove("dealing", "shuffling");
+      stackEl.innerHTML = `
+        <div class="deck-empty-card">
+          <div class="deck-empty-seal">${isUnreadEmpty ? "完卷" : "待启"}</div>
+          <h3 class="deck-empty-title">${
+            isUnreadEmpty ? "当前期刊已全部完卷！" : isDoneEmpty ? "还没有已完卷记录" : "该分类暂无期刊"
+          }</h3>
+          <p class="deck-empty-desc">${
+            isUnreadEmpty
+              ? "所有精选晨读都已盖上完卷印。可以随机抽一篇重温语感，或回顾金句表达。"
+              : isDoneEmpty
+                ? "读完任意一篇正文并点击文末「完成今日晨读」盖印，就会收录在这里。"
+                : "切换上方其他心情标签看看吧。"
+          }</p>
+          <button type="button" class="deck-empty-btn" data-empty-action="${isUnreadEmpty ? "shuffle-all" : "go-unread"}">
+            ${isUnreadEmpty ? "🎲 随机重温一篇" : "去挑一篇待读 →"}
+          </button>
+        </div>
+      `;
+      return;
     }
 
+    const visibleDepth = Math.min(3, total);
+    const cardsHtml = [];
+    for (let d = visibleDepth - 1; d >= 0; d--) {
+      const item = state.deckItems[(state.deckCursor + d) % total];
+      cardsHtml.push(buildDeckCardHtml(item, d));
+    }
+
+    stackEl.classList.remove("dealing");
     stackEl.innerHTML = cardsHtml.join("");
+
+    if (animateDeal) {
+      void stackEl.offsetWidth;
+      stackEl.classList.add("dealing");
+      setTimeout(() => stackEl.classList.remove("dealing"), 540);
+    }
 
     const frontCard = stackEl.querySelector('.deck-card[data-depth="0"]');
     if (frontCard) {
-      bindFrontCardSwipe(frontCard);
+      bindFrontCardInteractive(frontCard);
     }
   }
 
-  function bindFrontCardSwipe(cardEl) {
+  function bindFrontCardInteractive(cardEl) {
+    if (!cardEl || cardEl.dataset.boundInteractive === "1") return;
+    cardEl.dataset.boundInteractive = "1";
+
     let activePtr = false;
+    let isDragging = false;
+    let pointerId = -1;
     let startX = 0;
     let startY = 0;
+    let startTs = 0;
+    let lastMoveX = 0;
+    let lastMoveTs = 0;
+    let velocityX = 0;
     let dx = 0;
     let dy = 0;
+    let grabLeverage = 1;
+    let dragRaf = 0;
 
+    const DRAG_DEADZONE = 10;
+    const TAP_MAX_DIST = 14;
+    const TAP_MAX_MS = 380;
+
+    const glareEl = cardEl.querySelector(".dc-glare");
+    const emblemEl = cardEl.querySelector(".dc-emblem-mini");
     const passBadge = cardEl.querySelector(".deck-badge-pass");
     const openBadge = cardEl.querySelector(".deck-badge-open");
-    const nextCard = $("deck-stack")?.querySelector('.deck-card[data-depth="1"]');
 
-    cardEl.addEventListener("pointerdown", (ev) => {
-      if (state.deckAnimating || ev.target.closest("button")) return;
-      activePtr = true;
-      startX = ev.clientX;
-      startY = ev.clientY;
-      dx = 0;
-      dy = 0;
-      cardEl.classList.add("dragging");
-      nextCard?.classList.add("dragging");
-      try {
-        cardEl.setPointerCapture(ev.pointerId);
-      } catch (_) {}
-    });
-
-    cardEl.addEventListener("pointermove", (ev) => {
-      if (!activePtr) return;
-      dx = ev.clientX - startX;
-      dy = ev.clientY - startY;
-      const rot = dx * 0.048;
-      cardEl.style.transform = `translate3d(${dx.toFixed(1)}px, ${(dy * 0.22).toFixed(1)}px, 0) rotate(${rot.toFixed(2)}deg)`;
-
-      if (passBadge) {
-        passBadge.style.opacity = dx < -22 ? Math.min(1, (-dx - 22) / 68).toFixed(2) : "0";
+    const resetGlareAndParallax = () => {
+      if (glareEl) {
+        glareEl.style.opacity = "0";
+        glareEl.style.transform = "translate3d(0, 0, 0)";
       }
-      if (openBadge) {
-        openBadge.style.opacity = dx > 22 ? Math.min(1, (dx - 22) / 68).toFixed(2) : "0";
-      }
-      if (nextCard) {
-        const p = Math.min(1, Math.abs(dx) / 120);
-        const sc = 0.945 + 0.055 * p;
-        const ty = 14 * (1 - p);
-        const r2 = 2.1 * (1 - p);
-        nextCard.style.transform = `translate3d(0, ${ty.toFixed(1)}px, 0) scale(${sc.toFixed(3)}) rotate(${r2.toFixed(2)}deg)`;
-      }
-    });
-
-    const endGesture = (ev) => {
-      if (!activePtr) return;
-      activePtr = false;
-      cardEl.classList.remove("dragging");
-      nextCard?.classList.remove("dragging");
-      try {
-        cardEl.releasePointerCapture(ev.pointerId);
-      } catch (_) {}
-
-      if (dx < -78) {
-        flyOutDeckCard("left");
-      } else if (dx > 78) {
-        flyOutDeckCard("right");
-      } else if (Math.hypot(dx, dy) < 6 && !ev.target.closest("button")) {
-        openActiveDeckIssue();
-      } else {
-        cardEl.style.transform = "";
-        if (passBadge) passBadge.style.opacity = "0";
-        if (openBadge) openBadge.style.opacity = "0";
-        if (nextCard) nextCard.style.transform = "";
+      if (emblemEl) {
+        emblemEl.style.transform = "translate3d(0, 0, 0)";
       }
     };
 
-    cardEl.addEventListener("pointerup", endGesture);
-    cardEl.addEventListener("pointercancel", () => {
-      activePtr = false;
-      cardEl.classList.remove("dragging");
-      nextCard?.classList.remove("dragging");
-      cardEl.style.transform = "";
-      if (nextCard) nextCard.style.transform = "";
+    // Desktop Fine-Pointer 3D Holographic Tilt & Foil Sheen
+    cardEl.addEventListener("pointermove", (ev) => {
+      if (activePtr || state.deckAnimating || ev.pointerType !== "mouse") return;
+      if (cardEl.dataset.depth !== "0") return;
+      cancelAnimationFrame(state.deckTiltRaf);
+      state.deckTiltRaf = requestAnimationFrame(() => {
+        if (activePtr || state.deckAnimating || cardEl.dataset.depth !== "0") return;
+        const rect = cardEl.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        const nx = ((ev.clientX - rect.left) / rect.width - 0.5) * 2;
+        const ny = ((ev.clientY - rect.top) / rect.height - 0.5) * 2;
+        const rotY = nx * 6.2;
+        const rotX = -ny * 5.2;
+        cardEl.classList.add("tilting");
+        cardEl.style.transform = `translate3d(0, -2px, 8px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg)`;
+        if (glareEl) {
+          glareEl.style.opacity = "1";
+          glareEl.style.transform = `translate3d(${(-nx * 22).toFixed(1)}%, ${(-ny * 22).toFixed(1)}%, 0)`;
+        }
+        if (emblemEl) {
+          emblemEl.style.transform = `translate3d(${(nx * 5.5).toFixed(1)}px, ${(ny * 4.5).toFixed(1)}px, 0)`;
+        }
+      });
     });
+
+    cardEl.addEventListener("pointerleave", (ev) => {
+      if (activePtr || ev.pointerType !== "mouse") return;
+      cancelAnimationFrame(state.deckTiltRaf);
+      cardEl.classList.remove("tilting");
+      if (!state.deckAnimating && cardEl.dataset.depth === "0") {
+        cardEl.style.transform = "";
+      }
+      resetGlareAndParallax();
+    });
+
+    // Touch & Pointer Swipe + Crisp Tap Disambiguation
+    cardEl.addEventListener("pointerdown", (ev) => {
+      if (state.deckAnimating || cardEl.dataset.depth !== "0") return;
+      if (ev.button && ev.button !== 0) return;
+      if (ev.target.closest("button, a")) return;
+
+      activePtr = true;
+      isDragging = false;
+      pointerId = ev.pointerId;
+      startX = ev.clientX;
+      startY = ev.clientY;
+      startTs = performance.now();
+      lastMoveX = ev.clientX;
+      lastMoveTs = startTs;
+      velocityX = 0;
+      dx = 0;
+      dy = 0;
+
+      const rect = cardEl.getBoundingClientRect();
+      const relY = rect.height ? (ev.clientY - rect.top) / rect.height : 0.35;
+      // Grabbing upper half vs lower half gives natural physical card torque
+      grabLeverage = relY > 0.58 ? -0.68 : 1;
+
+      cardEl.classList.remove("tilting");
+      cardEl.classList.add("tap-armed");
+    });
+
+    cardEl.addEventListener("pointermove", (ev) => {
+      if (!activePtr || ev.pointerId !== pointerId) return;
+      const now = performance.now();
+      const rawDx = ev.clientX - startX;
+      const rawDy = ev.clientY - startY;
+      const dt = Math.max(1, now - lastMoveTs);
+      const instVx = (ev.clientX - lastMoveX) / dt;
+      velocityX = velocityX * 0.55 + instVx * 0.45;
+      lastMoveX = ev.clientX;
+      lastMoveTs = now;
+      dx = rawDx;
+      dy = rawDy;
+
+      if (!isDragging) {
+        if (Math.hypot(dx, dy) < DRAG_DEADZONE) return;
+        isDragging = true;
+        cardEl.classList.remove("tap-armed");
+        cardEl.classList.add("dragging");
+        $("deck-stack")?.querySelector('.deck-card[data-depth="1"]')?.classList.add("dragging");
+        try {
+          cardEl.setPointerCapture(pointerId);
+        } catch (_) {}
+      }
+
+      cancelAnimationFrame(dragRaf);
+      dragRaf = requestAnimationFrame(() => {
+        if (!activePtr || !isDragging) return;
+        const nextCard = $("deck-stack")?.querySelector('.deck-card[data-depth="1"]');
+        const rotZ = dx * 0.052 * grabLeverage;
+        const rotY = Math.max(-14, Math.min(14, dx * 0.045));
+        cardEl.style.transform = `translate3d(${dx.toFixed(1)}px, ${(dy * 0.24).toFixed(1)}px, 12px) rotateZ(${rotZ.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg)`;
+
+        if (glareEl) {
+          glareEl.style.opacity = Math.min(1, Math.abs(dx) / 95).toFixed(2);
+          glareEl.style.transform = `translate3d(${Math.max(-28, Math.min(28, -dx * 0.14)).toFixed(1)}%, 0, 0)`;
+        }
+        if (emblemEl) {
+          emblemEl.style.transform = `translate3d(${Math.max(-8, Math.min(8, dx * 0.045)).toFixed(1)}px, 0, 0)`;
+        }
+        if (passBadge) {
+          const pPass = dx < -18 ? Math.min(1, (-dx - 18) / 62) : 0;
+          passBadge.style.opacity = pPass.toFixed(2);
+          passBadge.style.transform = `rotate(7deg) scale(${(0.88 + 0.12 * pPass).toFixed(3)})`;
+        }
+        if (openBadge) {
+          const pOpen = dx > 18 ? Math.min(1, (dx - 18) / 62) : 0;
+          openBadge.style.opacity = pOpen.toFixed(2);
+          openBadge.style.transform = `rotate(-7deg) scale(${(0.88 + 0.12 * pOpen).toFixed(3)})`;
+        }
+        if (nextCard) {
+          const p = Math.min(1, Math.abs(dx) / 118);
+          const sc = 0.946 + 0.054 * p;
+          const ty = 14 * (1 - p);
+          const tz = -24 * (1 - p);
+          const r2 = 2.1 * (1 - p);
+          nextCard.style.transform = `translate3d(0, ${ty.toFixed(1)}px, ${tz.toFixed(1)}px) scale(${sc.toFixed(3)}) rotate(${r2.toFixed(2)}deg)`;
+          nextCard.style.opacity = (0.94 + 0.06 * p).toFixed(2);
+        }
+      });
+    });
+
+    const finishPointer = (ev, cancelled = false) => {
+      if (!activePtr || (ev && ev.pointerId !== undefined && ev.pointerId !== pointerId)) return;
+      activePtr = false;
+      cancelAnimationFrame(dragRaf);
+
+      const nextCard = $("deck-stack")?.querySelector('.deck-card[data-depth="1"]');
+      cardEl.classList.remove("tap-armed", "dragging");
+      nextCard?.classList.remove("dragging");
+      if (isDragging) {
+        try {
+          cardEl.releasePointerCapture(pointerId);
+        } catch (_) {}
+      }
+
+      const elapsed = performance.now() - startTs;
+      const dist = Math.hypot(dx, dy);
+
+      if (cancelled) {
+        cardEl.style.transform = "";
+        if (passBadge) passBadge.style.opacity = "0";
+        if (openBadge) openBadge.style.opacity = "0";
+        if (nextCard) {
+          nextCard.style.transform = "";
+          nextCard.style.opacity = "";
+        }
+        resetGlareAndParallax();
+        return;
+      }
+
+      // 1. Clean Tap anywhere on card body -> Unfold & enter reading!
+      if (!isDragging && dist <= TAP_MAX_DIST && elapsed <= TAP_MAX_MS && !ev?.target?.closest("button, a")) {
+        cardEl.style.transform = "";
+        resetGlareAndParallax();
+        unfoldAndOpenActiveDeckIssue();
+        return;
+      }
+
+      // 2. Swipe or Fast Flick Left -> Pass to next card
+      if (dx < -74 || (dx < -34 && velocityX < -0.42)) {
+        resetGlareAndParallax();
+        flyOutDeckCard("left", velocityX);
+        return;
+      }
+
+      // 3. Swipe or Fast Flick Right -> Open issue
+      if (dx > 74 || (dx > 34 && velocityX > 0.42)) {
+        resetGlareAndParallax();
+        flyOutDeckCard("right", velocityX);
+        return;
+      }
+
+      // 4. Elastic Spring Snap-Back
+      cardEl.style.transform = "";
+      if (passBadge) passBadge.style.opacity = "0";
+      if (openBadge) openBadge.style.opacity = "0";
+      if (nextCard) {
+        nextCard.style.transform = "";
+        nextCard.style.opacity = "";
+      }
+      resetGlareAndParallax();
+    };
+
+    cardEl.addEventListener("pointerup", (ev) => finishPointer(ev, false));
+    cardEl.addEventListener("pointercancel", (ev) => finishPointer(ev, true));
   }
 
-  function flyOutDeckCard(direction) {
+  function flyOutDeckCard(direction, flickVelocity = 0) {
     if (state.deckAnimating || state.deckItems.length === 0) return;
-    const frontCard = $("deck-stack")?.querySelector('.deck-card[data-depth="0"]');
-    const nextCard = $("deck-stack")?.querySelector('.deck-card[data-depth="1"]');
+    const stackEl = $("deck-stack");
+    const frontCard = stackEl?.querySelector('.deck-card[data-depth="0"]');
     if (!frontCard) return;
 
     stopDeckAudioPreview();
+    frontCard.classList.remove("dragging", "tilting", "tap-armed");
 
     if (direction === "right") {
       haptic("success");
       state.deckAnimating = true;
-      frontCard.style.transform = "translate3d(125%, -14px, 0) rotate(14deg)";
+      const openBadge = frontCard.querySelector(".deck-badge-open");
+      if (openBadge) openBadge.style.opacity = "1";
+      const throwX = Math.min(155, 122 + Math.abs(flickVelocity) * 18);
+      frontCard.style.transform = `translate3d(${throwX.toFixed(0)}%, -16px, 24px) rotate(14deg)`;
       frontCard.style.opacity = "0";
-      setTimeout(() => {
+      setTimeout(async () => {
+        await openActiveDeckIssue();
         state.deckAnimating = false;
-        openActiveDeckIssue();
-      }, 210);
+      }, 200);
       return;
     }
 
     haptic("selection");
-    if (state.deckItems.length <= 1) {
+    const total = state.deckItems.length;
+    if (total <= 1) {
       frontCard.style.transform = "";
       showToast("当前筛选下只有这一张牌");
       return;
     }
 
     state.deckAnimating = true;
-    frontCard.style.transform = "translate3d(-125%, 22px, 0) rotate(-15deg)";
+    const passBadge = frontCard.querySelector(".deck-badge-pass");
+    if (passBadge) passBadge.style.opacity = "1";
+
+    // Zero-Jank In-Place DOM Promotion (No innerHTML rebuild!)
+    state.deckCursor = (state.deckCursor + 1) % total;
+    syncDeckChromeForActiveCard();
+
+    const card1 = stackEl.querySelector('.deck-card[data-depth="1"]');
+    const card2 = stackEl.querySelector('.deck-card[data-depth="2"]');
+
+    frontCard.removeAttribute("data-depth");
+    frontCard.style.zIndex = "9";
+    frontCard.style.pointerEvents = "none";
+    const throwLeft = Math.min(155, 124 + Math.abs(flickVelocity) * 18);
+    frontCard.style.transform = `translate3d(-${throwLeft.toFixed(0)}%, 20px, 16px) rotate(-15deg)`;
     frontCard.style.opacity = "0";
-    if (nextCard) {
-      nextCard.style.transform = "translate3d(0, 0, 0) scale(1) rotate(0deg)";
+
+    if (card1) {
+      card1.classList.remove("dragging");
+      card1.style.transform = "";
+      card1.style.opacity = "";
+      card1.dataset.depth = "0";
+    }
+    if (card2) {
+      card2.style.transform = "";
+      card2.style.opacity = "";
+      card2.dataset.depth = "1";
+    }
+
+    // Append incoming bottom card at depth 3 -> transition smoothly to depth 2
+    if (total >= 3) {
+      const incomingItem = state.deckItems[(state.deckCursor + 2) % total];
+      const tempWrap = document.createElement("div");
+      tempWrap.innerHTML = buildDeckCardHtml(incomingItem, 3).trim();
+      const incomingCard = tempWrap.firstElementChild;
+      if (incomingCard) {
+        stackEl.insertBefore(incomingCard, stackEl.firstChild);
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            incomingCard.dataset.depth = "2";
+          });
+        });
+      }
     }
 
     setTimeout(() => {
+      frontCard.remove();
+      const newFront = stackEl.querySelector('.deck-card[data-depth="0"]');
+      if (newFront) bindFrontCardInteractive(newFront);
       state.deckAnimating = false;
-      state.deckCursor = (state.deckCursor + 1) % state.deckItems.length;
-      renderDeckStack();
-    }, 230);
+    }, 250);
+  }
+
+  function stepPrevDeckCard() {
+    if (state.deckAnimating || state.deckItems.length === 0) return;
+    const total = state.deckItems.length;
+    if (total <= 1) {
+      showToast("当前筛选下只有这一张牌");
+      return;
+    }
+
+    haptic("selection");
+    stopDeckAudioPreview();
+    state.deckAnimating = true;
+
+    const stackEl = $("deck-stack");
+    state.deckCursor = ((state.deckCursor - 1) % total + total) % total;
+    syncDeckChromeForActiveCard();
+
+    const prevItem = state.deckItems[state.deckCursor];
+    const tempWrap = document.createElement("div");
+    tempWrap.innerHTML = buildDeckCardHtml(prevItem, 0).trim();
+    const returningCard = tempWrap.firstElementChild;
+    if (!returningCard || !stackEl) {
+      state.deckAnimating = false;
+      renderDeckStack(false);
+      return;
+    }
+
+    const old0 = stackEl.querySelector('.deck-card[data-depth="0"]');
+    const old1 = stackEl.querySelector('.deck-card[data-depth="1"]');
+    const old2 = stackEl.querySelector('.deck-card[data-depth="2"]');
+
+    if (old2) {
+      old2.dataset.depth = "3";
+      setTimeout(() => old2.remove(), 240);
+    }
+    if (old1) old1.dataset.depth = "2";
+    if (old0) {
+      old0.classList.remove("tilting", "dragging", "tap-armed");
+      old0.style.transform = "";
+      old0.dataset.depth = "1";
+    }
+
+    returningCard.style.transition = "none";
+    returningCard.style.transform = "translate3d(-115%, -14px, 24px) rotate(-12deg)";
+    returningCard.style.opacity = "0";
+    stackEl.appendChild(returningCard);
+
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        returningCard.style.transition = "";
+        returningCard.style.transform = "";
+        returningCard.style.opacity = "1";
+      });
+    });
+
+    setTimeout(() => {
+      bindFrontCardInteractive(returningCard);
+      state.deckAnimating = false;
+    }, 260);
+  }
+
+  function shuffleDeckRandom() {
+    if (state.deckAnimating) return;
+    if (state.deckItems.length <= 1) {
+      if ((state.manifest || []).length > 1 && state.deckMood !== "all") {
+        state.deckMood = "all";
+        rebuildDeckItems(true);
+      } else {
+        showToast("当前分类只有这一张牌");
+        return;
+      }
+    }
+
+    const stackEl = $("deck-stack");
+    haptic("medium");
+    playCardShuffleRustle();
+    stopDeckAudioPreview();
+    state.deckAnimating = true;
+    stackEl?.classList.add("shuffling");
+
+    // Prefer unread cards when available so random draw feels rewarding, while still rotating
+    const candidates = [];
+    state.deckItems.forEach((it, idx) => {
+      if (idx !== state.deckCursor) candidates.push({ it, idx });
+    });
+    const unreadPool = candidates.filter((c) => !state.checkins[c.it.date]);
+    const pool = unreadPool.length > 0 && Math.random() < 0.78 ? unreadPool : candidates;
+    const chosen = pool[Math.floor(Math.random() * pool.length)];
+
+    setTimeout(() => {
+      stackEl?.classList.remove("shuffling");
+      if (chosen) state.deckCursor = chosen.idx;
+      renderDeckStack(true);
+      const topCard = stackEl?.querySelector('.deck-card[data-depth="0"]');
+      topCard?.classList.add("just-drawn");
+      state.deckAnimating = false;
+      const titleShort = chosen ? splitDeckHeadline(chosen.it.title_zh).main : "";
+      showToast(titleShort ? `🎲 抽中《${titleShort}》` : "已为你随机抽出一张");
+    }, 220);
+  }
+
+  async function unfoldAndOpenActiveDeckIssue() {
+    if (state.deckAnimating || state.deckItems.length === 0) return;
+    const frontCard = $("deck-stack")?.querySelector('.deck-card[data-depth="0"]');
+    haptic("success");
+    state.deckAnimating = true;
+    if (frontCard) {
+      frontCard.classList.add("unfolding");
+    }
+    setTimeout(async () => {
+      await openActiveDeckIssue();
+      state.deckAnimating = false;
+    }, 185);
   }
 
   async function openActiveDeckIssue() {
     const item = state.deckItems[state.deckCursor];
     if (!item) return;
     stopDeckAudioPreview();
+
+    const shortTitle = splitDeckHeadline(item.title_zh).main;
+    const stInfo = getIssueStatusInfo(item.date);
+    const isSameIssue = Boolean(state.currentIssue && state.currentIssue.date === item.date);
+
+    if (!isSameIssue) {
+      try {
+        await loadIssueByDate(item.date, { animateEnter: true, deferScrollReset: true });
+      } catch (err) {
+        console.warn("Failed to load issue from deck:", err);
+        const frontCard = $("deck-stack")?.querySelector('.deck-card[data-depth="0"]');
+        if (frontCard) {
+          frontCard.classList.remove("unfolding");
+          frontCard.style.transform = "";
+          frontCard.style.opacity = "1";
+        }
+        showToast("网络暂时不可用，请检查连接后重试");
+        return;
+      }
+    }
+
     closeDeckModal();
-    if (!state.currentIssue || state.currentIssue.date !== item.date) {
-      await loadIssueByDate(item.date);
-      showToast(`已展开《${splitDeckHeadline(item.title_zh).main}》`);
+    window.scrollTo(0, 0);
+
+    if (isSameIssue) {
+      const container = $("issue-container");
+      if (container) {
+        container.classList.remove("issue-entering");
+        void container.offsetWidth;
+        container.classList.add("issue-entering");
+        setTimeout(() => container.classList.remove("issue-entering"), 440);
+      }
+      showToast(`正在精读《${shortTitle}》`);
+    } else if (stInfo.isStamped) {
+      showToast(`重温《${shortTitle}》`);
+    } else if (stInfo.isReading) {
+      showToast(`继续精读《${shortTitle}》`);
+    } else {
+      showToast(`已翻开《${shortTitle}》`);
     }
   }
 
   function openDeckModal(preferFresh = true) {
     if (!state.manifest || state.manifest.length === 0) return;
     haptic("light");
+    clearTimeout(state.issueDwellTimer);
     closeSideSheets();
     closeWordSheet();
     closeFinisherModal();
@@ -3384,8 +3962,9 @@
     $("aa-popover")?.classList.add("hidden");
 
     state.deckOpen = true;
+    state.deckAnimating = false;
     rebuildDeckItems(preferFresh);
-    renderDeckStack();
+    renderDeckStack(true);
 
     $("deck-backdrop")?.classList.add("open");
     $("deck-modal")?.classList.add("open");
@@ -3396,11 +3975,13 @@
   function closeDeckModal() {
     if (!state.deckOpen) return;
     state.deckOpen = false;
+    state.deckAnimating = false;
     stopDeckAudioPreview();
     $("deck-backdrop")?.classList.remove("open");
     $("deck-modal")?.classList.remove("open");
     $("deck-modal")?.setAttribute("aria-hidden", "true");
     syncOverlayLock();
+    armIssueDwellTracker();
   }
 
   function initDeckEvents() {
@@ -3408,36 +3989,45 @@
     $("btn-close-deck")?.addEventListener("click", closeDeckModal);
     $("deck-backdrop")?.addEventListener("click", closeDeckModal);
 
-    $("btn-deck-pass")?.addEventListener("click", () => flyOutDeckCard("left"));
-    $("btn-deck-open")?.addEventListener("click", () => flyOutDeckCard("right"));
-    $("btn-deck-random")?.addEventListener("click", () => {
-      if (state.deckItems.length <= 1) {
-        showToast("当前分类只有这一张牌");
-        return;
+    // Fix: clicking outside cards/controls on the full-screen modal wrapper also closes cleanly
+    $("deck-modal")?.addEventListener("click", (ev) => {
+      if (ev.target === $("deck-modal") || ev.target === $("deck-stage")) {
+        closeDeckModal();
       }
-      haptic("medium");
-      let nextIdx = state.deckCursor;
-      while (nextIdx === state.deckCursor) {
-        nextIdx = Math.floor(Math.random() * state.deckItems.length);
-      }
-      state.deckCursor = nextIdx;
-      renderDeckStack();
-      showToast("已为你随机抽出一张");
     });
+
+    $("btn-deck-prev")?.addEventListener("click", () => stepPrevDeckCard());
+    $("btn-deck-next")?.addEventListener("click", () => flyOutDeckCard("left"));
+    $("btn-deck-pass")?.addEventListener("click", () => flyOutDeckCard("left"));
+    $("btn-deck-open")?.addEventListener("click", () => unfoldAndOpenActiveDeckIssue());
+    $("btn-deck-random")?.addEventListener("click", () => shuffleDeckRandom());
 
     document.querySelectorAll(".deck-mood-chip").forEach((chip) => {
       chip.addEventListener("click", () => {
         haptic("selection");
         state.deckMood = chip.dataset.mood || "all";
-        document.querySelectorAll(".deck-mood-chip").forEach((c) => {
-          c.classList.toggle("active", c === chip);
-        });
         rebuildDeckItems(false);
-        renderDeckStack();
+        renderDeckStack(true);
       });
     });
 
     $("deck-stack")?.addEventListener("click", (ev) => {
+      const emptyBtn = ev.target.closest("[data-empty-action]");
+      if (emptyBtn) {
+        const act = emptyBtn.dataset.emptyAction;
+        if (act === "shuffle-all") {
+          state.deckMood = "all";
+          rebuildDeckItems(true);
+          renderDeckStack(false);
+          shuffleDeckRandom();
+        } else {
+          state.deckMood = (state.manifest || []).some((it) => !state.checkins[it.date]) ? "unread" : "all";
+          rebuildDeckItems(false);
+          renderDeckStack(true);
+        }
+        return;
+      }
+
       const pvBtn = ev.target.closest("[data-preview-date]");
       if (pvBtn) {
         ev.stopPropagation();
@@ -3485,6 +4075,13 @@
   }
 
   function renderArchiveList() {
+    const totalIssues = (state.manifest || []).length;
+    const stampedIssues = (state.manifest || []).filter((it) => Boolean(state.checkins[it.date])).length;
+    const progPill = $("archive-progress-pill");
+    if (progPill) {
+      progPill.textContent = `${stampedIssues} / ${totalIssues} 完卷`;
+    }
+
     const q = ($("archive-search").value || "").trim().toLowerCase();
     const filtered = state.manifest.filter((item) => {
       if (state.archiveCategoryFilter !== "全部" && item.category !== state.archiveCategoryFilter) {
@@ -3536,7 +4133,16 @@
         const cardsHtml = grp.items
           .map((item) => {
             const isCurr = state.currentIssue && state.currentIssue.date === item.date;
-            const checked = state.checkins[item.date] ? "完卷 · " : "";
+            const stInfo = getIssueStatusInfo(item.date);
+            const statusPillHtml = stInfo.isStamped
+              ? `<span class="archive-status-pill is-stamped">印 · 完卷</span>`
+              : stInfo.isReading
+                ? `<span class="archive-status-pill is-reading">在读 ${stInfo.progressPct}%</span>`
+                : "";
+            const progBarHtml =
+              stInfo.progressPct > 0
+                ? `<div class="archive-item-progress" aria-hidden="true"><span style="width:${stInfo.progressPct}%"></span></div>`
+                : "";
             const tagsHtml = (item.tags || []).length
               ? `<div class="archive-item-tags">${(item.tags || [])
                   .map(
@@ -3546,14 +4152,15 @@
                   .join("")}</div>`
               : "";
             return `
-            <div class="archive-item ${isCurr ? "current" : ""}" data-date="${escapeAttr(item.date)}">
+            <div class="archive-item ${isCurr ? "current" : ""} ${stInfo.isStamped ? "is-stamped" : ""}" data-date="${escapeAttr(item.date)}">
               <div class="archive-item-top">
-                <span class="tabular">${checked}${escapeHtml(item.date)} · ${item.word_count_en || 320}词</span>
+                <span class="archive-item-top-left tabular">${statusPillHtml}<span>${escapeHtml(item.date)} · ${item.word_count_en || 320}词</span></span>
                 <span>${escapeHtml(item.category || "")}</span>
               </div>
               <div class="archive-item-title">${escapeHtml(item.title_zh)}</div>
               <div class="archive-item-model">${escapeHtml(cleanModelTitle(item.mental_model_name || ""))}</div>
               ${tagsHtml}
+              ${progBarHtml}
             </div>
           `;
           })
@@ -3600,7 +4207,7 @@
     syncOverlayLock();
   }
 
-  async function loadIssueByDate(dateStr) {
+  async function loadIssueByDate(dateStr, opts = {}) {
     const resp = await fetch(`content/${encodeURIComponent(dateStr)}.json`, { cache: "no-cache" });
     if (!resp.ok) throw new Error(`未找到 ${dateStr} 的内容`);
     const issue = await resp.json();
@@ -3608,7 +4215,18 @@
     url.searchParams.set("date", dateStr);
     window.history.replaceState({}, "", url);
     renderIssue(issue);
-    window.scrollTo({ top: 0, behavior: "instant" in window ? "instant" : "auto" });
+    if (!opts.deferScrollReset) {
+      window.scrollTo(0, 0);
+    }
+    if (opts.animateEnter) {
+      const container = $("issue-container");
+      if (container) {
+        container.classList.remove("issue-entering");
+        void container.offsetWidth;
+        container.classList.add("issue-entering");
+        setTimeout(() => container.classList.remove("issue-entering"), 440);
+      }
+    }
   }
 
   // ── Global Event Delegation ─────────────────────────────────
@@ -3748,8 +4366,10 @@
       const archiveItem = e.target.closest(".archive-item");
       if (archiveItem) {
         haptic("selection");
-        loadIssueByDate(archiveItem.dataset.date);
         closeSideSheets();
+        loadIssueByDate(archiveItem.dataset.date, { animateEnter: true }).catch(() => {
+          showToast("加载文章失败，请检查网络连接");
+        });
         return;
       }
 
@@ -3936,18 +4556,23 @@
     $("btn-checkin").addEventListener("click", () => {
       if (!state.currentIssue) return;
       const d = state.currentIssue.date;
-      state.checkins[d] = new Date().toISOString();
+      const nowIso = new Date().toISOString();
+      state.checkins[d] = nowIso;
+      delete state.unchecked[d];
       const t = getIssueTelemetry(d);
+      t.opened = true;
+      t.scroll = 100;
       t.scan = 100;
       t.read = 100;
-      t.retell = 100;
       localStorage.setItem("reading_telemetry_v2", JSON.stringify(state.telemetry));
       localStorage.setItem("reading_checkins_v1", JSON.stringify(state.checkins));
+      localStorage.setItem("reading_unchecked_v1", JSON.stringify(state.unchecked));
 
       haptic("success");
       playCompletionChord();
       updateDashboardUI();
       renderArchiveList();
+      updateDeckMoodCounts();
       scheduleCloudPush();
       openFinisherModal(true);
       launchPaperConfetti();
@@ -3966,11 +4591,15 @@
     $("btn-undo-checkin").addEventListener("click", () => {
       if (!state.currentIssue) return;
       const d = state.currentIssue.date;
+      const nowIso = new Date().toISOString();
       delete state.checkins[d];
+      state.unchecked[d] = nowIso;
       localStorage.setItem("reading_checkins_v1", JSON.stringify(state.checkins));
+      localStorage.setItem("reading_unchecked_v1", JSON.stringify(state.unchecked));
       haptic("selection");
       updateDashboardUI();
       renderArchiveList();
+      updateDeckMoodCounts();
       scheduleCloudPush();
       showToast("已撤销本篇完卷记录");
     });
@@ -3992,12 +4621,21 @@
         if (e.key === "Escape" || e.key === "f" || e.key === "F") {
           e.preventDefault();
           closeDeckModal();
-        } else if (e.key === "ArrowLeft") {
+        } else if (e.key === "ArrowLeft" || e.key === "ArrowDown") {
           e.preventDefault();
           flyOutDeckCard("left");
-        } else if (e.key === "ArrowRight" || e.key === "Enter") {
+        } else if (e.key === "ArrowUp") {
+          e.preventDefault();
+          stepPrevDeckCard();
+        } else if (e.key === "r" || e.key === "R") {
+          e.preventDefault();
+          shuffleDeckRandom();
+        } else if (e.key === "ArrowRight") {
           e.preventDefault();
           flyOutDeckCard("right");
+        } else if (e.key === "Enter") {
+          e.preventDefault();
+          unfoldAndOpenActiveDeckIssue();
         } else if (e.code === "Space") {
           e.preventDefault();
           const pvBtn = $("deck-stack")?.querySelector('.deck-card[data-depth="0"] .dc-audio-preview-btn');
@@ -4058,14 +4696,180 @@
     });
   }
 
-  // ── Private Gist Cloud Sync ─────────────────────────────────
+  // ── 3-Tier Persistence: LocalStorage + Telegram Account CloudStorage + Private Gist ──
+  function mergeCheckinsAndTombstones(remoteCheckins = {}, remoteUnchecked = {}) {
+    const mergedUnchecked = { ...state.unchecked };
+    Object.keys(remoteUnchecked || {}).forEach((d) => {
+      const rTs = String(remoteUnchecked[d] || "");
+      const lTs = String(mergedUnchecked[d] || "");
+      if (rTs > lTs) mergedUnchecked[d] = rTs;
+    });
+
+    const candidateCheckins = {};
+    const allDates = new Set([
+      ...Object.keys(remoteCheckins || {}),
+      ...Object.keys(state.checkins || {})
+    ]);
+    allDates.forEach((d) => {
+      const rVal = remoteCheckins ? remoteCheckins[d] : undefined;
+      const lVal = state.checkins ? state.checkins[d] : undefined;
+      const bestCheckTs = String(rVal || "") > String(lVal || "") ? rVal : (lVal || rVal);
+      if (!bestCheckTs) return;
+      const undoTs = mergedUnchecked[d];
+      if (undoTs && String(undoTs) > String(bestCheckTs)) {
+        return;
+      }
+      delete mergedUnchecked[d];
+      candidateCheckins[d] = bestCheckTs;
+    });
+
+    state.checkins = candidateCheckins;
+    state.unchecked = mergedUnchecked;
+  }
+
+  function mergeTelemetryRecords(remoteTel = {}) {
+    Object.keys(remoteTel || {}).forEach((d) => {
+      const loc = getIssueTelemetry(d);
+      const rem = remoteTel[d] || {};
+      state.telemetry[d] = {
+        scan: Math.max(loc.scan || 0, rem.scan || 0),
+        read: Math.max(loc.read || 0, rem.read || 0),
+        retell: Math.max(loc.retell || 0, rem.retell || 0),
+        scroll: Math.max(loc.scroll || 0, rem.scroll || 0),
+        opened: Boolean(loc.opened || rem.opened),
+        lastReadAt:
+          String(rem.lastReadAt || "") > String(loc.lastReadAt || "")
+            ? rem.lastReadAt
+            : loc.lastReadAt || "",
+        checks: { ...(rem.checks || {}), ...(loc.checks || {}) }
+      };
+    });
+  }
+
+  function refreshOpenDeckIfActive() {
+    if (!state.deckOpen || state.deckAnimating) {
+      updateDeckMoodCounts();
+      return;
+    }
+    const currentCardDate = state.deckItems[state.deckCursor]?.date || "";
+    rebuildDeckItems(false);
+    if (currentCardDate && state.deckItems.length > 0) {
+      const keepIdx = state.deckItems.findIndex((it) => it.date === currentCardDate);
+      if (keepIdx >= 0) state.deckCursor = keepIdx;
+    }
+    renderDeckStack(false);
+  }
+
+  function pullTelegramCloudState() {
+    return new Promise((resolve) => {
+      if (!state.tgCloudAvailable) {
+        resolve(false);
+        return;
+      }
+      try {
+        const cs = window.Telegram.WebApp.CloudStorage;
+        cs.getItems(["cadence_progress_v1", "cadence_pair_v1"], (err, values) => {
+          if (err || !values) {
+            resolve(false);
+            return;
+          }
+          let changed = false;
+          if (values.cadence_pair_v1 && (!state.gistId || !state.gistToken)) {
+            try {
+              const pair = JSON.parse(values.cadence_pair_v1);
+              if (pair.gistId && pair.gistToken) {
+                state.gistId = pair.gistId;
+                state.gistToken = pair.gistToken;
+                localStorage.setItem("reading_gist_id", state.gistId);
+                localStorage.setItem("reading_gist_token", state.gistToken);
+                changed = true;
+              }
+            } catch (_) {}
+          }
+          if (values.cadence_progress_v1) {
+            try {
+              const parsed = JSON.parse(values.cadence_progress_v1);
+              mergeCheckinsAndTombstones(parsed.c || {}, parsed.u || {});
+              const expandedTel = {};
+              Object.keys(parsed.t || {}).forEach((d) => {
+                const arr = parsed.t[d];
+                if (Array.isArray(arr)) {
+                  expandedTel[d] = {
+                    scroll: Number(arr[0]) || 0,
+                    read: Number(arr[1]) || 0,
+                    retell: Number(arr[2]) || 0,
+                    opened: Boolean(arr[3])
+                  };
+                }
+              });
+              mergeTelemetryRecords(expandedTel);
+              localStorage.setItem("reading_checkins_v1", JSON.stringify(state.checkins));
+              localStorage.setItem("reading_unchecked_v1", JSON.stringify(state.unchecked));
+              localStorage.setItem("reading_telemetry_v2", JSON.stringify(state.telemetry));
+              changed = true;
+            } catch (_) {}
+          }
+          if (changed) {
+            updateDashboardUI();
+            renderArchiveList();
+            refreshOpenDeckIfActive();
+            updateSyncStatusUI();
+          }
+          resolve(changed);
+        });
+      } catch (_) {
+        resolve(false);
+      }
+    });
+  }
+
+  function pushTelegramCloudState() {
+    if (!state.tgCloudAvailable) return;
+    try {
+      const cs = window.Telegram.WebApp.CloudStorage;
+      const compactTel = {};
+      Object.keys(state.telemetry || {})
+        .sort()
+        .slice(-60)
+        .forEach((d) => {
+          const t = state.telemetry[d] || {};
+          const sc = Math.max(t.scroll || 0, t.scan || 0);
+          if (sc || t.read || t.retell || t.opened) {
+            compactTel[d] = [
+              Math.round(sc || 0),
+              Math.round(t.read || 0),
+              Math.round(t.retell || 0),
+              t.opened ? 1 : 0
+            ];
+          }
+        });
+      const payloadStr = JSON.stringify({
+        c: state.checkins,
+        u: state.unchecked,
+        t: compactTel
+      });
+      if (payloadStr.length < 3950) {
+        cs.setItem("cadence_progress_v1", payloadStr, () => {});
+      }
+      if (state.gistId && state.gistToken) {
+        const pairStr = JSON.stringify({ gistId: state.gistId, gistToken: state.gistToken });
+        if (pairStr.length < 3950) {
+          cs.setItem("cadence_pair_v1", pairStr, () => {});
+        }
+      }
+    } catch (_) {}
+  }
+
   function updateSyncStatusUI(customNote = "") {
     const el = $("sync-status-text");
     if (!el) return;
     if (state.gistId && state.gistToken) {
-      el.textContent = customNote || `已连接 (${state.gistId.slice(0, 8)}…) · 多端自动同步`;
+      const tgTag = state.tgCloudAvailable ? "Telegram账号 + " : "";
+      el.textContent = customNote || `已连接 (${tgTag}Gist ${state.gistId.slice(0, 8)}…) · 多端自动同步`;
+    } else if (state.tgCloudAvailable) {
+      el.textContent = "已开启 Telegram 账号云同步 · 绑定 Gist 可互通电脑 Obsidian";
     } else {
-      el.textContent = "未绑定 · 绑定后与电脑 Obsidian 自动互通";
+      el.textContent = "本机浏览器存储中 · 绑定 Gist 可与手机及 Obsidian 实时互通";
     }
   }
 
@@ -4116,7 +4920,7 @@
       });
       state.vocab = Array.from(vocabMap.values());
 
-      state.checkins = { ...(remote.checkins || {}), ...state.checkins };
+      mergeCheckinsAndTombstones(remote.checkins || {}, remote.unchecked || {});
 
       const wpmMap = new Map();
       [...(remote.wpm_history || []), ...state.wpmHistory].forEach((h) => {
@@ -4124,28 +4928,21 @@
       });
       state.wpmHistory = Array.from(wpmMap.values()).sort((a, b) => String(a.ts).localeCompare(String(b.ts)));
 
-      const rTel = remote.telemetry || {};
-      Object.keys(rTel).forEach((d) => {
-        const loc = state.telemetry[d] || { scan: 0, read: 0, retell: 0, checks: {} };
-        const rem = rTel[d] || {};
-        state.telemetry[d] = {
-          scan: Math.max(loc.scan || 0, rem.scan || 0),
-          read: Math.max(loc.read || 0, rem.read || 0),
-          retell: Math.max(loc.retell || 0, rem.retell || 0),
-          checks: { ...(rem.checks || {}), ...(loc.checks || {}) }
-        };
-      });
+      mergeTelemetryRecords(remote.telemetry || {});
 
       localStorage.setItem("reading_vocab_v1", JSON.stringify(state.vocab));
       localStorage.setItem("reading_checkins_v1", JSON.stringify(state.checkins));
+      localStorage.setItem("reading_unchecked_v1", JSON.stringify(state.unchecked));
       localStorage.setItem("reading_wpm_history_v1", JSON.stringify(state.wpmHistory));
       localStorage.setItem("reading_telemetry_v2", JSON.stringify(state.telemetry));
+      pushTelegramCloudState();
 
       renderVocabList();
       updatePatternSaveButtons();
       updateDashboardUI();
       renderWpmPanel();
       renderArchiveList();
+      refreshOpenDeckIfActive();
       updateSyncStatusUI(
         `已同步 · ${new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}`
       );
@@ -4160,6 +4957,7 @@
   }
 
   async function pushCloudState() {
+    pushTelegramCloudState();
     if (!state.gistId || !state.gistToken) return;
     try {
       const payload = {
@@ -4167,10 +4965,11 @@
           "morning-read-state.json": {
             content: JSON.stringify(
               {
-                schema_version: 1,
+                schema_version: 2,
                 updated_at: new Date().toISOString(),
                 vocab: state.vocab,
                 checkins: state.checkins,
+                unchecked: state.unchecked,
                 wpm_history: state.wpmHistory,
                 telemetry: state.telemetry
               },
@@ -4200,9 +4999,9 @@
   }
 
   function scheduleCloudPush() {
-    if (!state.gistId || !state.gistToken) return;
+    if (!state.tgCloudAvailable && (!state.gistId || !state.gistToken)) return;
     clearTimeout(state.syncPushTimer);
-    state.syncPushTimer = setTimeout(pushCloudState, 900);
+    state.syncPushTimer = setTimeout(pushCloudState, 850);
   }
 
   async function bootstrap() {
@@ -4229,10 +5028,14 @@
     }
 
     try {
-      const idxResp = await fetch("content/index.json", { cache: "no-cache" });
+      const [, idxResp] = await Promise.all([
+        pullTelegramCloudState(),
+        fetch("content/index.json", { cache: "no-cache" })
+      ]);
       const idxData = await idxResp.json();
       state.manifest = idxData.issues || [];
       renderArchiveCategories();
+      updateDeckMoodCounts();
 
       const params = new URLSearchParams(window.location.search);
       const tgStartParam = window.Telegram?.WebApp?.initDataUnsafe?.start_param || "";
