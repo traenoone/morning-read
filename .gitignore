@@ -1,6 +1,7 @@
 .env
 data/
 recordings/
+obsidian/_recordings
 __pycache__/
 *.pyc
 .DS_Store
