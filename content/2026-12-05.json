@@ -2,14 +2,19 @@
   "date": "2026-12-05",
   "issue_number": 1,
   "category": "科技人文",
-  "tags": ["工具与心智", "人工智能", "表里递进模型", "提问力"],
+  "tags": [
+    "工具与心智",
+    "人工智能",
+    "表里递进模型",
+    "提问力"
+  ],
   "title_en": "A Bicycle for the Mind: Why Great Tools Sharpen Human Thought",
   "title_zh": "心智的脚踏车：为什么好工具反而让人类思考更敏锐？",
   "hook_zh": "徒步时能耗平平无奇的人类，为何骑上一辆单车就能超越高山雄鹰？在答案廉价的 AI 时代，拉开差距的是把它当「拐杖」还是「脚踏车」。",
   "source_inspiration": "Steve Jobs 1990 Memory & Imagination · Scientific American Condor Study",
   "cefr_level": "CET-4 进阶 · 17 句精编",
-  "word_count_en": 348,
-  "char_count_zh": 642,
+  "word_count_en": 247,
+  "char_count_zh": 476,
   "target_wpm_en": 135,
   "target_cpm_zh": 230,
   "mental_model": {
@@ -55,32 +60,104 @@
         {
           "en": "In the early nineteen seventies, a science magazine published an unusual study on movement.",
           "en_chunked": "In the early nineteen seventies, / a science magazine published / an unusual study on movement.",
-          "zh": "二十世纪七十年代初，一本科学杂志发表了一项关于动物移动效率的奇特研究。"
+          "zh": "二十世纪七十年代初，一本科学杂志发表了一项关于动物移动效率的奇特研究。",
+          "audio_en": [
+            4.248,
+            10.08
+          ],
+          "audio_zh": [
+            6.504,
+            13.92
+          ],
+          "audio_bi": [
+            10.752,
+            24.0
+          ]
         },
         {
           "en": "Researchers measured how much body energy dozens of species spent to travel a single kilometer.",
           "en_chunked": "Researchers measured / how much body energy / dozens of species spent / to travel a single kilometer.",
-          "zh": "研究人员测量了数十种动物每行进一公里所消耗的身体能量。"
+          "zh": "研究人员测量了数十种动物每行进一公里所消耗的身体能量。",
+          "audio_en": [
+            10.08,
+            16.368
+          ],
+          "audio_zh": [
+            13.92,
+            20.04
+          ],
+          "audio_bi": [
+            24.0,
+            36.408
+          ]
         },
         {
           "en": "The mountain eagle won by a wide margin, while a walking human landed in a disappointing middle spot.",
           "en_chunked": "The mountain eagle won / by a wide margin, / while a walking human / landed in a disappointing middle spot.",
-          "zh": "高山雄鹰以巨大优势夺冠，而徒步前行的人类只排在令人失望的中游。"
+          "zh": "高山雄鹰以巨大优势夺冠，而徒步前行的人类只排在令人失望的中游。",
+          "audio_en": [
+            16.368,
+            22.416
+          ],
+          "audio_zh": [
+            20.04,
+            26.76
+          ],
+          "audio_bi": [
+            36.408,
+            49.176
+          ]
         },
         {
           "en": "Without tools, the human body looked fairly ordinary.",
           "en_chunked": "Without tools, / the human body / looked fairly ordinary.",
-          "zh": "不借助任何工具时，人类的身体机能看起来平平无奇。"
+          "zh": "不借助任何工具时，人类的身体机能看起来平平无奇。",
+          "audio_en": [
+            22.416,
+            25.992
+          ],
+          "audio_zh": [
+            26.76,
+            32.352
+          ],
+          "audio_bi": [
+            49.176,
+            58.344
+          ]
         },
         {
           "en": "Then the scientists tested one extra case: a person riding a humble bicycle.",
           "en_chunked": "Then the scientists tested / one extra case: / a person riding a humble bicycle.",
-          "zh": "随后，科学家加测了一个特别的样本：一个骑着普通自行车的人。"
+          "zh": "随后，科学家加测了一个特别的样本：一个骑着普通自行车的人。",
+          "audio_en": [
+            25.992,
+            31.008
+          ],
+          "audio_zh": [
+            32.352,
+            38.184
+          ],
+          "audio_bi": [
+            58.344,
+            69.192
+          ]
         },
         {
           "en": "The chart changed overnight, as that rider blew past the eagle and became the most efficient traveler on the entire planet.",
           "en_chunked": "The chart changed overnight, / as that rider blew past the eagle / and became the most efficient traveler / on the entire planet.",
-          "zh": "整张榜单瞬间改写，这位骑行者一举甩开雄鹰，成了整个星球上效率最高的行者。"
+          "zh": "整张榜单瞬间改写，这位骑行者一举甩开雄鹰，成了整个星球上效率最高的行者。",
+          "audio_en": [
+            31.008,
+            38.52
+          ],
+          "audio_zh": [
+            38.184,
+            46.584
+          ],
+          "audio_bi": [
+            69.192,
+            85.104
+          ]
         }
       ]
     },
@@ -93,32 +170,104 @@
         {
           "en": "Young Steve Jobs read that chart and never forgot its lesson.",
           "en_chunked": "Young Steve Jobs read that chart / and never forgot its lesson.",
-          "zh": "年轻时的乔布斯读到这张图表，从此对背后的启示念念不忘。"
+          "zh": "年轻时的乔布斯读到这张图表，从此对背后的启示念念不忘。",
+          "audio_en": [
+            38.52,
+            42.288
+          ],
+          "audio_zh": [
+            46.584,
+            52.704
+          ],
+          "audio_bi": [
+            85.104,
+            94.992
+          ]
         },
         {
           "en": "To him, it revealed the deepest purpose of human invention.",
           "en_chunked": "To him, / it revealed the deepest purpose / of human invention.",
-          "zh": "在他看来，这恰恰道破了人类发明工具的最深层使命。"
+          "zh": "在他看来，这恰恰道破了人类发明工具的最深层使命。",
+          "audio_en": [
+            42.288,
+            45.984
+          ],
+          "audio_zh": [
+            52.704,
+            57.96
+          ],
+          "audio_bi": [
+            94.992,
+            103.944
+          ]
         },
         {
           "en": "On the surface, tools like computers and AI merely save us time and sweat.",
           "en_chunked": "On the surface, / tools like computers and AI / merely save us time and sweat.",
-          "zh": "表面上看，电脑和人工智能这类工具，只是帮我们省下时间和汗水。"
+          "zh": "表面上看，电脑和人工智能这类工具，只是帮我们省下时间和汗水。",
+          "audio_en": [
+            45.984,
+            51.12
+          ],
+          "audio_zh": [
+            57.96,
+            64.464
+          ],
+          "audio_bi": [
+            103.944,
+            115.584
+          ]
         },
         {
           "en": "They help us write faster, calculate numbers, and organize messy files.",
           "en_chunked": "They help us write faster, / calculate numbers, / and organize messy files.",
-          "zh": "它们帮我们更快地敲字、计算数据、整理杂乱的文档。"
+          "zh": "它们帮我们更快地敲字、计算数据、整理杂乱的文档。",
+          "audio_en": [
+            51.12,
+            56.04
+          ],
+          "audio_zh": [
+            64.464,
+            69.528
+          ],
+          "audio_bi": [
+            115.584,
+            125.568
+          ]
         },
         {
           "en": "At a deeper level, however, a great tool is a bicycle for the mind.",
           "en_chunked": "At a deeper level, however, / a great tool is / a bicycle for the mind.",
-          "zh": "但往深处看，真正伟大的工具，其实是“人类心智的脚踏车”。"
+          "zh": "但往深处看，真正伟大的工具，其实是“人类心智的脚踏车”。",
+          "audio_en": [
+            56.04,
+            60.576
+          ],
+          "audio_zh": [
+            69.528,
+            75.24
+          ],
+          "audio_bi": [
+            125.568,
+            135.816
+          ]
         },
         {
           "en": "It takes our natural curiosity and multiplies its reach by ten or a hundred times.",
           "en_chunked": "It takes our natural curiosity / and multiplies its reach / by ten or a hundred times.",
-          "zh": "它接住我们与生俱来的好奇心，把探索的边界放大十倍甚至百倍。"
+          "zh": "它接住我们与生俱来的好奇心，把探索的边界放大十倍甚至百倍。",
+          "audio_en": [
+            60.576,
+            65.832
+          ],
+          "audio_zh": [
+            75.24,
+            81.24
+          ],
+          "audio_bi": [
+            135.816,
+            147.072
+          ]
         }
       ]
     },
@@ -131,27 +280,87 @@
         {
           "en": "Today, as AI enters every office, many people worry that machines will make us lazy thinkers.",
           "en_chunked": "Today, / as AI enters every office, / many people worry / that machines will make us lazy thinkers.",
-          "zh": "今天，随着人工智能走进每间办公室，不少人担心机器会让我们变成懒于思考的人。"
+          "zh": "今天，随着人工智能走进每间办公室，不少人担心机器会让我们变成懒于思考的人。",
+          "audio_en": [
+            65.832,
+            72.192
+          ],
+          "audio_zh": [
+            81.24,
+            88.896
+          ],
+          "audio_bi": [
+            147.072,
+            161.088
+          ]
         },
         {
           "en": "That fear is understandable, yet it misses a crucial distinction.",
           "en_chunked": "That fear is understandable, / yet it misses / a crucial distinction.",
-          "zh": "这种担忧不难理解，但它忽略了一个关键区别。"
+          "zh": "这种担忧不难理解，但它忽略了一个关键区别。",
+          "audio_en": [
+            72.192,
+            76.104
+          ],
+          "audio_zh": [
+            88.896,
+            93.36
+          ],
+          "audio_bi": [
+            161.088,
+            169.464
+          ]
         },
         {
           "en": "If you use AI as a crutch to skip thinking, your judgment will indeed grow weak.",
           "en_chunked": "If you use AI as a crutch / to skip thinking, / your judgment will indeed grow weak.",
-          "zh": "如果你把人工智能当成逃避思考的拐杖，你的判断力确实会日渐退化。"
+          "zh": "如果你把人工智能当成逃避思考的拐杖，你的判断力确实会日渐退化。",
+          "audio_en": [
+            76.104,
+            80.808
+          ],
+          "audio_zh": [
+            93.36,
+            100.248
+          ],
+          "audio_bi": [
+            169.464,
+            181.056
+          ]
         },
         {
           "en": "By contrast, if you use it as a bicycle, letting it handle routine drafts while you challenge the core logic, your mind grows sharper.",
           "en_chunked": "By contrast, / if you use it as a bicycle, / letting it handle routine drafts / while you challenge the core logic, / your mind grows sharper.",
-          "zh": "相反，如果你把它当成脚踏车，让它接管机械的初稿，自己专注推敲核心逻辑，你的头脑反而会愈发敏锐。"
+          "zh": "相反，如果你把它当成脚踏车，让它接管机械的初稿，自己专注推敲核心逻辑，你的头脑反而会愈发敏锐。",
+          "audio_en": [
+            80.808,
+            88.896
+          ],
+          "audio_zh": [
+            100.248,
+            109.824
+          ],
+          "audio_bi": [
+            181.056,
+            198.72
+          ]
         },
         {
           "en": "Ultimately, when answers become cheap and instant, the rarest skill is knowing which question is worth asking.",
           "en_chunked": "Ultimately, / when answers become cheap and instant, / the rarest skill is knowing / which question is worth asking.",
-          "zh": "归根结底，当标准答案变得廉价且唾手可得，最稀缺的能力，是知道哪一个问题真正值得追问。"
+          "zh": "归根结底，当标准答案变得廉价且唾手可得，最稀缺的能力，是知道哪一个问题真正值得追问。",
+          "audio_en": [
+            88.896,
+            95.4
+          ],
+          "audio_zh": [
+            109.824,
+            119.04
+          ],
+          "audio_bi": [
+            198.72,
+            214.44
+          ]
         }
       ]
     }
@@ -163,7 +372,15 @@
       "zh": "以巨大优势胜出 / 遥遥领先",
       "usage": "描述数据、竞品对比或比赛结果远超对手的地道表达，比 win easily 更有分量。",
       "example_en": "In user retention, simple products often win by a wide margin.",
-      "example_zh": "在用户留存率上，简洁的产品往往会以巨大优势胜出。"
+      "example_zh": "在用户留存率上，简洁的产品往往会以巨大优势胜出。",
+      "audio_bi_en": [
+        217.752,
+        219.624
+      ],
+      "audio_bi": [
+        217.752,
+        223.248
+      ]
     },
     {
       "intent": "破题与反差",
@@ -171,7 +388,15 @@
       "zh": "表面上看……但往深处看……",
       "usage": "发表评论时最实用的“二层递进”结构，先说常识，再挖本质，告别平铺直叙。",
       "example_en": "On the surface, it is a design tweak. At a deeper level, however, it reshapes user habits.",
-      "example_zh": "表面上看这只是个设计微调；但往深处看，它重塑了用户习惯。"
+      "example_zh": "表面上看这只是个设计微调；但往深处看，它重塑了用户习惯。",
+      "audio_bi_en": [
+        223.248,
+        226.56
+      ],
+      "audio_bi": [
+        223.248,
+        229.848
+      ]
     },
     {
       "intent": "转折与反驳",
@@ -179,7 +404,15 @@
       "zh": "这种担忧不难理解，但它忽略了一个关键区别。",
       "usage": "高情商反驳模板！先共情认可对方的顾虑（understandable），再温和切入核心盲点（crucial distinction）。",
       "example_en": "Your concern is understandable, yet it misses a crucial distinction between speed and haste.",
-      "example_zh": "你的顾虑不难理解，但忽略了“高效”与“仓促”之间的关键区别。"
+      "example_zh": "你的顾虑不难理解，但忽略了“高效”与“仓促”之间的关键区别。",
+      "audio_bi_en": [
+        229.848,
+        233.76
+      ],
+      "audio_bi": [
+        229.848,
+        238.224
+      ]
     },
     {
       "intent": "转折与反驳",
@@ -187,7 +420,15 @@
       "zh": "相反，如果你……",
       "usage": "正反对比论证的标准路标词，比口语里反复说 but 更有条理和说服力。",
       "example_en": "Passive reading fades fast. By contrast, if you retell aloud, ideas stick.",
-      "example_zh": "被动默读忘得很快；相反，如果你开口复述，观点就会扎根。"
+      "example_zh": "被动默读忘得很快；相反，如果你开口复述，观点就会扎根。",
+      "audio_bi_en": [
+        238.224,
+        240.504
+      ],
+      "audio_bi": [
+        238.224,
+        243.096
+      ]
     },
     {
       "intent": "行动与收尾",
@@ -195,7 +436,15 @@
       "zh": "归根结底，当 A 变得廉价，最稀缺的能力就是 B。",
       "usage": "极具洞察力的商业与科技演讲压轴句型。",
       "example_en": "Ultimately, when information becomes cheap, the rarest skill is clear focus.",
-      "example_zh": "归根结底，当信息变得廉价，最稀缺的能力就是清晰的专注力。"
+      "example_zh": "归根结底，当信息变得廉价，最稀缺的能力就是清晰的专注力。",
+      "audio_bi_en": [
+        243.096,
+        247.248
+      ],
+      "audio_bi": [
+        243.096,
+        252.96
+      ]
     }
   ],
   "glossary": {

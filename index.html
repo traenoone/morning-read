@@ -3,9 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" id="meta-theme-color" content="#f5f5f7" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <title>晨读 · 双语流利度与思维训练</title>
+  <meta name="apple-mobile-web-app-title" content="Cadence 晨读" />
+  <title>Cadence · 晨读 Studio — 双语配速与结构化表达训练</title>
+  <link rel="icon" type="image/png" href="assets/bot-avatar.png" />
+  <link rel="apple-touch-icon" href="assets/bot-avatar.png" />
+  <link rel="manifest" href="manifest.json" />
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <link rel="stylesheet" href="styles.css" />
 </head>
@@ -23,7 +28,7 @@
 
       <div class="nav-center">
         <span class="brand-dot" id="live-session-dot"></span>
-        <span class="brand-title">晨读 · Studio</span>
+        <span class="brand-title">Cadence · 晨读</span>
       </div>
 
       <div class="nav-right">
@@ -69,6 +74,20 @@
                 <div class="aa-sub">单句播放时弱化其余行干扰</div>
               </div>
               <input type="checkbox" id="chk-spotlight" class="ios-switch" checked />
+            </label>
+            <label class="aa-switch-row">
+              <div>
+                <div class="aa-label">单句循环跟读</div>
+                <div class="aa-sub">播完留白 1.5 秒自动重播，再点停止</div>
+              </div>
+              <input type="checkbox" id="chk-loop-sent" class="ios-switch" />
+            </label>
+            <label class="aa-switch-row">
+              <div>
+                <div class="aa-label">伴听歌词同步跟随</div>
+                <div class="aa-sub">全文音频播放时逐句高亮并平滑滚动</div>
+              </div>
+              <input type="checkbox" id="chk-lyric-sync" class="ios-switch" checked />
             </label>
           </div>
         </div>
@@ -129,9 +148,15 @@
       <div class="bento-card bento-wpm">
         <div class="wpm-top">
           <span class="bento-eyebrow">阅读与朗读配速</span>
-          <div class="wpm-lang-toggle" role="group" aria-label="测速语言">
-            <button type="button" class="wpm-lang-btn active" data-wpm-lang="en">EN</button>
-            <button type="button" class="wpm-lang-btn" data-wpm-lang="zh">中文</button>
+          <div class="wpm-top-controls">
+            <button type="button" id="btn-wpm-mic" class="wpm-mic-toggle" title="开启后测速同时录音，读完可回听自检" aria-pressed="false">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
+              <span>同步录音</span>
+            </button>
+            <div class="wpm-lang-toggle" role="group" aria-label="测速语言">
+              <button type="button" class="wpm-lang-btn active" data-wpm-lang="en">EN</button>
+              <button type="button" class="wpm-lang-btn" data-wpm-lang="zh">中文</button>
+            </div>
           </div>
         </div>
 
@@ -152,10 +177,15 @@
           </div>
         </div>
 
-        <button id="btn-wpm-test" class="btn-wpm-action">
-          <span id="wpm-btn-dot" class="record-dot"></span>
-          <span id="wpm-btn-label">开始全文朗读测速</span>
-        </button>
+        <div class="wpm-action-row">
+          <button id="btn-wpm-test" class="btn-wpm-action">
+            <span id="wpm-btn-dot" class="record-dot"></span>
+            <span id="wpm-btn-label">开始全文朗读测速</span>
+          </button>
+          <button id="btn-wpm-replay" class="btn-wpm-replay hidden" type="button" title="回听刚才的朗读录音">
+            <span id="wpm-replay-label">▶ 回听</span>
+          </button>
+        </div>
       </div>
 
       <!-- Bento 3: 7-Day Consistency & Volume Strip -->
@@ -192,6 +222,7 @@
           </div>
           <h1 id="issue-title-zh" class="editorial-title-zh">正在加载...</h1>
           <p id="issue-title-en" class="editorial-title-en"></p>
+          <p id="issue-hook" class="editorial-hook hidden"></p>
           <p id="issue-source" class="editorial-source"></p>
         </header>
 
@@ -218,14 +249,24 @@
           <p id="model-summary" class="blueprint-summary"></p>
           <div id="model-nodes" class="blueprint-nodes"></div>
 
-          <!-- Retell Mode Interactive Fluency Checklist (Revealed in Retell Mode) -->
+          <!-- Retell Mode Interactive Fluency Checklist & Voice Studio (Revealed in Retell Mode) -->
           <div id="retell-workbench" class="retell-workbench hidden">
             <div class="workbench-head">
               <div>
                 <strong>脱稿复述工作台 · 正文已安全遮罩</strong>
-                <p>请仅凭上方 3 个逻辑节点与路标连接词，用中文和英文各完整讲出一遍。若某一段卡壳，可按住该段落右上角的「按住对照」短暂提示。</p>
+                <p>仅凭上方 3 个中英锚点与连接词开口复述。卡壳时按住对应段落右上角「按住对照」提示，也可录下声音切回双语视图对照自检。</p>
               </div>
+              <button type="button" id="btn-retell-record" class="btn-retell-rec">
+                <span class="rec-live-dot"></span>
+                <span id="retell-rec-label">录制 60s 复述</span>
+              </button>
             </div>
+
+            <div id="retell-live-meter" class="retell-live-meter hidden" aria-live="polite">
+              <div class="meter-bars" id="retell-meter-bars"></div>
+              <span id="retell-rec-timer" class="meter-timer tabular">00:00 / 01:00</span>
+            </div>
+
             <div class="fluency-checks">
               <label class="check-pill">
                 <input type="checkbox" class="retell-check" data-check="zh" />
@@ -240,6 +281,24 @@
                 <span>主动使用了至少 3 个转折/递进路标词</span>
               </label>
             </div>
+          </div>
+
+          <!-- Persistent Playback Pod (Stays visible across modes when a take exists for today) -->
+          <div id="retell-player-bar" class="retell-player-bar hidden">
+            <button type="button" id="btn-retell-play" class="retell-play-btn" aria-label="播放复述录音">▶</button>
+            <div class="retell-player-mid">
+              <div class="retell-player-meta">
+                <span id="retell-take-badge" class="retell-take-badge">我的复述留档</span>
+                <span id="retell-time" class="retell-time tabular">00:00 / 00:00</span>
+              </div>
+              <input type="range" id="retell-seek" class="dock-slider retell-slider" min="0" max="100" value="0" step="0.5" aria-label="复述录音进度" />
+            </div>
+            <div class="retell-player-actions">
+              <button type="button" id="btn-retell-speed" class="btn-apple-subtle tabular" title="切换回放倍速">1.0×</button>
+              <button type="button" id="btn-retell-download" class="btn-apple-subtle" title="导出保存录音文件">导出</button>
+              <button type="button" id="btn-retell-delete" class="btn-apple-subtle" title="清除本条录音">清除</button>
+            </div>
+            <audio id="retell-audio" preload="metadata"></audio>
           </div>
         </section>
 
@@ -384,6 +443,17 @@
           <button id="btn-clear-sync" class="btn-apple-subtle">解绑</button>
         </div>
       </div>
+    </div>
+    <div class="vocab-toolbar">
+      <div class="vocab-filters" role="tablist" aria-label="词库分类">
+        <button type="button" class="vfilter-btn active" data-vfilter="all">全部</button>
+        <button type="button" class="vfilter-btn" data-vfilter="due">待复习</button>
+        <button type="button" class="vfilter-btn" data-vfilter="word">生词</button>
+        <button type="button" class="vfilter-btn" data-vfilter="pattern">语块</button>
+      </div>
+      <button type="button" id="btn-vocab-recall" class="vocab-recall-btn" aria-pressed="false" title="遮盖中文释义进行主动回忆自测">
+        <span>遮罩自测</span>
+      </button>
     </div>
     <div id="vocab-list" class="sheet-scroll-list"></div>
   </aside>

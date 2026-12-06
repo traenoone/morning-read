@@ -2,14 +2,19 @@
   "date": "2026-12-06",
   "issue_number": 2,
   "category": "商业洞察",
-  "tags": ["决策速度", "组织效率", "二分法模型", "70%原则"],
+  "tags": [
+    "决策速度",
+    "组织效率",
+    "二分法模型",
+    "70%原则"
+  ],
   "title_en": "One-Way vs. Two-Way Doors: How High-Velocity Teams Make Decisions",
   "title_zh": "单向门与双向门：高效团队如何破解决策拖延症？",
   "hook_zh": "为什么团队越大，改个按钮颜色也要连开三场会？商业世界里最致命的往往不是走错一步，而是把九成随时能撤回的小事，统统当成生死豪赌。",
   "source_inspiration": "Jeff Bezos Shareholder Letters · Amazon Leadership Principles",
   "cefr_level": "CET-4 进阶 · 19 句精编",
-  "word_count_en": 352,
-  "char_count_zh": 656,
+  "word_count_en": 283,
+  "char_count_zh": 491,
   "target_wpm_en": 135,
   "target_cpm_zh": 230,
   "mental_model": {
@@ -55,32 +60,104 @@
         {
           "en": "When a young company grows large, it almost always falls into a quiet trap.",
           "en_chunked": "When a young company grows large, / it almost always falls into / a quiet trap.",
-          "zh": "一家年轻的公司一旦做大，几乎都会掉进一个隐蔽的陷阱。"
+          "zh": "一家年轻的公司一旦做大，几乎都会掉进一个隐蔽的陷阱。",
+          "audio_en": [
+            5.04,
+            9.888
+          ],
+          "audio_zh": [
+            6.456,
+            11.376
+          ],
+          "audio_bi": [
+            11.496,
+            21.264
+          ]
         },
         {
           "en": "In the early days, three people could test a bold idea over a single afternoon.",
           "en_chunked": "In the early days, / three people could test a bold idea / over a single afternoon.",
-          "zh": "创业初期，三个人凑在一起，一个下午就能把大胆的点子试出来。"
+          "zh": "创业初期，三个人凑在一起，一个下午就能把大胆的点子试出来。",
+          "audio_en": [
+            9.888,
+            14.976
+          ],
+          "audio_zh": [
+            11.376,
+            17.4
+          ],
+          "audio_bi": [
+            21.264,
+            32.376
+          ]
         },
         {
           "en": "Yet as the team expands, people start treating every tiny choice like a life-or-death bet.",
           "en_chunked": "Yet as the team expands, / people start treating every tiny choice / like a life-or-death bet.",
-          "zh": "可随着团队扩张，大家开始把每一个微小的决定，都当成生死攸关的豪赌。"
+          "zh": "可随着团队扩张，大家开始把每一个微小的决定，都当成生死攸关的豪赌。",
+          "audio_en": [
+            14.976,
+            20.256
+          ],
+          "audio_zh": [
+            17.4,
+            23.808
+          ],
+          "audio_bi": [
+            32.376,
+            44.064
+          ]
         },
         {
           "en": "They schedule three meetings and write ten-page reports just to change a button color, hoping to avoid any mistake.",
           "en_chunked": "They schedule three meetings / and write ten-page reports / just to change a button color, / hoping to avoid any mistake.",
-          "zh": "哪怕只是改个按钮颜色，也要连开三场会、写十页报告，生怕出半点差错。"
+          "zh": "哪怕只是改个按钮颜色，也要连开三场会、写十页报告，生怕出半点差错。",
+          "audio_en": [
+            20.256,
+            27.408
+          ],
+          "audio_zh": [
+            23.808,
+            30.936
+          ],
+          "audio_bi": [
+            44.064,
+            58.344
+          ]
         },
         {
           "en": "On the surface, this process looks professional and safe.",
           "en_chunked": "On the surface, / this process looks / professional and safe.",
-          "zh": "表面上看，这套流程显得既专业又稳妥。"
+          "zh": "表面上看，这套流程显得既专业又稳妥。",
+          "audio_en": [
+            27.408,
+            31.32
+          ],
+          "audio_zh": [
+            30.936,
+            35.544
+          ],
+          "audio_bi": [
+            58.344,
+            66.864
+          ]
         },
         {
           "en": "In reality, the biggest risk in business is rarely making a wrong move; it is moving too slowly while the market shifts around you.",
           "en_chunked": "In reality, / the biggest risk in business / is rarely making a wrong move; / it is moving too slowly / while the market shifts around you.",
-          "zh": "但实际上，商业世界里最大的风险，很少是走错一步，而是市场早已变天，你却迟迟迈不出腿。"
+          "zh": "但实际上，商业世界里最大的风险，很少是走错一步，而是市场早已变天，你却迟迟迈不出腿。",
+          "audio_en": [
+            31.32,
+            39.432
+          ],
+          "audio_zh": [
+            35.544,
+            44.472
+          ],
+          "audio_bi": [
+            66.864,
+            83.904
+          ]
         }
       ]
     },
@@ -93,37 +170,121 @@
         {
           "en": "To break this habit, Amazon founder Jeff Bezos divides all decisions into two clear types.",
           "en_chunked": "To break this habit, / Amazon founder Jeff Bezos / divides all decisions / into two clear types.",
-          "zh": "为了打破这种惯性，亚马逊创始人贝佐斯把所有决策清晰地一分为二。"
+          "zh": "为了打破这种惯性，亚马逊创始人贝佐斯把所有决策清晰地一分为二。",
+          "audio_en": [
+            39.432,
+            45.432
+          ],
+          "audio_zh": [
+            44.472,
+            51.216
+          ],
+          "audio_bi": [
+            83.904,
+            96.648
+          ]
         },
         {
           "en": "First, a few decisions are like one-way doors.",
           "en_chunked": "First, / a few decisions / are like one-way doors.",
-          "zh": "第一类叫“单向门决策”，数量其实很少。"
+          "zh": "第一类叫“单向门决策”，数量其实很少。",
+          "audio_en": [
+            45.432,
+            48.84
+          ],
+          "audio_zh": [
+            51.216,
+            55.32
+          ],
+          "audio_bi": [
+            96.648,
+            104.16
+          ]
         },
         {
           "en": "Once you walk through, you cannot easily return to where you started, such as selling your business or building a costly factory.",
           "en_chunked": "Once you walk through, / you cannot easily return / to where you started, / such as selling your business / or building a costly factory.",
-          "zh": "一旦推门走过去，就很难再退回原点，比如卖掉公司，或者斥巨资建一座工厂。"
+          "zh": "一旦推门走过去，就很难再退回原点，比如卖掉公司，或者斥巨资建一座工厂。",
+          "audio_en": [
+            48.84,
+            55.944
+          ],
+          "audio_zh": [
+            55.32,
+            62.544
+          ],
+          "audio_bi": [
+            104.16,
+            118.488
+          ]
         },
         {
           "en": "These heavy choices truly deserve slow debate and deep data analysis.",
           "en_chunked": "These heavy choices / truly deserve slow debate / and deep data analysis.",
-          "zh": "这类重大抉择，确实值得反复推敲、深入做数据分析。"
+          "zh": "这类重大抉择，确实值得反复推敲、深入做数据分析。",
+          "audio_en": [
+            55.944,
+            60.648
+          ],
+          "audio_zh": [
+            62.544,
+            68.04
+          ],
+          "audio_bi": [
+            118.488,
+            128.688
+          ]
         },
         {
           "en": "However, over ninety percent of daily choices are actually two-way doors.",
           "en_chunked": "However, / over ninety percent of daily choices / are actually two-way doors.",
-          "zh": "然而，日常工作中超过九成的决定，其实都只是“双向门”。"
+          "zh": "然而，日常工作中超过九成的决定，其实都只是“双向门”。",
+          "audio_en": [
+            60.648,
+            65.568
+          ],
+          "audio_zh": [
+            68.04,
+            74.232
+          ],
+          "audio_bi": [
+            128.688,
+            139.8
+          ]
         },
         {
           "en": "If you walk through and dislike what you see, you can simply step back, fix the flaw, and try another path.",
           "en_chunked": "If you walk through / and dislike what you see, / you can simply step back, / fix the flaw, / and try another path.",
-          "zh": "推门进去要是发现效果不理想，大可以退回来，修补漏洞，换条路再试。"
+          "zh": "推门进去要是发现效果不理想，大可以退回来，修补漏洞，换条路再试。",
+          "audio_en": [
+            65.568,
+            72.552
+          ],
+          "audio_zh": [
+            74.232,
+            81.24
+          ],
+          "audio_bi": [
+            139.8,
+            153.792
+          ]
         },
         {
           "en": "The tragedy happens when teams apply one-way rules to two-way problems.",
           "en_chunked": "The tragedy happens / when teams apply one-way rules / to two-way problems.",
-          "zh": "真正的悲剧在于，许多团队总拿管“单向门”的死规矩，去卡“双向门”的小问题。"
+          "zh": "真正的悲剧在于，许多团队总拿管“单向门”的死规矩，去卡“双向门”的小问题。",
+          "audio_en": [
+            72.552,
+            76.992
+          ],
+          "audio_zh": [
+            81.24,
+            87.984
+          ],
+          "audio_bi": [
+            153.792,
+            164.976
+          ]
         }
       ]
     },
@@ -136,32 +297,104 @@
         {
           "en": "So how can we apply this model in our own work and life?",
           "en_chunked": "So how can we apply this model / in our own work and life?",
-          "zh": "那么，我们该怎么把这个模型用到自己的工作和生活中呢？"
+          "zh": "那么，我们该怎么把这个模型用到自己的工作和生活中呢？",
+          "audio_en": [
+            76.992,
+            80.616
+          ],
+          "audio_zh": [
+            87.984,
+            93.312
+          ],
+          "audio_bi": [
+            164.976,
+            173.928
+          ]
         },
         {
           "en": "Whenever you face a tough choice, ask one simple question first: What is the real cost of reversing this next week?",
           "en_chunked": "Whenever you face a tough choice, / ask one simple question first: / What is the real cost / of reversing this next week?",
-          "zh": "每当你面对棘手的选择，先问自己一个简单的问题：如果下周撤回重来，真实代价有多大？"
+          "zh": "每当你面对棘手的选择，先问自己一个简单的问题：如果下周撤回重来，真实代价有多大？",
+          "audio_en": [
+            80.616,
+            87.384
+          ],
+          "audio_zh": [
+            93.312,
+            101.184
+          ],
+          "audio_bi": [
+            173.928,
+            188.568
+          ]
         },
         {
           "en": "If you can undo it easily, stop waiting for perfect certainty.",
           "en_chunked": "If you can undo it easily, / stop waiting for / perfect certainty.",
-          "zh": "只要能轻松撤回，就别再苦等所谓的“百分之百把握”。"
+          "zh": "只要能轻松撤回，就别再苦等所谓的“百分之百把握”。",
+          "audio_en": [
+            87.384,
+            91.248
+          ],
+          "audio_zh": [
+            101.184,
+            106.056
+          ],
+          "audio_bi": [
+            188.568,
+            197.304
+          ]
         },
         {
           "en": "Bezos suggests acting as soon as you have around seventy percent of the information you wish you had.",
           "en_chunked": "Bezos suggests acting / as soon as you have / around seventy percent of the information / you wish you had.",
-          "zh": "贝佐斯建议，只要掌握了大约七成你想要的信息，就该果断出手。"
+          "zh": "贝佐斯建议，只要掌握了大约七成你想要的信息，就该果断出手。",
+          "audio_en": [
+            91.248,
+            96.72
+          ],
+          "audio_zh": [
+            106.056,
+            111.768
+          ],
+          "audio_bi": [
+            197.304,
+            208.488
+          ]
         },
         {
           "en": "Waiting for ninety percent usually means you have waited too long.",
           "en_chunked": "Waiting for ninety percent / usually means / you have waited too long.",
-          "zh": "非要等到九成把握才行动，往往意味着你已经错失良机。"
+          "zh": "非要等到九成把握才行动，往往意味着你已经错失良机。",
+          "audio_en": [
+            96.72,
+            100.392
+          ],
+          "audio_zh": [
+            111.768,
+            117.432
+          ],
+          "audio_bi": [
+            208.488,
+            217.824
+          ]
         },
         {
           "en": "After all, being quick to correct a mistake beats being too scared to start.",
           "en_chunked": "After all, / being quick to correct a mistake / beats being too scared to start.",
-          "zh": "说到底，迅速纠错的能力，远胜过因害怕犯错而寸步难行。"
+          "zh": "说到底，迅速纠错的能力，远胜过因害怕犯错而寸步难行。",
+          "audio_en": [
+            100.392,
+            105.096
+          ],
+          "audio_zh": [
+            117.432,
+            123.624
+          ],
+          "audio_bi": [
+            217.824,
+            228.72
+          ]
         }
       ]
     }
@@ -173,7 +406,15 @@
       "zh": "表面上看……但实际上……",
       "usage": "打破表象错觉的黄金开场对子，适合在讨论方案风险时一针见血地指出盲点。",
       "example_en": "On the surface, adding more checks reduces errors. In reality, it slows everyone down.",
-      "example_zh": "表面上看，增加审批能减少失误；但实际上，它拖慢了所有人的节奏。"
+      "example_zh": "表面上看，增加审批能减少失误；但实际上，它拖慢了所有人的节奏。",
+      "audio_bi_en": [
+        232.032,
+        234.552
+      ],
+      "audio_bi": [
+        232.032,
+        237.6
+      ]
     },
     {
       "intent": "破题与反差",
@@ -181,7 +422,15 @@
       "zh": "很少是 A，真正的问题其实是 B",
       "usage": "重新定义问题本质的高阶句式，瞬间让你的观点从常规分析中脱颖而出。",
       "example_en": "Speaking disfluency is rarely a vocabulary problem; it is a structure problem.",
-      "example_zh": "说话卡顿很少是因为词汇量不够，真正的问题是缺乏表达框架。"
+      "example_zh": "说话卡顿很少是因为词汇量不够，真正的问题是缺乏表达框架。",
+      "audio_bi_en": [
+        237.6,
+        239.904
+      ],
+      "audio_bi": [
+        237.6,
+        244.056
+      ]
     },
     {
       "intent": "框架与推进",
@@ -189,7 +438,15 @@
       "zh": "拿管大事的死规矩，去卡可撤回的小问题",
       "usage": "推进项目受阻时极具说服力的沟通金句，温和而有力地提醒团队抓住重点。",
       "example_en": "Let's not apply one-way rules to a small test we can undo tomorrow.",
-      "example_zh": "咱们别拿单向门的繁琐流程，去卡一个明天随时能回滚的小测试。"
+      "example_zh": "咱们别拿单向门的繁琐流程，去卡一个明天随时能回滚的小测试。",
+      "audio_bi_en": [
+        244.056,
+        246.936
+      ],
+      "audio_bi": [
+        244.056,
+        251.016
+      ]
     },
     {
       "intent": "行动与收尾",
@@ -197,7 +454,15 @@
       "zh": "别再苦等所谓的“百分之百把握”",
       "usage": "推动团队或自己克服拖延、先跑通最小闭环时的有力号召。",
       "example_en": "In fast markets, we must stop waiting for perfect certainty and test early.",
-      "example_zh": "在快速变化的市场里，我们不能苦等十足把握，而要尽早测试。"
+      "example_zh": "在快速变化的市场里，我们不能苦等十足把握，而要尽早测试。",
+      "audio_bi_en": [
+        251.016,
+        253.32
+      ],
+      "audio_bi": [
+        251.016,
+        256.464
+      ]
     },
     {
       "intent": "行动与收尾",
@@ -205,7 +470,15 @@
       "zh": "说到底，A 远胜过 B",
       "usage": "极其地道的英语动词驱动收尾句，用简短的 beats 代替冗长的 is much more effective than。",
       "example_en": "After all, ten minutes of daily practice beats three hours once a month.",
-      "example_zh": "说到底，每天坚持练十分钟，远胜过一个月突击三小时。"
+      "example_zh": "说到底，每天坚持练十分钟，远胜过一个月突击三小时。",
+      "audio_bi_en": [
+        256.464,
+        258.696
+      ],
+      "audio_bi": [
+        256.464,
+        262.224
+      ]
     }
   ],
   "glossary": {

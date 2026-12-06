@@ -11,6 +11,7 @@ Commands:
 from __future__ import annotations
 
 import argparse
+import base64
 import html
 import json
 import mimetypes
@@ -31,7 +32,10 @@ CONTENT_DIR = ROOT / "content"
 AUDIO_DIR = ROOT / "audio"
 CARDS_DIR = ROOT / "assets" / "cards"
 RECORDINGS_DIR = ROOT / "recordings"
+OBSIDIAN_DIR = ROOT / "obsidian"
+DATA_DIR = ROOT / "data"
 ENV_PATH = ROOT / ".env"
+GH_BIN = "/opt/homebrew/bin/gh" if Path("/opt/homebrew/bin/gh").exists() else "gh"
 
 
 def load_dotenv() -> None:
@@ -302,7 +306,9 @@ def configure_bot_profile(token: str, web_url: str) -> None:
             "commands": [
                 {"command": "today", "description": "获取最新一期双语精读海报与伴听音频"},
                 {"command": "history", "description": "浏览往期归档并点选重温"},
-                {"command": "help", "description": "使用指南：点词发音 · 60秒复述归档"},
+                {"command": "stats", "description": "查看打卡天数、WPM 配速与词库成绩单"},
+                {"command": "sync", "description": "一键配对手机端私密 GitHub Gist 云同步"},
+                {"command": "help", "description": "使用指南：点词发音 · 60秒语音AI复盘"},
             ]
         },
     )
@@ -373,7 +379,7 @@ def lookup_word_quick(word: str) -> str:
     lines = [f"🔤 <b>{html.escape(clean)}</b>"]
     # Check local issues glossary first
     for jf in sorted(CONTENT_DIR.glob("*.json"), reverse=True):
-        if jf.name == "index.json":
+        if jf.name in ("index.json", "topics_config.json"):
             continue
         data = json.loads(jf.read_text(encoding="utf-8"))
         gl = data.get("glossary", {})
@@ -415,6 +421,218 @@ def lookup_word_quick(word: str) -> str:
     return "\n".join(lines)
 
 
+VOICE_COACH_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "transcript": {"type": "string"},
+        "structure_score": {"type": "string"},
+        "connectors_used": {"type": "array", "items": {"type": "string"}},
+        "fluency_diagnosis": {"type": "string"},
+        "upgraded_expression": {"type": "string"},
+    },
+    "required": [
+        "transcript",
+        "structure_score",
+        "connectors_used",
+        "fluency_diagnosis",
+        "upgraded_expression",
+    ],
+}
+
+
+def evaluate_voice_retelling_with_gemini(ogg_path: Path, issue: dict) -> dict | None:
+    api_key = os.environ.get("GEMINI_API_KEY", "").strip()
+    if not api_key or not ogg_path.exists():
+        return None
+
+    nodes_desc = "\n".join(
+        f"- {n.get('step')}: {n.get('cue_zh')} (EN路标: {n.get('connector_en')} / 中路标: {n.get('connector_zh')})"
+        for n in issue.get("mental_model", {}).get("nodes", [])
+    )
+    exps_desc = "; ".join(e.get("en", "") for e in issue.get("expressions", [])[:5])
+    coach_prompt = f"""你是一位温和、敏锐的双语演讲与结构化表达教练。学习者刚学完以下早读材料，并录了一段脱稿复述语音（可能是英文、中文或中英双语）：
+【今日主题】{issue.get('title_zh')} ({issue.get('title_en')})
+【三维逻辑脚手架】
+{nodes_desc}
+【今日可迁移高分句式】{exps_desc}
+
+请仔细听取音频并按 JSON 格式返回：
+1. transcript：忠实转写学习者实际说出的内容（保留口头禅或停顿痕迹以便自检）。
+2. structure_score：简评 3 个逻辑节点的覆盖度（如「3/3 节点完整推进」或「2/3 节点覆盖，缺少第三段实战落点」）。
+3. connectors_used：列出学习者在录音中实际用上的逻辑路标连接词（若无则返回空数组）。
+4. fluency_diagnosis：60-100 字温和但一针见血的流利度与衔接诊断（指出亮点与卡顿/填充词改进点）。
+5. upgraded_expression：挑出学习者录音里表达稍显平淡或卡壳的一句话，套用今日高分句式给出 1 句更地道干脆的英文升格示范（附简短中文）。
+"""
+    b64_audio = base64.b64encode(ogg_path.read_bytes()).decode("ascii")
+    body = {
+        "model": "gemini-4-hydrogen",
+        "input": [
+            {"type": "text", "text": coach_prompt},
+            {"type": "audio", "data": b64_audio, "mime_type": "audio/ogg"},
+        ],
+        "response_format": {
+            "type": "text",
+            "mime_type": "application/json",
+            "schema": VOICE_COACH_SCHEMA,
+        },
+    }
+    req = urllib.request.Request(
+        "https://generativelanguage.googleapis.com/v1beta/interactions",
+        data=json.dumps(body).encode("utf-8"),
+        headers={
+            "x-goog-api-key": api_key,
+            "Content-Type": "application/json",
+            "Api-Revision": "2026-05-20",
+        },
+        method="POST",
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=65) as resp:
+            payload = json.loads(resp.read().decode("utf-8"))
+        out_txt = payload.get("output_text")
+        if not out_txt:
+            parts = []
+            for st in payload.get("steps", []):
+                if st.get("type") == "model_output":
+                    for p in st.get("content", []):
+                        if p.get("type") == "text":
+                            parts.append(p.get("text", ""))
+            out_txt = "".join(parts)
+        return json.loads(out_txt) if out_txt else None
+    except Exception as exc:
+        print(f"[Warn] Gemini voice review skipped: {exc}", file=sys.stderr, flush=True)
+        return None
+
+
+def append_voice_note_to_obsidian(issue_date: str, rel_rec_path: str, duration: int, ai_review: dict | None = None) -> Path | None:
+    daily_dir = OBSIDIAN_DIR / "01-每日精读"
+    if not daily_dir.exists():
+        return None
+    rec_link = OBSIDIAN_DIR / "_recordings"
+    if not rec_link.exists() and not rec_link.is_symlink():
+        try:
+            os.symlink("../recordings", rec_link)
+        except OSError:
+            pass
+
+    candidates = sorted(daily_dir.glob(f"{issue_date}-*.md"))
+    if not candidates:
+        candidates = sorted(daily_dir.glob("*.md"), reverse=True)
+    if not candidates:
+        return None
+
+    target_md = candidates[0]
+    raw = target_md.read_text(encoding="utf-8")
+    end_marker = "<!-- USER_NOTES_END -->"
+    if end_marker not in raw:
+        return None
+
+    now_hm = datetime.now().strftime("%H:%M")
+    entry_lines = [
+        f"- **🎙 Telegram 脱稿复述录音 (`{now_hm}` · {duration}s)**：",
+        f"  ![[_recordings/{rel_rec_path}]]",
+    ]
+    if ai_review:
+        conn_txt = "、".join(ai_review.get("connectors_used") or []) or "未明显检出路标词"
+        entry_lines.append(f"  - **原声转写**：{ai_review.get('transcript', '').strip()}")
+        entry_lines.append(f"  - **结构与衔接**：{ai_review.get('structure_score', '')}（命中路标：`{conn_txt}`）")
+        entry_lines.append(f"  - **教练点评**：{ai_review.get('fluency_diagnosis', '').strip()}")
+        entry_lines.append(f"  - **表达升格**：`{ai_review.get('upgraded_expression', '').strip()}`")
+
+    updated = raw.replace(end_marker, "\n".join(entry_lines) + f"\n{end_marker}")
+    target_md.write_text(updated, encoding="utf-8")
+    return target_md
+
+
+def format_stats_report() -> str:
+    idx_file = CONTENT_DIR / "index.json"
+    issues = json.loads(idx_file.read_text(encoding="utf-8")).get("issues", []) if idx_file.exists() else []
+    rec_count = sum(1 for _ in RECORDINGS_DIR.rglob("*.ogg")) if RECORDINGS_DIR.exists() else 0
+
+    cloud_state: dict = {}
+    gist_id = os.environ.get("SYNC_GIST_ID", "").strip()
+    if gist_id:
+        try:
+            proc = subprocess.run([GH_BIN, "api", f"/gists/{gist_id}"], capture_output=True, text=True, timeout=10)
+            if proc.returncode == 0:
+                gobj = json.loads(proc.stdout)
+                fobj = (gobj.get("files") or {}).get("morning-read-state.json")
+                if fobj and fobj.get("content"):
+                    cloud_state = json.loads(fobj["content"])
+        except Exception:
+            pass
+    if not cloud_state and (DATA_DIR / "cloud_snapshot.json").exists():
+        try:
+            cloud_state = json.loads((DATA_DIR / "cloud_snapshot.json").read_text(encoding="utf-8"))
+        except Exception:
+            pass
+
+    checkins = cloud_state.get("checkins") or {}
+    vocab = cloud_state.get("vocab") or []
+    wpm_hist = cloud_state.get("wpm_history") or []
+    en_wpm = next((h["rate"] for h in reversed(wpm_hist) if h.get("lang") == "en"), None)
+    zh_cpm = next((h["rate"] for h in reversed(wpm_hist) if h.get("lang") == "zh"), None)
+
+    word_cnt = sum(1 for v in vocab if v.get("kind") != "pattern")
+    pat_cnt = sum(1 for v in vocab if v.get("kind") == "pattern")
+
+    lines = [
+        "📊 <b>Cadence · 晨读训练成绩单</b>",
+        "",
+        f"• 已发布精读期次：<b>{len(issues)} 期</b>",
+        f"• 累计三环打卡：<b>{len(checkins)} 天</b>",
+        f"• 最新英文配速：<b>{f'{en_wpm} WPM' if en_wpm else '待首测（目标 135 WPM）'}</b>",
+        f"• 最新中文配速：<b>{f'{zh_cpm} 字/分' if zh_cpm else '待首测（目标 230 字/分）'}</b>",
+        f"• 个人词库沉淀：<b>{len(vocab)} 项</b>（生词 {word_cnt} · 语块 {pat_cnt}）",
+        f"• 归档复述语音：<b>{rec_count} 条</b>",
+    ]
+    if not gist_id:
+        lines.extend(["", "<i>提示：发送 /sync 可一键绑定手机与电脑云同步。</i>"])
+    return "\n".join(lines)
+
+
+def build_mobile_sync_payload(cid: str, web_url: str) -> dict:
+    gist_id = os.environ.get("SYNC_GIST_ID", "").strip()
+    if not gist_id or not web_url.startswith("https://"):
+        return {
+            "chat_id": cid,
+            "parse_mode": "HTML",
+            "text": "⚠️ 尚未配置 <code>SYNC_GIST_ID</code> 或 HTTPS <code>WEB_APP_URL</code>。请先在电脑运行 <code>python3 scripts/sync_cloud.py init</code>。",
+        }
+
+    gh_tok = os.environ.get("GITHUB_GIST_TOKEN", "").strip()
+    if not gh_tok:
+        try:
+            proc = subprocess.run([GH_BIN, "auth", "token"], capture_output=True, text=True, check=True)
+            gh_tok = proc.stdout.strip()
+        except Exception:
+            gh_tok = ""
+
+    if not gh_tok:
+        return {
+            "chat_id": cid,
+            "parse_mode": "HTML",
+            "text": "⚠️ 本机未检测到 GitHub 登录态（<code>gh auth token</code>）或 <code>GITHUB_GIST_TOKEN</code>，无法签发配对按钮。",
+        }
+
+    pair_url = f"{web_url}#sync={urllib.parse.quote(f'{gist_id}:{gh_tok}', safe='')}"
+    return {
+        "chat_id": cid,
+        "parse_mode": "HTML",
+        "protect_content": True,
+        "text": (
+            "🔐 <b>私密云同步一键配对</b>\n\n"
+            f"目标 Gist：<code>{html.escape(gist_id[:10])}…</code>\n"
+            "点击下方按钮进入小程序即可自动完成手机端绑定（绑定后凭证会自动从 URL 抹除，本消息已开启防转发保护）："
+        ),
+        "reply_markup": {
+            "inline_keyboard": [
+                [{"text": "🔗 一键绑定手机端 Gist 云同步  →", "web_app": {"url": pair_url}}]
+            ]
+        },
+    }
+
+
 def cmd_serve(token: str, allowed_chat_id: str | None, web_url: str) -> None:
     me = tg_api(token, "getMe")
     print(f"🤖 @{me.get('username')} 正在监听消息 (Ctrl+C 退出)...", flush=True)
@@ -453,13 +671,14 @@ def cmd_serve(token: str, allowed_chat_id: str | None, web_url: str) -> None:
                 elif cid != str(allowed_chat_id):
                     continue
 
-                # Voice note archiving for 60s retelling practice
+                # Voice note archiving + AI Fluency Coach + Obsidian bi-directional embed
                 if "voice" in msg:
                     voice = msg["voice"]
                     file_info = tg_api(token, "getFile", {"file_id": voice["file_id"]})
                     remote_path = file_info["file_path"]
                     dl_url = f"https://api.telegram.org/file/bot{token}/{remote_path}"
-                    today_dir = RECORDINGS_DIR / datetime.now().strftime("%Y-%m-%d")
+                    today_str = datetime.now().strftime("%Y-%m-%d")
+                    today_dir = RECORDINGS_DIR / today_str
                     today_dir.mkdir(parents=True, exist_ok=True)
                     ts = datetime.now().strftime("%H%M%S")
                     local_ogg = today_dir / f"retell_{ts}.ogg"
@@ -467,19 +686,82 @@ def cmd_serve(token: str, allowed_chat_id: str | None, web_url: str) -> None:
                         local_ogg.write_bytes(r.read())
 
                     dur = voice.get("duration", 0)
-                    tg_api(
+                    rel_rec = f"{today_dir.name}/{local_ogg.name}"
+                    has_ai = bool(os.environ.get("GEMINI_API_KEY", "").strip())
+
+                    sent_msg = tg_api(
                         token,
                         "sendMessage",
                         {
                             "chat_id": cid,
                             "text": (
                                 f"🎙 <b>已归档你的脱稿复述语音（{dur} 秒）！</b>\n"
-                                f"保存位置：<code>recordings/{today_dir.name}/{local_ogg.name}</code>\n\n"
-                                "💡 自检小贴士：回听一遍刚才的语音，看看自己在句与句之间是用「嗯、那个…」填充，还是用上了今天的逻辑路标词（如 However / Therefore / 往深处看）？"
+                                f"保存位置：<code>recordings/{rel_rec}</code>\n\n"
+                                + (
+                                    "⏳ <i>正在调用 Gemini 听取录音，对照今日三维脚手架生成转写与表达诊断…</i>"
+                                    if has_ai
+                                    else "💡 自检小贴士：回听一遍刚才的语音，看看自己在句与句之间是用「嗯、那个…」填充，还是用上了今天的逻辑路标词（如 However / After all）？"
+                                )
                             ),
                             "parse_mode": "HTML",
                         },
                     )
+
+                    latest_issue = load_issue(None)
+                    ai_review = evaluate_voice_retelling_with_gemini(local_ogg, latest_issue) if has_ai else None
+                    linked_note = append_voice_note_to_obsidian(latest_issue["date"], rel_rec, dur, ai_review)
+
+                    if ai_review:
+                        conns = ai_review.get("connectors_used") or []
+                        conn_html = " · ".join(f"<code>{html.escape(c)}</code>" for c in conns) if conns else "<i>未明显检出路标连接词</i>"
+                        obs_hint = f"\n📓 已同步嵌入 Obsidian：<code>{html.escape(linked_note.name)}</code>" if linked_note else ""
+                        coach_html = (
+                            f"🎙 <b>脱稿复述 AI 诊断报告（{dur} 秒）</b>\n"
+                            f"<code>recordings/{rel_rec}</code>{obs_hint}\n\n"
+                            f"<b>🧭 结构推进：</b>{html.escape(ai_review.get('structure_score', ''))}\n"
+                            f"<b>🔗 命中路标：</b>{conn_html}\n\n"
+                            f"<b>💡 流利度点评：</b>\n{html.escape(ai_review.get('fluency_diagnosis', ''))}\n\n"
+                            f"<b>✨ 地道表达升格：</b>\n<blockquote>{html.escape(ai_review.get('upgraded_expression', ''))}</blockquote>\n\n"
+                            f"<blockquote expandable><b>📝 原声忠实转写</b>\n{html.escape(ai_review.get('transcript', ''))}</blockquote>"
+                        )
+                        try:
+                            tg_api(
+                                token,
+                                "editMessageText",
+                                {
+                                    "chat_id": cid,
+                                    "message_id": sent_msg["message_id"],
+                                    "text": coach_html,
+                                    "parse_mode": "HTML",
+                                },
+                            )
+                        except Exception:
+                            tg_api(
+                                token,
+                                "editMessageText",
+                                {
+                                    "chat_id": cid,
+                                    "message_id": sent_msg["message_id"],
+                                    "text": coach_html.replace("<blockquote expandable>", "<blockquote>"),
+                                    "parse_mode": "HTML",
+                                },
+                            )
+                    elif linked_note:
+                        tg_api(
+                            token,
+                            "editMessageText",
+                            {
+                                "chat_id": cid,
+                                "message_id": sent_msg["message_id"],
+                                "text": (
+                                    f"🎙 <b>已归档你的脱稿复述语音（{dur} 秒）！</b>\n"
+                                    f"保存位置：<code>recordings/{rel_rec}</code>\n"
+                                    f"📓 已双链嵌入 Obsidian：<code>{html.escape(linked_note.name)}</code>\n\n"
+                                    "💡 自检小贴士：在 `.env` 配置 `GEMINI_API_KEY` 后，发送语音还将自动返回逐字转写与路标连接词点评。"
+                                ),
+                                "parse_mode": "HTML",
+                            },
+                        )
                     continue
 
                 text = (msg.get("text") or "").strip()
@@ -498,9 +780,11 @@ def cmd_serve(token: str, allowed_chat_id: str | None, web_url: str) -> None:
                                 "每天 12 分钟 1:1 双语刻意练习：\n"
                                 "• /today — 获取最新一期双语精读卡片 + 锁屏伴听音频\n"
                                 "• /history — 查看历史归档列表并点选重温\n"
+                                "• /stats — 查看打卡天数、WPM 配速与词库成绩单\n"
+                                "• /sync — 一键绑定手机端私密 GitHub Gist 云同步\n"
                                 "• 直接发送<b>单个英文词</b>（如 <code>reversible</code>）— 即刻返回音标、释义与发音\n"
-                                "• 直接按住麦克风发送<b>语音消息</b> — 自动归档你的 60 秒脱稿复述录音\n\n"
-                                "👇 正在为你推送今日第一期早读卡片与音频…"
+                                "• 直接按住麦克风发送<b>语音消息</b> — 自动嵌入 Obsidian 并生成 AI 复述点评\n\n"
+                                "👇 正在为你推送今日精读卡片与音频…"
                             ),
                         },
                     )
@@ -514,14 +798,28 @@ def cmd_serve(token: str, allowed_chat_id: str | None, web_url: str) -> None:
                             "parse_mode": "HTML",
                             "text": (
                                 f"🧭 <b>Cadence · 晨读 Studio 使用指南</b>（Chat ID: <code>{cid}</code>）\n\n"
-                                "• 点击左下角蓝色 <b>「📖 晨读」</b> 按钮或卡片内按钮，直接打开早读小程序（点词发音、意群切分、测速朗读、按住偷看复述）\n"
+                                "• 点击左下角蓝色 <b>「晨读」</b> 按钮或卡片内按钮，打开早读小程序（点词发音、内置复述录音、语块遮罩自测）\n"
                                 "• /today — 重新推送最新一期早读卡片 + 音频\n"
                                 "• /history — 浏览最近归档列表\n"
+                                "• /stats — 查看训练成绩单与最新配速\n"
+                                "• /sync — 发送手机端一键绑定 Gist 云同步按钮\n"
                                 "• 发送<b>单个英文词</b>（如 <code>reversible</code>）— 聊天窗极速查词\n"
-                                "• 发送<b>语音消息</b> — 自动归档你的脱稿复述录音"
+                                "• 发送<b>语音消息</b> — 自动归档至 Obsidian 并生成流利度诊断"
                             ),
                         },
                     )
+                elif text.startswith("/stats"):
+                    tg_api(
+                        token,
+                        "sendMessage",
+                        {
+                            "chat_id": cid,
+                            "parse_mode": "HTML",
+                            "text": format_stats_report(),
+                        },
+                    )
+                elif text.startswith("/sync"):
+                    tg_api(token, "sendMessage", build_mobile_sync_payload(cid, web_url))
                 elif text.startswith("/today"):
                     push_issue(token, cid, None, web_url)
                 elif text.startswith("/history"):

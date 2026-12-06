@@ -498,6 +498,34 @@ button {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 8px;
+}
+
+.wpm-top-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.wpm-mic-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: 7px;
+  border: 0.5px solid var(--hairline-strong);
+  background: var(--surface-secondary);
+  color: var(--ink-secondary);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.wpm-mic-toggle.active {
+  background: var(--coral-soft);
+  border-color: var(--coral);
+  color: var(--coral);
 }
 
 .wpm-lang-toggle {
@@ -567,8 +595,14 @@ button {
   transition: width 0.5s var(--spring);
 }
 
+.wpm-action-row {
+  display: flex;
+  align-items: stretch;
+  gap: 7px;
+}
+
 .btn-wpm-action {
-  width: 100%;
+  flex: 1;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -582,6 +616,24 @@ button {
   font-weight: 600;
   cursor: pointer;
   transition: all 0.2s ease;
+}
+
+.btn-wpm-replay {
+  padding: 7px 11px;
+  border-radius: 10px;
+  border: 0.5px solid var(--blue);
+  background: var(--blue-soft);
+  color: var(--blue);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.btn-wpm-replay.playing {
+  background: var(--blue);
+  color: #fff;
 }
 
 .btn-wpm-action.recording {
@@ -717,11 +769,31 @@ button {
 }
 
 .editorial-title-en {
-  margin: 0 0 6px;
+  margin: 0 0 8px;
   font-family: ui-serif, "New York", Charter, Georgia, serif;
   font-size: 18px;
   line-height: 1.4;
   color: var(--ink-secondary);
+}
+
+.editorial-hook {
+  margin: 10px 0 8px;
+  padding: 10px 14px;
+  border-left: 3px solid var(--blue);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  background: var(--surface);
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--ink-secondary);
+  box-shadow: var(--shadow-card);
+  transition: filter 0.24s ease, opacity 0.24s ease;
+}
+
+.mode-retell .editorial-hook {
+  filter: blur(7px);
+  opacity: 0.28;
+  user-select: none;
+  pointer-events: none;
 }
 
 .editorial-source {
@@ -865,6 +937,14 @@ button {
   line-height: 1.45;
 }
 
+.bp-node-cue-en {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--indigo);
+  line-height: 1.42;
+  opacity: 0.92;
+}
+
 .bp-node-conn {
   margin-top: auto;
   padding-top: 6px;
@@ -874,11 +954,24 @@ button {
   line-height: 1.5;
 }
 
-/* Retell Workbench */
+/* Retell Workbench & Voice Studio */
 .retell-workbench {
   margin-top: 14px;
   padding-top: 14px;
   border-top: 0.5px solid var(--hairline-strong);
+}
+
+.workbench-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.workbench-head > div {
+  flex: 1;
+  min-width: 220px;
 }
 
 .workbench-head strong {
@@ -890,6 +983,141 @@ button {
   margin: 3px 0 10px;
   font-size: 12.5px;
   color: var(--ink-secondary);
+}
+
+.btn-retell-rec {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 0.5px solid var(--hairline-strong);
+  background: var(--ink);
+  color: var(--surface);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s var(--spring);
+}
+
+.btn-retell-rec:active {
+  transform: scale(0.96);
+}
+
+.rec-live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--coral);
+}
+
+.btn-retell-rec.recording {
+  background: var(--coral);
+  border-color: var(--coral);
+  color: #fff;
+}
+
+.btn-retell-rec.recording .rec-live-dot {
+  background: #fff;
+  animation: pulseDot 1s infinite ease-in-out;
+}
+
+.retell-live-meter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 2px 0 12px;
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  background: var(--coral-soft);
+  border: 0.5px solid color-mix(in srgb, var(--coral) 35%, transparent);
+}
+
+.meter-bars {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  height: 22px;
+  flex: 1;
+}
+
+.meter-bar {
+  width: 3.5px;
+  height: 4px;
+  border-radius: 99px;
+  background: var(--coral);
+  transition: height 0.08s ease;
+}
+
+.meter-timer {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--coral);
+}
+
+.retell-player-bar {
+  margin-top: 14px;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  background: var(--surface-secondary);
+  border: 0.5px solid var(--hairline-strong);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.retell-play-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: none;
+  background: var(--indigo);
+  color: #fff;
+  font-size: 12px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: transform 0.14s ease;
+}
+
+.retell-play-btn:active {
+  transform: scale(0.92);
+}
+
+.retell-player-mid {
+  flex: 1;
+  min-width: 150px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.retell-player-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11.5px;
+}
+
+.retell-take-badge {
+  font-weight: 600;
+  color: var(--indigo);
+}
+
+.retell-time {
+  color: var(--ink-tertiary);
+  font-size: 11px;
+}
+
+.retell-player-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
 }
 
 .fluency-checks {
@@ -1009,6 +1237,13 @@ button {
   margin-top: 6px;
   min-width: 18px;
   user-select: none;
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+
+.sent-idx:hover,
+.sentence-row.is-live-synced .sent-idx {
+  color: var(--blue);
 }
 
 .sentence-en {
@@ -1043,13 +1278,19 @@ button {
   color: #fff;
 }
 
-.sentence-row.is-speaking {
+.sentence-row.is-speaking,
+.sentence-row.is-live-synced {
   background: var(--blue-soft);
 }
 
-/* Spotlight focus when shadowing a single sentence */
-.show-spotlight.has-speaking-row .sentence-row:not(.is-speaking) {
-  opacity: 0.42;
+.sentence-row.is-live-synced {
+  box-shadow: inset 3px 0 0 var(--blue);
+}
+
+/* Spotlight focus when shadowing a single sentence or live-synced companion audio */
+.show-spotlight.has-speaking-row .sentence-row:not(.is-speaking),
+.show-spotlight.has-live-sync .sentence-row:not(.is-live-synced) {
+  opacity: 0.44;
 }
 
 .sentence-zh {
@@ -1157,6 +1398,51 @@ button {
   display: flex;
   flex-direction: column;
   gap: 5px;
+}
+
+.pattern-top-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 2px;
+}
+
+.pattern-intent-pill {
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--indigo-soft);
+  color: var(--indigo);
+}
+
+.pattern-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.btn-save-pattern {
+  padding: 4px 9px;
+  border-radius: 999px;
+  border: 0.5px solid var(--hairline-strong);
+  background: var(--surface);
+  color: var(--ink-secondary);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.btn-save-pattern:active {
+  transform: scale(0.95);
+}
+
+.btn-save-pattern.saved {
+  background: var(--blue-soft);
+  border-color: transparent;
+  color: var(--blue);
 }
 
 .pattern-head {
@@ -1749,14 +2035,102 @@ button {
   color: var(--indigo);
 }
 
+.vocab-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 16px;
+  border-bottom: 0.5px solid var(--hairline);
+}
+
+.vocab-filters {
+  display: inline-flex;
+  background: var(--surface-secondary);
+  padding: 2px;
+  border-radius: 8px;
+}
+
+.vfilter-btn {
+  border: none;
+  background: transparent;
+  color: var(--ink-secondary);
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 4px 9px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.vfilter-btn.active {
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+
+.vocab-recall-btn {
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 0.5px solid var(--hairline-strong);
+  background: var(--surface-secondary);
+  color: var(--ink-secondary);
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.vocab-recall-btn.active {
+  background: var(--indigo-soft);
+  border-color: var(--indigo);
+  color: var(--indigo);
+}
+
 .vocab-item {
   cursor: default;
+  transition: border-color 0.18s ease, background 0.18s ease;
+}
+
+#vocab-list.recall-mode .vocab-item {
+  cursor: pointer;
+}
+
+#vocab-list.recall-mode .vocab-item:not(.revealed) .vocab-maskable {
+  filter: blur(6.5px);
+  opacity: 0.25;
+  user-select: none;
+  transition: filter 0.2s ease, opacity 0.2s ease;
+}
+
+.vocab-recall-hint {
+  display: none;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--indigo);
+  margin-top: 4px;
+}
+
+#vocab-list.recall-mode .vocab-item:not(.revealed) .vocab-recall-hint {
+  display: inline-block;
+}
+
+.vocab-kind-pill {
+  display: inline-block;
+  padding: 1px 6px;
+  border-radius: 6px;
+  font-size: 10.5px;
+  font-weight: 600;
+  margin-left: 6px;
+  background: var(--indigo-soft);
+  color: var(--indigo);
+  vertical-align: middle;
 }
 
 .vocab-item-head {
   display: flex;
   justify-content: space-between;
-  align-items: center;
+  align-items: flex-start;
+  gap: 8px;
 }
 
 .vocab-word {
@@ -1782,6 +2156,75 @@ button {
   font-size: 12px;
   color: var(--ink-tertiary);
   font-family: ui-serif, Charter, Georgia, serif;
+}
+
+.vocab-srs-badge {
+  display: inline-block;
+  padding: 1px 6px;
+  border-radius: 6px;
+  font-size: 10px;
+  font-weight: 600;
+  margin-left: 5px;
+  vertical-align: middle;
+}
+
+.vocab-srs-badge.due {
+  background: var(--coral-soft);
+  color: var(--coral);
+}
+
+.vocab-srs-badge.scheduled {
+  background: var(--surface-tertiary);
+  color: var(--ink-secondary);
+}
+
+.vocab-srs-badge.mastered {
+  background: var(--green-soft);
+  color: var(--green);
+}
+
+.vocab-srs-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 8px;
+  padding-top: 7px;
+  border-top: 0.5px solid var(--hairline);
+}
+
+#vocab-list.recall-mode .vocab-item:not(.revealed) .vocab-srs-bar {
+  display: none;
+}
+
+.vocab-srs-info {
+  font-size: 11px;
+  color: var(--ink-tertiary);
+}
+
+.vocab-srs-btns {
+  display: inline-flex;
+  gap: 6px;
+}
+
+.btn-srs-again,
+.btn-srs-good {
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: none;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-srs-again {
+  background: var(--coral-soft);
+  color: var(--coral);
+}
+
+.btn-srs-good {
+  background: var(--green-soft);
+  color: var(--green);
 }
 
 /* Responsive Breakpoints */

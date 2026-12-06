@@ -14,6 +14,7 @@ import json
 import os
 import subprocess
 import sys
+import urllib.parse
 import urllib.request
 from datetime import datetime
 from pathlib import Path
@@ -151,19 +152,36 @@ def cmd_pull() -> None:
         "",
     ]
     if not vocab:
-        v_lines.append("*目前还没有收藏生词。在手机或电脑早读页点击任意英文词即可一键加入词库。*")
+        v_lines.append("*目前还没有收藏生词或语块。在手机或电脑早读页点击任意英文词或「+ 收藏语块」即可一键入库。*")
     else:
         for idx, item in enumerate(vocab, 1):
             w = item.get("word", "")
+            kind = item.get("kind", "word")
             ipa = item.get("ipa", "")
+            pos = item.get("pos", "")
             zh = item.get("zh", "")
+            usage = item.get("usage", "")
             sent = item.get("sentence", "")
             d_str = item.get("date", "")
-            pron_url = f"https://dict.youdao.com/dictvoice?audio={w}&type=2"
-            v_lines.append(f"### {idx}. {w} `{ipa}` #SRS/待巩固")
-            v_lines.append(f"- **释义**：{zh}")
-            if sent:
-                v_lines.append(f"- **语境原句**：*{sent}* （期次：`{d_str}`）")
+            stage = int(item.get("srsStage") or 0)
+            next_rev = item.get("nextReview", "")
+            srs_tag = "#SRS/已内化" if stage >= 3 else ("#SRS/复习中" if stage >= 1 else "#SRS/待巩固")
+            rev_note = f" ｜ 下次复习：`{next_rev}`" if next_rev else ""
+            pron_url = f"https://dict.youdao.com/dictvoice?audio={urllib.parse.quote(w)}&type=2"
+            if kind == "pattern":
+                badge = f"`[{pos or '高分语块'}]`"
+                v_lines.append(f"### {idx}. `{w}` {badge} {srs_tag}")
+                v_lines.append(f"- **地道中文**：{zh}{rev_note}")
+                if usage:
+                    v_lines.append(f"- **迁移场景**：{usage}")
+                if sent:
+                    v_lines.append(f"- **迁移例句**：*{sent}* （期次：`{d_str}`）")
+            else:
+                ipa_str = f"`{ipa}` " if ipa else ""
+                v_lines.append(f"### {idx}. {w} {ipa_str}{srs_tag}")
+                v_lines.append(f"- **释义**：{zh}{rev_note}")
+                if sent:
+                    v_lines.append(f"- **语境原句**：*{sent}* （期次：`{d_str}`）")
             v_lines.append(f"- **发音**：[🔊 美式读音]({pron_url})")
             v_lines.append("")
 
@@ -206,13 +224,75 @@ def cmd_pull() -> None:
     print(f"✅ 已同步云端数据至 Obsidian：生词 {len(vocab)} 项，测速 {len(wpm_hist)} 条，打卡 {len(checkins)} 天。")
 
 
+def resolve_pairing_url() -> str | None:
+    load_dotenv()
+    gist_id = os.environ.get("SYNC_GIST_ID", "").strip()
+    web_url = os.environ.get("WEB_APP_URL", "").strip()
+    if not gist_id or not web_url:
+        return None
+    token = os.environ.get("GITHUB_GIST_TOKEN", "").strip()
+    if not token:
+        try:
+            proc = subprocess.run([GH_BIN, "auth", "token"], capture_output=True, text=True, check=True)
+            token = proc.stdout.strip()
+        except Exception:
+            token = ""
+    if not token:
+        return None
+    encoded = urllib.parse.quote(f"{gist_id}:{token}", safe="")
+    return f"{web_url}#sync={encoded}"
+
+
+def cmd_pair_link(send_telegram: bool = False) -> None:
+    url = resolve_pairing_url()
+    if not url:
+        print("❌ 无法生成配对链接：请确认 .env 已设置 SYNC_GIST_ID、WEB_APP_URL，且本机 gh 已登录（或设置 GITHUB_GIST_TOKEN）。", file=sys.stderr)
+        sys.exit(1)
+
+    if send_telegram:
+        bot_token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
+        chat_id = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
+        if not bot_token or not chat_id:
+            print("❌ 未配置 TELEGRAM_BOT_TOKEN 或 TELEGRAM_CHAT_ID。", file=sys.stderr)
+            sys.exit(1)
+        payload = {
+            "chat_id": chat_id,
+            "parse_mode": "HTML",
+            "protect_content": True,
+            "text": (
+                "🔐 <b>Cadence 私密云同步一键配对</b>\n\n"
+                "点击下方按钮打开早读小程序，即可在手机端自动绑定私密 GitHub Gist（绑定后链接参数会自动从地址栏抹除，建议配对后删除本条消息）："
+            ),
+            "reply_markup": {
+                "inline_keyboard": [
+                    [{"text": "🔗 一键绑定手机端 Gist 云同步", "web_app": {"url": url}}]
+                ]
+            },
+        }
+        req = urllib.request.Request(
+            f"https://api.telegram.org/bot{bot_token}/sendMessage",
+            data=json.dumps(payload).encode("utf-8"),
+            headers={"Content-Type": "application/json"},
+        )
+        with urllib.request.urlopen(req, timeout=20):
+            pass
+        print("✅ 已向你的手机 Telegram 发送私密一键配对按钮（开启防转发保护）！")
+    else:
+        gist_id = os.environ.get("SYNC_GIST_ID", "")[:8]
+        print(f"✅ 已就绪私密 Gist ({gist_id}…) 配对配置。加上 --telegram 即可直接向手机发送一键绑定按钮：\n   python3 scripts/sync_cloud.py pair --telegram")
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Sync Private Gist cloud state with local Obsidian vault.")
     sub = parser.add_subparsers(dest="cmd", required=True)
     sub.add_parser("init", help="Initialize secret Private Gist")
     sub.add_parser("pull", help="Pull latest cloud state into Obsidian Markdown notes")
+    p_pair = sub.add_parser("pair", help="Send one-tap Gist sync pairing button to mobile Telegram")
+    p_pair.add_argument("--telegram", action="store_true", help="Push protected WebApp pairing button to Telegram")
     args = parser.parse_args()
     if args.cmd == "init":
         cmd_init()
     elif args.cmd == "pull":
         cmd_pull()
+    elif args.cmd == "pair":
+        cmd_pair_link(send_telegram=args.telegram)

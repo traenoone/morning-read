@@ -18,6 +18,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: daily-morning-read
+  cancel-in-progress: false
+
 jobs:
   daily-issue:
     runs-on: ubuntu-latest
@@ -52,16 +56,40 @@ jobs:
             echo "GEMINI_API_KEY secret not set yet; rebuilding existing issues."
             python3 scripts/build_day.py
           fi
+          python3 scripts/generate_issue.py --validate-only
 
       - name: Commit & Push to GitHub Pages
+        id: publish
         run: |
           git config user.name "morning-read-bot"
           git config user.email "actions@github.com"
           git add content/ archive/ obsidian/ audio/ assets/
           if ! git diff --staged --quiet; then
             git commit -m "chore(daily): publish morning read $(TZ=Asia/Shanghai date +%Y-%m-%d)"
+            git pull --rebase origin main
             git push
+            echo "pushed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "pushed=false" >> "$GITHUB_OUTPUT"
           fi
+
+      - name: Wait for GitHub Pages Live Deployment
+        if: steps.publish.outputs.pushed == 'true'
+        env:
+          WEB_APP_URL: ${{ vars.WEB_APP_URL || format('https://{0}.github.io/{1}/', github.repository_owner, github.event.repository.name) }}
+        run: |
+          LATEST_DATE=$(python3 -c 'import json; d=json.load(open("content/index.json")); print(d["issues"][0]["date"])')
+          BASE_URL="${WEB_APP_URL%/}"
+          TARGET_URL="${BASE_URL}/content/${LATEST_DATE}.json"
+          echo "Waiting for ${TARGET_URL} to become live on GitHub Pages CDN..."
+          for i in $(seq 1 18); do
+            STATUS=$(curl -s -o /dev/null -w "%{http_code}" "${TARGET_URL}?cb=$(date +%s)" || true)
+            if [ "$STATUS" = "200" ]; then
+              echo "✅ Live on GitHub Pages (HTTP 200) after $((i * 5))s"
+              break
+            fi
+            sleep 5
+          done
 
       - name: Push Daily Card & Audio to Telegram
         env:

@@ -30,40 +30,45 @@
 
 ## 核心目录与脚本说明
 
-* `index.html` / `styles.css` / `app.js`：Apple HIG 风格响应式前端（三环进度、实时中英 WPM/CPM 语速仪与折线图、`Aa` 辅助开关、`/` 意群切分、点任意英文词查音标发音、单句跟读聚光灯、按住偷看分段复述、私密 Gist 多端同步）。
-* `content/`：标准化三幕式双语 JSON 语料库（约 350 英文词 / 650 中文字 / 17–20 句）、`index.json` 索引与 `topics_config.json` 题材池配置。
+* `index.html` / `styles.css` / `app.js` / `sw.js` / `manifest.json`：Apple HIG 风格离线优先 PWA 前端（三环进度、支持同步录音回放的 WPM/CPM 语速仪、内置 60s 复述录音与跨视图对照、Neural 原声单句切片跟读与歌词级同步滚动、艾宾浩斯 SRS 遮罩自测词库、Telegram 原生触觉反馈与顶栏联动、iOS 206 Range 地铁离线缓存）。
+* `content/`：标准化三幕式双语 JSON 语料库（含逐词校准统计与毫秒级中英/双语单句音频时间轴 `audio_en` / `audio_zh` / `audio_bi`）、`index.json` 索引与 `topics_config.json` 题材池配置。
 * `assets/`：自动渲染的高清 3:2 暗黑科技 HUD 每日封面卡（`assets/cards/{date}-cover.png`）、播客级圆形音频封面（`assets/cards/{date}-thumb.jpg`）与机器人头像（`assets/bot-avatar.png`）。
-* `audio/`：`edge-tts` 自动合成的双语导读（`-bilingual.mp3`）、纯英（`-en.mp3`）、纯中（`-zh.mp3`）神经网络音频。
-* `obsidian/`：自动构建的 **Obsidian 四维双链知识图谱**（`00-晨读总览看板`、`01-每日精读`、`02-思维模型库`、`03-高分表达语块库`、`04-个人成长与词库`），保留 `<!-- USER_NOTES_START -->` 手写笔记区。
+* `audio/`：`edge-tts` 并发合成的 `1:1` 逐句交替双语导读（`-bilingual.mp3`）、纯英（`-en.mp3`）、纯中（`-zh.mp3`）神经网络音频。
+* `obsidian/`：自动构建的 **Obsidian 四维双链知识图谱**（`00-晨读总览看板`、`01-每日精读` 含 HUD 海报/三轨音频/复述录音嵌入、`02-思维模型库`、`03-高分表达语块库`、`04-个人成长与词库`），保留 `<!-- USER_NOTES_START -->` 手写与语音复盘区。
 * `scripts/`：
-  * `generate_issue.py`：基于 `google-genai >= 3.5.0` (`gemini-4-hydrogen`, `client.interactions.create`) 自动创作新一期双语精读稿并联动全套构建。
-  * `build_day.py`：从 JSON 一键构建 Markdown 归档、Obsidian 四维图谱、科技风海报与 MP3 音频。
+  * `generate_issue.py`：基于 `google-genai >= 3.5.0` (`gemini-4-hydrogen`, `client.interactions.create`) 自动创作新一期双语精读稿，内置意群/词数/结构自动质检与多轮自修复（支持 `--validate-only` 全量校验）。
+  * `build_day.py`：精确重算中英字词统计、并发合成 3 轨神经网络 MP3 并写入毫秒级单句时间轴，一键构建 Markdown 归档、Obsidian 图谱与 HUD 海报。
   * `render_card.py`：VisionOS / Linear 暗黑科技风 HUD 海报与音频封面渲染器（本地缺 Pillow 时自动通过 `uv run --with pillow` 执行）。
   * `telegram_bot.py`：零依赖 Telegram 机器人脚本：
     * `python3 scripts/telegram_bot.py push [--date YYYY-MM-DD]`：推送当日科技风封面卡 + 悬念钩子 + 10 秒开口挑战 + 双语音频
-    * `python3 scripts/telegram_bot.py serve`：启动交互监听（支持 `/today`、`/history`、发单词秒查音标、60 秒复述语音自动归档至 `recordings/`）
-    * `python3 scripts/telegram_bot.py setup`：更新 Bot 菜单按钮与欢迎页信息
-  * `sync_cloud.py`：`init` / `pull` 私密 GitHub Gist 多端生词与测速记录同步。
-  * `connect_obsidian_vault.sh`：一键挂载进本地 Obsidian 库。
-* `.github/workflows/daily_morning_read.yml`：北京时间每日 `07:00` 自动创作、构建、发布 Pages 并推送到手机 Telegram。
+    * `python3 scripts/telegram_bot.py serve`：启动交互监听（支持 `/today`、`/history`、`/stats` 成绩单、`/sync` 手机一键绑定云同步、发单词秒查音标、发语音自动双链嵌入 Obsidian 并生成 Gemini 流利度/路标词点评）
+    * `python3 scripts/telegram_bot.py setup`：更新 Bot 菜单按钮与指令列表
+  * `sync_cloud.py`：`init` / `pull` / `pair --telegram` 私密 GitHub Gist 多端生词、SRS 复习进度与测速记录同步。
+  * `macos_daemon.sh`：基于 macOS `LaunchAgents` 的后台静默守护器（`install` / `status` / `sync-now` / `uninstall`），实现 24h Telegram 语音监听与每日 `07:10` 自动同步新刊及词库进本地 Obsidian。
+  * `connect_obsidian_vault.sh`：动态路径一键挂载进本地 Obsidian 库。
+* `.github/workflows/daily_morning_read.yml`：北京时间每日 `07:00` 自动创作、质检、构建、等待 GitHub Pages CDN 生效后推送到手机 Telegram（杜绝早读点击 404）。
 
 ---
 
 ## 常用运维命令速查
 
 ```bash
-# 1. 重新渲染所有期数的科技风封面卡与音频封面
-python3 scripts/render_card.py
+# 1. 质检语料库并重新构建全套归档、Obsidian 图谱与 HUD 封面卡
+python3 scripts/build_day.py && python3 scripts/generate_issue.py --validate-only
 
 # 2. 手动向手机推送最新一期（或指定日期）卡片与音频
 python3 scripts/telegram_bot.py push
 
-# 3. 本地启动 Telegram 交互监听（查词 / 历史点播 / 语音复述归档）
-python3 -u scripts/telegram_bot.py serve
+# 3. 向手机发送防转发保护的「一键绑定 Gist 云同步」按钮
+python3 scripts/sync_cloud.py pair --telegram
 
-# 4. 配置云端每日自动创作所需的 Gemini API Key（只需执行一次）
+# 4. 一键安装 macOS 开机后台静默守护（24h 语音监听 + 每日 07:10 自动同步进本地 Obsidian）
+bash scripts/macos_daemon.sh install
+bash scripts/macos_daemon.sh status
+
+# 5. 配置云端每日自动创作所需的 Gemini API Key（只需执行一次）
 gh secret set GEMINI_API_KEY -R traenoone/morning-read
 
-# 5. 将手机端收藏的生词与 WPM 记录拉回本地 Obsidian
+# 6. 手动将手机端收藏的生词、SRS 进度与 WPM 记录拉回本地 Obsidian
 python3 scripts/sync_cloud.py pull
 ```

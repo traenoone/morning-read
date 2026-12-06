@@ -4,7 +4,8 @@ set -euo pipefail
 # 将晨读 Studio 的四维双链笔记库一键挂载到你的本地 Obsidian Vault 中
 VAULT_PATH="${1:-/Users/noshower/Documents/personal}"
 TARGET_LINK="${VAULT_PATH}/晨读Studio"
-SOURCE_DIR="/Users/noshower/Desktop/reading/obsidian"
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+SOURCE_DIR="$(cd "${SCRIPT_DIR}/.." && pwd)/obsidian"
 
 if [ ! -d "$VAULT_PATH" ]; then
   echo "❌ 未找到 Obsidian 库目录: $VAULT_PATH"

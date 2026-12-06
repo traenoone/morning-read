@@ -14,6 +14,7 @@ import asyncio
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -38,26 +39,47 @@ def safe_filename(text: str) -> str:
 
 def ensure_obsidian_audio_symlink() -> None:
     OBSIDIAN_DIR.mkdir(parents=True, exist_ok=True)
-    link_path = OBSIDIAN_DIR / "_audio"
-    if not link_path.exists() and not link_path.is_symlink():
-        try:
-            os.symlink("../audio", link_path)
-        except OSError:
-            pass
+    (ROOT / "recordings").mkdir(parents=True, exist_ok=True)
+    symlinks = {
+        "_audio": "../audio",
+        "_cards": "../assets/cards",
+        "_recordings": "../recordings",
+    }
+    for name, target in symlinks.items():
+        link_path = OBSIDIAN_DIR / name
+        if not link_path.exists() and not link_path.is_symlink():
+            try:
+                os.symlink(target, link_path)
+            except OSError:
+                pass
 
 
-def extract_preserved_notes(md_path: Path) -> str:
+def extract_preserved_notes(md_path: Path, date_str: str = "") -> str:
     default_block = (
         f"{NOTES_START}\n"
         "- **今日 60 秒脱稿复述自评**：\n"
         "- **可以迁移到近期工作/生活的一句话**：\n"
         f"{NOTES_END}"
     )
-    if not md_path.exists():
-        return default_block
-    existing = md_path.read_text(encoding="utf-8")
-    m = re.search(rf"{re.escape(NOTES_START)}.*?{re.escape(NOTES_END)}", existing, flags=re.DOTALL)
-    return m.group(0) if m else default_block
+    block = default_block
+    if md_path.exists():
+        existing = md_path.read_text(encoding="utf-8")
+        m = re.search(rf"{re.escape(NOTES_START)}.*?{re.escape(NOTES_END)}", existing, flags=re.DOTALL)
+        if m:
+            block = m.group(0)
+
+    if date_str:
+        rec_dir = ROOT / "recordings" / date_str
+        if rec_dir.exists():
+            new_embeds = []
+            for rec_file in sorted(rec_dir.iterdir()):
+                if rec_file.suffix.lower() in (".ogg", ".mp3", ".m4a", ".webm", ".wav"):
+                    rel_ref = f"_recordings/{date_str}/{rec_file.name}"
+                    if rel_ref not in block and rec_file.name not in block:
+                        new_embeds.append(f"- **🎙 复述语音留档 (`{rec_file.name}`)**：\n  ![[{rel_ref}]]")
+            if new_embeds:
+                block = block.replace(NOTES_END, "\n".join(new_embeds) + f"\n{NOTES_END}")
+    return block
 
 
 def export_markdown(issue: dict) -> Path:
@@ -173,10 +195,12 @@ def build_obsidian_vault(issues: list[dict]) -> None:
                 }
             )
 
-        preserved_notes = extract_preserved_notes(note_path)
+        preserved_notes = extract_preserved_notes(note_path, date_str=date_str)
         tags_yaml = "\n".join(f"  - {t}" for t in ["晨读精读", issue.get("category", "精选"), *issue.get("tags", [])])
         intent_links = sorted({exp.get("intent", "通用高分句式") for exp in issue.get("expressions", [])})
         intent_wikilinks = " · ".join(f"[[03-高分表达语块库/{it}|{it}]]" for it in intent_links)
+        has_cover = (ROOT / "assets" / "cards" / f"{date_str}-cover.png").exists()
+        hook_zh = (issue.get("hook_zh") or "").strip()
 
         lines = [
             "---",
@@ -194,6 +218,13 @@ def build_obsidian_vault(issues: list[dict]) -> None:
             f"# {issue['title_zh']}",
             f"*{issue['title_en']}*",
             "",
+        ]
+        if has_cover:
+            lines.extend([f"![[_cards/{date_str}-cover.png]]", ""])
+        if hook_zh:
+            lines.extend([f"> [!quote] 导读悬念\n> {hook_zh}", ""])
+
+        lines.extend([
             f"- **所属领域**：#{issue.get('category', '精选')} ｜ **思维模型**：{model_link}",
             f"- **句式分类**：{intent_wikilinks}",
             f"- **篇幅统计**：英文 `{issue.get('word_count_en', 0)}` 词 · 中文 `{issue.get('char_count_zh', 0)}` 字",
@@ -201,15 +232,18 @@ def build_obsidian_vault(issues: list[dict]) -> None:
             "## 🎧 伴听与跟读音频",
             f"- **双语导读**：![[_audio/{date_str}-bilingual.mp3]]",
             f"- **纯英慢读**：![[_audio/{date_str}-en.mp3]]",
+            f"- **纯中母语**：![[_audio/{date_str}-zh.mp3]]",
             "",
             "## 🧠 思维脚手架（合上正文做 60 秒复述）",
             f"> [!tip] {issue['mental_model']['name']}：`{issue['mental_model']['formula']}`",
             f"> {issue['mental_model']['summary_zh']}",
             "",
-        ]
+        ])
 
         for n in issue["mental_model"]["nodes"]:
             lines.append(f"- **{n['step']}**：{n['cue_zh']}")
+            if n.get("cue_en"):
+                lines.append(f"  - 🎯 EN Anchor: `{n['cue_en']}`")
             lines.append(f"  - 🇨🇳 `{n['connector_zh']}`")
             lines.append(f"  - 🇺🇸 `{n['connector_en']}`")
 
@@ -314,13 +348,17 @@ def build_obsidian_vault(issues: list[dict]) -> None:
         )
 
     # 5. Master Dashboard MOC (00-晨读总览看板.md)
+    total_en_words = sum(int(it.get("word_count_en") or 0) for it, _ in daily_links)
+    total_patterns = sum(len(v) for v in patterns_map.values())
     moc_path = OBSIDIAN_DIR / "00-晨读总览看板.md"
     moc_lines = [
         "---",
         "tags: [MOC, 晨读总览]",
         "---",
         "",
-        "# ☀️ 晨读 Studio · 四维知识资产总览",
+        "# ☀️ Cadence · 晨读四维知识资产总览",
+        "",
+        f"> [!abstract] 知识资产快照\n> 已沉淀精读 **`{len(daily_links)}`** 期 ｜ 累计精读 **`{total_en_words:,}`** 英文词 ｜ 思维模型 **`{len(models_map)}`** 个 ｜ 可迁移高分句式 **`{total_patterns}`** 组",
         "",
         "## 一、 个人训练档案",
         "- [[04-个人成长与词库/个人生词本|📒 个人生词与语块本（手机/Mac 云端同步）]]",
@@ -345,78 +383,135 @@ def build_obsidian_vault(issues: list[dict]) -> None:
     moc_path.write_text("\n".join(moc_lines), encoding="utf-8")
 
 
-async def synthesize_with_edge_tts(segments: list[tuple[str, str, str]], out_path: Path) -> None:
+CBR_BYTES_PER_SEC = 6000.0  # edge-tts 24kHz 48kbps mono CBR MP3 (exact 144B / 24ms frame, 0 header)
+
+
+async def _tts_clip_bytes(text: str, voice: str, rate: str, sem: asyncio.Semaphore) -> bytes:
     import edge_tts
 
+    clean_tts = re.sub(r"\.{2,}", ", ", text).strip()
+    buf = bytearray()
+    async with sem:
+        for attempt in range(3):
+            try:
+                buf.clear()
+                comm = edge_tts.Communicate(text=clean_tts, voice=voice, rate=rate)
+                async for chunk in comm.stream():
+                    if chunk["type"] == "audio":
+                        buf.extend(chunk["data"])
+                if buf:
+                    return bytes(buf)
+            except Exception:
+                if attempt == 2:
+                    raise
+                await asyncio.sleep(0.8 * (attempt + 1))
+    return bytes(buf)
+
+
+async def _synthesize_issue_tracks_with_marks(issue: dict, en_path: Path, zh_path: Path, bi_path: Path) -> None:
     AUDIO_DIR.mkdir(parents=True, exist_ok=True)
-    audio_bytes = bytearray()
-    for text, voice, rate in segments:
-        communicate = edge_tts.Communicate(text=text, voice=voice, rate=rate)
-        async for chunk in communicate.stream():
-            if chunk["type"] == "audio":
-                audio_bytes.extend(chunk["data"])
-    out_path.write_bytes(bytes(audio_bytes))
+    sem = asyncio.Semaphore(5)
+
+    flat_sents: list[dict] = [s for cap in issue.get("capsules", []) for s in cap.get("sentences", [])]
+    exps: list[dict] = list(issue.get("expressions") or [])
+
+    zh_intro_task = asyncio.create_task(_tts_clip_bytes(f"今日早读：{issue['title_zh']}。", VOICE_ZH, "+0%", sem))
+    en_intro_task = asyncio.create_task(_tts_clip_bytes(f"{issue['title_en']}.", VOICE_EN, "-5%", sem))
+    sent_en_tasks = [asyncio.create_task(_tts_clip_bytes(s["en"], VOICE_EN, "-5%", sem)) for s in flat_sents]
+    sent_zh_tasks = [asyncio.create_task(_tts_clip_bytes(s["zh"], VOICE_ZH, "+0%", sem)) for s in flat_sents]
+    exp_intro_task = asyncio.create_task(_tts_clip_bytes("今日核心可迁移表达句式：", VOICE_ZH, "+0%", sem))
+    exp_en_tasks = [asyncio.create_task(_tts_clip_bytes(e["en"], VOICE_EN, "-5%", sem)) for e in exps]
+    exp_zh_tasks = [asyncio.create_task(_tts_clip_bytes(e["zh"], VOICE_ZH, "+0%", sem)) for e in exps]
+
+    zh_intro_b, en_intro_b, exp_intro_b = await asyncio.gather(zh_intro_task, en_intro_task, exp_intro_task)
+    sent_en_clips = await asyncio.gather(*sent_en_tasks)
+    sent_zh_clips = await asyncio.gather(*sent_zh_tasks)
+    exp_en_clips = await asyncio.gather(*exp_en_tasks) if exp_en_tasks else []
+    exp_zh_clips = await asyncio.gather(*exp_zh_tasks) if exp_zh_tasks else []
+
+    # 1. Pure English Track ({date}-en.mp3) + exact sentence [start, end] markers
+    en_buf = bytearray(en_intro_b)
+    for s_obj, clip in zip(flat_sents, sent_en_clips):
+        t0 = round(len(en_buf) / CBR_BYTES_PER_SEC, 3)
+        en_buf.extend(clip)
+        t1 = round(len(en_buf) / CBR_BYTES_PER_SEC, 3)
+        s_obj["audio_en"] = [t0, t1]
+    en_path.write_bytes(bytes(en_buf))
+
+    # 2. Pure Chinese Track ({date}-zh.mp3) + exact sentence [start, end] markers
+    zh_buf = bytearray(zh_intro_b)
+    for s_obj, clip in zip(flat_sents, sent_zh_clips):
+        t0 = round(len(zh_buf) / CBR_BYTES_PER_SEC, 3)
+        zh_buf.extend(clip)
+        t1 = round(len(zh_buf) / CBR_BYTES_PER_SEC, 3)
+        s_obj["audio_zh"] = [t0, t1]
+    zh_path.write_bytes(bytes(zh_buf))
+
+    # 3. 1:1 Sentence-Interleaved Bilingual Track ({date}-bilingual.mp3) + sentence & expression markers
+    bi_buf = bytearray(zh_intro_b)
+    bi_buf.extend(en_intro_b)
+    for s_obj, clip_en, clip_zh in zip(flat_sents, sent_en_clips, sent_zh_clips):
+        t_start = round(len(bi_buf) / CBR_BYTES_PER_SEC, 3)
+        bi_buf.extend(clip_en)
+        bi_buf.extend(clip_zh)
+        t_end = round(len(bi_buf) / CBR_BYTES_PER_SEC, 3)
+        s_obj["audio_bi"] = [t_start, t_end]
+
+    if exps:
+        bi_buf.extend(exp_intro_b)
+        for e_obj, clip_en, clip_zh in zip(exps, exp_en_clips, exp_zh_clips):
+            e_en_start = round(len(bi_buf) / CBR_BYTES_PER_SEC, 3)
+            bi_buf.extend(clip_en)
+            e_en_end = round(len(bi_buf) / CBR_BYTES_PER_SEC, 3)
+            bi_buf.extend(clip_zh)
+            e_zh_end = round(len(bi_buf) / CBR_BYTES_PER_SEC, 3)
+            e_obj["audio_bi_en"] = [e_en_start, e_en_end]
+            e_obj["audio_bi"] = [e_en_start, e_zh_end]
+
+    bi_path.write_bytes(bytes(bi_buf))
 
 
-def generate_audio_for_issue(issue: dict, force: bool = False) -> dict:
+def generate_audio_for_issue(issue: dict, jf_path: Path, force: bool = False) -> dict:
     date_str = issue["date"]
     en_path = AUDIO_DIR / f"{date_str}-en.mp3"
     zh_path = AUDIO_DIR / f"{date_str}-zh.mp3"
     bi_path = AUDIO_DIR / f"{date_str}-bilingual.mp3"
 
-    if not force and en_path.exists() and zh_path.exists() and bi_path.exists():
+    has_marks = all(
+        "audio_en" in s and "audio_bi" in s
+        for c in issue.get("capsules", [])
+        for s in c.get("sentences", [])
+    )
+
+    if not force and has_marks and en_path.exists() and zh_path.exists() and bi_path.exists():
         return {
             "bilingual": f"audio/{bi_path.name}",
             "en": f"audio/{en_path.name}",
             "zh": f"audio/{zh_path.name}",
         }
 
-    en_paragraphs = []
-    zh_paragraphs = []
-    bi_segments: list[tuple[str, str, str]] = [
-        (f"今日早读：{issue['title_zh']}。", VOICE_ZH, "+0%"),
-        (f"{issue['title_en']}.", VOICE_EN, "-5%"),
-    ]
-
-    for cap in issue["capsules"]:
-        cap_en = " ".join(s["en"] for s in cap["sentences"])
-        cap_zh = " ".join(s["zh"] for s in cap["sentences"])
-        en_paragraphs.append(cap_en)
-        zh_paragraphs.append(cap_zh)
-        bi_segments.append((cap_en, VOICE_EN, "-5%"))
-        bi_segments.append((cap_zh, VOICE_ZH, "+0%"))
-
-    bi_segments.append(("今日核心可迁移表达句式：", VOICE_ZH, "+0%"))
-    for exp in issue.get("expressions", []):
-        bi_segments.append((exp["en"], VOICE_EN, "-5%"))
-        bi_segments.append((exp["zh"], VOICE_ZH, "+0%"))
-
-    en_segments = [(f"{issue['title_en']}. " + " ".join(en_paragraphs), VOICE_EN, "-5%")]
-    zh_segments = [(f"{issue['title_zh']}。" + " ".join(zh_paragraphs), VOICE_ZH, "+0%")]
-
     try:
         import edge_tts  # noqa: F401
 
-        async def _run_all():
-            tasks = []
-            if force or not en_path.exists():
-                tasks.append(synthesize_with_edge_tts(en_segments, en_path))
-            if force or not zh_path.exists():
-                tasks.append(synthesize_with_edge_tts(zh_segments, zh_path))
-            if force or not bi_path.exists():
-                tasks.append(synthesize_with_edge_tts(bi_segments, bi_path))
-            if tasks:
-                await asyncio.gather(*tasks)
-
-        asyncio.run(_run_all())
+        asyncio.run(_synthesize_issue_tracks_with_marks(issue, en_path, zh_path, bi_path))
+        jf_path.write_text(json.dumps(issue, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     except ImportError:
-        uv_bin = Path.home() / ".local" / "bin" / "uv"
-        if uv_bin.exists():
+        uv_candidates = [
+            shutil.which("uv"),
+            str(Path.home() / ".local" / "bin" / "uv"),
+            "/opt/homebrew/bin/uv",
+        ]
+        uv_bin = next((c for c in uv_candidates if c and Path(c).exists()), None)
+        if uv_bin:
             cmd = [str(uv_bin), "run", "--with", "edge-tts", "python3", str(__file__), "--date", date_str]
-            if force:
+            if force or not has_marks:
                 cmd.append("--force-audio")
             cmd.append("--audio-only")
             subprocess.run(cmd, check=True)
+            # Reload updated timestamps written by child uv process
+            reloaded = json.loads(jf_path.read_text(encoding="utf-8"))
+            issue.clear()
+            issue.update(reloaded)
         else:
             print("Warning: edge-tts and uv not found; skipping neural MP3 synthesis.", file=sys.stderr)
 
@@ -438,6 +533,18 @@ def build_all(target_date: str | None = None, force_audio: bool = False, audio_o
 
     for jf in json_files:
         issue = json.loads(jf.read_text(encoding="utf-8"))
+        # Recompute exact ground-truth word & spoken-character counts for accurate WPM/CPM telemetry
+        all_en = " ".join(s["en"] for c in issue.get("capsules", []) for s in c.get("sentences", []))
+        all_zh = "".join(s.get("zh", "") for c in issue.get("capsules", []) for s in c.get("sentences", []))
+        total_sents = sum(len(c.get("sentences", [])) for c in issue.get("capsules", []))
+        exact_wc = len(re.findall(r"[A-Za-z0-9'-]+", all_en))
+        exact_cc = len(re.sub(r"[^\u4e00-\u9fff0-9A-Za-z]", "", all_zh))
+        if issue.get("word_count_en") != exact_wc or issue.get("char_count_zh") != exact_cc:
+            issue["word_count_en"] = exact_wc
+            issue["char_count_zh"] = exact_cc
+            issue["cefr_level"] = f"CET-4 进阶 · {total_sents} 句精编"
+            jf.write_text(json.dumps(issue, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
         all_issues.append(issue)
         date_str = issue["date"]
         should_process = (target_date is None) or (target_date == date_str)
@@ -449,7 +556,7 @@ def build_all(target_date: str | None = None, force_audio: bool = False, audio_o
                 card_script = ROOT / "scripts" / "render_card.py"
                 if card_script.exists():
                     subprocess.run([sys.executable, str(card_script), "--date", date_str], check=False)
-            audio_info = generate_audio_for_issue(issue, force=force_audio)
+            audio_info = generate_audio_for_issue(issue, jf, force=force_audio)
             if audio_only:
                 return
             print(f"[Audio]    Ready for {date_str}")
