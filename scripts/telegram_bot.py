@@ -16,6 +16,7 @@ import json
 import mimetypes
 import os
 import re
+import subprocess
 import sys
 import time
 import urllib.error
@@ -28,6 +29,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 CONTENT_DIR = ROOT / "content"
 AUDIO_DIR = ROOT / "audio"
+CARDS_DIR = ROOT / "assets" / "cards"
 RECORDINGS_DIR = ROOT / "recordings"
 ENV_PATH = ROOT / ".env"
 
@@ -57,14 +59,13 @@ def tg_api(token: str, method: str, payload: dict | None = None, timeout: int = 
     return res["result"]
 
 
-def tg_upload_file(
+def tg_upload_multipart(
     token: str,
     method: str,
     fields: dict[str, str],
-    file_field: str,
-    file_path: Path,
+    files: dict[str, Path],
 ) -> dict:
-    boundary = f"----AntigravityBoundary{uuid.uuid4().hex}"
+    boundary = f"----CadenceBoundary{uuid.uuid4().hex}"
     body = bytearray()
 
     for k, v in fields.items():
@@ -72,14 +73,17 @@ def tg_upload_file(
         body.extend(f'Content-Disposition: form-data; name="{k}"\r\n\r\n'.encode("utf-8"))
         body.extend(f"{v}\r\n".encode("utf-8"))
 
-    mime_type = mimetypes.guess_type(file_path.name)[0] or "audio/mpeg"
-    body.extend(f"--{boundary}\r\n".encode("utf-8"))
-    body.extend(
-        f'Content-Disposition: form-data; name="{file_field}"; filename="{file_path.name}"\r\n'.encode("utf-8")
-    )
-    body.extend(f"Content-Type: {mime_type}\r\n\r\n".encode("utf-8"))
-    body.extend(file_path.read_bytes())
-    body.extend(f"\r\n--{boundary}--\r\n".encode("utf-8"))
+    for field_name, file_path in files.items():
+        mime_type = mimetypes.guess_type(file_path.name)[0] or "application/octet-stream"
+        body.extend(f"--{boundary}\r\n".encode("utf-8"))
+        body.extend(
+            f'Content-Disposition: form-data; name="{field_name}"; filename="{file_path.name}"\r\n'.encode("utf-8")
+        )
+        body.extend(f"Content-Type: {mime_type}\r\n\r\n".encode("utf-8"))
+        body.extend(file_path.read_bytes())
+        body.extend(b"\r\n")
+
+    body.extend(f"--{boundary}--\r\n".encode("utf-8"))
 
     url = f"https://api.telegram.org/bot{token}/{method}"
     req = urllib.request.Request(
@@ -109,37 +113,52 @@ def load_issue(date_str: str | None = None) -> dict:
     return json.loads(issue_file.read_text(encoding="utf-8"))
 
 
-def format_daily_card(issue: dict, web_url: str) -> tuple[str, dict | None]:
+def ensure_issue_art(date_str: str) -> tuple[Path | None, Path | None]:
+    cover_png = CARDS_DIR / f"{date_str}-cover.png"
+    thumb_jpg = CARDS_DIR / f"{date_str}-thumb.jpg"
+    if not cover_png.exists() or not thumb_jpg.exists():
+        renderer = ROOT / "scripts" / "render_card.py"
+        if renderer.exists():
+            subprocess.run([sys.executable, str(renderer), "--date", date_str], check=False)
+    return (
+        cover_png if cover_png.exists() else None,
+        thumb_jpg if thumb_jpg.exists() else None,
+    )
+
+
+def format_daily_card(issue: dict, web_url: str, has_cover: bool = True) -> tuple[str, dict | None]:
     d = issue["date"]
-    cat = html.escape(issue.get("category", "每日精选"))
-    t_zh = html.escape(issue["title_zh"])
-    t_en = html.escape(issue["title_en"])
-    m_name = html.escape(issue["mental_model"]["name"])
-    m_formula = html.escape(issue["mental_model"]["formula"])
+    summary = html.escape(issue["mental_model"].get("summary_zh", "").strip())
+    expressions = issue.get("expressions", [])
 
-    nodes_lines = []
-    for n in issue["mental_model"]["nodes"]:
-        nodes_lines.append(f"  • <b>{html.escape(n['step'])}</b>：{html.escape(n['cue_zh'])}")
+    text_parts: list[str] = []
+    if not has_cover:
+        # Clean typographic fallback only when PIL cover is unavailable
+        cat = html.escape(issue.get("category", "每日精读"))
+        issue_no = issue.get("issue_number", 1)
+        text_parts.extend(
+            [
+                f"<b>CADENCE  ·  NO.{issue_no:02d}  ·  {cat}</b>",
+                "",
+                f"<b>{html.escape(issue['title_zh'])}</b>",
+                f"<i>{html.escape(issue['title_en'])}</i>",
+                "",
+            ]
+        )
 
-    exp_lines = []
-    for exp in issue.get("expressions", []):
-        exp_lines.append(f"  • <code>{html.escape(exp['en'])}</code> — {html.escape(exp['zh'])}")
+    if summary:
+        text_parts.append(summary)
 
-    text_parts = [
-        f"☀️ <b>晨读十刻 · {d}</b>  [{cat}]",
-        "",
-        f"<b>{t_zh}</b>",
-        f"<i>{t_en}</i>",
-        "",
-        f"🧠 <b>思维脚手架：{m_name}</b>",
-        f"<code>{m_formula}</code>",
-        *nodes_lines,
-        "",
-        "⚡ <b>今日 3 个核心语块</b>",
-        *exp_lines,
-        "",
-        "⏱ <b>12 分钟 1:1 训练闭环</b>：意群扫读(3') → 双语测速朗读(5') → 脱稿复述(4')。练完可直接按住麦克风发 60 秒复述语音存档！",
-    ]
+    if expressions:
+        exp_blocks = [f"<b>地道语块预习 · {len(expressions)} 组</b>"]
+        for exp in expressions:
+            en_txt = html.escape(exp["en"])
+            zh_txt = html.escape(exp["zh"])
+            exp_blocks.append(f"\n<b>{en_txt}</b>\n{zh_txt}")
+        drawer_inner = "\n".join(exp_blocks)
+        tag = "blockquote expandable" if len(expressions) > 2 else "blockquote"
+        text_parts.append("")
+        text_parts.append(f"<{tag}>{drawer_inner}</blockquote>")
 
     reply_markup = None
     if web_url:
@@ -150,22 +169,15 @@ def format_daily_card(issue: dict, web_url: str) -> tuple[str, dict | None]:
                 "inline_keyboard": [
                     [
                         {
-                            "text": "📖 点此进入早读 (点词发音 · 遮挡复述)",
+                            "text": "开始今日晨读  ·  12 min",
                             "web_app": {"url": full_link},
                         }
-                    ],
-                    [
-                        {
-                            "text": "🌐 在外部浏览器打开",
-                            "url": full_link,
-                        }
-                    ],
+                    ]
                 ]
             }
         else:
-            # Local LAN HTTP link for home Wi-Fi testing
             text_parts.append("")
-            text_parts.append(f"🔗 <b>局域网早读页</b>：{html.escape(full_link)}")
+            text_parts.append(f"早读地址：{html.escape(full_link)}")
 
     return "\n".join(text_parts), reply_markup
 
@@ -173,35 +185,66 @@ def format_daily_card(issue: dict, web_url: str) -> tuple[str, dict | None]:
 def push_issue(token: str, chat_id: str, date_str: str | None, web_url: str) -> None:
     issue = load_issue(date_str)
     d = issue["date"]
-    msg_html, reply_markup = format_daily_card(issue, web_url)
+    cover_png, thumb_jpg = ensure_issue_art(d)
+    caption_html, reply_markup = format_daily_card(issue, web_url, has_cover=(cover_png is not None))
 
-    payload: dict = {
-        "chat_id": chat_id,
-        "text": msg_html,
-        "parse_mode": "HTML",
-        "disable_web_page_preview": True,
-    }
-    if reply_markup:
-        payload["reply_markup"] = reply_markup
-
-    tg_api(token, "sendMessage", payload)
-    print(f"[Telegram] Sent daily reading card ({d}) to chat {chat_id}")
+    if cover_png is not None:
+        photo_fields: dict[str, str] = {
+            "chat_id": str(chat_id),
+            "caption": caption_html,
+            "parse_mode": "HTML",
+        }
+        if reply_markup:
+            photo_fields["reply_markup"] = json.dumps(reply_markup, ensure_ascii=False)
+        try:
+            tg_upload_multipart(
+                token,
+                "sendPhoto",
+                fields=photo_fields,
+                files={"photo": cover_png},
+            )
+        except Exception:
+            # Fallback if older client/API rejects expandable attribute
+            photo_fields["caption"] = caption_html.replace("<blockquote expandable>", "<blockquote>")
+            tg_upload_multipart(
+                token,
+                "sendPhoto",
+                fields=photo_fields,
+                files={"photo": cover_png},
+            )
+        print(f"[Telegram] Sent editorial cover card ({d}) to chat {chat_id}", flush=True)
+    else:
+        payload: dict = {
+            "chat_id": chat_id,
+            "text": caption_html,
+            "parse_mode": "HTML",
+            "disable_web_page_preview": True,
+        }
+        if reply_markup:
+            payload["reply_markup"] = reply_markup
+        tg_api(token, "sendMessage", payload)
+        print(f"[Telegram] Sent text card ({d}) to chat {chat_id}", flush=True)
 
     bi_mp3 = AUDIO_DIR / f"{d}-bilingual.mp3"
     if bi_mp3.exists():
-        tg_upload_file(
+        main_title = issue["title_zh"].split("：")[0].split(":")[0].strip()
+        issue_no = issue.get("issue_number", 1)
+        cat = issue.get("category", "双语伴听")
+        audio_files: dict[str, Path] = {"audio": bi_mp3}
+        if thumb_jpg is not None:
+            audio_files["thumbnail"] = thumb_jpg
+
+        tg_upload_multipart(
             token,
             "sendAudio",
             fields={
                 "chat_id": str(chat_id),
-                "title": f"{d}｜{issue['title_zh']}",
-                "performer": "晨读十刻 · 双语伴听",
-                "caption": "🎧 今日双语导读音频（洗漱/通勤可直接锁屏收听）",
+                "title": main_title,
+                "performer": f"Cadence · Issue {issue_no:02d} · {cat}",
             },
-            file_field="audio",
-            file_path=bi_mp3,
+            files=audio_files,
         )
-        print(f"[Telegram] Uploaded bilingual audio {bi_mp3.name}")
+        print(f"[Telegram] Uploaded bilingual audio {bi_mp3.name} with custom cover", flush=True)
 
 
 def save_chat_id_if_empty(cid: str | int) -> bool:
@@ -228,9 +271,9 @@ def configure_bot_profile(token: str, web_url: str) -> None:
         "setMyCommands",
         {
             "commands": [
-                {"command": "today", "description": "获取最新一期 1:1 双语早读卡片与伴听音频"},
-                {"command": "history", "description": "查看历史早读归档并点选重温"},
-                {"command": "help", "description": "使用说明：点词查词 · 60秒语音复述归档"},
+                {"command": "today", "description": "获取最新一期双语精读海报与伴听音频"},
+                {"command": "history", "description": "浏览往期归档并点选重温"},
+                {"command": "help", "description": "使用指南：点词发音 · 60秒复述归档"},
             ]
         },
     )
@@ -239,9 +282,10 @@ def configure_bot_profile(token: str, web_url: str) -> None:
         "setMyDescription",
         {
             "description": (
-                "☀️ Cadence · 晨读 Studio\n"
-                "每天 12 分钟 1:1 中英刻意练习：意群扫读(3') → 双语测速朗读(5') → 思维脚手架脱稿复述(4')。\n\n"
-                "点击下方「Start / 开始」，即可立即收到今日双语精读卡片、锁屏伴听音频与点词发音早读页！"
+                "Cadence · 晨读 Studio\n\n"
+                "每天 12 分钟 1:1 双语刻意练习：\n"
+                "意群扫读 (3')  ·  双语测速朗读 (5')  ·  思维脚手架复述 (4')\n\n"
+                "点击下方 Start 即可接收今日精读刊面与锁屏伴听音频。"
             )
         },
     )
@@ -249,7 +293,7 @@ def configure_bot_profile(token: str, web_url: str) -> None:
         token,
         "setMyShortDescription",
         {
-            "short_description": "每天 12 分钟双语朗读测速、点词发音与思维模型刻意练习 · Powered by Cadence Studio"
+            "short_description": "Cadence · 晨读 Studio — 每天 12 分钟双语朗读测速与结构化表达训练"
         },
     )
     if web_url.startswith("https://"):
@@ -259,7 +303,7 @@ def configure_bot_profile(token: str, web_url: str) -> None:
             {
                 "menu_button": {
                     "type": "web_app",
-                    "text": "📖 晨读",
+                    "text": "晨读",
                     "web_app": {"url": web_url},
                 }
             },

@@ -446,6 +446,9 @@ def build_all(target_date: str | None = None, force_audio: bool = False, audio_o
             if not audio_only:
                 md_file = export_markdown(issue)
                 print(f"[Archive]  Wrote {md_file.relative_to(ROOT)}")
+                card_script = ROOT / "scripts" / "render_card.py"
+                if card_script.exists():
+                    subprocess.run([sys.executable, str(card_script), "--date", date_str], check=False)
             audio_info = generate_audio_for_issue(issue, force=force_audio)
             if audio_only:
                 return

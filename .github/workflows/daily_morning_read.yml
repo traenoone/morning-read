@@ -30,8 +30,10 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Install Gemini SDK & Neural TTS
-        run: pip install -U "google-genai>=3.5.0" edge-tts
+      - name: Install Fonts, Gemini SDK, Pillow & Neural TTS
+        run: |
+          sudo apt-get update && sudo apt-get install -y --no-install-recommends fonts-noto-cjk fonts-dejavu-core
+          pip install -U "google-genai>=3.5.0" edge-tts pillow
 
       - name: Generate Today's Issue & Build Audio + Obsidian Graph
         env:
@@ -55,7 +57,7 @@ jobs:
         run: |
           git config user.name "morning-read-bot"
           git config user.email "actions@github.com"
-          git add content/ archive/ obsidian/ audio/
+          git add content/ archive/ obsidian/ audio/ assets/
           if ! git diff --staged --quiet; then
             git commit -m "chore(daily): publish morning read $(TZ=Asia/Shanghai date +%Y-%m-%d)"
             git push
