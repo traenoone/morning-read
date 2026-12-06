@@ -204,13 +204,77 @@ def push_issue(token: str, chat_id: str, date_str: str | None, web_url: str) -> 
         print(f"[Telegram] Uploaded bilingual audio {bi_mp3.name}")
 
 
+def save_chat_id_if_empty(cid: str | int) -> bool:
+    if not ENV_PATH.exists():
+        return False
+    raw = ENV_PATH.read_text(encoding="utf-8")
+    if re.search(r"^TELEGRAM_CHAT_ID=\s*$", raw, flags=re.MULTILINE):
+        updated = re.sub(
+            r"^TELEGRAM_CHAT_ID=\s*$",
+            f"TELEGRAM_CHAT_ID={cid}",
+            raw,
+            count=1,
+            flags=re.MULTILINE,
+        )
+        ENV_PATH.write_text(updated, encoding="utf-8")
+        return True
+    return False
+
+
+def configure_bot_profile(token: str, web_url: str) -> None:
+    me = tg_api(token, "getMe")
+    tg_api(
+        token,
+        "setMyCommands",
+        {
+            "commands": [
+                {"command": "today", "description": "获取最新一期 1:1 双语早读卡片与伴听音频"},
+                {"command": "history", "description": "查看历史早读归档并点选重温"},
+                {"command": "help", "description": "使用说明：点词查词 · 60秒语音复述归档"},
+            ]
+        },
+    )
+    tg_api(
+        token,
+        "setMyDescription",
+        {
+            "description": (
+                "☀️ Cadence · 晨读 Studio\n"
+                "每天 12 分钟 1:1 中英刻意练习：意群扫读(3') → 双语测速朗读(5') → 思维脚手架脱稿复述(4')。\n\n"
+                "点击下方「Start / 开始」，即可立即收到今日双语精读卡片、锁屏伴听音频与点词发音早读页！"
+            )
+        },
+    )
+    tg_api(
+        token,
+        "setMyShortDescription",
+        {
+            "short_description": "每天 12 分钟双语朗读测速、点词发音与思维模型刻意练习 · Powered by Cadence Studio"
+        },
+    )
+    if web_url.startswith("https://"):
+        tg_api(
+            token,
+            "setChatMenuButton",
+            {
+                "menu_button": {
+                    "type": "web_app",
+                    "text": "📖 晨读",
+                    "web_app": {"url": web_url},
+                }
+            },
+        )
+    print(f"✅ 已完成 @{me.get('username')} 菜单按钮、指令列表与欢迎页配置", flush=True)
+
+
 def cmd_whoami(token: str) -> None:
     me = tg_api(token, "getMe")
-    print(f"✅ Bot 验证成功: @{me.get('username')} ({me.get('first_name')})")
+    print(f"✅ Bot 验证成功: @{me.get('username')} ({me.get('first_name')})", flush=True)
     updates = tg_api(token, "getUpdates", {"limit": 10})
     if not updates:
         print(
-            f"\n⚠️ 尚未收到消息。请先在手机 Telegram 搜索 @{me.get('username')} 点击 Start（或随便发个“早”字），然后再运行一次本命令即可自动获取你的 CHAT_ID！"
+            f"\n⚠️ 尚未收到消息。请先在手机 Telegram 搜索 @{me.get('username')} 点击 Start（或随便发个“早”字），然后再运行一次本命令即可自动获取你的 CHAT_ID！",
+            flush=True,
         )
         return
 
@@ -221,9 +285,11 @@ def cmd_whoami(token: str) -> None:
             chat = msg["chat"]
             seen[chat["id"]] = f"{chat.get('first_name', '')} (@{chat.get('username', '-')})"
 
-    print("\n📬 检测到的对话 ID（填写入 .env 的 TELEGRAM_CHAT_ID 即可）：")
+    print("\n📬 检测到的对话 ID：", flush=True)
     for cid, label in seen.items():
-        print(f"   TELEGRAM_CHAT_ID={cid}   # {label}")
+        saved = save_chat_id_if_empty(cid)
+        suffix = "  [已自动写入 .env]" if saved else ""
+        print(f"   TELEGRAM_CHAT_ID={cid}   # {label}{suffix}", flush=True)
 
 
 def lookup_word_quick(word: str) -> str:
@@ -278,7 +344,7 @@ def lookup_word_quick(word: str) -> str:
 
 def cmd_serve(token: str, allowed_chat_id: str | None, web_url: str) -> None:
     me = tg_api(token, "getMe")
-    print(f"🤖 @{me.get('username')} 正在监听消息 (Ctrl+C 退出)...")
+    print(f"🤖 @{me.get('username')} 正在监听消息 (Ctrl+C 退出)...", flush=True)
     offset = 0
 
     while True:
@@ -303,7 +369,15 @@ def cmd_serve(token: str, allowed_chat_id: str | None, web_url: str) -> None:
                 if not msg:
                     continue
                 cid = str(msg["chat"]["id"])
-                if allowed_chat_id and cid != str(allowed_chat_id):
+                if not allowed_chat_id:
+                    allowed_chat_id = cid
+                    if save_chat_id_if_empty(cid):
+                        chat_info = msg.get("chat", {})
+                        print(
+                            f"✨ 已自动绑定 TELEGRAM_CHAT_ID={cid} ({chat_info.get('first_name', '')} @{chat_info.get('username', '-')})",
+                            flush=True,
+                        )
+                elif cid != str(allowed_chat_id):
                     continue
 
                 # Voice note archiving for 60s retelling practice
@@ -339,7 +413,7 @@ def cmd_serve(token: str, allowed_chat_id: str | None, web_url: str) -> None:
                 if not text:
                     continue
 
-                if text.startswith("/start") or text.startswith("/help"):
+                if text.startswith("/start"):
                     tg_api(
                         token,
                         "sendMessage",
@@ -347,12 +421,31 @@ def cmd_serve(token: str, allowed_chat_id: str | None, web_url: str) -> None:
                             "chat_id": cid,
                             "parse_mode": "HTML",
                             "text": (
-                                f"👋 欢迎使用 <b>晨读十刻</b>！（你的 Chat ID: <code>{cid}</code>）\n\n"
-                                "可用指令：\n"
-                                "• /today — 获取最新一期 1:1 双语早读卡片 + 音频\n"
+                                f"👋 欢迎来到 <b>Cadence · 晨读 Studio</b>！（已绑定 Chat ID: <code>{cid}</code>）\n\n"
+                                "每天 12 分钟 1:1 双语刻意练习：\n"
+                                "• /today — 获取最新一期双语精读卡片 + 锁屏伴听音频\n"
                                 "• /history — 查看历史归档列表并点选重温\n"
-                                "• 直接发送<b>单个英文词</b>（如 <code>reversible</code>）— 即刻返回音标与中文释义\n"
-                                "• 直接按住麦克风发送<b>语音消息</b> — 自动归档你的 60 秒脱稿复述录音"
+                                "• 直接发送<b>单个英文词</b>（如 <code>reversible</code>）— 即刻返回音标、释义与发音\n"
+                                "• 直接按住麦克风发送<b>语音消息</b> — 自动归档你的 60 秒脱稿复述录音\n\n"
+                                "👇 正在为你推送今日第一期早读卡片与音频…"
+                            ),
+                        },
+                    )
+                    push_issue(token, cid, None, web_url)
+                elif text.startswith("/help"):
+                    tg_api(
+                        token,
+                        "sendMessage",
+                        {
+                            "chat_id": cid,
+                            "parse_mode": "HTML",
+                            "text": (
+                                f"🧭 <b>Cadence · 晨读 Studio 使用指南</b>（Chat ID: <code>{cid}</code>）\n\n"
+                                "• 点击左下角蓝色 <b>「📖 晨读」</b> 按钮或卡片内按钮，直接打开早读小程序（点词发音、意群切分、测速朗读、按住偷看复述）\n"
+                                "• /today — 重新推送最新一期早读卡片 + 音频\n"
+                                "• /history — 浏览最近归档列表\n"
+                                "• 发送<b>单个英文词</b>（如 <code>reversible</code>）— 聊天窗极速查词\n"
+                                "• 发送<b>语音消息</b> — 自动归档你的脱稿复述录音"
                             ),
                         },
                     )
@@ -393,7 +486,7 @@ def cmd_serve(token: str, allowed_chat_id: str | None, web_url: str) -> None:
             print("\n已停止监听。")
             break
         except Exception as exc:
-            print(f"[Warn] Polling error: {exc}", file=sys.stderr)
+            print(f"[Warn] Polling error: {exc}", file=sys.stderr, flush=True)
             time.sleep(3)
 
 
@@ -402,6 +495,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Telegram Bot for Daily Bilingual Reading.")
     sub = parser.add_subparsers(dest="cmd", required=True)
 
+    sub.add_parser("setup", help="Configure bot commands, welcome description, and Mini App menu button")
     sub.add_parser("whoami", help="Verify bot token and print your TELEGRAM_CHAT_ID")
     p_push = sub.add_parser("push", help="Push daily reading card + MP3 audio")
     p_push.add_argument("--date", help="Issue date YYYY-MM-DD (defaults to latest)")
@@ -419,7 +513,9 @@ def main() -> None:
         )
         sys.exit(1)
 
-    if args.cmd == "whoami":
+    if args.cmd == "setup":
+        configure_bot_profile(token, web_url)
+    elif args.cmd == "whoami":
         cmd_whoami(token)
     elif args.cmd == "push":
         if not chat_id:
