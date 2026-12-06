@@ -1,0 +1,690 @@
+{
+  "date": "2026-11-25",
+  "issue_number": 24,
+  "category": "科技人文",
+  "mood_tag": "🔭 盲点透视",
+  "tags": [
+    "幸存者偏差",
+    "统计思维",
+    "认知盲区",
+    "独立判断"
+  ],
+  "title_en": "Survivorship Bias: What Missing Bullet Holes Try to Teach Us",
+  "title_zh": "看不见的弹孔：为什么只模仿成功者的经验反而最容易踩坑？",
+  "hook_zh": "为什么照搬独角兽创始人的成功秘籍，绝大多数人却依然折戟沉沙？因为聚光灯只照见活下来的极少数幸存者，而沉默的大多数早已无法开口警告你。",
+  "source_inspiration": "Abraham Wald · Statistical Research Group Insights",
+  "cefr_level": "CET-4 进阶 · 18 句精编",
+  "word_count_en": 284,
+  "char_count_zh": 559,
+  "target_wpm_en": 135,
+  "target_cpm_zh": 230,
+  "mental_model": {
+    "slug": "survivorship-bias-check",
+    "domain": "统计与理性决策",
+    "name": "幸存者偏差与沉默分母校验 (Survivorship Bias & Silent Denominator)",
+    "formula": "返航战机弹孔 → 沃尔德逆向洞察 → 商业幸存错觉 → 寻找隐形坟场",
+    "summary_zh": "评估一条路径是否可靠时，绝不能只盯着站在台上的赢家；必须主动把“用同样方法却失败退场的沉默分母”找出来，因为赢家常误读运气，而输家才标出了致命陷阱的位置。",
+    "nodes": [
+      {
+        "step": "01 · 经典破题",
+        "part_ref": "Part 01",
+        "cue_zh": "二战返航战机机翼弹孔密集、引擎干净：沃尔德指出该加固干净引擎，因中弹者根本回不来",
+        "cue_en": "WWII planes → bullet holes on wings vs. clean engines → engine hits never returned",
+        "connector_zh": "起初军官想……直到数学家沃尔德叫停……机翼中弹的还能返航，而引擎中弹的……",
+        "connector_en": "Naturally, commanders wanted to ... Then Wald stepped forward ... Planes hit on wings flew home, while ..."
+      },
+      {
+        "step": "02 · 认知盲区",
+        "part_ref": "Part 02",
+        "cue_zh": "幸存者偏差：畅销书歌颂退学豪赌，却看不见用同一套打法默默破产的成千上万创业者",
+        "cue_en": "survivorship bias → celebrate bold dropouts → silent bankrupt founders vanish from sample",
+        "connector_zh": "表面上看……但实际上……一旦输家从样本里消失，莽撞的运气就会伪装成……",
+        "connector_en": "On the surface ... In reality ... When losers vanish from the sample, reckless luck disguises itself as ..."
+      },
+      {
+        "step": "03 · 实战法则",
+        "part_ref": "Part 03",
+        "cue_zh": "照搬秘籍前先找“隐形坟场”：补全分母，赢家启发梦想，沉默的失败者才教你如何活下来",
+        "cue_en": "look for invisible graveyard → check the denominator → winners inspire, silent failures teach survival",
+        "connector_zh": "模仿成功故事前，先训练自己寻找……追问有多少人……赢家往往……而失败者才……",
+        "connector_en": "Before copying any success story, look for ... Ask how many ... Visible winners inspire, but silent failures ..."
+      }
+    ]
+  },
+  "capsules": [
+    {
+      "id": "part-1",
+      "part_code": "PART 01",
+      "label": "现象与钩子 · 二战返航战机上的奇怪弹孔",
+      "focus": "练悬念反转：读 Naturally, commanders wanted to 时语气顺理成章，切到 Put the extra armor on the clean engines 时加重重音，制造恍然大悟感。",
+      "sentences": [
+        {
+          "en": "During World War Two, military officers studied fighter planes returning from combat to decide where to add armor.",
+          "en_chunked": "During World War Two, / military officers studied fighter planes / returning from combat / to decide where to add armor.",
+          "zh": "二战期间，军方研究了从战场返航的战斗机，想弄清该在哪些部位加装防弹装甲。",
+          "audio_en": [
+            4.128,
+            11.184
+          ],
+          "audio_zh": [
+            4.776,
+            10.68
+          ],
+          "audio_bi": [
+            8.904,
+            21.864
+          ]
+        },
+        {
+          "en": "Bullet holes clustered thickly across the wings and tail, while the engine area looked surprisingly clean.",
+          "en_chunked": "Bullet holes clustered thickly / across the wings and tail, / while the engine area / looked surprisingly clean.",
+          "zh": "弹孔密密麻麻地集中在机翼和机尾，唯独引擎部位看上去干干净净。",
+          "audio_en": [
+            11.184,
+            17.208
+          ],
+          "audio_zh": [
+            10.68,
+            15.432
+          ],
+          "audio_bi": [
+            21.864,
+            32.64
+          ]
+        },
+        {
+          "en": "Naturally, top commanders wanted to reinforce the wings right away where they saw the worst bullet damage.",
+          "en_chunked": "Naturally, / top commanders wanted to reinforce the wings / right away / where they saw the worst bullet damage.",
+          "zh": "顺理成章地，高级指挥官们打算立刻加固弹痕最重的机翼。",
+          "audio_en": [
+            17.208,
+            23.208
+          ],
+          "audio_zh": [
+            15.432,
+            19.488
+          ],
+          "audio_bi": [
+            32.64,
+            42.696
+          ]
+        },
+        {
+          "en": "Then a quiet mathematician named Abraham Wald stepped forward and stopped their plan immediately.",
+          "en_chunked": "Then a quiet mathematician / named Abraham Wald / stepped forward / and stopped their plan immediately.",
+          "zh": "就在这时，一位名叫亚伯拉罕·沃尔德的沉静数学家站了出来，当场叫停了这个方案。",
+          "audio_en": [
+            23.208,
+            29.088
+          ],
+          "audio_zh": [
+            19.488,
+            25.296
+          ],
+          "audio_bi": [
+            42.696,
+            54.384
+          ]
+        },
+        {
+          "en": "Put all the extra steel armor on the clean engines, he urged, not on the scarred wings.",
+          "en_chunked": "Put all the extra steel armor / on the clean engines, / he urged, / not on the scarred wings.",
+          "zh": "他力劝道：把所有额外的钢铁装甲加在完好无损的引擎上，而不是伤痕累累的机翼上。",
+          "audio_en": [
+            29.088,
+            34.008
+          ],
+          "audio_zh": [
+            25.296,
+            31.104
+          ],
+          "audio_bi": [
+            54.384,
+            65.112
+          ]
+        },
+        {
+          "en": "Planes hit on the wings still flew safely back to base, while planes hit in the engine crashed at sea and never came back to be counted.",
+          "en_chunked": "Planes hit on the wings / still flew safely back to base, / while planes hit in the engine / crashed at sea / and never came back to be counted.",
+          "zh": "因为机翼中弹的飞机还能平安飞回基地，而引擎中弹的飞机早已坠入大海，根本没机会纳入统计。",
+          "audio_en": [
+            34.008,
+            41.784
+          ],
+          "audio_zh": [
+            31.104,
+            37.584
+          ],
+          "audio_bi": [
+            65.112,
+            79.368
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-2",
+      "part_code": "PART 02",
+      "label": "核心模型 · 被聚光灯抹掉的沉默大多数",
+      "focus": "练冷静剖析语调：disguises itself as smart strategy（伪装成高明策略）一词一顿，点破幸存者偏差的核心欺骗性。",
+      "sentences": [
+        {
+          "en": "Psychologists call this blind spot survivorship bias: judging reality only by the winners still standing in front of us.",
+          "en_chunked": "Psychologists call this blind spot / survivorship bias: / judging reality only by the winners / still standing in front of us.",
+          "zh": "心理学家把这种认知盲区称为“幸存者偏差”：只凭眼前活下来的赢家去判断世界的真相。",
+          "audio_en": [
+            41.784,
+            49.512
+          ],
+          "audio_zh": [
+            37.584,
+            43.344
+          ],
+          "audio_bi": [
+            79.368,
+            92.856
+          ]
+        },
+        {
+          "en": "Every week, business books celebrate dropouts who quit college, took huge loans, and built giant companies.",
+          "en_chunked": "Every week, / business books celebrate dropouts / who quit college, took huge loans, / and built giant companies.",
+          "zh": "每周都有商业畅销书歌颂那些辍学、背负巨债，最终缔造商业帝国的传奇人物。",
+          "audio_en": [
+            49.512,
+            56.616
+          ],
+          "audio_zh": [
+            43.344,
+            49.008
+          ],
+          "audio_bi": [
+            92.856,
+            105.624
+          ]
+        },
+        {
+          "en": "On the surface, bold risk-taking looks like a proven shortcut to wealth.",
+          "en_chunked": "On the surface, / bold risk-taking looks like / a proven shortcut to wealth.",
+          "zh": "表面上看，孤注一掷的豪赌似乎是一条通往财富的捷径。",
+          "audio_en": [
+            56.616,
+            61.08
+          ],
+          "audio_zh": [
+            49.008,
+            52.944
+          ],
+          "audio_bi": [
+            105.624,
+            114.024
+          ]
+        },
+        {
+          "en": "In reality, thousands of equally passionate founders followed the exact same playbook and went broke in silence.",
+          "en_chunked": "In reality, / thousands of equally passionate founders / followed the exact same playbook / and went broke in silence.",
+          "zh": "但实际上，成千上万同样满怀热血的创业者照搬了同一套打法，却在悄无声息中血本无归。",
+          "audio_en": [
+            61.08,
+            68.16
+          ],
+          "audio_zh": [
+            52.944,
+            59.28
+          ],
+          "audio_bi": [
+            114.024,
+            127.44
+          ]
+        },
+        {
+          "en": "Failed cafes vanish from busy streets, and bankrupt founders rarely get invited onto podcasts.",
+          "en_chunked": "Failed cafes vanish from busy streets, / and bankrupt founders / rarely get invited onto podcasts.",
+          "zh": "倒闭的咖啡馆会从热闹街角消失，破产的创始人也很少会被请进播客直播间。",
+          "audio_en": [
+            68.16,
+            74.808
+          ],
+          "audio_zh": [
+            59.28,
+            64.632
+          ],
+          "audio_bi": [
+            127.44,
+            139.44
+          ]
+        },
+        {
+          "en": "When losers vanish from the sample, reckless luck easily disguises itself as smart strategy.",
+          "en_chunked": "When losers vanish from the sample, / reckless luck easily disguises itself / as smart strategy.",
+          "zh": "一旦失败者从样本里隐身，鲁莽的运气就很容易伪装成高明的策略。",
+          "audio_en": [
+            74.808,
+            80.928
+          ],
+          "audio_zh": [
+            64.632,
+            69.288
+          ],
+          "audio_bi": [
+            139.44,
+            150.216
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-3",
+      "part_code": "PART 03",
+      "label": "实战迁移 · 先去“隐形坟场”找真答案",
+      "focus": "练沉稳收尾：invisible graveyard 与 denominator 清晰咬字，末句把 inspire bold dreams 与 show you how to survive 的对仗读得铿锵有力。",
+      "sentences": [
+        {
+          "en": "Before copying any famous success story, train your eyes to look for the invisible graveyard first.",
+          "en_chunked": "Before copying any famous success story, / train your eyes / to look for the invisible graveyard first.",
+          "zh": "在照搬任何光鲜的成功故事之前，先训练自己的眼睛去寻找那片“隐形的坟场”。",
+          "audio_en": [
+            80.928,
+            87.072
+          ],
+          "audio_zh": [
+            69.288,
+            74.544
+          ],
+          "audio_bi": [
+            150.216,
+            161.616
+          ]
+        },
+        {
+          "en": "Ask how many people tried the exact same method and quietly failed along the way.",
+          "en_chunked": "Ask how many people / tried the exact same method / and quietly failed along the way.",
+          "zh": "多问一句：究竟有多少人用过一模一样的方法，却在半路上默默折戟？",
+          "audio_en": [
+            87.072,
+            91.968
+          ],
+          "audio_zh": [
+            74.544,
+            79.176
+          ],
+          "audio_bi": [
+            161.616,
+            171.144
+          ]
+        },
+        {
+          "en": "Study closed shops and honest failure notes with as much curiosity as hit biographies.",
+          "en_chunked": "Study closed shops / and honest failure notes / with as much curiosity / as hit biographies.",
+          "zh": "带着读畅销名人传记同样的好奇心，去研究那些关门的店铺和坦诚的失败复盘。",
+          "audio_en": [
+            91.968,
+            97.728
+          ],
+          "audio_zh": [
+            79.176,
+            84.792
+          ],
+          "audio_bi": [
+            171.144,
+            182.52
+          ]
+        },
+        {
+          "en": "Winners often misread their own luck, while failures reveal where the fatal traps actually hide.",
+          "en_chunked": "Winners often misread their own luck, / while failures reveal / where the fatal traps actually hide.",
+          "zh": "赢家常常把运气误判成实力，而失败者才能标出致命陷阱真正藏身的地方。",
+          "audio_en": [
+            97.728,
+            103.68
+          ],
+          "audio_zh": [
+            84.792,
+            90.408
+          ],
+          "audio_bi": [
+            182.52,
+            194.088
+          ]
+        },
+        {
+          "en": "Checking the full denominator keeps your judgment calm and grounded.",
+          "en_chunked": "Checking the full denominator / keeps your judgment / calm and grounded.",
+          "zh": "看清完整的分母，才能让你的判断始终保持冷静与脚踏实地。",
+          "audio_en": [
+            103.68,
+            107.496
+          ],
+          "audio_zh": [
+            90.408,
+            94.728
+          ],
+          "audio_bi": [
+            194.088,
+            202.224
+          ]
+        },
+        {
+          "en": "Visible winners inspire bold dreams, but silent failures show you how to survive.",
+          "en_chunked": "Visible winners inspire bold dreams, / but silent failures / show you how to survive.",
+          "zh": "看得见的赢家点燃大胆的梦想，而沉默的失败者才教你如何活下来。",
+          "audio_en": [
+            107.496,
+            112.752
+          ],
+          "audio_zh": [
+            94.728,
+            99.456
+          ],
+          "audio_bi": [
+            202.224,
+            212.208
+          ]
+        }
+      ]
+    }
+  ],
+  "expressions": [
+    {
+      "intent": "破题与反差",
+      "en": "judging reality only by the winners",
+      "zh": "只凭眼前的赢家去判断真相",
+      "usage": "讨论行业风口、投资案例或职业规划时，一针见血指出样本偏差的表达。",
+      "example_en": "Judging reality only by the winners makes risky bets look much safer than they are.",
+      "example_zh": "只看赢家来判断现实，会让高风险赌博显得比实际情况安全得多。",
+      "audio_bi_en": [
+        214.08,
+        216.768
+      ],
+      "audio_bi_example_en": [
+        219.12,
+        223.992
+      ],
+      "audio_bi": [
+        214.08,
+        223.992
+      ]
+    },
+    {
+      "intent": "转折与反驳",
+      "en": "followed the exact same playbook and went broke",
+      "zh": "照搬同一套打法，却落得破产收场",
+      "usage": "反驳“只要照抄某大厂/某牛人经验就能成功”时极有说服力的事实陈述句。",
+      "example_en": "Many small brands followed the exact same playbook and went broke within six months.",
+      "example_zh": "许多小品牌照搬了同一套打法，结果不到半年就烧光了资金。",
+      "audio_bi_en": [
+        223.992,
+        227.112
+      ],
+      "audio_bi_example_en": [
+        229.872,
+        235.224
+      ],
+      "audio_bi": [
+        223.992,
+        235.224
+      ]
+    },
+    {
+      "intent": "转折与反驳",
+      "en": "disguises itself as ...",
+      "zh": "把自己伪装成……",
+      "usage": "揭示事物表象与本质错位的高频动词短语，如“拖延伪装成完美主义”、“运气伪装成实力”。",
+      "example_en": "Fear of failure often disguises itself as endless preparation.",
+      "example_zh": "对失败的恐惧，常常把自己伪装成没完没了的准备工作。",
+      "audio_bi_en": [
+        235.224,
+        237.336
+      ],
+      "audio_bi_example_en": [
+        239.208,
+        243.264
+      ],
+      "audio_bi": [
+        235.224,
+        243.264
+      ]
+    },
+    {
+      "intent": "框架与推进",
+      "en": "with as much curiosity as ...",
+      "zh": "带着与……同等的好奇心",
+      "usage": "提倡换位思考或均衡调研时优雅自然的比较结构。",
+      "example_en": "Listen to churned users with as much curiosity as your happiest fans.",
+      "example_zh": "带着倾听铁杆粉丝同样的好奇心，去听听流失用户的声音。",
+      "audio_bi_en": [
+        243.264,
+        245.712
+      ],
+      "audio_bi_example_en": [
+        247.752,
+        252.216
+      ],
+      "audio_bi": [
+        243.264,
+        252.216
+      ]
+    },
+    {
+      "intent": "行动与收尾",
+      "en": "keeps your judgment calm and grounded",
+      "zh": "让你的判断保持冷静、脚踏实地",
+      "usage": "总结理性思维工具价值的万能收尾短语，适合演讲或复盘结语。",
+      "example_en": "Looking at five-year data keeps your judgment calm and grounded during market hype.",
+      "example_zh": "拉长看五年期数据，能让你在市场狂热时保持冷静务实的判断。",
+      "audio_bi_en": [
+        252.216,
+        254.472
+      ],
+      "audio_bi_example_en": [
+        257.088,
+        261.552
+      ],
+      "audio_bi": [
+        252.216,
+        261.552
+      ]
+    }
+  ],
+  "glossary": {
+    "combat": {
+      "word": "combat",
+      "ipa": "/ˈkɑːmbæt/",
+      "pos": "n. / v.",
+      "level": "CET-4 核心",
+      "zh_context": "空战，实战战斗",
+      "zh_general": "战斗；格斗；对抗",
+      "chunk": "returning from combat（从战场返航）"
+    },
+    "armor": {
+      "word": "armor",
+      "ipa": "/ˈɑːrmər/",
+      "pos": "n.",
+      "level": "CET-4 进阶",
+      "zh_context": "防弹装甲",
+      "zh_general": "装甲；盔甲；保护层",
+      "chunk": "decide where to add armor（决定在哪里加装装甲）"
+    },
+    "clustered": {
+      "word": "cluster",
+      "ipa": "/ˈklʌstər/",
+      "pos": "v. / n.",
+      "level": "CET-4 进阶",
+      "zh_context": "密集聚集，扎堆分布",
+      "zh_general": "聚集；群；簇",
+      "chunk": "bullet holes clustered thickly（弹孔密集扎堆）"
+    },
+    "reinforce": {
+      "word": "reinforce",
+      "ipa": "/ˌriːɪnˈfɔːrs/",
+      "pos": "v.",
+      "level": "CET-4 核心",
+      "zh_context": "加固，强化",
+      "zh_general": "加固；增强；强化",
+      "chunk": "reinforce the wings（加固机翼）"
+    },
+    "urged": {
+      "word": "urge",
+      "ipa": "/ɜːrdʒ/",
+      "pos": "v.",
+      "level": "CET-4 核心",
+      "zh_context": "力劝，极力主张",
+      "zh_general": "催促；力劝；强烈要求",
+      "chunk": "he urged（他力劝道）"
+    },
+    "scarred": {
+      "word": "scarred",
+      "ipa": "/skɑːrd/",
+      "pos": "adj.",
+      "level": "CET-4 进阶",
+      "zh_context": "伤痕累累的，布满弹孔的",
+      "zh_general": "留有伤疤的；受创的",
+      "chunk": "the scarred wings（伤痕累累的机翼）"
+    },
+    "survivorship": {
+      "word": "survivorship",
+      "ipa": "/sərˈvaɪvərʃɪp/",
+      "pos": "n.",
+      "level": "CET-4 进阶",
+      "zh_context": "幸存者（统计概念）",
+      "zh_general": "幸存；生还状态",
+      "chunk": "survivorship bias（幸存者偏差）"
+    },
+    "bias": {
+      "word": "bias",
+      "ipa": "/ˈbaɪəs/",
+      "pos": "n. / v.",
+      "level": "CET-4 核心",
+      "zh_context": "认知偏差，统计偏误",
+      "zh_general": "偏见；偏差；偏向",
+      "chunk": "survivorship bias（幸存者偏差）"
+    },
+    "dropouts": {
+      "word": "dropout",
+      "ipa": "/ˈdrɑːpaʊt/",
+      "pos": "n.",
+      "level": "CET-4 进阶",
+      "zh_context": "退学者，辍学创业者",
+      "zh_general": "辍学者；中途退出者",
+      "chunk": "celebrate dropouts（歌颂辍学创业者）"
+    },
+    "loans": {
+      "word": "loan",
+      "ipa": "/loʊn/",
+      "pos": "n. / v.",
+      "level": "CET-4 核心",
+      "zh_context": "贷款，借债",
+      "zh_general": "贷款；借款；借出",
+      "chunk": "took huge loans（背负巨额贷款）"
+    },
+    "shortcut": {
+      "word": "shortcut",
+      "ipa": "/ˈʃɔːrtkʌt/",
+      "pos": "n.",
+      "level": "CET-4 核心",
+      "zh_context": "捷径，近路",
+      "zh_general": "捷径；快捷键",
+      "chunk": "a proven shortcut to wealth（通往财富的可靠捷径）"
+    },
+    "passionate": {
+      "word": "passionate",
+      "ipa": "/ˈpæʃənət/",
+      "pos": "adj.",
+      "level": "CET-4 核心",
+      "zh_context": "满怀热情的，热血的",
+      "zh_general": "热情的；狂热的",
+      "chunk": "equally passionate founders（同样满腔热血的创始人）"
+    },
+    "playbook": {
+      "word": "playbook",
+      "ipa": "/ˈpleɪbʊk/",
+      "pos": "n.",
+      "level": "CET-4 进阶",
+      "zh_context": "商业打法，行动秘籍",
+      "zh_general": "战术手册；操作指南",
+      "chunk": "followed the exact same playbook（照搬同一套商业打法）"
+    },
+    "bankrupt": {
+      "word": "bankrupt",
+      "ipa": "/ˈbæŋkrʌpt/",
+      "pos": "adj. / v.",
+      "level": "CET-4 核心",
+      "zh_context": "破产的，倒闭的",
+      "zh_general": "破产的；使破产",
+      "chunk": "bankrupt founders（破产的创业者）"
+    },
+    "sample": {
+      "word": "sample",
+      "ipa": "/ˈsæmpl/",
+      "pos": "n.",
+      "level": "CET-4 核心",
+      "zh_context": "观察样本，统计范围",
+      "zh_general": "样本；样品；抽样",
+      "chunk": "vanish from the sample（从统计样本中消失）"
+    },
+    "reckless": {
+      "word": "reckless",
+      "ipa": "/ˈrekləs/",
+      "pos": "adj.",
+      "level": "CET-4 进阶",
+      "zh_context": "鲁莽的，不计后果的",
+      "zh_general": "鲁莽的；轻率的",
+      "chunk": "reckless luck（盲目鲁莽撞上的运气）"
+    },
+    "disguises": {
+      "word": "disguise",
+      "ipa": "/dɪsˈɡaɪz/",
+      "pos": "v. / n.",
+      "level": "CET-4 核心",
+      "zh_context": "把……伪装成",
+      "zh_general": "伪装；乔装；掩饰",
+      "chunk": "disguises itself as smart strategy（伪装成高明策略）"
+    },
+    "graveyard": {
+      "word": "graveyard",
+      "ipa": "/ˈɡreɪvjɑːrd/",
+      "pos": "n.",
+      "level": "CET-4 进阶",
+      "zh_context": "失败项目的“坟场”",
+      "zh_general": "墓地；坟场",
+      "chunk": "the invisible graveyard（看不见的失败者坟场）"
+    },
+    "biographies": {
+      "word": "biography",
+      "ipa": "/baɪˈɑːɡrəfi/",
+      "pos": "n.",
+      "level": "CET-4 核心",
+      "zh_context": "名人传记",
+      "zh_general": "传记",
+      "chunk": "hit biographies（畅销名人传记）"
+    },
+    "fatal": {
+      "word": "fatal",
+      "ipa": "/ˈfeɪtl/",
+      "pos": "adj.",
+      "level": "CET-4 核心",
+      "zh_context": "致命的，导致崩盘的",
+      "zh_general": "致命的；灾难性的",
+      "chunk": "where the fatal traps hide（致命陷阱藏身之处）"
+    },
+    "denominator": {
+      "word": "denominator",
+      "ipa": "/dɪˈnɑːmɪneɪtər/",
+      "pos": "n.",
+      "level": "CET-4 进阶",
+      "zh_context": "（成功与失败合在一起的）完整分母",
+      "zh_general": "分母；共同特征",
+      "chunk": "checking the full denominator（看清完整的统计分母）"
+    },
+    "grounded": {
+      "word": "grounded",
+      "ipa": "/ˈɡraʊndɪd/",
+      "pos": "adj.",
+      "level": "CET-4 进阶",
+      "zh_context": "务实的，脚踏实地的",
+      "zh_general": "脚踏实地的；理智的",
+      "chunk": "calm and grounded（冷静而务实的）"
+    }
+  },
+  "zh_voice": "zh-CN-YunyangNeural",
+  "zh_rate": "1.3x"
+}

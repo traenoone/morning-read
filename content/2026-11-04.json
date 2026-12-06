@@ -1,0 +1,681 @@
+{
+  "date": "2026-11-04",
+  "issue_number": 3,
+  "category": "生活哲思",
+  "mood_tag": "☕️ 长期主义",
+  "tags": [
+    "二十英里法则",
+    "日拱一卒",
+    "长期主义",
+    "自我节制"
+  ],
+  "title_en": "The Twenty-Mile March: Why Steady Pace Beats Heroic Sprints",
+  "title_zh": "日拱一卒的二十英里法则：为什么爆发式努力总是半途而废？",
+  "hook_zh": "为什么年底立下的热血计划，往往撑不过三周就彻底断更？真正拉开差距的从不是顺风时的猛冲，而是连晴天都舍得踩刹车的恒定配速。",
+  "source_inspiration": "Jim Collins · Great by Choice (Amundsen vs. Scott, 1911)",
+  "cefr_level": "CET-4 进阶 · 18 句精编",
+  "word_count_en": 302,
+  "char_count_zh": 546,
+  "target_wpm_en": 135,
+  "target_cpm_zh": 230,
+  "mental_model": {
+    "slug": "twenty-mile-march",
+    "domain": "习惯与韧性",
+    "name": "二十英里恒速法则 (The Twenty-Mile March)",
+    "formula": "热血透支 → 南极双雄对照 → 下限抗逆与上限克制 → 双边界自律",
+    "summary_zh": "面对漫长且充满不确定性的目标时，摒弃看心情猛冲或躺平的“脉冲式努力”，同时设定每日保底下限与顺境封顶上限，靠稳定节奏穿越周期。",
+    "nodes": [
+      {
+        "step": "01 · 爆发陷阱",
+        "part_ref": "Part 01",
+        "cue_zh": "兴头上来熬夜猛学三小时，累瘫后断更两周，误把透支当自律",
+        "cue_en": "burst of excitement → study three hours, quit two weeks → exhaust willpower",
+        "connector_zh": "每当开启新目标……然而几天后……我们总把……其实……",
+        "connector_en": "Whenever we start ... Within days ... We love dramatic sprints, yet ..."
+      },
+      {
+        "step": "02 · 历史对照",
+        "part_ref": "Part 02",
+        "cue_zh": "1911 南极竞赛：斯科特看天吃饭最终遇难，阿蒙森晴天也强制停在二十英里",
+        "cue_en": "1911 South Pole race → Scott rode weather swings vs. Amundsen marched 20 miles daily",
+        "connector_zh": "1911年两支探险队……一队晴天猛赶阴天窝藏……另一队无论冷暖……",
+        "connector_en": "In 1911, two teams raced ... One team pushed hard ... By contrast, Amundsen ..."
+      },
+      {
+        "step": "03 · 上下双限",
+        "part_ref": "Part 03",
+        "cue_zh": "给日常习惯设“保底线”也设“封顶线”，留三分余力给明天",
+        "cue_en": "set both a floor and a ceiling → stop while fresh → outlast heroic sprints",
+        "connector_zh": "想把这套法则融入生活……既设保底下限，也设封顶上限……",
+        "connector_en": "To build lasting progress ... Set a clear floor, and cap your good days ..."
+      }
+    ]
+  },
+  "capsules": [
+    {
+      "id": "part-1",
+      "part_code": "PART 01",
+      "label": "现象与钩子 · 三天打鱼的热血综合症",
+      "focus": "练对比节奏：stay up late 读出用力过猛的紧绷感，quietly give up 气息放轻，体现断更时的泄气。",
+      "sentences": [
+        {
+          "en": "Whenever we start a new habit, we almost always fall in love with dramatic effort.",
+          "en_chunked": "Whenever we start a new habit, / we almost always fall in love / with dramatic effort.",
+          "zh": "每当我们立下新习惯，几乎总会迷恋那种轰轰烈烈的爆发式努力。",
+          "audio_en": [
+            3.984,
+            9.024
+          ],
+          "audio_zh": [
+            4.632,
+            9.096
+          ],
+          "audio_bi": [
+            8.616,
+            18.12
+          ]
+        },
+        {
+          "en": "On Monday night, we feel inspired and read fifty pages or run ten kilometers in one breath.",
+          "en_chunked": "On Monday night, / we feel inspired / and read fifty pages / or run ten kilometers / in one breath.",
+          "zh": "周一晚上心血来潮，一口气啃完五十页书，或者去操场猛跑十公里。",
+          "audio_en": [
+            9.024,
+            15.216
+          ],
+          "audio_zh": [
+            9.096,
+            13.8
+          ],
+          "audio_bi": [
+            18.12,
+            29.016
+          ]
+        },
+        {
+          "en": "By Wednesday, our legs ache, work piles up, and we skip a week to recover.",
+          "en_chunked": "By Wednesday, / our legs ache, / work piles up, / and we skip a week / to recover.",
+          "zh": "到了周三，双腿酸痛、工作堆成山，干脆停更整整一周缓口气。",
+          "audio_en": [
+            15.216,
+            20.424
+          ],
+          "audio_zh": [
+            13.8,
+            18.432
+          ],
+          "audio_bi": [
+            29.016,
+            38.856
+          ]
+        },
+        {
+          "en": "We blame our weak willpower, yet the real culprit is our wild, uneven pace.",
+          "en_chunked": "We blame our weak willpower, / yet the real culprit / is our wild, uneven pace.",
+          "zh": "我们总怪自己意志力薄弱，其实真正的祸首，是忽快忽慢的失控配速。",
+          "audio_en": [
+            20.424,
+            25.896
+          ],
+          "audio_zh": [
+            18.432,
+            23.304
+          ],
+          "audio_bi": [
+            38.856,
+            49.2
+          ]
+        },
+        {
+          "en": "Heroic sprints look exciting on social media, but they quietly drain your tank.",
+          "en_chunked": "Heroic sprints look exciting / on social media, / but they quietly drain your tank.",
+          "zh": "热血冲刺发在社交网络上固然好看，背地里却在悄悄掏空你的精力油箱。",
+          "audio_en": [
+            25.896,
+            30.912
+          ],
+          "audio_zh": [
+            23.304,
+            28.464
+          ],
+          "audio_bi": [
+            49.2,
+            59.376
+          ]
+        },
+        {
+          "en": "Real progress rarely comes from rare bursts of passion; it comes from a steady pace you can keep in bad weather.",
+          "en_chunked": "Real progress rarely comes / from rare bursts of passion; / it comes from a steady pace / you can keep in bad weather.",
+          "zh": "真正的进步很少靠一时兴起的猛冲，而是靠刮风下雨也能稳住的日常步幅。",
+          "audio_en": [
+            30.912,
+            37.368
+          ],
+          "audio_zh": [
+            28.464,
+            33.792
+          ],
+          "audio_bi": [
+            59.376,
+            71.16
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-2",
+      "part_code": "PART 02",
+      "label": "核心模型 · 南极冰原上的生死配速",
+      "focus": "练双线叙事对比：Scott 段落语速起伏，By contrast 之后转为沉稳坚定的节拍，读出日行二十英里的笃定。",
+      "sentences": [
+        {
+          "en": "History offers a striking lesson from the 1911 race to the South Pole.",
+          "en_chunked": "History offers a striking lesson / from the 1911 race / to the South Pole.",
+          "zh": "1911 年那场著名的南极点竞速，为世人留下了一堂震撼的对照课。",
+          "audio_en": [
+            37.368,
+            42.096
+          ],
+          "audio_zh": [
+            33.792,
+            38.664
+          ],
+          "audio_bi": [
+            71.16,
+            80.76
+          ]
+        },
+        {
+          "en": "Two explorers set out in the same freezing October, facing the exact same ice storms.",
+          "en_chunked": "Two explorers set out / in the same freezing October, / facing the exact same ice storms.",
+          "zh": "两位探险家在同一个严寒的十月出发，迎面撞上完全相同的暴风雪。",
+          "audio_en": [
+            42.096,
+            47.808
+          ],
+          "audio_zh": [
+            38.664,
+            43.272
+          ],
+          "audio_bi": [
+            80.76,
+            91.08
+          ]
+        },
+        {
+          "en": "Robert Falcon Scott rode his mood and the weather: on sunny days he pushed his team to exhaustion, and on stormy days he stayed inside his tent.",
+          "en_chunked": "Robert Falcon Scott / rode his mood and the weather: / on sunny days / he pushed his team to exhaustion, / and on stormy days / he stayed inside his tent.",
+          "zh": "斯科特完全看天吃饭：遇上晴天就把队员逼到筋疲力尽，碰上风雪就缩在帐篷里寸步不行。",
+          "audio_en": [
+            47.808,
+            56.376
+          ],
+          "audio_zh": [
+            43.272,
+            49.992
+          ],
+          "audio_bi": [
+            91.08,
+            106.368
+          ]
+        },
+        {
+          "en": "By contrast, Roald Amundsen enforced a strict rhythm of roughly twenty miles every single day.",
+          "en_chunked": "By contrast, / Roald Amundsen enforced a strict rhythm / of roughly twenty miles / every single day.",
+          "zh": "相反，阿蒙森定下了雷打不动的铁律：每天只推进大约二十英里。",
+          "audio_en": [
+            56.376,
+            62.328
+          ],
+          "audio_zh": [
+            49.992,
+            54.36
+          ],
+          "audio_bi": [
+            106.368,
+            116.688
+          ]
+        },
+        {
+          "en": "In brutal winds, his team still marched forward; even more remarkably, on warm, clear days when everyone begged to go forty miles, Amundsen forced them to stop and rest.",
+          "en_chunked": "In brutal winds, / his team still marched forward; / even more remarkably, / on warm, clear days / when everyone begged to go forty miles, / Amundsen forced them to stop and rest.",
+          "zh": "狂风肆虐时，他们照常拔营前行；更了不起的是，哪怕风和日丽、全队恳求一口气走四十英里，阿蒙森也强令大家原地扎营休息。",
+          "audio_en": [
+            62.328,
+            73.224
+          ],
+          "audio_zh": [
+            54.36,
+            63.096
+          ],
+          "audio_bi": [
+            116.688,
+            136.32
+          ]
+        },
+        {
+          "en": "Amundsen reached the pole on schedule and returned safely, while Scott's exhausted team tragically perished in the snow.",
+          "en_chunked": "Amundsen reached the pole on schedule / and returned safely, / while Scott's exhausted team / tragically perished in the snow.",
+          "zh": "最终，阿蒙森准时登顶并全员平安归来，而透支殆尽的斯科特小队却不幸长眠于风雪之中。",
+          "audio_en": [
+            73.224,
+            80.424
+          ],
+          "audio_zh": [
+            63.096,
+            69.504
+          ],
+          "audio_bi": [
+            136.32,
+            149.928
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-3",
+      "part_code": "PART 03",
+      "label": "实战迁移 · 给日常习惯加上封顶刹车",
+      "focus": "练哲理收尾：holding back on sunny days 略带停顿引发思考，最后一句 13 词金句稳健有力。",
+      "sentences": [
+        {
+          "en": "Author Jim Collins calls this discipline the Twenty-Mile March, and it requires two clear boundaries.",
+          "en_chunked": "Author Jim Collins calls this discipline / the Twenty-Mile March, / and it requires / two clear boundaries.",
+          "zh": "管理学者吉姆·柯林斯把这种自律称为“二十英里法则”，它需要你同时划定上下两条边界。",
+          "audio_en": [
+            80.424,
+            86.232
+          ],
+          "audio_zh": [
+            69.504,
+            75.504
+          ],
+          "audio_bi": [
+            149.928,
+            161.736
+          ]
+        },
+        {
+          "en": "First, set a modest daily floor that you refuse to break even on busy, tired days.",
+          "en_chunked": "First, / set a modest daily floor / that you refuse to break / even on busy, tired days.",
+          "zh": "第一，设一条温和的每日保底线，哪怕再忙再累也绝不跌破。",
+          "audio_en": [
+            86.232,
+            91.92
+          ],
+          "audio_zh": [
+            75.504,
+            79.92
+          ],
+          "audio_bi": [
+            161.736,
+            171.84
+          ]
+        },
+        {
+          "en": "Second, set a firm ceiling so you stop while you still have energy left for tomorrow.",
+          "en_chunked": "Second, / set a firm ceiling / so you stop / while you still have energy left / for tomorrow.",
+          "zh": "第二，设一条果断的封顶线，在精力尚未耗尽时主动收手，把余力留给明天。",
+          "audio_en": [
+            91.92,
+            97.08
+          ],
+          "audio_zh": [
+            79.92,
+            85.44
+          ],
+          "audio_bi": [
+            171.84,
+            182.52
+          ]
+        },
+        {
+          "en": "Holding back on your best days takes far more maturity than pushing hard once in a while.",
+          "en_chunked": "Holding back on your best days / takes far more maturity / than pushing hard / once in a while.",
+          "zh": "在顺风顺水时懂得收住脚步，比偶尔咬牙猛冲一回，更考验一个人的成熟。",
+          "audio_en": [
+            97.08,
+            102.096
+          ],
+          "audio_zh": [
+            85.44,
+            90.504
+          ],
+          "audio_bi": [
+            182.52,
+            192.6
+          ]
+        },
+        {
+          "en": "Stop chasing one-day records and start protecting an unbroken chain of calm steps.",
+          "en_chunked": "Stop chasing one-day records / and start protecting / an unbroken chain of calm steps.",
+          "zh": "别再迷恋单日的最高纪录，去守护那条不断裂的从容步点吧。",
+          "audio_en": [
+            102.096,
+            107.232
+          ],
+          "audio_zh": [
+            90.504,
+            94.56
+          ],
+          "audio_bi": [
+            192.6,
+            201.792
+          ]
+        },
+        {
+          "en": "Steady pacing on ordinary days always outlasts heroic sprints that burn you out.",
+          "en_chunked": "Steady pacing on ordinary days / always outlasts / heroic sprints that burn you out.",
+          "zh": "平凡日子里的恒定配速，永远比燃尽自己的热血冲刺走得更远。",
+          "audio_en": [
+            107.232,
+            112.296
+          ],
+          "audio_zh": [
+            94.56,
+            98.88
+          ],
+          "audio_bi": [
+            201.792,
+            211.176
+          ]
+        }
+      ]
+    }
+  ],
+  "expressions": [
+    {
+      "intent": "破题与反差",
+      "en": "the real culprit is ...",
+      "zh": "真正的罪魁祸首其实是……",
+      "usage": "推翻表面借口、直指问题根源的高频地道句型，比 the real reason 更有张力。",
+      "example_en": "Many blame poor memory, yet the real culprit is reading without active recall.",
+      "example_zh": "很多人怪自己记性差，其实真正的祸首是只看不回想的被动阅读。",
+      "audio_bi_en": [
+        213.048,
+        214.968
+      ],
+      "audio_bi_example_en": [
+        216.96,
+        221.712
+      ],
+      "audio_bi": [
+        213.048,
+        221.712
+      ]
+    },
+    {
+      "intent": "破题与反差",
+      "en": "quietly drain your tank",
+      "zh": "在不知不觉中掏空你的精力油箱",
+      "usage": "用汽车油箱（tank）比喻人的精力储备，形象生动，极适合谈论职场倦怠与精力管理。",
+      "example_en": "Constant context switching does not look hard, but it quietly drains your tank.",
+      "example_zh": "频繁切换任务看似不费力，背地里却在悄悄掏空你的精力油箱。",
+      "audio_bi_en": [
+        221.712,
+        223.584
+      ],
+      "audio_bi_example_en": [
+        226.128,
+        231.168
+      ],
+      "audio_bi": [
+        221.712,
+        231.168
+      ]
+    },
+    {
+      "intent": "转折与反驳",
+      "en": "By contrast, ... enforced a strict rhythm",
+      "zh": "相比之下，……严格执行了稳定的节奏",
+      "usage": "商业案例或双线对比论证中的经典路标词，干净利落地引出正面典范。",
+      "example_en": "Rivals chased viral hits. By contrast, their team enforced a strict rhythm of weekly updates.",
+      "example_zh": "对手都在追逐爆款；相比之下，他们团队严格保持每周迭代的稳定节奏。",
+      "audio_bi_en": [
+        231.168,
+        234.024
+      ],
+      "audio_bi_example_en": [
+        236.64,
+        243.096
+      ],
+      "audio_bi": [
+        231.168,
+        243.096
+      ]
+    },
+    {
+      "intent": "框架与推进",
+      "en": "set a modest floor and a firm ceiling",
+      "zh": "设定温和的保底下限，以及果断的封顶上限",
+      "usage": "用 floor（地板）和 ceiling（天花板）构建双边界思维模型，简洁对称，极易记忆。",
+      "example_en": "For daily writing, set a modest floor of 200 words and a firm ceiling of 800.",
+      "example_zh": "日常写作不妨设个两百字的温和下限，再定个八百字的封顶上限。",
+      "audio_bi_en": [
+        243.096,
+        245.784
+      ],
+      "audio_bi_example_en": [
+        249.096,
+        254.928
+      ],
+      "audio_bi": [
+        243.096,
+        254.928
+      ]
+    },
+    {
+      "intent": "行动与收尾",
+      "en": "hold back on your best days",
+      "zh": "在状态最好的日子里懂得收住余力",
+      "usage": "表达“克制与留白”的地道短语，hold back 在此处不是退缩，而是高阶的自我节制。",
+      "example_en": "Marathon runners know how to hold back in the first five kilometers.",
+      "example_zh": "成熟的马拉松跑者都懂得在前五公里收住步子。",
+      "audio_bi_en": [
+        254.928,
+        256.92
+      ],
+      "audio_bi_example_en": [
+        259.632,
+        263.88
+      ],
+      "audio_bi": [
+        254.928,
+        263.88
+      ]
+    }
+  ],
+  "glossary": {
+    "dramatic": {
+      "word": "dramatic",
+      "ipa": "/drəˈmætɪk/",
+      "pos": "adj.",
+      "level": "CET-4 核心",
+      "zh_context": "轰轰烈烈的，戏剧化的",
+      "zh_general": "戏剧性的；引人注目的；剧烈的",
+      "chunk": "fall in love with dramatic effort（迷恋轰轰烈烈的爆发式努力）"
+    },
+    "inspired": {
+      "word": "inspired",
+      "ipa": "/ɪnˈspaɪərd/",
+      "pos": "adj.",
+      "level": "CET-4 核心",
+      "zh_context": "心血来潮的，备受鼓舞的",
+      "zh_general": "受启发的；有灵感的",
+      "chunk": "feel inspired（感到心潮澎湃）"
+    },
+    "ache": {
+      "word": "ache",
+      "ipa": "/eɪk/",
+      "pos": "v. / n.",
+      "level": "CET-4 核心",
+      "zh_context": "酸痛，隐隐作痛",
+      "zh_general": "疼痛；渴望",
+      "chunk": "our legs ache（双腿酸痛）"
+    },
+    "culprit": {
+      "word": "culprit",
+      "ipa": "/ˈkʌlprɪt/",
+      "pos": "n.",
+      "level": "CET-4 拓展",
+      "zh_context": "罪魁祸首，真正原因",
+      "zh_general": "肇事者；罪犯；起因",
+      "chunk": "the real culprit（真正的罪魁祸首）"
+    },
+    "uneven": {
+      "word": "uneven",
+      "ipa": "/ʌnˈiːvn/",
+      "pos": "adj.",
+      "level": "CET-4 核心",
+      "zh_context": "忽快忽慢的，不均衡的",
+      "zh_general": "不平坦的；不均匀的",
+      "chunk": "our wild, uneven pace（忽快忽慢的失控配速）"
+    },
+    "sprints": {
+      "word": "sprint",
+      "ipa": "/sprɪnt/",
+      "pos": "n. / v.",
+      "level": "CET-4 进阶",
+      "zh_context": "短途猛冲，突击冲刺",
+      "zh_general": "短跑；冲刺",
+      "chunk": "heroic sprints（热血冲刺）"
+    },
+    "drain": {
+      "word": "drain",
+      "ipa": "/dreɪn/",
+      "pos": "v. / n.",
+      "level": "CET-4 核心",
+      "zh_context": "耗尽，掏空",
+      "zh_general": "排空；消耗；排水管",
+      "chunk": "quietly drain your tank（悄悄掏空精力油箱）"
+    },
+    "striking": {
+      "word": "striking",
+      "ipa": "/ˈstraɪkɪŋ/",
+      "pos": "adj.",
+      "level": "CET-4 核心",
+      "zh_context": "令人震撼的，鲜明的",
+      "zh_general": "显著的；引人注目的",
+      "chunk": "offer a striking lesson（提供一堂震撼的课）"
+    },
+    "exhaustion": {
+      "word": "exhaustion",
+      "ipa": "/ɪɡˈzɔːstʃən/",
+      "pos": "n.",
+      "level": "CET-4 核心",
+      "zh_context": "筋疲力尽，透支",
+      "zh_general": "精疲力竭；耗尽",
+      "chunk": "push his team to exhaustion（把团队逼到筋疲力尽）"
+    },
+    "enforced": {
+      "word": "enforce",
+      "ipa": "/ɪnˈfɔːrs/",
+      "pos": "v.",
+      "level": "CET-4 核心",
+      "zh_context": "严格执行，贯彻",
+      "zh_general": "实施；强制执行",
+      "chunk": "enforce a strict rhythm（严格执行固定节奏）"
+    },
+    "rhythm": {
+      "word": "rhythm",
+      "ipa": "/ˈrɪðəm/",
+      "pos": "n.",
+      "level": "CET-4 核心",
+      "zh_context": "步调，行进节奏",
+      "zh_general": "节奏；韵律；规律",
+      "chunk": "a strict rhythm（严格的节奏）"
+    },
+    "brutal": {
+      "word": "brutal",
+      "ipa": "/ˈbruːtl/",
+      "pos": "adj.",
+      "level": "CET-4 进阶",
+      "zh_context": "凛冽残酷的",
+      "zh_general": "残酷的；严酷的",
+      "chunk": "in brutal winds（在凛冽狂风中）"
+    },
+    "remarkably": {
+      "word": "remarkably",
+      "ipa": "/rɪˈmɑːrkəbli/",
+      "pos": "adv.",
+      "level": "CET-4 核心",
+      "zh_context": "令人惊叹地，难能可贵地",
+      "zh_general": "非常地；显著地",
+      "chunk": "even more remarkably（更难能可贵的是）"
+    },
+    "perished": {
+      "word": "perish",
+      "ipa": "/ˈperɪʃ/",
+      "pos": "v.",
+      "level": "CET-4 进阶",
+      "zh_context": "罹难，丧生",
+      "zh_general": "死亡；毁灭；消亡",
+      "chunk": "tragically perish in the snow（不幸长眠于风雪之中）"
+    },
+    "discipline": {
+      "word": "discipline",
+      "ipa": "/ˈdɪsəplɪn/",
+      "pos": "n. / v.",
+      "level": "CET-4 核心",
+      "zh_context": "自律准则，纪律",
+      "zh_general": "纪律；自制力；学科",
+      "chunk": "call this discipline...（把这种自律称为……）"
+    },
+    "boundaries": {
+      "word": "boundary",
+      "ipa": "/ˈbaʊndri/",
+      "pos": "n.",
+      "level": "CET-4 核心",
+      "zh_context": "边界，界限",
+      "zh_general": "分界线；边界",
+      "chunk": "require two clear boundaries（需要两条清晰的边界）"
+    },
+    "modest": {
+      "word": "modest",
+      "ipa": "/ˈmɑːdɪst/",
+      "pos": "adj.",
+      "level": "CET-4 核心",
+      "zh_context": "适度的，不过高的",
+      "zh_general": "适度的；谦虚的；朴素的",
+      "chunk": "set a modest daily floor（设一条温和的每日保底线）"
+    },
+    "ceiling": {
+      "word": "ceiling",
+      "ipa": "/ˈsiːlɪŋ/",
+      "pos": "n.",
+      "level": "CET-4 核心",
+      "zh_context": "封顶上限",
+      "zh_general": "天花板；最高限度",
+      "chunk": "set a firm ceiling（设一条果断的封顶线）"
+    },
+    "maturity": {
+      "word": "maturity",
+      "ipa": "/məˈtʃʊrəti/",
+      "pos": "n.",
+      "level": "CET-4 进阶",
+      "zh_context": "心智成熟，沉稳",
+      "zh_general": "成熟；到期",
+      "chunk": "take far more maturity（更考验一个人的成熟）"
+    },
+    "unbroken": {
+      "word": "unbroken",
+      "ipa": "/ʌnˈbroʊkən/",
+      "pos": "adj.",
+      "level": "CET-4 核心",
+      "zh_context": "不间断的，未断裂的",
+      "zh_general": "完整的；连续不断的",
+      "chunk": "an unbroken chain of calm steps（不断裂的从容步点）"
+    },
+    "outlasts": {
+      "word": "outlast",
+      "ipa": "/ˌaʊtˈlæst/",
+      "pos": "v.",
+      "level": "CET-4 拓展",
+      "zh_context": "比……更持久，走得更远",
+      "zh_general": "比……持续时间长；比……活得久",
+      "chunk": "always outlast heroic sprints（永远比热血冲刺更持久）"
+    }
+  },
+  "zh_voice": "zh-CN-YunyangNeural",
+  "zh_rate": "1.3x"
+}

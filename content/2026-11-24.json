@@ -1,0 +1,690 @@
+{
+  "date": "2026-11-24",
+  "issue_number": 23,
+  "category": "生活哲思",
+  "mood_tag": "☕️ 清醒取舍",
+  "tags": [
+    "精力管理",
+    "少即是多",
+    "边界感",
+    "机会成本"
+  ],
+  "title_en": "Hell Yeah or No: How Saying No Protects Room for What Matters",
+  "title_zh": "非笃定即拒绝：为什么对“还行吧”说不，人生才会真正宽敞？",
+  "hook_zh": "为什么你每天忙得连轴转，年底回头看却觉得一事无成？偷走你人生空间的往往不是糟糕的烂事，而是那些让你随口答应、食之无味的“还行吧”。",
+  "source_inspiration": "Derek Sivers · Hell Yeah or No",
+  "cefr_level": "CET-4 进阶 · 18 句精编",
+  "word_count_en": 291,
+  "char_count_zh": 582,
+  "target_wpm_en": 135,
+  "target_cpm_zh": 230,
+  "mental_model": {
+    "slug": "hell-yeah-or-no",
+    "domain": "人生选择与边界",
+    "name": "非笃定即拒绝法则 (Hell Yeah or No Filter)",
+    "formula": "日程塞满平庸事 → 非笃定即拒绝 → 明天九点测试法 → 留白迎接真正热爱",
+    "summary_zh": "时间管理最大的敌人不是明显的坏选项，而是食之无味的“还行吧”；只要一个邀约不能让你脱口而出“太棒了，我非去不可”，就温和而趁早地拒绝，为真正值得全情投入的大事留出空位。",
+    "nodes": [
+      {
+        "step": "01 · 破题现象",
+        "part_ref": "Part 01",
+        "cue_zh": "日程表很少被烂事塞满，却毁在提前三周随口答应的“还行吧”社交与支线任务",
+        "cue_en": "overcrowded calendar → polite coffee chats & decent side projects → thief is good-enough distractions",
+        "connector_zh": "翻开塞满的日程表，你很少看到……相反全是……真正偷走人生的不是……而是……",
+        "connector_en": "Look at an overcrowded calendar, and you rarely see ... Instead ... The biggest thief is not A, but B."
+      },
+      {
+        "step": "02 · 核心过滤器",
+        "part_ref": "Part 02",
+        "cue_zh": "西弗斯铁律：不让你喊出 Hell yeah 就干脆说不，平庸的点头会堵死未来的惊喜",
+        "cue_en": "Derek Sivers filter: Hell yeah or no → mediocre yes blocks wonderful opportunity → stuffed closet metaphor",
+        "connector_zh": "如果新邀约不能让你……答案就是……表面听起来极端，然而一旦忙碌起来……",
+        "connector_en": "If a new invitation does not make you ... This rule sounds extreme ... However, once life gets busy ..."
+      },
+      {
+        "step": "03 · 实战法则",
+        "part_ref": "Part 03",
+        "cue_zh": "明天早九点测试：若明天就要去还愿意推掉手头事吗？温和拒绝，守护人生留白",
+        "cue_en": "tomorrow-at-nine test → heavy chest = decline warmly → say no to decent so you say yes wholeheartedly",
+        "connector_zh": "答应前先问：要是这件事明天早上九点就开始……如果心里发沉而非兴奋……",
+        "connector_en": "Ask yourself: If this were happening tomorrow morning ... If your chest feels heavy ... Say no to ... so you can ..."
+      }
+    ]
+  },
+  "capsules": [
+    {
+      "id": "part-1",
+      "part_code": "PART 01",
+      "label": "现象与钩子 · 被“还行吧”偷走的黄金精力",
+      "focus": "练对比排比：terrible commitments 与 good-enough distractions 前后呼应，把“温水煮青蛙式忙碌”的无奈感读出来。",
+      "sentences": [
+        {
+          "en": "Look at an overcrowded calendar, and you rarely see terrible commitments filling up the week.",
+          "en_chunked": "Look at an overcrowded calendar, / and you rarely see / terrible commitments / filling up the week.",
+          "zh": "翻开一张塞得满满当当的日程表，你很少会看到什么糟糕透顶的烂事。",
+          "audio_en": [
+            4.128,
+            9.48
+          ],
+          "audio_zh": [
+            4.896,
+            9.6
+          ],
+          "audio_bi": [
+            9.024,
+            19.08
+          ]
+        },
+        {
+          "en": "Instead, you find dozens of polite coffee chats, decent side projects, and events that sounded fine three weeks ago.",
+          "en_chunked": "Instead, / you find dozens of polite coffee chats, / decent side projects, / and events that sounded fine / three weeks ago.",
+          "zh": "相反，上面全是客气的咖啡闲聊、还凑合的支线差事，以及三周前听着挺顺耳的活动。",
+          "audio_en": [
+            9.48,
+            17.184
+          ],
+          "audio_zh": [
+            9.6,
+            15.648
+          ],
+          "audio_bi": [
+            19.08,
+            32.832
+          ]
+        },
+        {
+          "en": "When someone invites us to something a month away, our future schedule looks wide open and harmless.",
+          "en_chunked": "When someone invites us / to something a month away, / our future schedule looks / wide open and harmless.",
+          "zh": "每当别人发出一个月后的邀约，未来的日历看上去总是空空荡荡、毫无压力。",
+          "audio_en": [
+            17.184,
+            22.872
+          ],
+          "audio_zh": [
+            15.648,
+            20.616
+          ],
+          "audio_bi": [
+            32.832,
+            43.488
+          ]
+        },
+        {
+          "en": "So we smile and say yes out of habit or fear of missing out.",
+          "en_chunked": "So we smile and say yes / out of habit / or fear of missing out.",
+          "zh": "于是我们出于客套惯性，或者生怕错过什么，微笑着随口答应下来。",
+          "audio_en": [
+            22.872,
+            26.808
+          ],
+          "audio_zh": [
+            20.616,
+            25.224
+          ],
+          "audio_bi": [
+            43.488,
+            52.032
+          ]
+        },
+        {
+          "en": "Yet when Tuesday morning actually arrives, those lukewarm promises drain our sharpest hours.",
+          "en_chunked": "Yet when Tuesday morning actually arrives, / those lukewarm promises / drain our sharpest hours.",
+          "zh": "可等那个周二早晨真正到来时，这些不冷不热的承诺，却榨干了我们最宝贵的清醒时光。",
+          "audio_en": [
+            26.808,
+            32.4
+          ],
+          "audio_zh": [
+            25.224,
+            30.816
+          ],
+          "audio_bi": [
+            52.032,
+            63.216
+          ]
+        },
+        {
+          "en": "The biggest thief of a meaningful life is not bad options, but good-enough distractions.",
+          "en_chunked": "The biggest thief / of a meaningful life / is not bad options, / but good-enough distractions.",
+          "zh": "偷走丰盈人生的最大窃贼，从来不是糟糕的选项，而是那些“还行吧”的分心事。",
+          "audio_en": [
+            32.4,
+            37.632
+          ],
+          "audio_zh": [
+            30.816,
+            35.952
+          ],
+          "audio_bi": [
+            63.216,
+            73.584
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-2",
+      "part_code": "PART 02",
+      "label": "核心模型 · 非笃定即拒绝的衣柜法则",
+      "focus": "练干脆利落的语气：Hell yeah, or no 读得果断有弹性，衣柜打折外套的比喻句放缓节奏以引发画面联想。",
+      "sentences": [
+        {
+          "en": "Musician and writer Derek Sivers uses a razor-sharp filter to guard his time: Hell yeah, or no.",
+          "en_chunked": "Musician and writer Derek Sivers / uses a razor-sharp filter / to guard his time: / Hell yeah, or no.",
+          "zh": "音乐人兼作家德里克·西弗斯，用一把锋利的筛子守护自己的时间：非笃定，即拒绝。",
+          "audio_en": [
+            37.632,
+            44.208
+          ],
+          "audio_zh": [
+            35.952,
+            41.76
+          ],
+          "audio_bi": [
+            73.584,
+            85.968
+          ]
+        },
+        {
+          "en": "If a new invitation does not make you think, Hell yeah, I cannot wait, your answer becomes a polite no.",
+          "en_chunked": "If a new invitation / does not make you think, / Hell yeah, I cannot wait, / your answer becomes a polite no.",
+          "zh": "如果一个新邀约不能让你在心里欢呼“太棒了，我迫不及待想去”，你的回答就该是礼貌说不。",
+          "audio_en": [
+            44.208,
+            50.712
+          ],
+          "audio_zh": [
+            41.76,
+            47.28
+          ],
+          "audio_bi": [
+            85.968,
+            97.992
+          ]
+        },
+        {
+          "en": "This rule sounds extreme when you are young and still have plenty of free afternoons to spare.",
+          "en_chunked": "This rule sounds extreme / when you are young / and still have plenty of free afternoons / to spare.",
+          "zh": "当你还很年轻、手头还有大把空闲下午可以挥霍时，这条铁律听上去未免有些苛刻。",
+          "audio_en": [
+            50.712,
+            56.04
+          ],
+          "audio_zh": [
+            47.28,
+            52.896
+          ],
+          "audio_bi": [
+            97.992,
+            108.936
+          ]
+        },
+        {
+          "en": "However, once work and life get busy, every mediocre yes silently blocks a wonderful opportunity you have not met yet.",
+          "en_chunked": "However, / once work and life get busy, / every mediocre yes / silently blocks a wonderful opportunity / you have not met yet.",
+          "zh": "然而一旦工作和生活忙碌起来，每一个勉强的点头，都会悄悄堵死未来某个真正惊艳的机会。",
+          "audio_en": [
+            56.04,
+            63.72
+          ],
+          "audio_zh": [
+            52.896,
+            58.992
+          ],
+          "audio_bi": [
+            108.936,
+            122.712
+          ]
+        },
+        {
+          "en": "Imagine stuffing your bedroom closet with average coats on sale until a rare masterpiece no longer fits inside.",
+          "en_chunked": "Imagine stuffing your bedroom closet / with average coats on sale / until a rare masterpiece / no longer fits inside.",
+          "zh": "想象一下，你用打折的普通外套把卧室衣柜塞得水泄不通，等真正遇到心仪的罕见杰作时，却再也挂不进去了。",
+          "audio_en": [
+            63.72,
+            70.536
+          ],
+          "audio_zh": [
+            58.992,
+            65.976
+          ],
+          "audio_bi": [
+            122.712,
+            136.512
+          ]
+        },
+        {
+          "en": "Saying yes to half-hearted plans leaves zero room in your week for what you truly love.",
+          "en_chunked": "Saying yes to half-hearted plans / leaves zero room in your week / for what you truly love.",
+          "zh": "对半推半就的安排点头，就会让你的一周再也留不出空间给真正热爱的事。",
+          "audio_en": [
+            70.536,
+            75.312
+          ],
+          "audio_zh": [
+            65.976,
+            70.728
+          ],
+          "audio_bi": [
+            136.512,
+            146.04
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-3",
+      "part_code": "PART 03",
+      "label": "实战迁移 · 明天早九点试金石",
+      "focus": "练真诚自省语调：自问句语尾上扬，末句在 decent 与 wholeheartedly 上形成清晰重音对照。",
+      "sentences": [
+        {
+          "en": "Using this filter in daily life requires just one honest pause before replying to any request.",
+          "en_chunked": "Using this filter in daily life / requires just one honest pause / before replying to any request.",
+          "zh": "在日常生活里用好这把筛子，只需要你在回复任何请求前，诚实地停顿三秒钟。",
+          "audio_en": [
+            75.312,
+            81.192
+          ],
+          "audio_zh": [
+            70.728,
+            76.392
+          ],
+          "audio_bi": [
+            146.04,
+            157.584
+          ]
+        },
+        {
+          "en": "Ask yourself: If this meeting were happening tomorrow morning at nine, would I gladly clear my desk for it?",
+          "en_chunked": "Ask yourself: / If this meeting were happening / tomorrow morning at nine, / would I gladly clear my desk for it?",
+          "zh": "问问自己：要是这场聚会明天早上九点就开始，我还会开心地推掉手头的事奔赴它吗？",
+          "audio_en": [
+            81.192,
+            87.456
+          ],
+          "audio_zh": [
+            76.392,
+            82.032
+          ],
+          "audio_bi": [
+            157.584,
+            169.488
+          ]
+        },
+        {
+          "en": "If your chest feels heavy rather than excited, decline warmly and early without long excuses.",
+          "en_chunked": "If your chest feels heavy / rather than excited, / decline warmly and early / without long excuses.",
+          "zh": "如果胸口感到一丝沉闷而非雀跃，就趁早温和地婉拒，不必编造冗长的借口。",
+          "audio_en": [
+            87.456,
+            93.48
+          ],
+          "audio_zh": [
+            82.032,
+            87.144
+          ],
+          "audio_bi": [
+            169.488,
+            180.624
+          ]
+        },
+        {
+          "en": "Protecting empty space on your calendar is neither selfish nor lazy.",
+          "en_chunked": "Protecting empty space / on your calendar / is neither selfish nor lazy.",
+          "zh": "守护日程表上的留白，既不是自私，更不是偷懒。",
+          "audio_en": [
+            93.48,
+            97.824
+          ],
+          "audio_zh": [
+            87.144,
+            90.6
+          ],
+          "audio_bi": [
+            180.624,
+            188.424
+          ]
+        },
+        {
+          "en": "Wide margins give you the freedom to dive all in when something truly rare knocks on your door.",
+          "en_chunked": "Wide margins give you the freedom / to dive all in / when something truly rare / knocks on your door.",
+          "zh": "宽敞的余地能给你随时纵身跃入的自由，让你在真正难得的机遇敲门时接得住。",
+          "audio_en": [
+            97.824,
+            102.864
+          ],
+          "audio_zh": [
+            90.6,
+            95.784
+          ],
+          "audio_bi": [
+            188.424,
+            198.648
+          ]
+        },
+        {
+          "en": "Say no to almost everything decent so you can say yes wholeheartedly.",
+          "en_chunked": "Say no to almost everything decent / so you can say yes / wholeheartedly.",
+          "zh": "对绝大多数“还凑合”的事说不，你才能对真正重要的事全力以赴。",
+          "audio_en": [
+            102.864,
+            106.92
+          ],
+          "audio_zh": [
+            95.784,
+            100.128
+          ],
+          "audio_bi": [
+            198.648,
+            207.048
+          ]
+        }
+      ]
+    }
+  ],
+  "expressions": [
+    {
+      "intent": "破题与反差",
+      "en": "out of habit or fear of missing out",
+      "zh": "出于习惯，或是生怕错过什么（FOMO）",
+      "usage": "精准剖析人们盲目合群、不敢拒绝无效社交或冗余项目时的心理动因。",
+      "example_en": "Don't join another group chat just out of habit or fear of missing out.",
+      "example_zh": "别仅仅出于习惯或害怕错过，又挤进一个新的群聊。",
+      "audio_bi_en": [
+        208.92,
+        211.392
+      ],
+      "audio_bi_example_en": [
+        214.368,
+        218.544
+      ],
+      "audio_bi": [
+        208.92,
+        218.544
+      ]
+    },
+    {
+      "intent": "转折与反驳",
+      "en": "The biggest thief of A is not B, but C",
+      "zh": "偷走 A 的最大窃贼不是 B，而是 C",
+      "usage": "极具文学张力的破题金句，用来颠覆“坏事才有害、平庸无害”的常见认知。",
+      "example_en": "The biggest thief of deep focus is not hard work, but constant tiny notifications.",
+      "example_zh": "偷走深度专注的最大窃贼不是高难度工作，而是接连不断的小弹窗。",
+      "audio_bi_en": [
+        218.544,
+        221.856
+      ],
+      "audio_bi_example_en": [
+        224.76,
+        230.352
+      ],
+      "audio_bi": [
+        218.544,
+        230.352
+      ]
+    },
+    {
+      "intent": "框架与推进",
+      "en": "leaves zero room for ...",
+      "zh": "给……不留半点空间",
+      "usage": "讨论资源分配、战略取舍或日程排期时，干脆利落地指出机会成本。",
+      "example_en": "Packing every hour with meetings leaves zero room for creative thinking.",
+      "example_zh": "把每个小时都塞满会议，就给创造性思考留不下任何空间。",
+      "audio_bi_en": [
+        230.352,
+        232.416
+      ],
+      "audio_bi_example_en": [
+        234.288,
+        238.488
+      ],
+      "audio_bi": [
+        230.352,
+        238.488
+      ]
+    },
+    {
+      "intent": "行动与收尾",
+      "en": "decline warmly and early without long excuses",
+      "zh": "趁早温和地婉拒，无需冗长借口",
+      "usage": "高情商职场沟通原则：拒绝别人时态度温暖、时间趁早、理由简短。",
+      "example_en": "When your plate is full, decline warmly and early without long excuses.",
+      "example_zh": "手头任务满载时，趁早温和地婉拒，不必编一大堆理由。",
+      "audio_bi_en": [
+        238.488,
+        241.872
+      ],
+      "audio_bi_example_en": [
+        244.464,
+        249.312
+      ],
+      "audio_bi": [
+        238.488,
+        249.312
+      ]
+    },
+    {
+      "intent": "行动与收尾",
+      "en": "dive all in when ...",
+      "zh": "当……来临时，全情投入",
+      "usage": "口语感极强的动词短语，表达毫无保留地投入核心目标。",
+      "example_en": "Save your energy now so you can dive all in when the right project appears.",
+      "example_zh": "现在养精蓄锐，等真正对的项目出现时就能全情投入。",
+      "audio_bi_en": [
+        249.312,
+        251.184
+      ],
+      "audio_bi_example_en": [
+        253.392,
+        257.904
+      ],
+      "audio_bi": [
+        249.312,
+        257.904
+      ]
+    }
+  ],
+  "glossary": {
+    "overcrowded": {
+      "word": "overcrowded",
+      "ipa": "/ˌoʊvərˈkraʊdɪd/",
+      "pos": "adj.",
+      "level": "CET-4 进阶",
+      "zh_context": "塞得过满的，拥挤不堪的",
+      "zh_general": "过度拥挤的",
+      "chunk": "an overcrowded calendar（塞得满满当当的日程表）"
+    },
+    "commitments": {
+      "word": "commitment",
+      "ipa": "/kəˈmɪtmənt/",
+      "pos": "n.",
+      "level": "CET-4 核心",
+      "zh_context": "答应下来的事务，日程安排",
+      "zh_general": "承诺；投入；承担的义务",
+      "chunk": "terrible commitments（糟糕的承诺差事）"
+    },
+    "decent": {
+      "word": "decent",
+      "ipa": "/ˈdiːsnt/",
+      "pos": "adj.",
+      "level": "CET-4 核心",
+      "zh_context": "还凑合的，过得去的",
+      "zh_general": "尚可的；体面的；正派的",
+      "chunk": "decent side projects（还算过得去的支线项目）"
+    },
+    "harmless": {
+      "word": "harmless",
+      "ipa": "/ˈhɑːrmləs/",
+      "pos": "adj.",
+      "level": "CET-4 核心",
+      "zh_context": "毫无负担的，无害的",
+      "zh_general": "无害的；无恶意的",
+      "chunk": "wide open and harmless（空空荡荡、毫无负担）"
+    },
+    "lukewarm": {
+      "word": "lukewarm",
+      "ipa": "/ˌluːkˈwɔːrm/",
+      "pos": "adj.",
+      "level": "CET-4 进阶",
+      "zh_context": "不冷不热的，勉强应付的",
+      "zh_general": "微温的；不热情的",
+      "chunk": "lukewarm promises（不冷不热的承诺）"
+    },
+    "drain": {
+      "word": "drain",
+      "ipa": "/dreɪn/",
+      "pos": "v.",
+      "level": "CET-4 核心",
+      "zh_context": "榨干，耗尽（精力或时间）",
+      "zh_general": "耗尽；排空；排水管",
+      "chunk": "drain our sharpest hours（榨干最敏锐的黄金时间）"
+    },
+    "distractions": {
+      "word": "distraction",
+      "ipa": "/dɪˈstrækʃn/",
+      "pos": "n.",
+      "level": "CET-4 进阶",
+      "zh_context": "分散精力的杂事",
+      "zh_general": "分心之事；干扰；消遣",
+      "chunk": "good-enough distractions（“还凑合”的分心事）"
+    },
+    "filter": {
+      "word": "filter",
+      "ipa": "/ˈfɪltər/",
+      "pos": "n. / v.",
+      "level": "CET-4 核心",
+      "zh_context": "决策筛子，过滤标准",
+      "zh_general": "过滤器；滤镜；筛选",
+      "chunk": "a razor-sharp filter（一把锋利的决策筛子）"
+    },
+    "guard": {
+      "word": "guard",
+      "ipa": "/ɡɑːrd/",
+      "pos": "v. / n.",
+      "level": "CET-4 核心",
+      "zh_context": "守护，保卫",
+      "zh_general": "守卫；看守；警惕",
+      "chunk": "guard his time（守护他的时间）"
+    },
+    "extreme": {
+      "word": "extreme",
+      "ipa": "/ɪkˈstriːm/",
+      "pos": "adj.",
+      "level": "CET-4 核心",
+      "zh_context": "极端的，过于苛刻的",
+      "zh_general": "极端的；极度的",
+      "chunk": "this rule sounds extreme（这条法则听起来很极端）"
+    },
+    "mediocre": {
+      "word": "mediocre",
+      "ipa": "/ˌmiːdiˈoʊkər/",
+      "pos": "adj.",
+      "level": "CET-4 进阶",
+      "zh_context": "平庸的，食之无味的",
+      "zh_general": "平庸的；中等偏下的",
+      "chunk": "every mediocre yes（每一次平庸勉强的点头）"
+    },
+    "blocks": {
+      "word": "block",
+      "ipa": "/blɑːk/",
+      "pos": "v. / n.",
+      "level": "CET-4 核心",
+      "zh_context": "堵死，挡住",
+      "zh_general": "阻挡；堵塞；街区",
+      "chunk": "silently blocks a wonderful opportunity（悄悄堵死绝佳机会）"
+    },
+    "stuffing": {
+      "word": "stuff",
+      "ipa": "/stʌf/",
+      "pos": "v. / n.",
+      "level": "CET-4 核心",
+      "zh_context": "把……塞满",
+      "zh_general": "塞满；填满；东西",
+      "chunk": "stuffing your closet with...（把衣柜塞满……）"
+    },
+    "closet": {
+      "word": "closet",
+      "ipa": "/ˈklɑːzɪt/",
+      "pos": "n.",
+      "level": "CET-4 核心",
+      "zh_context": "衣橱，壁橱",
+      "zh_general": "衣柜；储藏室",
+      "chunk": "stuffing your closet（塞满你的衣橱）"
+    },
+    "masterpiece": {
+      "word": "masterpiece",
+      "ipa": "/ˈmæstərpiːs/",
+      "pos": "n.",
+      "level": "CET-4 进阶",
+      "zh_context": "真正令人心动的精品杰作",
+      "zh_general": "杰作；代表作",
+      "chunk": "until a masterpiece no longer fits（直到杰作再也放不进去）"
+    },
+    "pause": {
+      "word": "pause",
+      "ipa": "/pɔːz/",
+      "pos": "n. / v.",
+      "level": "CET-4 核心",
+      "zh_context": "停顿思考片刻",
+      "zh_general": "暂停；停顿",
+      "chunk": "one honest pause（一次诚实的停顿）"
+    },
+    "gladly": {
+      "word": "gladly",
+      "ipa": "/ˈɡlædli/",
+      "pos": "adv.",
+      "level": "CET-4 核心",
+      "zh_context": "欣然地，开心地",
+      "zh_general": "乐意地；高兴地",
+      "chunk": "gladly clear my desk（欣然清空手头工作）"
+    },
+    "decline": {
+      "word": "decline",
+      "ipa": "/dɪˈklaɪn/",
+      "pos": "v. / n.",
+      "level": "CET-4 核心",
+      "zh_context": "礼貌婉拒，谢绝",
+      "zh_general": "婉拒；下降；衰退",
+      "chunk": "decline warmly and early（趁早温和地婉拒）"
+    },
+    "selfish": {
+      "word": "selfish",
+      "ipa": "/ˈselfɪʃ/",
+      "pos": "adj.",
+      "level": "CET-4 核心",
+      "zh_context": "自私自利的",
+      "zh_general": "自私的",
+      "chunk": "neither selfish nor lazy（既不自私也不懒惰）"
+    },
+    "margins": {
+      "word": "margin",
+      "ipa": "/ˈmɑːrdʒɪn/",
+      "pos": "n.",
+      "level": "CET-4 核心",
+      "zh_context": "生活留白，缓冲余地",
+      "zh_general": "页边空白；余地；利润率",
+      "chunk": "wide margins give you the freedom（宽敞的留白给你自由）"
+    },
+    "dive": {
+      "word": "dive",
+      "ipa": "/daɪv/",
+      "pos": "v.",
+      "level": "CET-4 核心",
+      "zh_context": "纵身投入，扎进去",
+      "zh_general": "跳水；潜水；全身心投入",
+      "chunk": "dive all in（全情投入其中）"
+    },
+    "wholeheartedly": {
+      "word": "wholeheartedly",
+      "ipa": "/ˌhoʊlˈhɑːrtɪdli/",
+      "pos": "adv.",
+      "level": "CET-4 进阶",
+      "zh_context": "全心全意地，笃定地",
+      "zh_general": "全心全意地；由衷地",
+      "chunk": "say yes wholeheartedly（全心全意地说好）"
+    }
+  },
+  "zh_voice": "zh-CN-YunyangNeural",
+  "zh_rate": "1.3x"
+}

@@ -1,0 +1,690 @@
+{
+  "date": "2026-11-14",
+  "issue_number": 13,
+  "category": "生活哲思",
+  "mood_tag": "☕️ 内心秩序",
+  "tags": [
+    "控制二分法",
+    "斯多葛哲学",
+    "情绪内耗",
+    "专注当下"
+  ],
+  "title_en": "The Dichotomy of Control: Where Calm Focus Actually Comes From",
+  "title_zh": "控制二分法：为什么越想掌控一切的人反而越容易心累？",
+  "hook_zh": "为什么明明什么重活都没干，刷完半小时手机却觉得心累到极点？消耗你的往往不是眼前的挑战，而是拼命想替老天爷和别人做主的执念。",
+  "source_inspiration": "Epictetus · Enchiridion (Modern Stoicism)",
+  "cefr_level": "CET-4 进阶 · 18 句精编",
+  "word_count_en": 312,
+  "char_count_zh": 584,
+  "target_wpm_en": 135,
+  "target_cpm_zh": 230,
+  "mental_model": {
+    "slug": "dichotomy-of-control",
+    "domain": "心智与哲学",
+    "name": "控制二分法模型 (The Dichotomy of Control)",
+    "formula": "越界掌控焦虑 → 可控与不可控二分 → 纸面划线聚焦当下行动",
+    "summary_zh": "内耗的根源，是把精力投向自己做不了主的外界结果。用斯多葛学派的“控制二分法”把事情拆成“归我管的行动”与“不归我管的结果”，松开天气，握稳船舵。",
+    "nodes": [
+      {
+        "step": "01 · 内耗根源",
+        "part_ref": "Part 01",
+        "cue_zh": "深夜失眠回放别人的冷话与明天的天气：越想死死攥住管不了的事，内心越无力",
+        "cue_en": "replay rude comments & tomorrow's rain → grip things outside reach → feel drained",
+        "connector_zh": "回想上次……十有八九……可我们把管不了的事攥得越紧，心里就越……",
+        "connector_en": "Think about the last time ... Chances are ... Yet the tighter we grip ..., the more ..."
+      },
+      {
+        "step": "02 · 二分滤网",
+        "part_ref": "Part 02",
+        "cue_zh": "爱比克泰德的两个盒子：堵车、市场与别人评价在盒外；准备、诚实与回应归自己",
+        "cue_en": "two boxes: up to us vs. not up to us → tie worth to applause = suffering spikes",
+        "connector_zh": "两千年前……他把万物分成两类……一旦把自我价值绑在……平静会在……时回归",
+        "connector_en": "Two thousand years ago ... Suffering spikes the moment ... Calm strength returns as soon as ..."
+      },
+      {
+        "step": "03 · 划线行动",
+        "part_ref": "Part 03",
+        "cue_zh": "白纸画竖线：左边放下外在结果，右边列出接下来一小时能做的具体动作",
+        "cue_en": "draw a line → left: let external results sit → right: next hour's concrete actions",
+        "connector_zh": "下次焦虑时……在左边写下……在右边列出……放下结果不是放弃，而是……",
+        "connector_en": "Next time stress ... On the left side ... On the right side ... Letting go is not ...; it is ..."
+      }
+    ]
+  },
+  "capsules": [
+    {
+      "id": "part-1",
+      "part_code": "PART 01",
+      "label": "深夜切片 · 为什么脑子停不下来？",
+      "focus": "练排比与递进感：replaying..., worrying..., or guessing... 语速轻快连贯，the tighter..., the more... 读出拉扯后的疲惫感。",
+      "sentences": [
+        {
+          "en": "Think about the last time you lay awake at midnight with a racing mind.",
+          "en_chunked": "Think about the last time / you lay awake at midnight / with a racing mind.",
+          "zh": "回想一下你上一次半夜睡不着、脑子飞速空转的场景。",
+          "audio_en": [
+            4.2,
+            8.208
+          ],
+          "audio_zh": [
+            4.512,
+            8.376
+          ],
+          "audio_bi": [
+            8.712,
+            16.584
+          ]
+        },
+        {
+          "en": "Chances are, you were replaying a stranger's rude comment, worrying about tomorrow's rain, or guessing how your boss might react.",
+          "en_chunked": "Chances are, / you were replaying a stranger's rude comment, / worrying about tomorrow's rain, / or guessing how your boss might react.",
+          "zh": "十有八九，你是在反复回放陌生人的一句刺耳评价，担心明天下不下雨，或者猜老板会怎么看你。",
+          "audio_en": [
+            8.208,
+            16.008
+          ],
+          "audio_zh": [
+            8.376,
+            14.736
+          ],
+          "audio_bi": [
+            16.584,
+            30.744
+          ]
+        },
+        {
+          "en": "Modern life tempts us to believe that if we worry hard enough, we can bend every outcome to our will.",
+          "en_chunked": "Modern life tempts us to believe / that if we worry hard enough, / we can bend every outcome / to our will.",
+          "zh": "现代生活总诱导我们产生一种错觉：只要操心得够用力，就能让所有结果顺着自己的心意走。",
+          "audio_en": [
+            16.008,
+            21.744
+          ],
+          "audio_zh": [
+            14.736,
+            20.688
+          ],
+          "audio_bi": [
+            30.744,
+            42.432
+          ]
+        },
+        {
+          "en": "We refresh the news, check group chats every five minutes, and try to manage everyone else's mood.",
+          "en_chunked": "We refresh the news, / check group chats every five minutes, / and try to manage / everyone else's mood.",
+          "zh": "我们不停刷新新闻，每五分钟看一眼工作群，还试图照顾好身边每一个人的情绪。",
+          "audio_en": [
+            21.744,
+            27.792
+          ],
+          "audio_zh": [
+            20.688,
+            25.776
+          ],
+          "audio_bi": [
+            42.432,
+            53.568
+          ]
+        },
+        {
+          "en": "Yet the tighter we grip things outside our reach, the more helpless and drained we feel inside.",
+          "en_chunked": "Yet the tighter we grip / things outside our reach, / the more helpless and drained / we feel inside.",
+          "zh": "可对于那些够不着的事，我们攥得越紧，内心反而越觉得无助和掏空。",
+          "audio_en": [
+            27.792,
+            33.528
+          ],
+          "audio_zh": [
+            25.776,
+            30.336
+          ],
+          "audio_bi": [
+            53.568,
+            63.864
+          ]
+        },
+        {
+          "en": "Anxiety thrives whenever we pour real energy into battles we were never meant to command.",
+          "en_chunked": "Anxiety thrives / whenever we pour real energy / into battles / we were never meant to command.",
+          "zh": "每当我们把真金白银的精力，砸进那些原本就不归自己指挥的战场，焦虑就会疯狂滋长。",
+          "audio_en": [
+            33.528,
+            38.856
+          ],
+          "audio_zh": [
+            30.336,
+            36.384
+          ],
+          "audio_bi": [
+            63.864,
+            75.24
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-2",
+      "part_code": "PART 02",
+      "label": "斯多葛滤网 · 人生只有两个盒子",
+      "focus": "练对比边界感：outside your box 与 belong entirely to you 形成沉稳对照，读出内心笃定的秩序感。",
+      "sentences": [
+        {
+          "en": "Two thousand years ago, the Stoic teacher Epictetus offered a clean mental filter for peace of mind.",
+          "en_chunked": "Two thousand years ago, / the Stoic teacher Epictetus / offered a clean mental filter / for peace of mind.",
+          "zh": "两千年前，斯多葛学派哲人爱比克泰德，为内心平静提供了一套干净利落的心智滤网。",
+          "audio_en": [
+            38.856,
+            44.88
+          ],
+          "audio_zh": [
+            36.384,
+            42.36
+          ],
+          "audio_bi": [
+            75.24,
+            87.24
+          ]
+        },
+        {
+          "en": "He began his handbook by splitting everything in life into two simple boxes: what is up to us, and what is not.",
+          "en_chunked": "He began his handbook / by splitting everything in life / into two simple boxes: / what is up to us, / and what is not.",
+          "zh": "他在《手册》开篇就把世间万物分进两个简单的盒子里：由我们做主的，和不由我们做主的。",
+          "audio_en": [
+            44.88,
+            51.768
+          ],
+          "audio_zh": [
+            42.36,
+            47.976
+          ],
+          "audio_bi": [
+            87.24,
+            99.744
+          ]
+        },
+        {
+          "en": "Traffic jams, market swings, past mistakes, and other people's opinions sit firmly outside your box.",
+          "en_chunked": "Traffic jams, market swings, / past mistakes, / and other people's opinions / sit firmly outside your box.",
+          "zh": "路上堵车、市场起伏、过去的失误，还有别人的看法，全都稳稳地落在你的盒子之外。",
+          "audio_en": [
+            51.768,
+            58.848
+          ],
+          "audio_zh": [
+            47.976,
+            53.52
+          ],
+          "audio_bi": [
+            99.744,
+            112.368
+          ]
+        },
+        {
+          "en": "Your preparation, your honesty, your effort, and how you respond to bad luck belong entirely to you.",
+          "en_chunked": "Your preparation, your honesty, / your effort, / and how you respond to bad luck / belong entirely to you.",
+          "zh": "而你的准备、你的诚实、你的投入，以及面对坏运气时的回应方式，则彻彻底底属于你自己。",
+          "audio_en": [
+            58.848,
+            65.088
+          ],
+          "audio_zh": [
+            53.52,
+            59.712
+          ],
+          "audio_bi": [
+            112.368,
+            124.8
+          ]
+        },
+        {
+          "en": "Suffering spikes the moment we tie our self-worth to results that depend on luck or other people's applause.",
+          "en_chunked": "Suffering spikes / the moment we tie our self-worth / to results that depend on luck / or other people's applause.",
+          "zh": "一旦我们把自我价值绑在靠运气或他人掌声才决定的结果上，痛苦就会瞬间飙升。",
+          "audio_en": [
+            65.088,
+            71.424
+          ],
+          "audio_zh": [
+            59.712,
+            65.28
+          ],
+          "audio_bi": [
+            124.8,
+            136.704
+          ]
+        },
+        {
+          "en": "Calm strength returns as soon as we bring our attention back inside our own fence.",
+          "en_chunked": "Calm strength returns / as soon as we bring our attention / back inside our own fence.",
+          "zh": "而只要把注意力收回到自己的篱笆之内，沉静的力量就会立刻回归。",
+          "audio_en": [
+            71.424,
+            76.464
+          ],
+          "audio_zh": [
+            65.28,
+            69.84
+          ],
+          "audio_bi": [
+            136.704,
+            146.304
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-3",
+      "part_code": "PART 03",
+      "label": "日常练习 · 一张白纸的中间线",
+      "focus": "练舒缓而坚定的收尾：On the left side 与 On the right side 对称展开，末句 stop fighting the weather 与 start steering your own boat 意象鲜明。",
+      "sentences": [
+        {
+          "en": "Next time stress tightens your chest, draw a straight line down the middle of a blank page.",
+          "en_chunked": "Next time stress tightens your chest, / draw a straight line / down the middle of a blank page.",
+          "zh": "下次压力压得你胸口发紧时，拿出一张白纸，在正中间画一条竖线。",
+          "audio_en": [
+            76.464,
+            81.816
+          ],
+          "audio_zh": [
+            69.84,
+            74.52
+          ],
+          "audio_bi": [
+            146.304,
+            156.336
+          ]
+        },
+        {
+          "en": "On the left side, write down every external result you are currently fretting over, then consciously let that list sit.",
+          "en_chunked": "On the left side, / write down every external result / you are currently fretting over, / then consciously let that list sit.",
+          "zh": "在左边，写下你眼下正反复纠结的所有外部结果，然后有意识地让那列清单静静待着。",
+          "audio_en": [
+            81.816,
+            88.872
+          ],
+          "audio_zh": [
+            74.52,
+            80.352
+          ],
+          "audio_bi": [
+            156.336,
+            169.224
+          ]
+        },
+        {
+          "en": "On the right side, list the concrete next actions you can actually take within the next hour.",
+          "en_chunked": "On the right side, / list the concrete next actions / you can actually take / within the next hour.",
+          "zh": "在右边，列出接下来一个小时之内，你真正能动手去做的具体行动。",
+          "audio_en": [
+            88.872,
+            94.176
+          ],
+          "audio_zh": [
+            80.352,
+            84.96
+          ],
+          "audio_bi": [
+            169.224,
+            179.136
+          ]
+        },
+        {
+          "en": "If you face a big interview, stop guessing the final hiring decision and practice your opening story one more time.",
+          "en_chunked": "If you face a big interview, / stop guessing the final hiring decision / and practice your opening story / one more time.",
+          "zh": "比如面对一场重要面试，别再瞎猜最终录不录取，把你的开场故事再踏踏实实练一遍。",
+          "audio_en": [
+            94.176,
+            100.968
+          ],
+          "audio_zh": [
+            84.96,
+            90.768
+          ],
+          "audio_bi": [
+            179.136,
+            191.736
+          ]
+        },
+        {
+          "en": "Letting go of outcomes is not giving up; it is trading useless worry for useful action.",
+          "en_chunked": "Letting go of outcomes / is not giving up; / it is trading useless worry / for useful action.",
+          "zh": "放下对结果的执念绝不是躺平放弃，而是拿无用的瞎操心，去换取有用的真行动。",
+          "audio_en": [
+            100.968,
+            106.368
+          ],
+          "audio_zh": [
+            90.768,
+            96.432
+          ],
+          "audio_bi": [
+            191.736,
+            202.8
+          ]
+        },
+        {
+          "en": "Peace begins the moment you stop fighting the weather and start steering your own boat.",
+          "en_chunked": "Peace begins the moment / you stop fighting the weather / and start steering your own boat.",
+          "zh": "真正的平静，始于你不再跟老天爷较劲，而是专心握稳自己手里的船舵。",
+          "audio_en": [
+            106.368,
+            111.144
+          ],
+          "audio_zh": [
+            96.432,
+            101.136
+          ],
+          "audio_bi": [
+            202.8,
+            212.28
+          ]
+        }
+      ]
+    }
+  ],
+  "expressions": [
+    {
+      "intent": "破题与反差",
+      "en": "Chances are, ...",
+      "zh": "十有八九……，很有可能……",
+      "usage": "比 Probably 更地道亲切的口语开场词，用来精准猜中听众的日常处境。",
+      "example_en": "Chances are, your inbox is full of tasks that don't actually need a meeting.",
+      "example_zh": "十有八九，你收件箱里塞满的许多事根本不需要专门开会。",
+      "audio_bi_en": [
+        214.152,
+        215.808
+      ],
+      "audio_bi_example_en": [
+        217.68,
+        222.6
+      ],
+      "audio_bi": [
+        214.152,
+        222.6
+      ]
+    },
+    {
+      "intent": "破题与反差",
+      "en": "the tighter we grip ..., the more ... we feel",
+      "zh": "抓得越紧，心里反而越……",
+      "usage": "表达“用力过猛适得其反”的经典双比较级结构，节奏感强且富有哲理。",
+      "example_en": "The tighter you grip every small detail, the less room your team has to grow.",
+      "example_zh": "你把每个小细节抓得越死，团队成长的空间反而越小。",
+      "audio_bi_en": [
+        222.6,
+        225.792
+      ],
+      "audio_bi_example_en": [
+        227.784,
+        232.224
+      ],
+      "audio_bi": [
+        222.6,
+        232.224
+      ]
+    },
+    {
+      "intent": "框架与推进",
+      "en": "what is up to us, and what is not",
+      "zh": "归我们做主的，和不归我们做主的",
+      "usage": "极简但极有力量的二分口语表达，适合在复盘、危机应对时迅速帮团队理清重心。",
+      "example_en": "Let's separate what is up to us from what depends on the market.",
+      "example_zh": "咱们先把由自己决定的事，和看市场脸色的事分开。",
+      "audio_bi_en": [
+        232.224,
+        234.648
+      ],
+      "audio_bi_example_en": [
+        237.12,
+        240.384
+      ],
+      "audio_bi": [
+        232.224,
+        240.384
+      ]
+    },
+    {
+      "intent": "转折与反驳",
+      "en": "is not giving up; it is trading A for B",
+      "zh": "并不是放弃，而是拿 A 换取更有价值的 B",
+      "usage": "化解误解、重塑行动意义的句式，trading A for B 比 replacing A with B 更具划算感。",
+      "example_en": "Saying no to side projects is not laziness; it is trading noise for deep focus.",
+      "example_zh": "拒绝支线杂事并不是偷懒，而是拿噪音去换取深度专注。",
+      "audio_bi_en": [
+        240.384,
+        243.24
+      ],
+      "audio_bi_example_en": [
+        246.336,
+        251.664
+      ],
+      "audio_bi": [
+        240.384,
+        251.664
+      ]
+    },
+    {
+      "intent": "行动与收尾",
+      "en": "stop fighting the weather and start steering your own boat",
+      "zh": "别再跟天气较劲，专心掌好自己的船舵",
+      "usage": "极具画面感的斯多葛哲思隐喻，在面对行业波动或外部变化时格外提气。",
+      "example_en": "In a slow market, stop fighting the weather and start steering your own boat.",
+      "example_zh": "市场低迷时，别再跟大环境较劲，专心把自己的业务船舵掌稳。",
+      "audio_bi_en": [
+        251.664,
+        255.144
+      ],
+      "audio_bi_example_en": [
+        258.216,
+        262.92
+      ],
+      "audio_bi": [
+        251.664,
+        262.92
+      ]
+    }
+  ],
+  "glossary": {
+    "awake": {
+      "word": "awake",
+      "ipa": "/əˈweɪk/",
+      "pos": "adj. / v.",
+      "level": "CET-4 核心",
+      "zh_context": "醒着的，辗转难眠的",
+      "zh_general": "醒着的；唤醒",
+      "chunk": "lie awake at midnight（半夜醒着睡不着）"
+    },
+    "racing": {
+      "word": "racing",
+      "ipa": "/ˈreɪsɪŋ/",
+      "pos": "adj.",
+      "level": "CET-4 进阶",
+      "zh_context": "（思绪或心跳）飞速运转的",
+      "zh_general": "疾驰的；赛跑的",
+      "chunk": "with a racing mind（脑子飞速空转）"
+    },
+    "tempts": {
+      "word": "tempt",
+      "ipa": "/tempt/",
+      "pos": "v.",
+      "level": "CET-4 核心",
+      "zh_context": "诱导，让人禁不住以为",
+      "zh_general": "诱惑；怂恿；吸引",
+      "chunk": "tempt us to believe（诱导我们相信）"
+    },
+    "bend": {
+      "word": "bend",
+      "ipa": "/bend/",
+      "pos": "v. / n.",
+      "level": "CET-4 核心",
+      "zh_context": "扭转，使屈从于",
+      "zh_general": "弯曲；屈服；转弯处",
+      "chunk": "bend every outcome to our will（让所有结果顺从我们的意愿）"
+    },
+    "outcome": {
+      "word": "outcome",
+      "ipa": "/ˈaʊtkʌm/",
+      "pos": "n.",
+      "level": "CET-4 核心",
+      "zh_context": "结果，结局",
+      "zh_general": "结果；成果",
+      "chunk": "let go of outcomes（放下对结果的执念）"
+    },
+    "grip": {
+      "word": "grip",
+      "ipa": "/ɡrɪp/",
+      "pos": "v. / n.",
+      "level": "CET-4 核心",
+      "zh_context": "紧抓，死死攥住",
+      "zh_general": "紧握；掌控；理解",
+      "chunk": "grip things outside our reach（死死攥住够不着的事）"
+    },
+    "drained": {
+      "word": "drained",
+      "ipa": "/dreɪnd/",
+      "pos": "adj.",
+      "level": "CET-4 进阶",
+      "zh_context": "精力被掏空的，心累的",
+      "zh_general": "精疲力竭的；排干的",
+      "chunk": "feel helpless and drained（感到无助又心累）"
+    },
+    "thrives": {
+      "word": "thrive",
+      "ipa": "/θraɪv/",
+      "pos": "v.",
+      "level": "CET-4 核心",
+      "zh_context": "肆意滋长，蔓延",
+      "zh_general": "蓬勃发展；茁壮成长",
+      "chunk": "anxiety thrives whenever...（每当……焦虑就会滋长）"
+    },
+    "command": {
+      "word": "command",
+      "ipa": "/kəˈmænd/",
+      "pos": "v. / n.",
+      "level": "CET-4 核心",
+      "zh_context": "指挥，掌控",
+      "zh_general": "命令；指挥；掌握",
+      "chunk": "battles we were never meant to command（原本就不归我们指挥的战场）"
+    },
+    "filter": {
+      "word": "filter",
+      "ipa": "/ˈfɪltər/",
+      "pos": "n. / v.",
+      "level": "CET-4 核心",
+      "zh_context": "心智滤网，过滤器",
+      "zh_general": "滤镜；过滤器；过滤",
+      "chunk": "a clean mental filter（一套干净的心智滤网）"
+    },
+    "splitting": {
+      "word": "split",
+      "ipa": "/splɪt/",
+      "pos": "v. / n.",
+      "level": "CET-4 核心",
+      "zh_context": "划分，一分为二",
+      "zh_general": "分开；劈开；分摊",
+      "chunk": "split everything into two boxes（把一切分进两个盒子里）"
+    },
+    "swings": {
+      "word": "swing",
+      "ipa": "/swɪŋ/",
+      "pos": "n. / v.",
+      "level": "CET-4 核心",
+      "zh_context": "震荡，起伏波动",
+      "zh_general": "摇摆；秋千；剧烈波动",
+      "chunk": "market swings（市场波动）"
+    },
+    "firmly": {
+      "word": "firmly",
+      "ipa": "/ˈfɜːrmli/",
+      "pos": "adv.",
+      "level": "CET-4 核心",
+      "zh_context": "稳稳地，毫无疑问地",
+      "zh_general": "坚定地；牢牢地",
+      "chunk": "sit firmly outside your box（稳稳落在你的控制范围之外）"
+    },
+    "spikes": {
+      "word": "spike",
+      "ipa": "/spaɪk/",
+      "pos": "v. / n.",
+      "level": "CET-6 / 进阶",
+      "zh_context": "飙升，猛增",
+      "zh_general": "猛增；尖刺；峰值",
+      "chunk": "suffering spikes（痛苦瞬间飙升）"
+    },
+    "applause": {
+      "word": "applause",
+      "ipa": "/əˈplɔːz/",
+      "pos": "n.",
+      "level": "CET-4 核心",
+      "zh_context": "掌声，外界认可",
+      "zh_general": "鼓掌；喝彩；称赞",
+      "chunk": "depend on other people's applause（依赖别人的掌声与夸奖）"
+    },
+    "fence": {
+      "word": "fence",
+      "ipa": "/fens/",
+      "pos": "n.",
+      "level": "CET-4 核心",
+      "zh_context": "篱笆，自己的可控边界",
+      "zh_general": "栅栏；围栏；篱笆",
+      "chunk": "back inside our own fence（回到自己的篱笆之内）"
+    },
+    "tightens": {
+      "word": "tighten",
+      "ipa": "/ˈtaɪtn/",
+      "pos": "v.",
+      "level": "CET-4 核心",
+      "zh_context": "使发紧，收紧",
+      "zh_general": "变紧；加强；拧紧",
+      "chunk": "stress tightens your chest（压力压得胸口发紧）"
+    },
+    "external": {
+      "word": "external",
+      "ipa": "/ɪkˈstɜːrnl/",
+      "pos": "adj.",
+      "level": "CET-4 核心",
+      "zh_context": "外部的，外在的",
+      "zh_general": "外部的；外面的",
+      "chunk": "every external result（每一个外部结果）"
+    },
+    "fretting": {
+      "word": "fret",
+      "ipa": "/fret/",
+      "pos": "v.",
+      "level": "CET-6 / 进阶",
+      "zh_context": "苦恼，反复瞎操心",
+      "zh_general": "发愁；焦躁；磨损",
+      "chunk": "fret over results（为结果反复发愁）"
+    },
+    "consciously": {
+      "word": "consciously",
+      "ipa": "/ˈkɑːnʃəsli/",
+      "pos": "adv.",
+      "level": "CET-4 核心",
+      "zh_context": "有意识地，主动觉察地",
+      "zh_general": "有意识地；自觉地",
+      "chunk": "consciously let that list sit（有意识地把那份清单搁在一边）"
+    },
+    "concrete": {
+      "word": "concrete",
+      "ipa": "/ˈkɑːŋkriːt/",
+      "pos": "adj. / n.",
+      "level": "CET-4 核心",
+      "zh_context": "具体的，可落地的",
+      "zh_general": "具体的；实在的；混凝土",
+      "chunk": "concrete next actions（具体的下一步行动）"
+    },
+    "steering": {
+      "word": "steer",
+      "ipa": "/stɪr/",
+      "pos": "v.",
+      "level": "CET-4 核心",
+      "zh_context": "掌舵，引导方向",
+      "zh_general": "驾驶；掌舵；引导",
+      "chunk": "steer your own boat（掌好自己的船舵）"
+    }
+  },
+  "zh_voice": "zh-CN-YunyangNeural",
+  "zh_rate": "1.3x"
+}

@@ -1,0 +1,681 @@
+{
+  "date": "2026-11-19",
+  "issue_number": 18,
+  "category": "生活哲思",
+  "mood_tag": "☕️ 知足清醒",
+  "tags": [
+    "金钱心理学",
+    "知足边界",
+    "欲望管理",
+    "摩根·豪泽尔"
+  ],
+  "title_en": "Moving Goalposts: Why Knowing What Is Enough Beats Chasing More",
+  "title_zh": "移动的终点线：为什么最难的财富技能不是赚更多，而是让目标停下来？",
+  "hook_zh": "为什么收入翻了两倍，焦虑却一点没少？人生最难的财务技能不是跑得更快，而是不让你的终点线跟着欲望偷偷往前挪。",
+  "source_inspiration": "Morgan Housel · The Psychology of Money",
+  "cefr_level": "CET-4 进阶 · 18 句精编",
+  "word_count_en": 298,
+  "char_count_zh": 607,
+  "target_wpm_en": 135,
+  "target_cpm_zh": 230,
+  "mental_model": {
+    "slug": "moving-goalpost-trap",
+    "domain": "财富与幸福",
+    "name": "移动球门陷阱与够用哲学 (Moving Goalposts & Philosophy of Enough)",
+    "formula": "愿望达成即褪色 → 球门随攀比前移 → 幸福=结果-预期 → 锁定自由而非消费",
+    "summary_zh": "财富自由最大的敌人不是赚得不够快，而是每前进一步就把期望的终点线往前推两步；唯有划清“够用（Enough）”的底线，才能免于拿珍贵之物去赌无用之名。",
+    "nodes": [
+      {
+        "step": "01 · 破题现象",
+        "part_ref": "Part 01",
+        "cue_zh": "五年前梦寐以求的薪水到手几周就无感，圈子升级重置了欲望基线",
+        "cue_en": "dream salary achieved → excitement fades → richer peer group resets baseline → moving finish line",
+        "connector_zh": "回想五年前……可一旦真正抵达……问题不在于你的能力，而在于……",
+        "connector_en": "Think back to ... Yet once you finally arrived ... The problem is not A; it is B."
+      },
+      {
+        "step": "02 · 核心模型",
+        "part_ref": "Part 02",
+        "cue_zh": "豪泽尔法则：让球门停下来最难；“够用”不是躺平，是不拿自由赌虚荣",
+        "cue_en": "stop moving the goalpost → appetite outgrows income → never risk what you need for what you don't",
+        "connector_zh": "如果胃口涨得比收入快……更糟的是……真正的“够用”意味着……",
+        "connector_en": "If your appetite expands ... Worse still ... Real enough simply means ..."
+      },
+      {
+        "step": "03 · 实战迁移",
+        "part_ref": "Part 03",
+        "cue_zh": "冷静时写下普通周二的确幸，加薪时优先兑换自由时间而非昂贵习惯",
+        "cue_en": "define enough on paper → lock in gain as free time → stop letting strangers set your finish line",
+        "connector_zh": "要想走下这台跑步机……留意一下……下次升职加薪时……",
+        "connector_en": "To step off this treadmill ... Notice how few ... Next time ... True wealth begins ..."
+      }
+    ]
+  },
+  "capsules": [
+    {
+      "id": "part-1",
+      "part_code": "PART 01",
+      "label": "现象与钩子 · 永远差一步的终点线",
+      "focus": "练叙事今昔对比：Back then 语气温和怀念，Almost overnight 语速加快，点出欲望基线被悄悄抬高的荒诞。",
+      "sentences": [
+        {
+          "en": "Think back to the salary or title you dreamed about five years ago.",
+          "en_chunked": "Think back to / the salary or title / you dreamed about / five years ago.",
+          "zh": "不妨回想一下，五年前你梦寐以求的那份薪水或头衔。",
+          "audio_en": [
+            3.888,
+            8.112
+          ],
+          "audio_zh": [
+            5.424,
+            9.168
+          ],
+          "audio_bi": [
+            9.312,
+            17.28
+          ]
+        },
+        {
+          "en": "Back then, you probably promised yourself that reaching that number would bring lasting peace of mind.",
+          "en_chunked": "Back then, / you probably promised yourself / that reaching that number / would bring lasting peace of mind.",
+          "zh": "那时候你大概在心里对自己许诺过：只要拿到那个数字，以后就能彻底踏实了。",
+          "audio_en": [
+            8.112,
+            13.968
+          ],
+          "audio_zh": [
+            9.168,
+            14.16
+          ],
+          "audio_bi": [
+            17.28,
+            28.128
+          ]
+        },
+        {
+          "en": "Yet once you finally arrived, the excitement faded within a few short weeks.",
+          "en_chunked": "Yet once you finally arrived, / the excitement faded / within a few short weeks.",
+          "zh": "可当你真的熬出头站上那个位置，兴奋劲儿不过短短几周就消散了。",
+          "audio_en": [
+            13.968,
+            18.72
+          ],
+          "audio_zh": [
+            14.16,
+            18.456
+          ],
+          "audio_bi": [
+            28.128,
+            37.176
+          ]
+        },
+        {
+          "en": "Almost overnight, a bigger apartment, a higher rank, or a richer peer group reset your baseline.",
+          "en_chunked": "Almost overnight, / a bigger apartment, / a higher rank, / or a richer peer group / reset your baseline.",
+          "zh": "几乎在一夜之间，更大的房子、更高的职级，或者更有钱的圈子，悄悄重置了你的心理及格线。",
+          "audio_en": [
+            18.72,
+            25.128
+          ],
+          "audio_zh": [
+            18.456,
+            24.888
+          ],
+          "audio_bi": [
+            37.176,
+            50.016
+          ]
+        },
+        {
+          "en": "You are earning twice as much today, yet carrying the exact same quiet anxiety.",
+          "en_chunked": "You are earning twice as much today, / yet carrying / the exact same quiet anxiety.",
+          "zh": "如今你赚的钱翻了一倍，心底背负的隐秘焦虑却分毫未减。",
+          "audio_en": [
+            25.128,
+            30.264
+          ],
+          "audio_zh": [
+            24.888,
+            29.088
+          ],
+          "audio_bi": [
+            50.016,
+            59.352
+          ]
+        },
+        {
+          "en": "The problem is not your ability to achieve; it is a finish line that moves every time you take a step.",
+          "en_chunked": "The problem is not / your ability to achieve; / it is a finish line / that moves every time / you take a step.",
+          "zh": "问题根本不在于你打拼的能力，而在于那条你每迈出一步、它就跟着往前挪一步的终点线。",
+          "audio_en": [
+            30.264,
+            36.432
+          ],
+          "audio_zh": [
+            29.088,
+            34.824
+          ],
+          "audio_bi": [
+            59.352,
+            71.256
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-2",
+      "part_code": "PART 02",
+      "label": "核心模型 · 最难的技能是让球门停下来",
+      "focus": "练哲理思辨重音：things they truly need 与 things they do not need at all 形成鲜明重音反差。",
+      "sentences": [
+        {
+          "en": "In his book The Psychology of Money, writer Morgan Housel calls this the hardest financial skill: getting the goalpost to stop moving.",
+          "en_chunked": "In his book The Psychology of Money, / writer Morgan Housel / calls this the hardest financial skill: / getting the goalpost / to stop moving.",
+          "zh": "在《金钱心理学》一书中，作家摩根·豪泽尔指出，世上最难的理财技能，就是让移动的球门停下来。",
+          "audio_en": [
+            36.432,
+            44.256
+          ],
+          "audio_zh": [
+            34.824,
+            41.304
+          ],
+          "audio_bi": [
+            71.256,
+            85.56
+          ]
+        },
+        {
+          "en": "If your appetite expands faster than your income, you will never feel wealthy at any level.",
+          "en_chunked": "If your appetite expands / faster than your income, / you will never feel wealthy / at any level.",
+          "zh": "如果胃口膨胀的速度比收入增长还快，那无论赚多少钱，你永远不会觉得自己富有。",
+          "audio_en": [
+            44.256,
+            49.392
+          ],
+          "audio_zh": [
+            41.304,
+            46.872
+          ],
+          "audio_bi": [
+            85.56,
+            96.264
+          ]
+        },
+        {
+          "en": "Worse still, endless social comparison pushes smart people to risk things they truly need for things they do not need at all.",
+          "en_chunked": "Worse still, / endless social comparison / pushes smart people / to risk things they truly need / for things they do not need at all.",
+          "zh": "更可怕的是，无休止的盲目攀比，会推着聪明人拿自己真正珍视的东西，去赌那些根本不需要的虚名。",
+          "audio_en": [
+            49.392,
+            56.832
+          ],
+          "audio_zh": [
+            46.872,
+            53.256
+          ],
+          "audio_bi": [
+            96.264,
+            110.088
+          ]
+        },
+        {
+          "en": "Knowing what is enough has nothing to do with settling for too little or losing your ambition.",
+          "en_chunked": "Knowing what is enough / has nothing to do with / settling for too little / or losing your ambition.",
+          "zh": "懂得什么是“够用”，绝不等于得过且过，更不是丧失进取心。",
+          "audio_en": [
+            56.832,
+            61.704
+          ],
+          "audio_zh": [
+            53.256,
+            57.456
+          ],
+          "audio_bi": [
+            110.088,
+            119.16
+          ]
+        },
+        {
+          "en": "Real enough simply means recognizing the point where chasing extra status starts stealing your health, freedom, and family time.",
+          "en_chunked": "Real enough simply means / recognizing the point / where chasing extra status / starts stealing your health, freedom, / and family time.",
+          "zh": "真正的“知足”只是清醒地看清那条界线：越过它，追逐额外的身价就会开始偷走你的健康、自由与陪伴家人的时光。",
+          "audio_en": [
+            61.704,
+            69.336
+          ],
+          "audio_zh": [
+            57.456,
+            65.112
+          ],
+          "audio_bi": [
+            119.16,
+            134.448
+          ]
+        },
+        {
+          "en": "Happiness equals results minus expectations, and runaway expectations can wipe out any fortune.",
+          "en_chunked": "Happiness equals results / minus expectations, / and runaway expectations / can wipe out any fortune.",
+          "zh": "幸福感等于现实结果减去心理预期，而失控的预期足以把任何巨额财富带来的快乐一笔勾销。",
+          "audio_en": [
+            69.336,
+            75.864
+          ],
+          "audio_zh": [
+            65.112,
+            71.736
+          ],
+          "audio_bi": [
+            134.448,
+            147.6
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-3",
+      "part_code": "PART 03",
+      "label": "实战迁移 · 把新增财富兑换成自由时间",
+      "focus": "练从容笃定的收尾：ordinary Tuesday 读出生活温度，最后一句 stop letting strangers 干净有力地收束。",
+      "sentences": [
+        {
+          "en": "To step off this treadmill, define your personal version of enough on paper while your mind is calm.",
+          "en_chunked": "To step off this treadmill, / define your personal version of enough / on paper / while your mind is calm.",
+          "zh": "要想从这台停不下来的跑步机上走下来，趁内心平静时，在纸上写清专属于你的“够用标准”。",
+          "audio_en": [
+            75.864,
+            81.48
+          ],
+          "audio_zh": [
+            71.736,
+            77.832
+          ],
+          "audio_bi": [
+            147.6,
+            159.312
+          ]
+        },
+        {
+          "en": "List the few things that genuinely brighten your ordinary Tuesday, such as unhurried mornings, good books, and trusted friends.",
+          "en_chunked": "List the few things / that genuinely brighten / your ordinary Tuesday, / such as unhurried mornings, / good books, and trusted friends.",
+          "zh": "列一列那些真正能点亮你普通周二的小事：比如不慌不忙的清晨、几本好书，还有知根知底的老友。",
+          "audio_en": [
+            81.48,
+            89.304
+          ],
+          "audio_zh": [
+            77.832,
+            84.216
+          ],
+          "audio_bi": [
+            159.312,
+            173.52
+          ]
+        },
+        {
+          "en": "Notice how few of those joys require winning someone else's status game.",
+          "en_chunked": "Notice how few of those joys / require winning / someone else's status game.",
+          "zh": "你会惊讶地发现，这些踏实的快乐里，几乎没有一样需要靠赢下别人的身份游戏来换取。",
+          "audio_en": [
+            89.304,
+            93.648
+          ],
+          "audio_zh": [
+            84.216,
+            89.784
+          ],
+          "audio_bi": [
+            173.52,
+            183.432
+          ]
+        },
+        {
+          "en": "Next time a promotion or bonus arrives, lock in part of the gain as free time rather than pricier habits.",
+          "en_chunked": "Next time a promotion or bonus arrives, / lock in part of the gain / as free time / rather than pricier habits.",
+          "zh": "下次升职或拿到奖金时，记得把一部分收益锁定为自由支配的时间，而不是养成更烧钱的消费习惯。",
+          "audio_en": [
+            93.648,
+            100.56
+          ],
+          "audio_zh": [
+            89.784,
+            96.408
+          ],
+          "audio_bi": [
+            183.432,
+            196.968
+          ]
+        },
+        {
+          "en": "Guard your peace of mind more fiercely than you chase the next shiny badge.",
+          "en_chunked": "Guard your peace of mind / more fiercely / than you chase / the next shiny badge.",
+          "zh": "像拼命追逐下一枚闪亮勋章那样，去狠狠守护你内心的平静。",
+          "audio_en": [
+            100.56,
+            104.736
+          ],
+          "audio_zh": [
+            96.408,
+            100.584
+          ],
+          "audio_bi": [
+            196.968,
+            205.32
+          ]
+        },
+        {
+          "en": "True wealth begins the day you stop letting strangers set your finish line.",
+          "en_chunked": "True wealth begins / the day you stop / letting strangers / set your finish line.",
+          "zh": "真正的富有，始于你不再让陌生人替你划定人生终点线的那一天。",
+          "audio_en": [
+            104.736,
+            108.936
+          ],
+          "audio_zh": [
+            100.584,
+            104.856
+          ],
+          "audio_bi": [
+            205.32,
+            213.792
+          ]
+        }
+      ]
+    }
+  ],
+  "expressions": [
+    {
+      "intent": "破题与反差",
+      "en": "reset your baseline",
+      "zh": "重置你的心理基线与默认标准",
+      "usage": "解释“由俭入奢易”或标准水涨船高时极精准的表达，适用于消费、用户体验与职场预期。",
+      "example_en": "Fast delivery services completely reset customers' baseline for online shopping.",
+      "example_zh": "极速达服务彻底重置了消费者对网购时效的心理基线。",
+      "audio_bi_en": [
+        215.664,
+        217.536
+      ],
+      "audio_bi_example_en": [
+        219.96,
+        225.24
+      ],
+      "audio_bi": [
+        215.664,
+        225.24
+      ]
+    },
+    {
+      "intent": "转折与反驳",
+      "en": "get the goalpost to stop moving",
+      "zh": "让不断前移的球门（目标终点）停下来",
+      "usage": "源自球赛中临时挪动球门的习语，既可指控制个人欲望，也可指项目范围不能无休止蔓延。",
+      "example_en": "To ship on Friday, we must get the goalpost to stop moving today.",
+      "example_zh": "要想周五准时上线，我们今天必须把需求边界彻底封死，不能再改目标了。",
+      "audio_bi_en": [
+        225.24,
+        227.28
+      ],
+      "audio_bi_example_en": [
+        230.208,
+        234.144
+      ],
+      "audio_bi": [
+        225.24,
+        234.144
+      ]
+    },
+    {
+      "intent": "转折与反驳",
+      "en": "has nothing to do with ...",
+      "zh": "与……毫无关系，绝不等于……",
+      "usage": "澄清概念误区时的黄金反驳句式，先排除听众的刻板误解，再给出准确定义。",
+      "example_en": "Simplicity in writing has nothing to do with shallow thinking.",
+      "example_zh": "文字写得简洁通透，绝不等于思考肤浅。",
+      "audio_bi_en": [
+        234.144,
+        236.016
+      ],
+      "audio_bi_example_en": [
+        238.152,
+        241.656
+      ],
+      "audio_bi": [
+        234.144,
+        241.656
+      ]
+    },
+    {
+      "intent": "框架与推进",
+      "en": "wipe out",
+      "zh": "彻底抹平，一笔勾销",
+      "usage": "极具冲击力的动词短语，形容单一失误或失控因素瞬间吞噬之前积累的全部成果。",
+      "example_en": "One careless security leak can wipe out years of customer trust.",
+      "example_zh": "一次粗心的安全泄密，就足以把多年积累的客户信任一笔勾销。",
+      "audio_bi_en": [
+        241.656,
+        243.528
+      ],
+      "audio_bi_example_en": [
+        245.448,
+        249.48
+      ],
+      "audio_bi": [
+        241.656,
+        249.48
+      ]
+    },
+    {
+      "intent": "行动与收尾",
+      "en": "step off this treadmill",
+      "zh": "从这台疲于奔命的跑步机上走下来",
+      "usage": "源于心理学“享乐跑步机（hedonic treadmill）”，生动比喻跳出原地空转的内卷循环。",
+      "example_en": "Blocking two quiet hours every morning helped her step off the busyness treadmill.",
+      "example_zh": "每天早晨留出两小时免打扰时间，帮她跳出了瞎忙的死循环。",
+      "audio_bi_en": [
+        249.48,
+        251.352
+      ],
+      "audio_bi_example_en": [
+        253.896,
+        258.648
+      ],
+      "audio_bi": [
+        249.48,
+        258.648
+      ]
+    }
+  ],
+  "glossary": {
+    "lasting": {
+      "word": "lasting",
+      "ipa": "/ˈlæstɪŋ/",
+      "pos": "adj.",
+      "level": "CET-4 核心",
+      "zh_context": "持久的，长久稳固的",
+      "zh_general": "持久的；永恒的；耐用的",
+      "chunk": "lasting peace of mind（持久的内心安宁）"
+    },
+    "faded": {
+      "word": "fade",
+      "ipa": "/feɪd/",
+      "pos": "v.",
+      "level": "CET-4 核心",
+      "zh_context": "消退，渐渐变淡",
+      "zh_general": "褪色；消退；逐渐消失",
+      "chunk": "the excitement faded（兴奋劲儿消退了）"
+    },
+    "peer": {
+      "word": "peer",
+      "ipa": "/pɪr/",
+      "pos": "n.",
+      "level": "CET-4 核心",
+      "zh_context": "同侪，身边圈子的人",
+      "zh_general": "同龄人；同行；同辈",
+      "chunk": "a richer peer group（更富有的同侪圈子）"
+    },
+    "baseline": {
+      "word": "baseline",
+      "ipa": "/ˈbeɪslaɪn/",
+      "pos": "n.",
+      "level": "商务高频",
+      "zh_context": "心理及格线，默认起点",
+      "zh_general": "基线；基准标准；底线",
+      "chunk": "reset your baseline（重置你的心理基线）"
+    },
+    "anxiety": {
+      "word": "anxiety",
+      "ipa": "/æŋˈzaɪəti/",
+      "pos": "n.",
+      "level": "CET-4 核心",
+      "zh_context": "隐秘的焦虑与不安",
+      "zh_general": "焦虑；忧虑；渴望",
+      "chunk": "quiet anxiety（隐秘的焦虑）"
+    },
+    "goalpost": {
+      "word": "goalpost",
+      "ipa": "/ˈɡoʊlpoʊst/",
+      "pos": "n.",
+      "level": "思辨高频",
+      "zh_context": "球门柱（比喻成功的评判标准）",
+      "zh_general": "球门柱；目标界标",
+      "chunk": "getting the goalpost to stop moving（让移动的球门停下来）"
+    },
+    "appetite": {
+      "word": "appetite",
+      "ipa": "/ˈæpɪtaɪt/",
+      "pos": "n.",
+      "level": "CET-4 核心",
+      "zh_context": "欲望，物质胃口",
+      "zh_general": "食欲；胃口；强烈欲望",
+      "chunk": "if your appetite expands（如果欲望胃口膨胀）"
+    },
+    "comparison": {
+      "word": "comparison",
+      "ipa": "/kəmˈpærɪsn/",
+      "pos": "n.",
+      "level": "CET-4 核心",
+      "zh_context": "攀比，横向比较",
+      "zh_general": "比较；对照；比喻",
+      "chunk": "endless social comparison（无休止的社会攀比）"
+    },
+    "settling": {
+      "word": "settle",
+      "ipa": "/ˈsetl/",
+      "pos": "v.",
+      "level": "CET-4 核心",
+      "zh_context": "将就，得过且过（settle for）",
+      "zh_general": "解决；定居；妥协将就",
+      "chunk": "settling for too little（甘于微薄、得过且过）"
+    },
+    "ambition": {
+      "word": "ambition",
+      "ipa": "/æmˈbɪʃn/",
+      "pos": "n.",
+      "level": "CET-4 核心",
+      "zh_context": "抱负，进取心",
+      "zh_general": "雄心；野心；追求的目标",
+      "chunk": "losing your ambition（丧失进取心）"
+    },
+    "status": {
+      "word": "status",
+      "ipa": "/ˈsteɪtəs/",
+      "pos": "n.",
+      "level": "CET-4 核心",
+      "zh_context": "社会地位，身份派头",
+      "zh_general": "地位；身份；状态",
+      "chunk": "chasing extra status（追逐额外的身份地位）"
+    },
+    "runaway": {
+      "word": "runaway",
+      "ipa": "/ˈrʌnəweɪ/",
+      "pos": "adj.",
+      "level": "CET-4 进阶",
+      "zh_context": "失控狂奔的，刹不住车的",
+      "zh_general": "失控的；猛涨的；逃跑的",
+      "chunk": "runaway expectations（失控膨胀的预期）"
+    },
+    "fortune": {
+      "word": "fortune",
+      "ipa": "/ˈfɔːrtʃən/",
+      "pos": "n.",
+      "level": "CET-4 核心",
+      "zh_context": "巨额财富，身家",
+      "zh_general": "财富；运气；命运",
+      "chunk": "wipe out any fortune（抹平任何巨额财富的快乐）"
+    },
+    "treadmill": {
+      "word": "treadmill",
+      "ipa": "/ˈtredmɪl/",
+      "pos": "n.",
+      "level": "生活高频",
+      "zh_context": "停不下来的跑步机（比喻疲于奔命）",
+      "zh_general": "跑步机；单调重复的苦差",
+      "chunk": "step off this treadmill（走下这台内卷跑步机）"
+    },
+    "brighten": {
+      "word": "brighten",
+      "ipa": "/ˈbraɪtn/",
+      "pos": "v.",
+      "level": "CET-4 核心",
+      "zh_context": "点亮，让心情愉悦",
+      "zh_general": "照亮；使快活；生辉",
+      "chunk": "brighten your ordinary Tuesday（点亮你普通的周二）"
+    },
+    "unhurried": {
+      "word": "unhurried",
+      "ipa": "/ʌnˈhɜːrid/",
+      "pos": "adj.",
+      "level": "CET-4 进阶",
+      "zh_context": "从容不迫的，不赶时间的",
+      "zh_general": "从容的；悠闲的；不慌忙的",
+      "chunk": "unhurried mornings（从容不迫的清晨）"
+    },
+    "promotion": {
+      "word": "promotion",
+      "ipa": "/prəˈmoʊʃn/",
+      "pos": "n.",
+      "level": "CET-4 核心",
+      "zh_context": "升职，晋升",
+      "zh_general": "晋升；促销；推广",
+      "chunk": "when a promotion arrives（当升职到来时）"
+    },
+    "bonus": {
+      "word": "bonus",
+      "ipa": "/ˈboʊnəs/",
+      "pos": "n.",
+      "level": "CET-4 核心",
+      "zh_context": "奖金，额外红利",
+      "zh_general": "奖金；红利；意外收获",
+      "chunk": "a promotion or bonus（升职或奖金）"
+    },
+    "pricier": {
+      "word": "pricy",
+      "ipa": "/ˈpraɪsi/",
+      "pos": "adj.",
+      "level": "口语高频",
+      "zh_context": "更昂贵的，更烧钱的",
+      "zh_general": "昂贵的；要价高的",
+      "chunk": "pricier habits（更烧钱的消费习惯）"
+    },
+    "fiercely": {
+      "word": "fiercely",
+      "ipa": "/ˈfɪrsli/",
+      "pos": "adv.",
+      "level": "CET-4 核心",
+      "zh_context": "坚定有力地，毫不退让地",
+      "zh_general": "猛烈地；坚决地；激烈地",
+      "chunk": "guard your peace of mind fiercely（坚定守护内心的平静）"
+    },
+    "badge": {
+      "word": "badge",
+      "ipa": "/bædʒ/",
+      "pos": "n.",
+      "level": "CET-4 核心",
+      "zh_context": "勋章，外在身份标签",
+      "zh_general": "徽章；证章；象征",
+      "chunk": "the next shiny badge（下一枚闪亮的身份勋章）"
+    }
+  },
+  "zh_voice": "zh-CN-YunyangNeural",
+  "zh_rate": "1.3x"
+}

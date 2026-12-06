@@ -1,0 +1,681 @@
+{
+  "date": "2026-12-01",
+  "issue_number": 30,
+  "category": "商业洞察",
+  "mood_tag": "⚡️ 二阶思考",
+  "tags": [
+    "眼镜蛇效应",
+    "二阶思考",
+    "激励机制",
+    "制度设计"
+  ],
+  "title_en": "Second-Order Thinking: Always Ask \"And Then What?\" Before Changing Rules",
+  "title_zh": "眼镜蛇效应：为什么初衷极好的激励规则，常常催生出最荒唐的后果？",
+  "hook_zh": "为什么重金悬赏捕杀毒蛇，最后街头的眼镜蛇反而越来越多？商业管理中最危险的盲区，就是只盯着眼前的奖励，却忘了追问一句“然后呢”。",
+  "source_inspiration": "Howard Marks & Horst Siebert · The Cobra Effect & Second-Order Thinking",
+  "cefr_level": "CET-4 进阶 · 18 句精编",
+  "word_count_en": 316,
+  "char_count_zh": 627,
+  "target_wpm_en": 135,
+  "target_cpm_zh": 230,
+  "mental_model": {
+    "slug": "second-order-consequences",
+    "domain": "制度设计与战略",
+    "name": "眼镜蛇效应与二阶思考模型 (Cobra Effect & Second-Order Thinking)",
+    "formula": "悬赏捕蛇初见奇效 → 民众养蛇骗赏反噬 → 一阶看直觉vs二阶问“然后呢” → 指标配齐质量护栏",
+    "summary_zh": "规则作用的不是死板的石头，而是会顺着利益调整行为的聪明人；任何考核或激励出台前，先追问一句“如果有人想钻空子会怎么做”，并为速度指标配上质量护栏，才能避免好心办坏事。",
+    "nodes": [
+      {
+        "step": "01 · 荒诞寓言",
+        "part_ref": "Part 01",
+        "cue_zh": "德里悬赏死眼镜蛇 → 民众在家养蛇领赏 → 取消悬赏后放生，街上毒蛇反而翻倍",
+        "cue_en": "cash bounty for dead cobras → locals bred snakes → canceled reward multiplied danger",
+        "connector_zh": "起初这项政策看似……然而在表象之下……当官方终于发觉并取消……一条善意规则最终……",
+        "connector_en": "At first, the policy looked like ... Yet beneath the surface ... When officials finally ... A well-meaning rule ended up ..."
+      },
+      {
+        "step": "02 · 思维分野",
+        "part_ref": "Part 02",
+        "cue_zh": "一阶思考只看眼前直线结果 vs. 二阶思考追问“然后呢”（人会顺着奖励最大化自身利益）",
+        "cue_en": "first-order (immediate) vs. second-order ('And then what?') → clever humans adapt to incentives",
+        "connector_zh": "一阶思考简单直接……二阶思考则深挖一层，执着追问……规则面对的不是石头，而是……",
+        "connector_en": "First-order thinking is ... Second-order thinking digs deeper by asking ... Rules do not act on passive stones; they act on ..."
+      },
+      {
+        "step": "03 · 管理落地",
+        "part_ref": "Part 03",
+        "cue_zh": "出台 KPI 前先做压力测试：问聪明又疲惫的人会怎么刷数据，给每个速度目标加上质量护栏",
+        "cue_en": "stress-test KPIs → ask how someone could game the metric → pair speed with quality guardrails",
+        "connector_zh": "在推出新规则前……别只问……相反要问……给每个速度指标配上……",
+        "connector_en": "Before you launch ... Never ask only ... Ask instead ... Pair every speed target with ..."
+      }
+    ]
+  },
+  "capsules": [
+    {
+      "id": "part-1",
+      "part_code": "PART 01",
+      "label": "现象与故事 · 越抓越多的德里眼镜蛇",
+      "focus": "练叙事反讽感：At first 读出官员志得意满的轻快，Yet beneath the surface 压低声音，铺开荒诞反转。",
+      "sentences": [
+        {
+          "en": "During colonial rule in India, officials in Delhi grew alarmed by the rising number of venomous cobras in the city.",
+          "en_chunked": "During colonial rule in India, / officials in Delhi grew alarmed / by the rising number / of venomous cobras in the city.",
+          "zh": "在印度殖民统治时期，德里城里的剧毒眼镜蛇越来越多，令当地官员忧心忡忡。",
+          "audio_en": [
+            5.328,
+            12.216
+          ],
+          "audio_zh": [
+            5.592,
+            10.992
+          ],
+          "audio_bi": [
+            10.92,
+            23.208
+          ]
+        },
+        {
+          "en": "Hoping to solve the problem fast, the government offered a generous cash reward for every dead cobra citizens brought in.",
+          "en_chunked": "Hoping to solve the problem fast, / the government offered / a generous cash reward / for every dead cobra / citizens brought in.",
+          "zh": "为了尽快根除蛇患，政府出台了一项重赏：市民每交上一条死眼镜蛇，就能领到一笔丰厚奖金。",
+          "audio_en": [
+            12.216,
+            19.248
+          ],
+          "audio_zh": [
+            10.992,
+            17.352
+          ],
+          "audio_bi": [
+            23.208,
+            36.6
+          ]
+        },
+        {
+          "en": "At first, the policy looked like an instant triumph as piles of snakes arrived at government offices every morning.",
+          "en_chunked": "At first, / the policy looked like / an instant triumph / as piles of snakes arrived / at government offices every morning.",
+          "zh": "起初，这项政策立竿见影，每天清晨都有成堆的死蛇被送到政府大院。",
+          "audio_en": [
+            19.248,
+            26.232
+          ],
+          "audio_zh": [
+            17.352,
+            22.584
+          ],
+          "audio_bi": [
+            36.6,
+            48.816
+          ]
+        },
+        {
+          "en": "Yet beneath the surface, enterprising locals quickly spotted an easy business opportunity: they began breeding cobras at home to collect steady bounties.",
+          "en_chunked": "Yet beneath the surface, / enterprising locals quickly spotted / an easy business opportunity: / they began breeding cobras at home / to collect steady bounties.",
+          "zh": "然而在表象之下，精明的当地人迅速嗅到了生财之道：他们干脆在家里人工繁育眼镜蛇，用来稳定领取赏金。",
+          "audio_en": [
+            26.232,
+            35.568
+          ],
+          "audio_zh": [
+            22.584,
+            29.88
+          ],
+          "audio_bi": [
+            48.816,
+            65.448
+          ]
+        },
+        {
+          "en": "When officials finally realized the trick and canceled the reward, breeders simply set their now-worthless snakes free in the streets.",
+          "en_chunked": "When officials finally realized the trick / and canceled the reward, / breeders simply set / their now-worthless snakes free / in the streets.",
+          "zh": "等官方终于识破把戏、紧急取消悬赏时，养蛇户们随手就把瞬间一文不值的毒蛇全都放生到了大街上。",
+          "audio_en": [
+            35.568,
+            43.416
+          ],
+          "audio_zh": [
+            29.88,
+            36.816
+          ],
+          "audio_bi": [
+            65.448,
+            80.232
+          ]
+        },
+        {
+          "en": "A well-meaning rule ended up multiplying the exact danger it was designed to erase.",
+          "en_chunked": "A well-meaning rule / ended up multiplying / the exact danger / it was designed to erase.",
+          "zh": "一条初衷极好的规定，最终反而把原本想要消除的危机放大了好几倍。",
+          "audio_en": [
+            43.416,
+            48.432
+          ],
+          "audio_zh": [
+            36.816,
+            41.688
+          ],
+          "audio_bi": [
+            80.232,
+            90.12
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-2",
+      "part_code": "PART 02",
+      "label": "核心模型 · 追问一句“然后呢？”的二阶思考",
+      "focus": "练深度剖析语调：读到 \"And then what?\" 时留出半秒思考停顿，最后一句两组职场反例读出干净对比。",
+      "sentences": [
+        {
+          "en": "Economist Horst Siebert named this classic backfire the Cobra Effect, while investor Howard Marks calls its cure second-order thinking.",
+          "en_chunked": "Economist Horst Siebert / named this classic backfire / the Cobra Effect, / while investor Howard Marks / calls its cure second-order thinking.",
+          "zh": "经济学家霍斯特·西伯特把这种经典的适得其反称为“眼镜蛇效应”，而投资大师霍华德·马克斯则把它的解药称为“二阶思考”。",
+          "audio_en": [
+            48.432,
+            56.448
+          ],
+          "audio_zh": [
+            41.688,
+            50.256
+          ],
+          "audio_bi": [
+            90.12,
+            106.704
+          ]
+        },
+        {
+          "en": "First-order thinking is simplistic and immediate: see a snake problem, pay people to catch snakes.",
+          "en_chunked": "First-order thinking / is simplistic and immediate: / see a snake problem, / pay people to catch snakes.",
+          "zh": "一阶思考既简单又直接：看到毒蛇泛滥，就掏钱让人抓蛇。",
+          "audio_en": [
+            56.448,
+            63.0
+          ],
+          "audio_zh": [
+            50.256,
+            54.744
+          ],
+          "audio_bi": [
+            106.704,
+            117.744
+          ]
+        },
+        {
+          "en": "Almost everyone stops there because first-order results look clean, logical, and easy to praise.",
+          "en_chunked": "Almost everyone stops there / because first-order results / look clean, logical, / and easy to praise.",
+          "zh": "几乎所有人都停在这一步，因为一阶结果看上去干净利落、合乎逻辑，还容易邀功表扬。",
+          "audio_en": [
+            63.0,
+            69.384
+          ],
+          "audio_zh": [
+            54.744,
+            60.576
+          ],
+          "audio_bi": [
+            117.744,
+            129.96
+          ]
+        },
+        {
+          "en": "Second-order thinking digs one layer deeper by asking a stubborn question: \"And then what?\"",
+          "en_chunked": "Second-order thinking / digs one layer deeper / by asking a stubborn question: / \"And then what?\"",
+          "zh": "二阶思考则会往深处多挖一层，执着地追问一句：“然后呢？”",
+          "audio_en": [
+            69.384,
+            74.688
+          ],
+          "audio_zh": [
+            60.576,
+            64.512
+          ],
+          "audio_bi": [
+            129.96,
+            139.2
+          ]
+        },
+        {
+          "en": "Rules do not act on passive stones; they act on clever humans who rapidly adapt to maximize their own gain.",
+          "en_chunked": "Rules do not act / on passive stones; / they act on clever humans / who rapidly adapt / to maximize their own gain.",
+          "zh": "规则作用的从来不是死板的石头，而是聪明的大活人——人们会迅速调整对策，把自己的利益最大化。",
+          "audio_en": [
+            74.688,
+            81.48
+          ],
+          "audio_zh": [
+            64.512,
+            70.776
+          ],
+          "audio_bi": [
+            139.2,
+            152.256
+          ]
+        },
+        {
+          "en": "Pay programmers per line of code and code gets bloated; reward support staff only for fast calls and tricky customers get hung up on.",
+          "en_chunked": "Pay programmers per line of code / and code gets bloated; / reward support staff only for fast calls / and tricky customers get hung up on.",
+          "zh": "按代码行数给程序员发奖金，代码就会变得臃肿不堪；只按通话时长考核客服，遇到难缠的客户就会被直接挂断电话。",
+          "audio_en": [
+            81.48,
+            90.024
+          ],
+          "audio_zh": [
+            70.776,
+            79.128
+          ],
+          "audio_bi": [
+            152.256,
+            169.152
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-3",
+      "part_code": "PART 03",
+      "label": "实战迁移 · 给每一条速度指标配好护栏",
+      "focus": "练管理洞察收尾：game this metric 与 quality guardrail 咬字清晰，尾句 while wise thinkers ask... 从容坚定。",
+      "sentences": [
+        {
+          "en": "Before you launch a new team KPI or personal habit rule, pause to run a quick stress test.",
+          "en_chunked": "Before you launch / a new team KPI / or personal habit rule, / pause to run / a quick stress test.",
+          "zh": "在推出一项新的团队考核指标或个人习惯规则之前，先停下来做个快速的压力测试。",
+          "audio_en": [
+            90.024,
+            95.784
+          ],
+          "audio_zh": [
+            79.128,
+            85.08
+          ],
+          "audio_bi": [
+            169.152,
+            180.864
+          ]
+        },
+        {
+          "en": "Never ask only what happens if everyone obeys the spirit of your rule.",
+          "en_chunked": "Never ask only / what happens / if everyone obeys / the spirit of your rule.",
+          "zh": "千万别只问“如果每个人都乖乖领会规则初衷会发生什么”。",
+          "audio_en": [
+            95.784,
+            99.816
+          ],
+          "audio_zh": [
+            85.08,
+            89.016
+          ],
+          "audio_bi": [
+            180.864,
+            188.832
+          ]
+        },
+        {
+          "en": "Ask instead: \"How could a smart, tired person game this metric without creating real value?\"",
+          "en_chunked": "Ask instead: / \"How could a smart, tired person / game this metric / without creating real value?\"",
+          "zh": "换个角度问自己：“一个既聪明又疲惫的人，会怎么不创造真实价值就把这个指标刷上去？”",
+          "audio_en": [
+            99.816,
+            106.128
+          ],
+          "audio_zh": [
+            89.016,
+            94.776
+          ],
+          "audio_bi": [
+            188.832,
+            200.904
+          ]
+        },
+        {
+          "en": "Pair every speed target with a quality guardrail so people cannot win by cutting corners.",
+          "en_chunked": "Pair every speed target / with a quality guardrail / so people cannot win / by cutting corners.",
+          "zh": "给每一个追求速度的目标都配上一道质量护栏，让人没办法靠偷工减料胜出。",
+          "audio_en": [
+            106.128,
+            111.528
+          ],
+          "audio_zh": [
+            94.776,
+            100.056
+          ],
+          "audio_bi": [
+            200.904,
+            211.584
+          ]
+        },
+        {
+          "en": "Stepping two moves ahead takes five extra minutes today, yet saves months of cleaning up unintended messes later.",
+          "en_chunked": "Stepping two moves ahead / takes five extra minutes today, / yet saves months of cleaning up / unintended messes later.",
+          "zh": "今天多花五分钟往后推演两步，将来就能省下好几个月收拾烂摊子的工夫。",
+          "audio_en": [
+            111.528,
+            118.296
+          ],
+          "audio_zh": [
+            100.056,
+            105.072
+          ],
+          "audio_bi": [
+            211.584,
+            223.368
+          ]
+        },
+        {
+          "en": "Average thinkers celebrate good intentions, while wise thinkers ask \"And then what?\" before setting the rule.",
+          "en_chunked": "Average thinkers celebrate good intentions, / while wise thinkers ask / \"And then what?\" / before setting the rule.",
+          "zh": "平庸的思考者只顾着为良好初衷鼓掌，而明智的思考者会在立规矩前先追问一句“然后呢”。",
+          "audio_en": [
+            118.296,
+            124.92
+          ],
+          "audio_zh": [
+            105.072,
+            111.552
+          ],
+          "audio_bi": [
+            223.368,
+            236.472
+          ]
+        }
+      ]
+    }
+  ],
+  "expressions": [
+    {
+      "intent": "破题与反差",
+      "en": "end up multiplying the exact danger it was designed to erase",
+      "zh": "最终反而把原本想消除的风险放大了好几倍",
+      "usage": "剖析政策、管理规定或产品改版“好心办坏事”的高阶句式，冲击力极强。",
+      "example_en": "Micromanaging every detail often ends up multiplying the exact errors it was designed to erase.",
+      "example_zh": "事无巨细地盯死每个细节，往往反而会放大原本想要消除的失误。",
+      "audio_bi_en": [
+        238.344,
+        242.328
+      ],
+      "audio_bi_example_en": [
+        245.616,
+        251.64
+      ],
+      "audio_bi": [
+        238.344,
+        251.64
+      ]
+    },
+    {
+      "intent": "框架与推进",
+      "en": "dig one layer deeper by asking ...",
+      "zh": "通过追问……往深处多挖一层",
+      "usage": "在会议讨论停留在表面现象时，礼貌而犀利地引导大家进入本质层思考。",
+      "example_en": "Let's dig one layer deeper by asking why users abandon the cart on this page.",
+      "example_zh": "咱们往深处多挖一层，问问用户为什么偏偏在这个页面放弃结算。",
+      "audio_bi_en": [
+        251.64,
+        254.04
+      ],
+      "audio_bi_example_en": [
+        256.368,
+        261.0
+      ],
+      "audio_bi": [
+        251.64,
+        261.0
+      ]
+    },
+    {
+      "intent": "转折与反驳",
+      "en": "game this metric",
+      "zh": "刷指标，钻考核规则的空子",
+      "usage": "硅谷与现代商业管理中的绝对高频词（game 作动词），精准指代“应付指标而不创造真价值”。",
+      "example_en": "If you only measure ticket count, people will split one task into five to game this metric.",
+      "example_zh": "如果你只考核工单数量，大家就会把一件事拆成五单来刷数据。",
+      "audio_bi_en": [
+        261.0,
+        262.872
+      ],
+      "audio_bi_example_en": [
+        265.248,
+        270.672
+      ],
+      "audio_bi": [
+        261.0,
+        270.672
+      ]
+    },
+    {
+      "intent": "框架与推进",
+      "en": "pair every speed target with a quality guardrail",
+      "zh": "给每个速度目标配上一道质量护栏",
+      "usage": "谈论目标管理（OKR/KPI）与产品增长时的满分金句，体现极强的体系化思考。",
+      "example_en": "Smart managers pair every speed target with a quality guardrail like customer retention.",
+      "example_zh": "聪明的管理者会给每个增长速度目标，配上一道诸如客户留存率的质量护栏。",
+      "audio_bi_en": [
+        270.672,
+        273.696
+      ],
+      "audio_bi_example_en": [
+        276.36,
+        281.64
+      ],
+      "audio_bi": [
+        270.672,
+        281.64
+      ]
+    },
+    {
+      "intent": "行动与收尾",
+      "en": "win by cutting corners",
+      "zh": "靠偷工减料、走捷径胜出",
+      "usage": "地道商业短语，cut corners 意为图省事省略关键步骤，适合强调长期主义。",
+      "example_en": "Our review system ensures nobody can win by cutting corners on safety.",
+      "example_zh": "我们的评审机制确保没有人能靠在安全上偷工减料而占到便宜。",
+      "audio_bi_en": [
+        281.64,
+        283.512
+      ],
+      "audio_bi_example_en": [
+        285.84,
+        290.424
+      ],
+      "audio_bi": [
+        281.64,
+        290.424
+      ]
+    }
+  ],
+  "glossary": {
+    "alarmed": {
+      "word": "alarmed",
+      "ipa": "/əˈlɑːrmd/",
+      "pos": "adj.",
+      "level": "CET-4 核心",
+      "zh_context": "忧心忡忡的，警觉担忧的",
+      "zh_general": "惊恐的；担忧的",
+      "chunk": "officials grew alarmed（官员们变得忧心忡忡）"
+    },
+    "venomous": {
+      "word": "venomous",
+      "ipa": "/ˈvenəməs/",
+      "pos": "adj.",
+      "level": "科普拓展词",
+      "zh_context": "剧毒的，分泌毒液的",
+      "zh_general": "有毒的；恶毒的",
+      "chunk": "venomous cobras（剧毒眼镜蛇）"
+    },
+    "generous": {
+      "word": "generous",
+      "ipa": "/ˈdʒenərəs/",
+      "pos": "adj.",
+      "level": "CET-4 核心",
+      "zh_context": "丰厚的，慷慨的",
+      "zh_general": "慷慨的；大方的；丰富的",
+      "chunk": "a generous cash reward（一笔丰厚的现金悬赏）"
+    },
+    "triumph": {
+      "word": "triumph",
+      "ipa": "/ˈtraɪʌmf/",
+      "pos": "n.",
+      "level": "CET-4 核心",
+      "zh_context": "大获全胜，巨大成功",
+      "zh_general": "胜利；巨大成就",
+      "chunk": "looked like an instant triumph（看似立竿见影的大捷）"
+    },
+    "enterprising": {
+      "word": "enterprising",
+      "ipa": "/ˈentərpraɪzɪŋ/",
+      "pos": "adj.",
+      "level": "CET-6 / 商业高频",
+      "zh_context": "精明活络的，善于钻营商机的",
+      "zh_general": "有进取心的；有事业心的",
+      "chunk": "enterprising locals（头脑活络的当地人）"
+    },
+    "breeding": {
+      "word": "breed",
+      "ipa": "/briːd/",
+      "pos": "v.",
+      "level": "CET-4 核心",
+      "zh_context": "人工饲养，繁育",
+      "zh_general": "繁殖；饲养；滋生",
+      "chunk": "breeding cobras at home（在家人工繁育眼镜蛇）"
+    },
+    "bounties": {
+      "word": "bounty",
+      "ipa": "/ˈbaʊnti/",
+      "pos": "n.",
+      "level": "商业拓展词",
+      "zh_context": "悬赏金，奖金",
+      "zh_general": "赏金；慷慨赠予",
+      "chunk": "collect steady bounties（稳定领取悬赏金）"
+    },
+    "well-meaning": {
+      "word": "well-meaning",
+      "ipa": "/ˌwel ˈmiːnɪŋ/",
+      "pos": "adj.",
+      "level": "CET-4 活用合成词",
+      "zh_context": "本意良好的，好心的",
+      "zh_general": "善意的；出于好心的",
+      "chunk": "a well-meaning rule（一条初衷良好的规定）"
+    },
+    "multiplying": {
+      "word": "multiply",
+      "ipa": "/ˈmʌltɪplaɪ/",
+      "pos": "v.",
+      "level": "CET-4 核心",
+      "zh_context": "成倍放大，剧增",
+      "zh_general": "乘；成倍增加；繁殖",
+      "chunk": "ended up multiplying the danger（结果成倍放大了危险）"
+    },
+    "backfire": {
+      "word": "backfire",
+      "ipa": "/ˈbækfaɪər/",
+      "pos": "n. / v.",
+      "level": "商业核心词",
+      "zh_context": "适得其反，反噬效应",
+      "zh_general": "事与愿违；产生反效果",
+      "chunk": "this classic backfire（这种经典的适得其反）"
+    },
+    "simplistic": {
+      "word": "simplistic",
+      "ipa": "/sɪmˈplɪstɪk/",
+      "pos": "adj.",
+      "level": "CET-6 / 思辨高频",
+      "zh_context": "过于简单化的（把复杂问题看简单）",
+      "zh_general": "过分简化的；片面简单的",
+      "chunk": "simplistic and immediate（流于简单化且只看眼前）"
+    },
+    "stubborn": {
+      "word": "stubborn",
+      "ipa": "/ˈstʌbərn/",
+      "pos": "adj.",
+      "level": "CET-4 核心",
+      "zh_context": "执着追问的，刨根问底的",
+      "zh_general": "固执的；棘手的",
+      "chunk": "asking a stubborn question（执着地追问一个问题）"
+    },
+    "passive": {
+      "word": "passive",
+      "ipa": "/ˈpæsɪv/",
+      "pos": "adj.",
+      "level": "CET-4 核心",
+      "zh_context": "被动的，静止不动的",
+      "zh_general": "被动的；消极的",
+      "chunk": "passive stones（死板被动的石头）"
+    },
+    "maximize": {
+      "word": "maximize",
+      "ipa": "/ˈmæksɪmaɪz/",
+      "pos": "v.",
+      "level": "CET-4 进阶",
+      "zh_context": "使最大化",
+      "zh_general": "最大化；充分利用",
+      "chunk": "maximize their own gain（使自身利益最大化）"
+    },
+    "bloated": {
+      "word": "bloated",
+      "ipa": "/ˈbloʊtɪd/",
+      "pos": "adj.",
+      "level": "科技商业高频",
+      "zh_context": "臃肿冗余的",
+      "zh_general": "臃肿的；膨胀的；浮肿的",
+      "chunk": "code gets bloated（代码变得臃肿冗余）"
+    },
+    "tricky": {
+      "word": "tricky",
+      "ipa": "/ˈtrɪki/",
+      "pos": "adj.",
+      "level": "CET-4 核心",
+      "zh_context": "棘手的，难缠的",
+      "zh_general": "棘手的；微妙难搞的",
+      "chunk": "tricky customers（问题棘手的客户）"
+    },
+    "obeys": {
+      "word": "obey",
+      "ipa": "/əˈbeɪ/",
+      "pos": "v.",
+      "level": "CET-4 核心",
+      "zh_context": "遵守，顺从",
+      "zh_general": "服从；遵守",
+      "chunk": "obeys the spirit of your rule（遵循规则的本意）"
+    },
+    "metric": {
+      "word": "metric",
+      "ipa": "/ˈmetrɪk/",
+      "pos": "n.",
+      "level": "商业核心词",
+      "zh_context": "衡量指标，考核数据",
+      "zh_general": "指标；衡量标准；公制的",
+      "chunk": "game this metric（刷这个考核指标）"
+    },
+    "guardrail": {
+      "word": "guardrail",
+      "ipa": "/ˈɡɑːrdreɪl/",
+      "pos": "n.",
+      "level": "现代商业高频",
+      "zh_context": "护栏机制，防偏底线",
+      "zh_general": "护栏；安全保障措施",
+      "chunk": "a quality guardrail（一道质量护栏）"
+    },
+    "unintended": {
+      "word": "unintended",
+      "ipa": "/ˌʌnɪnˈtendɪd/",
+      "pos": "adj.",
+      "level": "CET-6 / 思辨核心",
+      "zh_context": "始料未及的，非本意的",
+      "zh_general": "无意的；意料之外的",
+      "chunk": "unintended messes（始料未及的烂摊子）"
+    },
+    "intentions": {
+      "word": "intention",
+      "ipa": "/ɪnˈtenʃn/",
+      "pos": "n.",
+      "level": "CET-4 核心",
+      "zh_context": "初衷，意图",
+      "zh_general": "意图；目的；打算",
+      "chunk": "celebrate good intentions（为良好初衷叫好）"
+    }
+  },
+  "zh_voice": "zh-CN-YunyangNeural",
+  "zh_rate": "1.3x"
+}

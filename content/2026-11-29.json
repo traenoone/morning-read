@@ -1,0 +1,690 @@
+{
+  "date": "2026-11-29",
+  "issue_number": 28,
+  "category": "生活哲思",
+  "mood_tag": "☕️ 反脆弱力",
+  "tags": [
+    "金缮美学",
+    "反脆弱力",
+    "复盘成长",
+    "接纳不完美"
+  ],
+  "title_en": "Kintsugi Thinking: How Repairing Cracks Makes Us Stronger Than Before",
+  "title_zh": "陶罐的金缮哲学：为什么真正的成长不是掩盖裂痕，而是把失误变成勋章？",
+  "hook_zh": "为什么我们总想拼命掩盖人生里的每一次失误？日本流传五百年的“金缮”工艺告诉我们，真正让器物独一无二的，恰恰是那道镀满黄金的裂痕。",
+  "source_inspiration": "Japanese Kintsugi Aesthetics · Resilience Psychology",
+  "cefr_level": "CET-4 进阶 · 18 句精编",
+  "word_count_en": 302,
+  "char_count_zh": 618,
+  "target_wpm_en": 135,
+  "target_cpm_zh": 230,
+  "mental_model": {
+    "slug": "setback-to-strength",
+    "domain": "心智成长与韧性",
+    "name": "金缮修复思维模型 (Kintsugi Resilience Model)",
+    "formula": "摔碎后掩盖伪装 → 金漆描摹裂痕更坚固 → 正视失误加固薄弱处 → 裂痕化作独特勋章",
+    "summary_zh": "把失误藏进地毯下只会让我们持续脆弱；像金缮匠人用纯金生漆修补碎瓷一样，坦诚摊开挫折、沿着裂缝建立更强习惯，曾经的短板就会变成你最硬核的信誉勋章。",
+    "nodes": [
+      {
+        "step": "01 · 破题本能",
+        "part_ref": "Part 01",
+        "cue_zh": "碗碎用透明胶水遮丑 = 职场受挫拼命掩饰，表面无瑕实则脆弱恐慌",
+        "cue_en": "broken bowl + clear glue → hide career scars → look smooth yet stay fragile",
+        "connector_zh": "当心爱的瓷碗摔碎……对待自己的失误也是如此……表面上看……但实际上……",
+        "connector_en": "When a favorite bowl drops ... Even if we glue it ... On the surface ... In reality ..."
+      },
+      {
+        "step": "02 · 核心意象",
+        "part_ref": "Part 02",
+        "cue_zh": "五百年金缮工艺：天然生漆混金粉修补，金线独一无二且接合处比原胎更坚固",
+        "cue_en": "Kintsugi golden joinery → gold lacquer seams → unique beauty & tougher than original clay",
+        "connector_zh": "五百年前……与其掩盖裂纹，匠人反而……更重要的是……这道裂痕不仅没有毁掉……",
+        "connector_en": "Five centuries ago ... Rather than hiding cracks ... More importantly ... The fracture does not ruin ..."
+      },
+      {
+        "step": "03 · 成长迁移",
+        "part_ref": "Part 03",
+        "cue_zh": "别把失误扫进地毯下：摊开复盘、加固薄弱点，坦荡修复比假装完美更赢信任",
+        "cue_en": "stop cover-ups → trace what broke & build stronger habits → turn cracks into gold",
+        "connector_zh": "人的心理韧性也是同理……下次跌倒时……写下哪里碎了……我们变强从来不是靠……而是靠……",
+        "connector_en": "Human resilience works on ... Next time you stumble ... We do not grow strong by ...; we grow strong by ..."
+      }
+    ]
+  },
+  "capsules": [
+    {
+      "id": "part-1",
+      "part_code": "PART 01",
+      "label": "现象与本能 · 透明胶水背后的遮丑心理",
+      "focus": "练柔和叙事与转折：前半段画面感轻缓自然，读到 pretending to be unbroken keeps us fragile 时加重语气。",
+      "sentences": [
+        {
+          "en": "When a favorite ceramic bowl drops and shatters on the kitchen floor, most people sweep the pieces into the trash.",
+          "en_chunked": "When a favorite ceramic bowl / drops and shatters / on the kitchen floor, / most people sweep the pieces / into the trash.",
+          "zh": "当一只心爱的瓷碗失手摔碎在厨房地板上，大多数人会把碎片扫进垃圾桶。",
+          "audio_en": [
+            4.536,
+            11.376
+          ],
+          "audio_zh": [
+            5.736,
+            10.872
+          ],
+          "audio_bi": [
+            10.272,
+            22.248
+          ]
+        },
+        {
+          "en": "Even if we glue it back together, we buy clear glue and hope nobody notices the ugly lines.",
+          "en_chunked": "Even if we glue it back together, / we buy clear glue / and hope nobody notices / the ugly lines.",
+          "zh": "就算舍不得扔、要把碎片粘回去，我们也会买透明胶水，盼着没人看出那些难看的裂纹。",
+          "audio_en": [
+            11.376,
+            17.352
+          ],
+          "audio_zh": [
+            10.872,
+            16.896
+          ],
+          "audio_bi": [
+            22.248,
+            34.248
+          ]
+        },
+        {
+          "en": "We treat our own mistakes and setbacks in almost the exact same way.",
+          "en_chunked": "We treat our own mistakes / and setbacks / in almost the exact same way.",
+          "zh": "面对自己人生里的失误与挫折，我们的第一反应几乎如出一辙。",
+          "audio_en": [
+            17.352,
+            21.552
+          ],
+          "audio_zh": [
+            16.896,
+            21.168
+          ],
+          "audio_bi": [
+            34.248,
+            42.72
+          ]
+        },
+        {
+          "en": "After a failed project, a career detour, or an awkward speech, our instinct is to hide the scar and pretend nothing happened.",
+          "en_chunked": "After a failed project, / a career detour, / or an awkward speech, / our instinct is to hide the scar / and pretend nothing happened.",
+          "zh": "搞砸一个项目、走过一段职业弯路，或是经历一场尴尬的演讲后，我们本能地想藏起伤疤，假装无事发生。",
+          "audio_en": [
+            21.552,
+            29.496
+          ],
+          "audio_zh": [
+            21.168,
+            28.08
+          ],
+          "audio_bi": [
+            42.72,
+            57.576
+          ]
+        },
+        {
+          "en": "On the surface, hiding every flaw makes us look smooth and invincible.",
+          "en_chunked": "On the surface, / hiding every flaw / makes us look smooth and invincible.",
+          "zh": "表面上看，把每一处瑕疵藏得严严实实，能让我们显得光鲜又无懈可击。",
+          "audio_en": [
+            29.496,
+            34.032
+          ],
+          "audio_zh": [
+            28.08,
+            33.264
+          ],
+          "audio_bi": [
+            57.576,
+            67.296
+          ]
+        },
+        {
+          "en": "In reality, pretending to be unbroken keeps us fragile and terrified of the next fall.",
+          "en_chunked": "In reality, / pretending to be unbroken / keeps us fragile / and terrified of the next fall.",
+          "zh": "但实际上，假装自己从未碎过，只会让我们一直脆弱下去，对下一次跌倒充满恐惧。",
+          "audio_en": [
+            34.032,
+            39.288
+          ],
+          "audio_zh": [
+            33.264,
+            39.12
+          ],
+          "audio_bi": [
+            67.296,
+            78.408
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-2",
+      "part_code": "PART 02",
+      "label": "核心哲学 · 用黄金描摹裂痕的金缮工艺",
+      "focus": "练画面感朗读：bright rivers of gold 与 tougher than the original clay 读得饱满舒展，传递东方器物美学。",
+      "sentences": [
+        {
+          "en": "Five centuries ago, Japanese craftspeople invented a radically different art form called Kintsugi, or golden joinery.",
+          "en_chunked": "Five centuries ago, / Japanese craftspeople invented / a radically different art form / called Kintsugi, / or golden joinery.",
+          "zh": "五百年前，日本匠人开创了一门截然不同的手艺，名叫“金缮”，也就是用黄金修补器物。",
+          "audio_en": [
+            39.288,
+            46.8
+          ],
+          "audio_zh": [
+            39.12,
+            44.832
+          ],
+          "audio_bi": [
+            78.408,
+            91.632
+          ]
+        },
+        {
+          "en": "Rather than hiding cracks in broken pottery, artisans mix natural lacquer with pure powdered gold to mend each seam.",
+          "en_chunked": "Rather than hiding cracks / in broken pottery, / artisans mix natural lacquer / with pure powdered gold / to mend each seam.",
+          "zh": "匠人们非但不掩盖碎陶上的裂纹，反而将天然生漆与纯金粉末调和，细心修补每一道接缝。",
+          "audio_en": [
+            46.8,
+            53.784
+          ],
+          "audio_zh": [
+            44.832,
+            51.192
+          ],
+          "audio_bi": [
+            91.632,
+            104.976
+          ]
+        },
+        {
+          "en": "Once repaired, bright rivers of gold trace the exact history of where the vessel broke.",
+          "en_chunked": "Once repaired, / bright rivers of gold / trace the exact history / of where the vessel broke.",
+          "zh": "修好之后，一道道明亮的金色纹路如溪流般延展，如实记录下这件器物曾经碎裂的历史。",
+          "audio_en": [
+            53.784,
+            59.232
+          ],
+          "audio_zh": [
+            51.192,
+            57.336
+          ],
+          "audio_bi": [
+            104.976,
+            116.568
+          ]
+        },
+        {
+          "en": "No two repaired bowls ever share the same pattern, making the mended piece more prized than an untouched one.",
+          "en_chunked": "No two repaired bowls / ever share the same pattern, / making the mended piece / more prized than an untouched one.",
+          "zh": "世上没有两只金缮碗拥有相同的金纹，修复后的孤品反而比从未碎过的原件更加珍贵。",
+          "audio_en": [
+            59.232,
+            65.304
+          ],
+          "audio_zh": [
+            57.336,
+            63.192
+          ],
+          "audio_bi": [
+            116.568,
+            128.496
+          ]
+        },
+        {
+          "en": "More importantly, the reinforced seam is physically tougher than the original clay around it.",
+          "en_chunked": "More importantly, / the reinforced seam / is physically tougher / than the original clay around it.",
+          "zh": "更重要的是，经过金漆加固的接缝处，在物理强度上比周围原本的陶土还要坚韧。",
+          "audio_en": [
+            65.304,
+            70.296
+          ],
+          "audio_zh": [
+            63.192,
+            68.688
+          ],
+          "audio_bi": [
+            128.496,
+            138.984
+          ]
+        },
+        {
+          "en": "The fracture does not ruin the bowl's story; it becomes the most unforgettable chapter of its beauty.",
+          "en_chunked": "The fracture does not ruin / the bowl's story; / it becomes the most unforgettable chapter / of its beauty.",
+          "zh": "那道裂痕并没有毁掉瓷碗的故事，反而成了它美感中最令人难忘的一章。",
+          "audio_en": [
+            70.296,
+            76.32
+          ],
+          "audio_zh": [
+            68.688,
+            73.728
+          ],
+          "audio_bi": [
+            138.984,
+            150.048
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-3",
+      "part_code": "PART 03",
+      "label": "实战迁移 · 沿着裂缝长出最硬的铠甲",
+      "focus": "练层层递进与收尾对仗：最后一句 staying whole 与 turning our cracks into gold 形成清亮有力的对称节奏。",
+      "sentences": [
+        {
+          "en": "Human resilience works on this exact same principle when we stop wasting energy on cover-ups.",
+          "en_chunked": "Human resilience works / on this exact same principle / when we stop wasting energy / on cover-ups.",
+          "zh": "当我们不再把精力浪费在遮遮掩掩上时，人的心理韧性也遵循着完全相同的法则。",
+          "audio_en": [
+            76.32,
+            82.032
+          ],
+          "audio_zh": [
+            73.728,
+            79.032
+          ],
+          "audio_bi": [
+            150.048,
+            161.064
+          ]
+        },
+        {
+          "en": "A painful mistake only stays a weakness when you refuse to examine it in the light.",
+          "en_chunked": "A painful mistake / only stays a weakness / when you refuse to examine it / in the light.",
+          "zh": "一次痛苦的失误，只有在你拒绝把它摊在阳光下审视时，才会一直沦为你的软肋。",
+          "audio_en": [
+            82.032,
+            86.88
+          ],
+          "audio_zh": [
+            79.032,
+            84.648
+          ],
+          "audio_bi": [
+            161.064,
+            171.528
+          ]
+        },
+        {
+          "en": "Next time you stumble at work, trace the crack honestly instead of sweeping it under the rug.",
+          "en_chunked": "Next time you stumble at work, / trace the crack honestly / instead of sweeping it / under the rug.",
+          "zh": "下次在工作中跌跤时，坦诚地描摹出那道裂痕，而不是匆忙把它扫进地毯底下。",
+          "audio_en": [
+            86.88,
+            92.28
+          ],
+          "audio_zh": [
+            84.648,
+            90.216
+          ],
+          "audio_bi": [
+            171.528,
+            182.496
+          ]
+        },
+        {
+          "en": "Write down what broke, extract the clear lesson, and build a stronger habit right along that weak spot.",
+          "en_chunked": "Write down what broke, / extract the clear lesson, / and build a stronger habit / right along that weak spot.",
+          "zh": "写清楚到底是哪一环出了问题，提炼出明晰的教训，紧贴着那个薄弱点建立起更扎实的习惯。",
+          "audio_en": [
+            92.28,
+            98.424
+          ],
+          "audio_zh": [
+            90.216,
+            96.36
+          ],
+          "audio_bi": [
+            182.496,
+            194.784
+          ]
+        },
+        {
+          "en": "Your credibility grows fastest not when you claim perfection, but when people see how gracefully you repair a setback.",
+          "en_chunked": "Your credibility grows fastest / not when you claim perfection, / but when people see / how gracefully you repair a setback.",
+          "zh": "一个人信誉增长最快的时刻，从来不是自吹完美无缺的时候，而是别人亲眼看见你如何体面地修复一次挫折。",
+          "audio_en": [
+            98.424,
+            105.6
+          ],
+          "audio_zh": [
+            96.36,
+            103.416
+          ],
+          "audio_bi": [
+            194.784,
+            209.016
+          ]
+        },
+        {
+          "en": "We do not grow strong by staying whole; we grow strong by turning our cracks into gold.",
+          "en_chunked": "We do not grow strong / by staying whole; / we grow strong / by turning our cracks into gold.",
+          "zh": "让我们变得强大的，从来不是一生完美无损，而是把每一次碎裂的缝隙都锻造成金。",
+          "audio_en": [
+            105.6,
+            111.12
+          ],
+          "audio_zh": [
+            103.416,
+            108.984
+          ],
+          "audio_bi": [
+            209.016,
+            220.104
+          ]
+        }
+      ]
+    }
+  ],
+  "expressions": [
+    {
+      "intent": "破题与反差",
+      "en": "hide the scar and pretend nothing happened",
+      "zh": "藏起伤疤，假装无事发生",
+      "usage": "精准刻画个人或组织面对失误时的逃避心理，用来引出坦诚复盘的重要性。",
+      "example_en": "Healthy teams review failures openly rather than hide the scar and pretend nothing happened.",
+      "example_zh": "健康的团队会公开复盘失误，而不是藏起伤疤、假装无事发生。",
+      "audio_bi_en": [
+        221.976,
+        224.592
+      ],
+      "audio_bi_example_en": [
+        226.824,
+        232.368
+      ],
+      "audio_bi": [
+        221.976,
+        232.368
+      ]
+    },
+    {
+      "intent": "转折与反驳",
+      "en": "Rather than A, B ...",
+      "zh": "非但没有 A，反而 B……",
+      "usage": "置于句首的优雅对比结构，比 Instead of 更具书面与演讲质感。",
+      "example_en": "Rather than hiding our early product bugs, we shared our weekly fix log with users.",
+      "example_zh": "我们非但没有隐瞒早期的产品漏洞，反而向用户公开了每周修复日志。",
+      "audio_bi_en": [
+        232.368,
+        234.24
+      ],
+      "audio_bi_example_en": [
+        236.136,
+        241.296
+      ],
+      "audio_bi": [
+        232.368,
+        241.296
+      ]
+    },
+    {
+      "intent": "转折与反驳",
+      "en": "sweep it under the rug",
+      "zh": "把问题扫进地毯下（掩盖问题、粉饰太平）",
+      "usage": "母语者口语与商业评论中超高频习语，形象讽刺“眼不见心不烦”的遮丑行为。",
+      "example_en": "If you sweep a small client complaint under the rug, it will return as a crisis.",
+      "example_zh": "如果你把客户的小抱怨扫进地毯底下敷衍了事，它迟早会变成一场危机。",
+      "audio_bi_en": [
+        241.296,
+        243.168
+      ],
+      "audio_bi_example_en": [
+        246.264,
+        251.256
+      ],
+      "audio_bi": [
+        241.296,
+        251.256
+      ]
+    },
+    {
+      "intent": "框架与推进",
+      "en": "not when A, but when B",
+      "zh": "真正的契机不是在 A 时，而是在 B 时",
+      "usage": "深化观点的经典排比句式，非常适合在演讲或面试中展现成熟的职业观。",
+      "example_en": "Trust deepens fastest not when everything goes smoothly, but when you own up to an error.",
+      "example_zh": "信任加深最快的时候，不是顺风顺水之时，而是你坦荡承担失误的那一刻。",
+      "audio_bi_en": [
+        251.256,
+        253.296
+      ],
+      "audio_bi_example_en": [
+        256.152,
+        261.168
+      ],
+      "audio_bi": [
+        251.256,
+        261.168
+      ]
+    },
+    {
+      "intent": "行动与收尾",
+      "en": "turn our cracks into gold",
+      "zh": "把裂痕化作真金（把挫折变成勋章）",
+      "usage": "源自金缮哲学的诗意收尾表达，比 learn from failure 更让人过目不忘。",
+      "example_en": "Honest reflection is the craft that turns our cracks into gold.",
+      "example_zh": "坦诚复盘，就是那门把人生裂痕化作真金的手艺。",
+      "audio_bi_en": [
+        261.168,
+        263.088
+      ],
+      "audio_bi_example_en": [
+        265.968,
+        269.904
+      ],
+      "audio_bi": [
+        261.168,
+        269.904
+      ]
+    }
+  ],
+  "glossary": {
+    "ceramic": {
+      "word": "ceramic",
+      "ipa": "/səˈræmɪk/",
+      "pos": "adj. / n.",
+      "level": "CET-4 拓展",
+      "zh_context": "陶瓷的",
+      "zh_general": "陶瓷制品；陶艺的",
+      "chunk": "a favorite ceramic bowl（心爱的陶瓷碗）"
+    },
+    "shatters": {
+      "word": "shatter",
+      "ipa": "/ˈʃætər/",
+      "pos": "v.",
+      "level": "CET-6 / 生动动词",
+      "zh_context": "摔得粉碎，碎裂",
+      "zh_general": "粉碎；破灭；使震惊",
+      "chunk": "drops and shatters（掉落并摔碎）"
+    },
+    "setbacks": {
+      "word": "setback",
+      "ipa": "/ˈsetbæk/",
+      "pos": "n.",
+      "level": "CET-4 进阶",
+      "zh_context": "挫折，失利",
+      "zh_general": "挫折；倒退；阻碍",
+      "chunk": "mistakes and setbacks（失误与挫折）"
+    },
+    "detour": {
+      "word": "detour",
+      "ipa": "/ˈdiːtʊr/",
+      "pos": "n.",
+      "level": "CET-6 / 职场高频",
+      "zh_context": "弯路，绕行的经历",
+      "zh_general": "绕道；弯路；迂回",
+      "chunk": "a career detour（一段职业弯路）"
+    },
+    "flaw": {
+      "word": "flaw",
+      "ipa": "/flɔː/",
+      "pos": "n.",
+      "level": "CET-4 进阶",
+      "zh_context": "瑕疵，缺点",
+      "zh_general": "缺陷；裂纹；错误",
+      "chunk": "hiding every flaw（掩盖每一处瑕疵）"
+    },
+    "invincible": {
+      "word": "invincible",
+      "ipa": "/ɪnˈvɪnsəbl/",
+      "pos": "adj.",
+      "level": "进阶高频",
+      "zh_context": "无懈可击的，不可战胜的",
+      "zh_general": "无敌的；不可征服的",
+      "chunk": "look smooth and invincible（显得无懈可击）"
+    },
+    "fragile": {
+      "word": "fragile",
+      "ipa": "/ˈfrædʒl/",
+      "pos": "adj.",
+      "level": "CET-4 核心",
+      "zh_context": "脆弱的，易碎的",
+      "zh_general": "易碎的；虚弱的；脆弱的",
+      "chunk": "keeps us fragile（让我们一直脆弱）"
+    },
+    "radically": {
+      "word": "radically",
+      "ipa": "/ˈrædɪkli/",
+      "pos": "adv.",
+      "level": "CET-4 进阶",
+      "zh_context": "截然地，彻底地",
+      "zh_general": "根本上；彻底地",
+      "chunk": "a radically different art form（截然不同的艺术形式）"
+    },
+    "pottery": {
+      "word": "pottery",
+      "ipa": "/ˈpɑːtəri/",
+      "pos": "n.",
+      "level": "CET-4 拓展",
+      "zh_context": "陶器，瓷器",
+      "zh_general": "陶器；制陶手艺",
+      "chunk": "cracks in broken pottery（碎陶器上的裂纹）"
+    },
+    "artisans": {
+      "word": "artisan",
+      "ipa": "/ˈɑːrtɪzn/",
+      "pos": "n.",
+      "level": "人文高频",
+      "zh_context": "手艺人，匠人",
+      "zh_general": "工匠；手工业者",
+      "chunk": "artisans mix natural lacquer（匠人调和天然生漆）"
+    },
+    "mend": {
+      "word": "mend",
+      "ipa": "/mend/",
+      "pos": "v.",
+      "level": "CET-4 核心",
+      "zh_context": "修补，缝合修复",
+      "zh_general": "修理；修补；弥合",
+      "chunk": "mend each seam（修补每一道接缝）"
+    },
+    "seam": {
+      "word": "seam",
+      "ipa": "/siːm/",
+      "pos": "n.",
+      "level": "CET-6 / 活用词",
+      "zh_context": "接缝，接合线",
+      "zh_general": "接缝；衣缝；煤层",
+      "chunk": "the reinforced seam（加固后的接缝）"
+    },
+    "vessel": {
+      "word": "vessel",
+      "ipa": "/ˈvesl/",
+      "pos": "n.",
+      "level": "CET-4 进阶",
+      "zh_context": "器皿，容器",
+      "zh_general": "容器；船舰；血管",
+      "chunk": "where the vessel broke（器物碎裂之处）"
+    },
+    "prized": {
+      "word": "prized",
+      "ipa": "/praɪzd/",
+      "pos": "adj.",
+      "level": "CET-4 活用",
+      "zh_context": "珍贵的，备受珍视的",
+      "zh_general": "珍视的；宝贵的",
+      "chunk": "more prized than an untouched one（比完好原件更珍贵）"
+    },
+    "reinforced": {
+      "word": "reinforce",
+      "ipa": "/ˌriːɪnˈfɔːrs/",
+      "pos": "v.",
+      "level": "CET-4 核心",
+      "zh_context": "加固的，强化的",
+      "zh_general": "加强；加固；增援",
+      "chunk": "the reinforced seam（加固过的裂缝）"
+    },
+    "fracture": {
+      "word": "fracture",
+      "ipa": "/ˈfræktʃər/",
+      "pos": "n. / v.",
+      "level": "CET-6 / 主题词",
+      "zh_context": "裂痕，断裂处",
+      "zh_general": "骨折；裂缝；断裂",
+      "chunk": "the fracture does not ruin...（裂痕并未毁掉……）"
+    },
+    "resilience": {
+      "word": "resilience",
+      "ipa": "/rɪˈzɪliəns/",
+      "pos": "n.",
+      "level": "现代核心词",
+      "zh_context": "心理韧性，复原力",
+      "zh_general": "韧性；恢复力；弹性",
+      "chunk": "human resilience（人的心理韧性）"
+    },
+    "cover-ups": {
+      "word": "cover-up",
+      "ipa": "/ˈkʌvər ʌp/",
+      "pos": "n.",
+      "level": "活用短语词",
+      "zh_context": "遮掩，粉饰隐瞒",
+      "zh_general": "掩盖；隐瞒事实",
+      "chunk": "wasting energy on cover-ups（把精力耗在遮丑掩饰上）"
+    },
+    "stumble": {
+      "word": "stumble",
+      "ipa": "/ˈstʌmbl/",
+      "pos": "v.",
+      "level": "CET-4 进阶",
+      "zh_context": "跌跤，犯错受挫",
+      "zh_general": "绊倒；失足；结巴",
+      "chunk": "next time you stumble at work（下次在工作中跌跤时）"
+    },
+    "extract": {
+      "word": "extract",
+      "ipa": "/ɪkˈstrækt/",
+      "pos": "v.",
+      "level": "CET-4 进阶",
+      "zh_context": "提炼，汲取",
+      "zh_general": "提取；摘录；拔出",
+      "chunk": "extract the clear lesson（提炼出明晰的教训）"
+    },
+    "credibility": {
+      "word": "credibility",
+      "ipa": "/ˌkredəˈbɪləti/",
+      "pos": "n.",
+      "level": "职场核心词",
+      "zh_context": "可信度，个人信誉",
+      "zh_general": "信誉；公信力；可靠性",
+      "chunk": "your credibility grows fastest（你的信誉增长最快）"
+    },
+    "gracefully": {
+      "word": "gracefully",
+      "ipa": "/ˈɡreɪsfəli/",
+      "pos": "adv.",
+      "level": "CET-4 核心",
+      "zh_context": "从容体面地，优雅地",
+      "zh_general": "优雅地；得体地",
+      "chunk": "gracefully repair a setback（从容体面地修复挫折）"
+    }
+  },
+  "zh_voice": "zh-CN-YunyangNeural",
+  "zh_rate": "1.3x"
+}

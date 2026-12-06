@@ -1,0 +1,690 @@
+{
+  "date": "2026-11-02",
+  "issue_number": 1,
+  "category": "沟通表达",
+  "mood_tag": "🎯 化繁为简",
+  "tags": [
+    "费曼技巧",
+    "清晰表达",
+    "去术语化",
+    "深度理解"
+  ],
+  "title_en": "The Feynman Technique: Why Jargon Hides Fuzzy Thinking",
+  "title_zh": "费曼技巧：为什么听不懂往往不是因为你笨？",
+  "hook_zh": "为什么开会时总有人满嘴行业黑话，听得你直怀疑自己不够聪明？真正透彻的思考从不靠术语撑场面，听不懂往往是因为讲的人自己也没想明白。",
+  "source_inspiration": "Richard Feynman · Surely You're Joking, Mr. Feynman!",
+  "cefr_level": "CET-4 进阶 · 18 句精编",
+  "word_count_en": 288,
+  "char_count_zh": 537,
+  "target_wpm_en": 135,
+  "target_cpm_zh": 230,
+  "mental_model": {
+    "slug": "feynman-plain-speech",
+    "domain": "认知与表达",
+    "name": "费曼白话检验法 (The Feynman Plain-Speech Filter)",
+    "formula": "术语错觉 → 命名与理解剥离 → 十二岁听众测试 → 卡壳处回炉重造",
+    "summary_zh": "面对晦涩概念或对外沟通时，先戳破“术语越多越专业”的假象，区分“背下名词”与“通晓机制”，再用外行能懂的大白话倒逼逻辑闭环。",
+    "nodes": [
+      {
+        "step": "01 · 破除迷信",
+        "part_ref": "Part 01",
+        "cue_zh": "满嘴黑话常让人自我怀疑，实则是用大词掩盖半生不熟的想法",
+        "cue_en": "fancy buzzwords in meetings → quiet self-doubt → polite mask for fuzzy thinking",
+        "connector_zh": "你是否有过……表面上看……但实际上……",
+        "connector_en": "Have you ever ... On the surface ... In reality ..."
+      },
+      {
+        "step": "02 · 本质拆解",
+        "part_ref": "Part 02",
+        "cue_zh": "记住名词不等于懂原理；假装讲给十二岁孩子听，逻辑漏洞无处藏身",
+        "cue_en": "knowing a name vs. understanding how it works → explain to a twelve-year-old",
+        "connector_zh": "费曼划出了一条清晰界限……然而一旦追问……为了检验……",
+        "connector_en": "Feynman drew a sharp line between ... However, the moment ... At that level ..."
+      },
+      {
+        "step": "03 · 实战闭环",
+        "part_ref": "Part 03",
+        "cue_zh": "白纸写下核心逻辑，卡壳或想拽大词的地方，正是理解断裂之处",
+        "cue_en": "write on blank paper → pause where you reach for jargon → simplify until clear",
+        "connector_zh": "下次准备发言时……每当你卡壳……如果没法简单讲清……",
+        "connector_en": "Next time you prepare ... Whenever you get stuck ... If you cannot explain ..."
+      }
+    ]
+  },
+  "capsules": [
+    {
+      "id": "part-1",
+      "part_code": "PART 01",
+      "label": "现象与钩子 · 黑话背后的思维迷雾",
+      "focus": "练反差重音：On the surface 语气轻扬，In reality 沉稳落地，把 polite mask for fuzzy thinking 读得干净犀利。",
+      "sentences": [
+        {
+          "en": "Have you ever sat in a long meeting, listening to fancy buzzwords and wondering if you were the slow one in the room?",
+          "en_chunked": "Have you ever sat in a long meeting, / listening to fancy buzzwords / and wondering if you were / the slow one in the room?",
+          "zh": "你是否也坐过那种冗长的会议，听着满场的时髦黑话，暗自怀疑是不是只有自己反应慢？",
+          "audio_en": [
+            3.696,
+            9.48
+          ],
+          "audio_zh": [
+            3.528,
+            9.168
+          ],
+          "audio_bi": [
+            7.224,
+            18.648
+          ]
+        },
+        {
+          "en": "Speakers throw around big terms and crowded charts, sounding deeply impressive at first glance.",
+          "en_chunked": "Speakers throw around big terms / and crowded charts, / sounding deeply impressive / at first glance.",
+          "zh": "发言的人随口抛出大词和密密麻麻的图表，乍一听确实显得高深莫测。",
+          "audio_en": [
+            9.48,
+            15.48
+          ],
+          "audio_zh": [
+            9.168,
+            14.16
+          ],
+          "audio_bi": [
+            18.648,
+            29.64
+          ]
+        },
+        {
+          "en": "When we fail to follow their point, we quietly blame ourselves for lacking background knowledge.",
+          "en_chunked": "When we fail to follow their point, / we quietly blame ourselves / for lacking background knowledge.",
+          "zh": "一旦跟不上对方的思路，我们往往默默怪自己功底不够、见识太少。",
+          "audio_en": [
+            15.48,
+            21.024
+          ],
+          "audio_zh": [
+            14.16,
+            18.624
+          ],
+          "audio_bi": [
+            29.64,
+            39.648
+          ]
+        },
+        {
+          "en": "Yet Nobel physicist Richard Feynman noticed the exact opposite truth during his years at Princeton and Caltech.",
+          "en_chunked": "Yet Nobel physicist Richard Feynman / noticed the exact opposite truth / during his years / at Princeton and Caltech.",
+          "zh": "然而，诺奖物理学家理查德·费曼早年在普林斯顿与加州理工求学执教时，就看穿了截然相反的真相。",
+          "audio_en": [
+            21.024,
+            27.72
+          ],
+          "audio_zh": [
+            18.624,
+            25.464
+          ],
+          "audio_bi": [
+            39.648,
+            53.184
+          ]
+        },
+        {
+          "en": "On the surface, heavy jargon looks like a shining badge of deep expertise and authority.",
+          "en_chunked": "On the surface, / heavy jargon looks like / a shining badge / of deep expertise and authority.",
+          "zh": "表面上看，满口专业术语像是深厚功底与权威身份的闪亮勋章。",
+          "audio_en": [
+            27.72,
+            32.976
+          ],
+          "audio_zh": [
+            25.464,
+            30.168
+          ],
+          "audio_bi": [
+            53.184,
+            63.144
+          ]
+        },
+        {
+          "en": "In reality, complicated language often acts as a polite mask for fuzzy, half-baked thinking that cannot stand close questioning.",
+          "en_chunked": "In reality, / complicated language often acts / as a polite mask / for fuzzy, half-baked thinking / that cannot stand close questioning.",
+          "zh": "但实际上，绕来绕去的复杂措辞，往往只是给经不起细问的半生不熟想法披上一层体面外衣。",
+          "audio_en": [
+            32.976,
+            40.632
+          ],
+          "audio_zh": [
+            30.168,
+            36.504
+          ],
+          "audio_bi": [
+            63.144,
+            77.136
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-2",
+      "part_code": "PART 02",
+      "label": "核心模型 · 记住名字不等于懂了原理",
+      "focus": "练意群对比：knowing the name of something 与 truly understanding how it works 形成鲜明对照，语速稳而不急。",
+      "sentences": [
+        {
+          "en": "Feynman drew a sharp line between knowing the name of something and truly understanding how it works.",
+          "en_chunked": "Feynman drew a sharp line / between knowing the name of something / and truly understanding how it works.",
+          "zh": "费曼在“知道一件事物的名字”和“真正搞懂它如何运转”之间，划出了一条清晰的界限。",
+          "audio_en": [
+            40.632,
+            46.296
+          ],
+          "audio_zh": [
+            36.504,
+            41.832
+          ],
+          "audio_bi": [
+            77.136,
+            88.128
+          ]
+        },
+        {
+          "en": "Anyone can memorize a textbook label and repeat it in a confident voice.",
+          "en_chunked": "Anyone can memorize a textbook label / and repeat it / in a confident voice.",
+          "zh": "谁都可以背下教科书里的名词标签，再用笃定的语气复述出来。",
+          "audio_en": [
+            46.296,
+            50.832
+          ],
+          "audio_zh": [
+            41.832,
+            45.888
+          ],
+          "audio_bi": [
+            88.128,
+            96.72
+          ]
+        },
+        {
+          "en": "However, the moment someone asks what actually happens underneath, that smooth confidence quickly falls apart.",
+          "en_chunked": "However, / the moment someone asks / what actually happens underneath, / that smooth confidence / quickly falls apart.",
+          "zh": "可一旦有人追问底层到底是怎么回事，那份流利的自信瞬间就会露怯。",
+          "audio_en": [
+            50.832,
+            57.696
+          ],
+          "audio_zh": [
+            45.888,
+            50.64
+          ],
+          "audio_bi": [
+            96.72,
+            108.336
+          ]
+        },
+        {
+          "en": "To test his own mind, Feynman used a strict rule: explain the concept as if teaching a curious twelve-year-old.",
+          "en_chunked": "To test his own mind, / Feynman used a strict rule: / explain the concept / as if teaching a curious twelve-year-old.",
+          "zh": "为了检验自己的思考，费曼定下一条铁律：把概念当成讲给好奇的十二岁孩子听。",
+          "audio_en": [
+            57.696,
+            64.296
+          ],
+          "audio_zh": [
+            50.64,
+            56.016
+          ],
+          "audio_bi": [
+            108.336,
+            120.312
+          ]
+        },
+        {
+          "en": "At that plain level, you cannot hide behind technical shortcuts or vague industry slang.",
+          "en_chunked": "At that plain level, / you cannot hide behind / technical shortcuts / or vague industry slang.",
+          "zh": "一旦降到如此直白的层面，你就没法再躲在专业捷径或含糊的行话背后。",
+          "audio_en": [
+            64.296,
+            69.792
+          ],
+          "audio_zh": [
+            56.016,
+            61.104
+          ],
+          "audio_bi": [
+            120.312,
+            130.896
+          ]
+        },
+        {
+          "en": "Every hidden gap in your logic steps right out into plain daylight.",
+          "en_chunked": "Every hidden gap in your logic / steps right out / into plain daylight.",
+          "zh": "逻辑里每一处隐藏的断层，都会直接暴露在阳光之下。",
+          "audio_en": [
+            69.792,
+            73.56
+          ],
+          "audio_zh": [
+            61.104,
+            64.824
+          ],
+          "audio_bi": [
+            130.896,
+            138.384
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-3",
+      "part_code": "PART 03",
+      "label": "实战迁移 · 白纸与大白话自检法",
+      "focus": "练行动号召与金句收尾：最后一句 14 词金句放慢半拍，重读 explain simply 与 own it yet。",
+      "sentences": [
+        {
+          "en": "Next time you prepare a report or study a tough topic, put this simple filter to work.",
+          "en_chunked": "Next time you prepare a report / or study a tough topic, / put this simple filter to work.",
+          "zh": "下次准备汇报，或者啃一块硬骨头知识时，不妨立刻用上这层过滤器。",
+          "audio_en": [
+            73.56,
+            78.84
+          ],
+          "audio_zh": [
+            64.824,
+            69.408
+          ],
+          "audio_bi": [
+            138.384,
+            148.248
+          ]
+        },
+        {
+          "en": "Take a blank sheet of paper and write out the core idea in everyday words.",
+          "en_chunked": "Take a blank sheet of paper / and write out the core idea / in everyday words.",
+          "zh": "拿出一张白纸，完全用日常大白话把核心逻辑写下来。",
+          "audio_en": [
+            78.84,
+            83.424
+          ],
+          "audio_zh": [
+            69.408,
+            73.416
+          ],
+          "audio_bi": [
+            148.248,
+            156.84
+          ]
+        },
+        {
+          "en": "Whenever you get stuck or reach for a fancy phrase, pause right at that spot.",
+          "en_chunked": "Whenever you get stuck / or reach for a fancy phrase, / pause right at that spot.",
+          "zh": "每当你写不下去，或者下意识又想拽高级词汇时，立刻在那里停住。",
+          "audio_en": [
+            83.424,
+            88.488
+          ],
+          "audio_zh": [
+            73.416,
+            78.024
+          ],
+          "audio_bi": [
+            156.84,
+            166.512
+          ]
+        },
+        {
+          "en": "That awkward pause is rarely a speaking problem; it is where your real understanding breaks down.",
+          "en_chunked": "That awkward pause / is rarely a speaking problem; / it is where / your real understanding breaks down.",
+          "zh": "那个卡壳的瞬间，很少是因为嘴笨，而是你的真正理解恰好在那里断了链。",
+          "audio_en": [
+            88.488,
+            94.128
+          ],
+          "audio_zh": [
+            78.024,
+            82.824
+          ],
+          "audio_bi": [
+            166.512,
+            176.952
+          ]
+        },
+        {
+          "en": "Go back to the source, clear up the puzzle, and trim your sentences until a beginner nods effortlessly.",
+          "en_chunked": "Go back to the source, / clear up the puzzle, / and trim your sentences / until a beginner nods effortlessly.",
+          "zh": "回到源头资料把疑惑彻底理清，再不断删繁就简，直到外行听完也能轻松点头。",
+          "audio_en": [
+            94.128,
+            99.96
+          ],
+          "audio_zh": [
+            82.824,
+            88.464
+          ],
+          "audio_bi": [
+            176.952,
+            188.424
+          ]
+        },
+        {
+          "en": "If you cannot explain an idea simply, you do not truly own it yet.",
+          "en_chunked": "If you cannot explain an idea simply, / you do not truly own it yet.",
+          "zh": "如果你没法把一个想法讲得足够简单，说明你还没有真正拥有它。",
+          "audio_en": [
+            99.96,
+            104.016
+          ],
+          "audio_zh": [
+            88.464,
+            92.928
+          ],
+          "audio_bi": [
+            188.424,
+            196.944
+          ]
+        }
+      ]
+    }
+  ],
+  "expressions": [
+    {
+      "intent": "破题与反差",
+      "en": "act as a polite mask for ...",
+      "zh": "充当……的体面伪装 / 遮羞布",
+      "usage": "犀利又不失风度地揭示表象背后的真实问题，适合剖析无效流程或空洞汇报。",
+      "example_en": "Busy schedules often act as a polite mask for avoiding hard priorities.",
+      "example_zh": "排得满满当当的日程表，往往只是逃避核心难题的体面伪装。",
+      "audio_bi_en": [
+        198.816,
+        201.12
+      ],
+      "audio_bi_example_en": [
+        203.616,
+        208.608
+      ],
+      "audio_bi": [
+        198.816,
+        208.608
+      ]
+    },
+    {
+      "intent": "框架与推进",
+      "en": "draw a sharp line between A and B",
+      "zh": "在 A 与 B 之间划出清晰界限",
+      "usage": "厘清两个极易混淆的概念时最地道的主动动词表达，瞬间建立分析框架。",
+      "example_en": "Smart leaders draw a sharp line between motion and real progress.",
+      "example_zh": "聪明的领导者会在“瞎忙活”和“真进展”之间划出清晰界限。",
+      "audio_bi_en": [
+        208.608,
+        211.464
+      ],
+      "audio_bi_example_en": [
+        213.912,
+        218.448
+      ],
+      "audio_bi": [
+        208.608,
+        218.448
+      ]
+    },
+    {
+      "intent": "转折与反驳",
+      "en": "the moment someone asks ..., ... falls apart",
+      "zh": "一旦有人追问……，……就会瞬间露怯/垮掉",
+      "usage": "生动描绘经不起推敲的方案或说辞，画面感极强。",
+      "example_en": "The plan looked solid on slides, but the moment someone asked about costs, it fell apart.",
+      "example_zh": "这份方案在幻灯片上看着很稳，可一旦有人追问成本细节，立刻就站不住脚了。",
+      "audio_bi_en": [
+        218.448,
+        221.208
+      ],
+      "audio_bi_example_en": [
+        224.088,
+        229.824
+      ],
+      "audio_bi": [
+        218.448,
+        229.824
+      ]
+    },
+    {
+      "intent": "框架与推进",
+      "en": "hide behind technical shortcuts",
+      "zh": "躲在专业术语/技术捷径背后",
+      "usage": "提醒自己或团队摒弃行话、直面底层逻辑时的有力表达。",
+      "example_en": "Good writers never hide behind technical shortcuts when addressing general readers.",
+      "example_zh": "优秀的写作者面对大众读者时，从不躲在晦涩的专业术语背后。",
+      "audio_bi_en": [
+        229.824,
+        232.128
+      ],
+      "audio_bi_example_en": [
+        234.48,
+        239.448
+      ],
+      "audio_bi": [
+        229.824,
+        239.448
+      ]
+    },
+    {
+      "intent": "行动与收尾",
+      "en": "truly own an idea",
+      "zh": "真正吃透/内化一个想法",
+      "usage": "英语里用 own 代替 understand deeply，短促有力，强调知识已彻底变成自己的东西。",
+      "example_en": "You only truly own an idea after you put it into your own plain words.",
+      "example_zh": "只有用自己的大白话重述一遍，你才算真正吃透了这个想法。",
+      "audio_bi_en": [
+        239.448,
+        241.32
+      ],
+      "audio_bi_example_en": [
+        243.504,
+        247.848
+      ],
+      "audio_bi": [
+        239.448,
+        247.848
+      ]
+    }
+  ],
+  "glossary": {
+    "buzzwords": {
+      "word": "buzzword",
+      "ipa": "/ˈbʌzwɜːrd/",
+      "pos": "n.",
+      "level": "CET-4 拓展",
+      "zh_context": "时髦黑话，流行行话",
+      "zh_general": "流行词；专业时髦用语",
+      "chunk": "listen to fancy buzzwords（听着花哨的时髦黑话）"
+    },
+    "impressive": {
+      "word": "impressive",
+      "ipa": "/ɪmˈpresɪv/",
+      "pos": "adj.",
+      "level": "CET-4 核心",
+      "zh_context": "令人肃然起敬的，高深莫测的",
+      "zh_general": "给人深刻印象的；令人赞叹的",
+      "chunk": "sound deeply impressive（听起来高深莫测）"
+    },
+    "blame": {
+      "word": "blame",
+      "ipa": "/bleɪm/",
+      "pos": "v. / n.",
+      "level": "CET-4 核心",
+      "zh_context": "责怪，归咎于",
+      "zh_general": "责备；把……归咎于",
+      "chunk": "quietly blame ourselves（暗自责怪自己）"
+    },
+    "lacking": {
+      "word": "lack",
+      "ipa": "/læk/",
+      "pos": "v. / n.",
+      "level": "CET-4 核心",
+      "zh_context": "缺乏，缺少",
+      "zh_general": "缺乏；不足",
+      "chunk": "for lacking background knowledge（因为缺乏背景知识）"
+    },
+    "jargon": {
+      "word": "jargon",
+      "ipa": "/ˈdʒɑːrɡən/",
+      "pos": "n.",
+      "level": "CET-4 拓展",
+      "zh_context": "行业黑话，专业术语",
+      "zh_general": "行话；切口",
+      "chunk": "heavy jargon（晦涩的行业术语）"
+    },
+    "badge": {
+      "word": "badge",
+      "ipa": "/bædʒ/",
+      "pos": "n.",
+      "level": "CET-4 核心",
+      "zh_context": "象征，身份勋章",
+      "zh_general": "徽章；证章；标志",
+      "chunk": "a badge of deep expertise（资深专业的身份勋章）"
+    },
+    "expertise": {
+      "word": "expertise",
+      "ipa": "/ˌekspɜːrˈtiːz/",
+      "pos": "n.",
+      "level": "CET-4 进阶",
+      "zh_context": "深厚造诣，专业功底",
+      "zh_general": "专门知识；专长",
+      "chunk": "deep expertise（深厚的专业功底）"
+    },
+    "fuzzy": {
+      "word": "fuzzy",
+      "ipa": "/ˈfʌzi/",
+      "pos": "adj.",
+      "level": "CET-4 拓展",
+      "zh_context": "模糊不清的，混乱的",
+      "zh_general": "模糊的；毛茸茸的",
+      "chunk": "fuzzy, half-baked thinking（模糊且半生不熟的想法）"
+    },
+    "half-baked": {
+      "word": "half-baked",
+      "ipa": "/ˌhæf ˈbeɪkt/",
+      "pos": "adj.",
+      "level": "CET-4 拓展",
+      "zh_context": "半生不熟的，未深思熟虑的",
+      "zh_general": "不成熟的；考虑不周的",
+      "chunk": "half-baked thinking（半生不熟的思考）"
+    },
+    "memorize": {
+      "word": "memorize",
+      "ipa": "/ˈmeməraɪz/",
+      "pos": "v.",
+      "level": "CET-4 核心",
+      "zh_context": "死记硬背，背诵",
+      "zh_general": "记忆；背熟",
+      "chunk": "memorize a textbook label（背下课本标签）"
+    },
+    "underneath": {
+      "word": "underneath",
+      "ipa": "/ˌʌndərˈniːθ/",
+      "pos": "adv. / prep.",
+      "level": "CET-4 核心",
+      "zh_context": "在底层，在表象之下",
+      "zh_general": "在……下面；在底下",
+      "chunk": "what actually happens underneath（底层究竟发生了什么）"
+    },
+    "strict": {
+      "word": "strict",
+      "ipa": "/strɪkt/",
+      "pos": "adj.",
+      "level": "CET-4 核心",
+      "zh_context": "严格的，不留情面的",
+      "zh_general": "严格的；严厉的；精确的",
+      "chunk": "use a strict rule（采用一条严格的铁律）"
+    },
+    "curious": {
+      "word": "curious",
+      "ipa": "/ˈkjʊriəs/",
+      "pos": "adj.",
+      "level": "CET-4 核心",
+      "zh_context": "充满好奇的",
+      "zh_general": "好奇的；奇特的",
+      "chunk": "a curious twelve-year-old（充满好奇的十二岁孩子）"
+    },
+    "plain": {
+      "word": "plain",
+      "ipa": "/pleɪn/",
+      "pos": "adj.",
+      "level": "CET-4 核心",
+      "zh_context": "直白的，浅显易懂的",
+      "zh_general": "清楚的；朴素的；平原",
+      "chunk": "at that plain level（在那样直白的层面上）"
+    },
+    "shortcuts": {
+      "word": "shortcut",
+      "ipa": "/ˈʃɔːrtkʌt/",
+      "pos": "n.",
+      "level": "CET-4 核心",
+      "zh_context": "偷懒的捷径",
+      "zh_general": "捷径；近路；快捷键",
+      "chunk": "hide behind technical shortcuts（躲在专业捷径背后）"
+    },
+    "vague": {
+      "word": "vague",
+      "ipa": "/veɪɡ/",
+      "pos": "adj.",
+      "level": "CET-4 核心",
+      "zh_context": "含糊其辞的",
+      "zh_general": "模糊的；不明确的",
+      "chunk": "vague industry slang（含糊的行业行话）"
+    },
+    "filter": {
+      "word": "filter",
+      "ipa": "/ˈfɪltər/",
+      "pos": "n. / v.",
+      "level": "CET-4 核心",
+      "zh_context": "检验标准，过滤器",
+      "zh_general": "过滤器；滤镜；过滤",
+      "chunk": "put this simple filter to work（把这层过滤器用起来）"
+    },
+    "blank": {
+      "word": "blank",
+      "ipa": "/blæŋk/",
+      "pos": "adj. / n.",
+      "level": "CET-4 核心",
+      "zh_context": "空白的",
+      "zh_general": "空白的；茫然的；空格",
+      "chunk": "a blank sheet of paper（一张白纸）"
+    },
+    "awkward": {
+      "word": "awkward",
+      "ipa": "/ˈɔːkwərd/",
+      "pos": "adj.",
+      "level": "CET-4 核心",
+      "zh_context": "卡壳的，窘迫的",
+      "zh_general": "尴尬的；笨拙的；棘手的",
+      "chunk": "that awkward pause（那个卡壳的停顿）"
+    },
+    "puzzle": {
+      "word": "puzzle",
+      "ipa": "/ˈpʌzl/",
+      "pos": "n. / v.",
+      "level": "CET-4 核心",
+      "zh_context": "疑惑，费解之处",
+      "zh_general": "谜题；困惑；使迷惑",
+      "chunk": "clear up the puzzle（把疑惑彻底理清）"
+    },
+    "trim": {
+      "word": "trim",
+      "ipa": "/trɪm/",
+      "pos": "v.",
+      "level": "CET-4 进阶",
+      "zh_context": "删繁就简，精简",
+      "zh_general": "修剪；削减；装饰",
+      "chunk": "trim your sentences（精简你的句子）"
+    },
+    "effortlessly": {
+      "word": "effortlessly",
+      "ipa": "/ˈefərtləsli/",
+      "pos": "adv.",
+      "level": "CET-4 进阶",
+      "zh_context": "毫不费力地，轻松地",
+      "zh_general": "轻松地；不费力地",
+      "chunk": "nod effortlessly（毫不费力地点头）"
+    }
+  },
+  "zh_voice": "zh-CN-YunyangNeural",
+  "zh_rate": "1.3x"
+}

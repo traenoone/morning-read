@@ -1,17 +1,17 @@
 {
   "cefr_target": "CET-4",
   "word_count_range_en": [280, 360],
-  "char_count_range_zh": [520, 680],
+  "char_count_range_zh": [500, 680],
   "upcoming_queue": [],
   "categories": [
     {
       "name": "商业洞察",
-      "description": "组织效率、商业模式、高管决策框架、供应链与产品思维、金钱心理学",
+      "description": "组织效率、商业模式、高管决策框架、产品与定价思维、金钱心理学",
       "inspirations": [
         "Jeff Bezos Letters",
         "Morgan Housel",
         "Harvard Business Review",
-        "Paul Graham",
+        "Clayton Christensen",
         "Charlie Munger"
       ],
       "rss_feeds": [
@@ -22,18 +22,62 @@
     },
     {
       "name": "科技人文",
-      "description": "AI与人类心智、工具哲学、设计美学、科学史经典实验、注意力与认知科学",
+      "description": "AI与人类心智、工具哲学、设计美学、科学史经典实验、防错与系统思维",
       "inspirations": [
         "Steve Jobs",
-        "Kevin Kelly",
-        "Derek Sivers",
-        "Aeon Essays",
-        "Farnam Street"
+        "Don Norman",
+        "Atul Gawande",
+        "Steven Johnson",
+        "Aeon Essays"
       ],
       "rss_feeds": [
         "https://fs.blog/feed/",
-        "https://sive.rs/en.atom",
         "https://aeon.co/feed.rss"
+      ]
+    },
+    {
+      "name": "生活哲思",
+      "description": "留白复利、长期主义配速、目标减法、可控圈哲学、反脆弱与内心秩序",
+      "inspirations": [
+        "Derek Sivers",
+        "Seneca & Epictetus",
+        "Morgan Housel",
+        "Jim Collins",
+        "Oliver Burkeman"
+      ],
+      "rss_feeds": [
+        "https://sive.rs/en.atom",
+        "https://fs.blog/feed/"
+      ]
+    },
+    {
+      "name": "奇妙心理",
+      "description": "聚光灯效应、习惯微启动、认知偏差、沉没成本、选择过载与心流校准",
+      "inspirations": [
+        "Daniel Kahneman",
+        "Richard Thaler",
+        "James Clear",
+        "Dan Ariely",
+        "Sheena Iyengar"
+      ],
+      "rss_feeds": [
+        "https://fs.blog/feed/",
+        "https://nesslabs.com/feed"
+      ]
+    },
+    {
+      "name": "沟通表达",
+      "description": "结论先行、费曼降维解释、非暴力反馈、故事说服力、校准式提问与高情商对话",
+      "inspirations": [
+        "Richard Feynman",
+        "Chip & Dan Heath",
+        "Chris Voss",
+        "Kim Scott",
+        "Barbara Minto"
+      ],
+      "rss_feeds": [
+        "http://feeds.harvardbusiness.org/harvardbusiness",
+        "https://fs.blog/feed/"
       ]
     }
   ]

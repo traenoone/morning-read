@@ -155,7 +155,79 @@ def master_baritone_studio(wav: np.ndarray, sr: int = 24000) -> np.ndarray:
     return y.astype(np.float32)
 
 
-def trim_edges(wav: np.ndarray, sr: int, thresh: float = 0.011, pad_head: float = 0.045, pad_tail: float = 0.24) -> np.ndarray:
+def wsola_time_stretch(wav: np.ndarray, rate: float = 1.30, sr: int = 24000) -> np.ndarray:
+    """
+    Broadcast-grade WSOLA (Waveform Similarity Overlap-Add) speech time-stretcher.
+    Accelerates Mandarin speech to `rate` (e.g. 1.30x) as the new 1.0x baseline
+    with ZERO pitch shift and ZERO phase-vocoder metallic artifacts.
+    """
+    if abs(rate - 1.0) < 0.01 or len(wav) < int(0.08 * sr):
+        return wav.astype(np.float32)
+
+    win_len = int(round(0.032 * sr))  # 32ms Hann grain (768 samples @ 24kHz)
+    if win_len % 2 == 1:
+        win_len += 1
+    syn_hop = win_len // 2  # 50% Hann overlap -> exact COLA unity gain!
+    ana_hop = syn_hop * rate
+    tol = int(round(0.011 * sr))  # ±11ms pitch-period alignment search
+
+    win = np.hanning(win_len).astype(np.float32)
+    n_in = len(wav)
+    est_out = int(n_in / rate) + win_len * 2
+    out = np.zeros(est_out, dtype=np.float32)
+    norm = np.zeros(est_out, dtype=np.float32)
+
+    # First grain
+    out[:win_len] += wav[:win_len] * win
+    norm[:win_len] += win
+    prev_ana = 0
+    syn_pos = syn_hop
+    step_idx = 1
+
+    while True:
+        natural_next = prev_ana + syn_hop
+        target_ana = int(round(step_idx * ana_hop))
+        if target_ana + win_len + tol >= n_in:
+            break
+
+        # Reference continuation from previous grain to lock fundamental pitch phase
+        if natural_next + win_len <= n_in:
+            ref_seg = wav[natural_next : natural_next + win_len]
+            s_min = max(0, target_ana - tol)
+            s_max = min(n_in - win_len, target_ana + tol)
+            if s_max > s_min and float(np.dot(ref_seg, ref_seg)) > 1e-6:
+                search_region = wav[s_min : s_max + win_len]
+                # Fast FFT cross-correlation across search window
+                corr = signal.correlate(search_region, ref_seg, mode="valid", method="fft")
+                # Normalize by local window energy to avoid drifting toward louder peaks
+                local_e = np.convolve(search_region**2, np.ones(win_len, dtype=np.float32), mode="valid")
+                scores = corr / (np.sqrt(np.maximum(local_e, 1e-8)) + 1e-6)
+                best_ana = s_min + int(np.argmax(scores))
+            else:
+                best_ana = target_ana
+        else:
+            best_ana = target_ana
+
+        if syn_pos + win_len > len(out):
+            out = np.pad(out, (0, win_len * 4))
+            norm = np.pad(norm, (0, win_len * 4))
+
+        grain = wav[best_ana : best_ana + win_len] * win
+        out[syn_pos : syn_pos + win_len] += grain
+        norm[syn_pos : syn_pos + win_len] += win
+
+        prev_ana = best_ana
+        syn_pos += syn_hop
+        step_idx += 1
+
+    valid_len = syn_pos + syn_hop
+    mask = norm[:valid_len] > 1e-4
+    res = np.zeros(valid_len, dtype=np.float32)
+    res[mask] = out[:valid_len][mask] / norm[:valid_len][mask]
+    return np.clip(res, -0.95, 0.95).astype(np.float32)
+
+
+def trim_edges(wav: np.ndarray, sr: int, thresh: float = 0.011, pad_head: float = 0.04, pad_tail: float = 0.18) -> np.ndarray:
     idx = np.where(np.abs(wav) > thresh)[0]
     if len(idx) == 0:
         return wav
@@ -169,8 +241,8 @@ def trim_edges(wav: np.ndarray, sr: int, thresh: float = 0.011, pad_head: float 
         trimmed[:fade_len] *= np.linspace(0.0, 1.0, fade_len, dtype=np.float32)
         trimmed[-fade_len:] *= np.linspace(1.0, 0.0, fade_len, dtype=np.float32)
 
-    # Natural inter-sentence breath room
-    tail_silence = np.zeros(int(0.20 * sr), dtype=np.float32)
+    # Compact natural inter-sentence breath room matching 1.3x brisk cadence
+    tail_silence = np.zeros(int(0.15 * sr), dtype=np.float32)
     return np.concatenate([trimmed, tail_silence])
 
 
@@ -235,6 +307,7 @@ def main() -> None:
     raw_ref_audio = req["ref_audio"]
     ref_text = req["ref_text"]
     speed = float(req.get("speed", 1.02))
+    post_tempo = float(req.get("post_tempo", 1.30))
     nfe_step = int(req.get("nfe_step", 28))
     cfg_strength = float(req.get("cfg_strength", 2.15))
     pitch_semitones = float(req.get("pitch_semitones", -0.25))
@@ -273,7 +346,8 @@ def main() -> None:
             seed=300 + idx,
         )
         mastered = master_baritone_studio(np.asarray(wav, dtype=np.float32), sr)
-        wav_np = trim_edges(mastered, sr)
+        stretched = wsola_time_stretch(mastered, rate=post_tempo, sr=sr)
+        wav_np = trim_edges(stretched, sr)
         mp3_bytes = encode_cbr_mp3_24k_48k(wav_np, sr)
         clips_b64.append(base64.b64encode(mp3_bytes).decode("ascii"))
         print(f"[BaritoneClone] [{idx}/{len(texts)}] {len(mp3_bytes)/6000.0:.2f}s | {gen_txt[:28]}...", file=sys.stderr, flush=True)

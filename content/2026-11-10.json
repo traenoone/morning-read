@@ -1,0 +1,689 @@
+{
+  "date": "2026-11-10",
+  "issue_number": 9,
+  "category": "科技人文",
+  "mood_tag": "🔭 跨界好奇",
+  "tags": [
+    "跨界创新",
+    "科学史",
+    "工具迁移",
+    "好奇心"
+  ],
+  "title_en": "Pointing the Glass Upward: How Curiosity Turns Everyday Tools into Breakthroughs",
+  "title_zh": "伽利略的望远镜：颠覆时代的突破，往往始于把旧工具抬高仰角",
+  "hook_zh": "望远镜根本不是伽利略发明的，为什么改变人类宇宙观的偏偏是他？颠覆时代的突破很少靠凭空造新轮子，而是把成熟工具借到没人看过的角落。",
+  "source_inspiration": "Steven Johnson (Where Good Ideas Come From) · History of Science",
+  "cefr_level": "CET-4 进阶 · 19 句精编",
+  "word_count_en": 294,
+  "char_count_zh": 613,
+  "target_wpm_en": 135,
+  "target_cpm_zh": 230,
+  "mental_model": {
+    "slug": "cross-domain-lens",
+    "domain": "创新与思考",
+    "name": "跨界仰角迁移模型 (Cross-Domain Lens Shift)",
+    "formula": "原创神话破除 → 航海工具抬向夜空 → 跨界借镜破局",
+    "summary_zh": "重大创新往往不是从零发明全新硬件，而是像伽利略把航海商人的望远镜抬高九十度对准夜空一样：把 A 领域习以为常的成熟工具或方法，迁移到从来没人试用过的 B 问题上。",
+    "nodes": [
+      {
+        "step": "01 · 破除迷思",
+        "part_ref": "Part 01",
+        "cue_zh": "大众误区：以为伽利略发明了望远镜；其实荷兰工匠早造出来了，大家都只拿它平视海面",
+        "cue_en": "common myth → Galileo didn't invent the telescope → merchants only pointed it horizontally at ships",
+        "connector_zh": "在很多人的印象里……但历史真相并非如此……当时几乎所有人都只……",
+        "connector_en": "Most people picture ... Yet history tells a different story ... Nearly everyone pointed it ..."
+      },
+      {
+        "step": "02 · 关键抬手",
+        "part_ref": "Part 02",
+        "cue_zh": "伽利略磨好镜片后做了一个微小却颠覆的动作：把镜筒向上抬高九十度，首次看清月球环形山与木星卫星",
+        "cue_en": "improved lenses + one radical gesture → tilted the tube upward at night → saw moon craters & Jupiter's moons",
+        "connector_zh": "伽利略真正与众不同的一步是……在一个晴朗的冬夜……仅仅改变了镜筒的角度……",
+        "connector_en": "What set Galileo apart was ... On a clear winter night ... By simply changing the angle ..."
+      },
+      {
+        "step": "03 · 跨界借镜",
+        "part_ref": "Part 03",
+        "cue_zh": "创新的本质是“旧工具+新方向”：别苦等全新发明，把手头熟悉的技能对准隔壁行业的盲区",
+        "cue_en": "innovation = mature tool + fresh direction → borrow lenses across fields → tilt an old lens upward",
+        "connector_zh": "四百年后的今天……当你卡在某个难题里……突破很少需要全新工具，有时你只需要……",
+        "connector_en": "Four centuries later ... Next time your work hits a wall ... Breakthroughs rarely require ..."
+      }
+    ]
+  },
+  "capsules": [
+    {
+      "id": "part-1",
+      "part_code": "PART 01",
+      "label": "历史反差 · 被全欧洲平端着的望远镜",
+      "focus": "练对比叙事：did not invent 重读打破常识，merchant ships 与 enemy sails 读出实用主义的局促感。",
+      "sentences": [
+        {
+          "en": "Most people assume Galileo invented the telescope, yet history tells a much more interesting story.",
+          "en_chunked": "Most people assume / Galileo invented the telescope, / yet history tells / a much more interesting story.",
+          "zh": "大多数人都以为望远镜是伽利略发明的，但真实的历史要有趣得多。",
+          "audio_en": [
+            5.136,
+            11.208
+          ],
+          "audio_zh": [
+            5.112,
+            9.936
+          ],
+          "audio_bi": [
+            10.248,
+            21.144
+          ]
+        },
+        {
+          "en": "Dutch spectacle makers had already put two lenses inside a tube a year before Galileo touched one.",
+          "en_chunked": "Dutch spectacle makers / had already put two lenses / inside a tube / a year before Galileo touched one.",
+          "zh": "早在伽利略摸到望远镜的一年前，荷兰的眼镜匠就已经把两片透镜装进圆筒里了。",
+          "audio_en": [
+            11.208,
+            17.088
+          ],
+          "audio_zh": [
+            9.936,
+            15.48
+          ],
+          "audio_bi": [
+            21.144,
+            32.568
+          ]
+        },
+        {
+          "en": "Across Europe, generals and harbor merchants quickly bought this clever new gadget.",
+          "en_chunked": "Across Europe, / generals and harbor merchants / quickly bought / this clever new gadget.",
+          "zh": "在当时的欧洲各地，将军和港口商人们很快抢购起了这件精巧的新玩意儿。",
+          "audio_en": [
+            17.088,
+            22.056
+          ],
+          "audio_zh": [
+            15.48,
+            20.616
+          ],
+          "audio_bi": [
+            32.568,
+            42.672
+          ]
+        },
+        {
+          "en": "However, nearly everyone used it in the exact same horizontal way.",
+          "en_chunked": "However, / nearly everyone used it / in the exact same / horizontal way.",
+          "zh": "然而，几乎所有人用它的姿势都一模一样——平端着往前看。",
+          "audio_en": [
+            22.056,
+            26.496
+          ],
+          "audio_zh": [
+            20.616,
+            24.672
+          ],
+          "audio_bi": [
+            42.672,
+            51.168
+          ]
+        },
+        {
+          "en": "Generals scanned distant hills for enemy flags, while traders watched the sea for incoming cargo ships.",
+          "en_chunked": "Generals scanned distant hills / for enemy flags, / while traders watched the sea / for incoming cargo ships.",
+          "zh": "将军们拿它扫视远处的山头搜寻敌军旗帜，商人们则盯着海面盼望进港的货船。",
+          "audio_en": [
+            26.496,
+            32.856
+          ],
+          "audio_zh": [
+            24.672,
+            30.432
+          ],
+          "audio_bi": [
+            51.168,
+            63.288
+          ]
+        },
+        {
+          "en": "To them, the glass tube was simply a practical tool for making money or winning battles.",
+          "en_chunked": "To them, / the glass tube / was simply a practical tool / for making money or winning battles.",
+          "zh": "在他们眼里，这根玻璃圆筒不过是一件用来赚钱或打胜仗的实用工具。",
+          "audio_en": [
+            32.856,
+            38.472
+          ],
+          "audio_zh": [
+            30.432,
+            34.944
+          ],
+          "audio_bi": [
+            63.288,
+            73.416
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-2",
+      "part_code": "PART 02",
+      "label": "颠覆瞬间 · 抬高九十度的好奇心",
+      "focus": "练画面开阔感：pointed it straight up 语调上扬拉开空间，rough mountains 与 four tiny moons 读出惊叹发现感。",
+      "sentences": [
+        {
+          "en": "When Galileo heard about the device in 1609, he first ground sharper lenses to boost its power.",
+          "en_chunked": "When Galileo heard about the device / in 1609, / he first ground sharper lenses / to boost its power.",
+          "zh": "1609 年伽利略听说这件器物后，先是亲手打磨了更清晰的镜片，把放大倍数提了上去。",
+          "audio_en": [
+            38.472,
+            45.024
+          ],
+          "audio_zh": [
+            34.944,
+            40.8
+          ],
+          "audio_bi": [
+            73.416,
+            85.824
+          ]
+        },
+        {
+          "en": "Then, on a crisp autumn evening, he made one tiny move nobody else bothered to try.",
+          "en_chunked": "Then, / on a crisp autumn evening, / he made one tiny move / nobody else bothered to try.",
+          "zh": "接着，在一个清朗的秋夜，他做了一个旁人都懒得去试的微小动作。",
+          "audio_en": [
+            45.024,
+            50.256
+          ],
+          "audio_zh": [
+            40.8,
+            45.36
+          ],
+          "audio_bi": [
+            85.824,
+            95.616
+          ]
+        },
+        {
+          "en": "Instead of pointing the tube across the harbor, he tilted it straight up toward the night sky.",
+          "en_chunked": "Instead of pointing the tube / across the harbor, / he tilted it straight up / toward the night sky.",
+          "zh": "他没有把镜筒对准远处的海港，而是把它直直抬起，指向了头顶的夜空。",
+          "audio_en": [
+            50.256,
+            55.344
+          ],
+          "audio_zh": [
+            45.36,
+            50.256
+          ],
+          "audio_bi": [
+            95.616,
+            105.6
+          ]
+        },
+        {
+          "en": "Within a few short weeks, centuries of rigid old textbooks began to crumble before his eyes.",
+          "en_chunked": "Within a few short weeks, / centuries of rigid old textbooks / began to crumble / before his eyes.",
+          "zh": "短短几个星期之内，统治了数百年之久的死板旧教科书，开始在他眼前土崩瓦解。",
+          "audio_en": [
+            55.344,
+            61.152
+          ],
+          "audio_zh": [
+            50.256,
+            55.608
+          ],
+          "audio_bi": [
+            105.6,
+            116.76
+          ]
+        },
+        {
+          "en": "He saw rough mountains and deep shadows on the moon, plus four tiny moons circling bright Jupiter.",
+          "en_chunked": "He saw rough mountains / and deep shadows on the moon, / plus four tiny moons / circling bright Jupiter.",
+          "zh": "他看清了月球表面崎岖的山脉与幽深的阴影，还发现了四颗绕着明亮木星旋转的小卫星。",
+          "audio_en": [
+            61.152,
+            67.032
+          ],
+          "audio_zh": [
+            55.608,
+            61.776
+          ],
+          "audio_bi": [
+            116.76,
+            128.808
+          ]
+        },
+        {
+          "en": "None of those wonders were hidden by distance alone; they were hidden by human habit.",
+          "en_chunked": "None of those wonders / were hidden by distance alone; / they were hidden / by human habit.",
+          "zh": "这些宇宙奇观并不是单单被遥远的距离藏了起来，而是被人类低头平视的思维惯性挡住了。",
+          "audio_en": [
+            67.032,
+            71.88
+          ],
+          "audio_zh": [
+            61.776,
+            67.728
+          ],
+          "audio_bi": [
+            128.808,
+            139.608
+          ]
+        },
+        {
+          "en": "By changing the angle of a sailor's everyday tool, Galileo changed humanity's place in the universe.",
+          "en_chunked": "By changing the angle / of a sailor's everyday tool, / Galileo changed humanity's place / in the universe.",
+          "zh": "仅仅改变了水手日常工具的仰角，伽利略就彻底改写了人类在宇宙中的位置。",
+          "audio_en": [
+            71.88,
+            78.264
+          ],
+          "audio_zh": [
+            67.728,
+            73.056
+          ],
+          "audio_bi": [
+            139.608,
+            151.32
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-3",
+      "part_code": "PART 03",
+      "label": "现实迁移 · 把手头的旧工具借去新角落",
+      "focus": "练启发式收尾：rarely means inventing 语速平稳从容，最后一句在 tilt an old lens upward 处轻巧扬起，留出余味。",
+      "sentences": [
+        {
+          "en": "Four hundred years later, we still fall for the myth that innovation starts from scratch.",
+          "en_chunked": "Four hundred years later, / we still fall for the myth / that innovation starts from scratch.",
+          "zh": "四百年后的今天，我们依然容易迷信一种神话：以为创新必须从零开始凭空创造。",
+          "audio_en": [
+            78.264,
+            83.304
+          ],
+          "audio_zh": [
+            73.056,
+            78.408
+          ],
+          "audio_bi": [
+            151.32,
+            161.712
+          ]
+        },
+        {
+          "en": "In practice, great leaps often happen when someone borrows a mature tool from next door.",
+          "en_chunked": "In practice, / great leaps often happen / when someone borrows a mature tool / from next door.",
+          "zh": "但在现实里，巨大的飞跃往往发生在有人把隔壁行业用熟的工具“借过来”的那一刻。",
+          "audio_en": [
+            83.304,
+            88.584
+          ],
+          "audio_zh": [
+            78.408,
+            83.784
+          ],
+          "audio_bi": [
+            161.712,
+            172.368
+          ]
+        },
+        {
+          "en": "A game designer brings storytelling rules into language apps, or a doctor applies aviation checklists to surgery.",
+          "en_chunked": "A game designer / brings storytelling rules into language apps, / or a doctor / applies aviation checklists to surgery.",
+          "zh": "比如游戏设计师把叙事法则搬进语言学习软件，或是外科医生把航空安全检查单引入手术室。",
+          "audio_en": [
+            88.584,
+            95.832
+          ],
+          "audio_zh": [
+            83.784,
+            90.288
+          ],
+          "audio_bi": [
+            172.368,
+            186.12
+          ]
+        },
+        {
+          "en": "Next time your project hits a wall, stop waiting for magic technology.",
+          "en_chunked": "Next time your project hits a wall, / stop waiting for / magic technology.",
+          "zh": "下次当你的项目撞上南墙时，别再苦等什么神奇的新技术从天而降。",
+          "audio_en": [
+            95.832,
+            100.344
+          ],
+          "audio_zh": [
+            90.288,
+            94.944
+          ],
+          "audio_bi": [
+            186.12,
+            195.288
+          ]
+        },
+        {
+          "en": "Look at the ordinary tools already sitting on your desk and ask where nobody has aimed them yet.",
+          "en_chunked": "Look at the ordinary tools / already sitting on your desk / and ask where nobody / has aimed them yet.",
+          "zh": "低头看看你手头现成的寻常工具，问问自己：还有哪个角落，是从来没人把镜头对准过的？",
+          "audio_en": [
+            100.344,
+            105.504
+          ],
+          "audio_zh": [
+            94.944,
+            100.92
+          ],
+          "audio_bi": [
+            195.288,
+            206.424
+          ]
+        },
+        {
+          "en": "Breakthroughs rarely require a brand-new tool; sometimes you just need to tilt an old lens upward.",
+          "en_chunked": "Breakthroughs rarely require / a brand-new tool; / sometimes you just need / to tilt an old lens upward.",
+          "zh": "真正的突破很少需要一件全新工具；有时候，你只需要把旧镜头往上抬高一点。",
+          "audio_en": [
+            105.504,
+            111.312
+          ],
+          "audio_zh": [
+            100.92,
+            106.368
+          ],
+          "audio_bi": [
+            206.424,
+            217.68
+          ]
+        }
+      ]
+    }
+  ],
+  "expressions": [
+    {
+      "intent": "破题与反差",
+      "en": "Most people assume A, yet history tells a much more interesting story",
+      "zh": "大多数人以为是 A，但真实历史讲出的故事要精彩得多",
+      "usage": "极具吸引力的演讲与写作开场句，轻松破除刻板印象、顺势引出幕后洞察。",
+      "example_en": "Most people assume overnight hits are lucky, yet history tells a much more interesting story.",
+      "example_zh": "大多数人以为一夜爆红靠的是运气，但真实历史背后的故事要精彩得多。",
+      "audio_bi_en": [
+        219.552,
+        223.968
+      ],
+      "audio_bi_example_en": [
+        227.976,
+        233.448
+      ],
+      "audio_bi": [
+        219.552,
+        233.448
+      ]
+    },
+    {
+      "intent": "转折与反驳",
+      "en": "made one tiny move nobody else bothered to try",
+      "zh": "做了一个旁人都懒得去试的微小动作",
+      "usage": "突出“四两拨千斤”关键差异点的地道表达，bothered to try 自然流露出惯性盲区。",
+      "example_en": "She won the client because she made one tiny move nobody else bothered to try: testing their product first.",
+      "example_zh": "她赢下客户，只是做了一个别人都懒得试的小动作：提前亲自试用对方的产品。",
+      "audio_bi_en": [
+        233.448,
+        236.736
+      ],
+      "audio_bi_example_en": [
+        239.544,
+        246.336
+      ],
+      "audio_bi": [
+        233.448,
+        246.336
+      ]
+    },
+    {
+      "intent": "破题与反差",
+      "en": "fall for the myth that... starts from scratch",
+      "zh": "轻信了“……必须从零开始”的迷思",
+      "usage": "反驳完美主义或重复造轮子倾向时的精准短语，start from scratch 是高频核心习语。",
+      "example_en": "Young founders often fall for the myth that every feature must start from scratch.",
+      "example_zh": "年轻创业者常常掉进一个迷思，以为每个功能都得从零手搓。",
+      "audio_bi_en": [
+        246.336,
+        249.288
+      ],
+      "audio_bi_example_en": [
+        251.76,
+        256.488
+      ],
+      "audio_bi": [
+        246.336,
+        256.488
+      ]
+    },
+    {
+      "intent": "框架与推进",
+      "en": "borrows a mature tool from next door",
+      "zh": "把隔壁领域已经打磨成熟的工具借过来用",
+      "usage": "讲跨界迁移与方法复用时极接地气的隐喻，比 cross-disciplinary integration 鲜活百倍。",
+      "example_en": "Our fastest workflow upgrade borrowed a mature tool from next door.",
+      "example_zh": "我们见效最快的一次流程升级，其实就是把隔壁团队现成的工具借了过来。",
+      "audio_bi_en": [
+        256.488,
+        258.84
+      ],
+      "audio_bi_example_en": [
+        261.984,
+        266.112
+      ],
+      "audio_bi": [
+        256.488,
+        266.112
+      ]
+    },
+    {
+      "intent": "行动与收尾",
+      "en": "Breakthroughs rarely require A; sometimes you just need to B",
+      "zh": "突破很少需要大动干戈的 A；有时你只需要做个轻巧的 B",
+      "usage": "降低团队心理门槛、鼓励微创新立刻试水的优雅收尾框架。",
+      "example_en": "Breakthroughs rarely require a massive budget; sometimes you just need to ask ten real users.",
+      "example_zh": "突破很少需要巨额预算；有时候你只需要去问十个真实用户。",
+      "audio_bi_en": [
+        266.112,
+        270.168
+      ],
+      "audio_bi_example_en": [
+        274.488,
+        280.296
+      ],
+      "audio_bi": [
+        266.112,
+        280.296
+      ]
+    }
+  ],
+  "glossary": {
+    "telescope": {
+      "word": "telescope",
+      "ipa": "/ˈtelɪskoʊp/",
+      "pos": "n.",
+      "level": "CET-4 核心",
+      "zh_context": "望远镜",
+      "zh_general": "望远镜",
+      "chunk": "invented the telescope（发明了望远镜）"
+    },
+    "spectacle": {
+      "word": "spectacle",
+      "ipa": "/ˈspektəkl/",
+      "pos": "n.",
+      "level": "CET-4 进阶",
+      "zh_context": "眼镜（旧称/复数常用）",
+      "zh_general": "眼镜；壮观场面；奇观",
+      "chunk": "Dutch spectacle makers（荷兰眼镜匠）"
+    },
+    "lenses": {
+      "word": "lens",
+      "ipa": "/lenz/",
+      "pos": "n.",
+      "level": "CET-4 核心",
+      "zh_context": "透镜，镜片；视角",
+      "zh_general": "镜片；镜头；晶状体",
+      "chunk": "ground sharper lenses（打磨更清晰的镜片）"
+    },
+    "merchants": {
+      "word": "merchant",
+      "ipa": "/ˈmɜːrtʃənt/",
+      "pos": "n.",
+      "level": "CET-4 核心",
+      "zh_context": "商人，贸易商",
+      "zh_general": "商人；批发商",
+      "chunk": "harbor merchants（港口商人们）"
+    },
+    "gadget": {
+      "word": "gadget",
+      "ipa": "/ˈɡædʒɪt/",
+      "pos": "n.",
+      "level": "CET-4 进阶",
+      "zh_context": "精巧的新器具、小装置",
+      "zh_general": "小巧机械；精巧小玩意",
+      "chunk": "this clever new gadget（这件精巧的新玩意儿）"
+    },
+    "horizontal": {
+      "word": "horizontal",
+      "ipa": "/ˌhɔːrɪˈzɑːntl/",
+      "pos": "adj.",
+      "level": "CET-4 核心",
+      "zh_context": "水平的，平视前方的",
+      "zh_general": "水平的；横的",
+      "chunk": "the exact same horizontal way（一模一样的水平平视方式）"
+    },
+    "scanned": {
+      "word": "scan",
+      "ipa": "/skæn/",
+      "pos": "v.",
+      "level": "CET-4 核心",
+      "zh_context": "扫视，搜寻察看",
+      "zh_general": "细看；扫视；扫描",
+      "chunk": "scanned distant hills（扫视远处的山头）"
+    },
+    "cargo": {
+      "word": "cargo",
+      "ipa": "/ˈkɑːrɡoʊ/",
+      "pos": "n.",
+      "level": "CET-4 核心",
+      "zh_context": "货物，船货",
+      "zh_general": "（船、飞机装载的）货物",
+      "chunk": "incoming cargo ships（进港的货船）"
+    },
+    "ground": {
+      "word": "grind",
+      "ipa": "/ɡraɪnd/",
+      "pos": "v.",
+      "level": "CET-4 核心",
+      "zh_context": "研磨，打磨（光学镜片）",
+      "zh_general": "磨碎；打磨（过去式 ground）",
+      "chunk": "ground sharper lenses（亲手磨出更清晰的镜片）"
+    },
+    "boost": {
+      "word": "boost",
+      "ipa": "/buːst/",
+      "pos": "v. / n.",
+      "level": "CET-4 核心",
+      "zh_context": "提升，增强（放大倍率）",
+      "zh_general": "促进；提高；推动",
+      "chunk": "boost its power（提升它的放大倍率）"
+    },
+    "crisp": {
+      "word": "crisp",
+      "ipa": "/krɪsp/",
+      "pos": "adj.",
+      "level": "CET-4 进阶",
+      "zh_context": "（秋夜空气）清爽晴朗的",
+      "zh_general": "清爽的；酥脆的；干脆利落的",
+      "chunk": "on a crisp autumn evening（在一个清爽晴朗的秋夜）"
+    },
+    "bothered": {
+      "word": "bother",
+      "ipa": "/ˈbɑːðər/",
+      "pos": "v.",
+      "level": "CET-4 核心",
+      "zh_context": "费心去做，愿意花功夫尝试",
+      "zh_general": "费心；打扰；使烦忧",
+      "chunk": "nobody else bothered to try（旁人都懒得费心去试）"
+    },
+    "tilted": {
+      "word": "tilt",
+      "ipa": "/tɪlt/",
+      "pos": "v. / n.",
+      "level": "CET-4 进阶",
+      "zh_context": "使倾斜，向上抬起角度",
+      "zh_general": "倾斜；翘起",
+      "chunk": "tilted it straight up（把它直直向上抬起）"
+    },
+    "crumble": {
+      "word": "crumble",
+      "ipa": "/ˈkrʌmbl/",
+      "pos": "v.",
+      "level": "CET-4 进阶",
+      "zh_context": "瓦解，崩塌",
+      "zh_general": "崩塌；碎裂；瓦解",
+      "chunk": "old textbooks began to crumble（旧教科书体系开始土崩瓦解）"
+    },
+    "humanity's": {
+      "word": "humanity",
+      "ipa": "/hjuːˈmænəti/",
+      "pos": "n.",
+      "level": "CET-4 核心",
+      "zh_context": "全人类的",
+      "zh_general": "人类；人性；人道",
+      "chunk": "humanity's place in the universe（人类在宇宙中的位置）"
+    },
+    "myth": {
+      "word": "myth",
+      "ipa": "/mɪθ/",
+      "pos": "n.",
+      "level": "CET-4 核心",
+      "zh_context": "迷思，站不住脚的普遍误解",
+      "zh_general": "错误观念；神话",
+      "chunk": "fall for the myth（轻信那种迷思）"
+    },
+    "scratch": {
+      "word": "scratch",
+      "ipa": "/skrætʃ/",
+      "pos": "n. / v.",
+      "level": "CET-4 核心",
+      "zh_context": "零基础，白手起家的起点",
+      "zh_general": "从零开始（from scratch）；抓痕",
+      "chunk": "starts from scratch（从零开始凭空造起）"
+    },
+    "mature": {
+      "word": "mature",
+      "ipa": "/məˈtʃʊr/",
+      "pos": "adj.",
+      "level": "CET-4 核心",
+      "zh_context": "打磨成熟的，现成好用的",
+      "zh_general": "成熟的；完善的",
+      "chunk": "borrows a mature tool（借用一件成熟工具）"
+    },
+    "aviation": {
+      "word": "aviation",
+      "ipa": "/ˌeɪviˈeɪʃn/",
+      "pos": "n.",
+      "level": "CET-4 进阶",
+      "zh_context": "航空业，飞行领域",
+      "zh_general": "航空；飞行学",
+      "chunk": "aviation checklists（航空安全检查清单）"
+    },
+    "breakthroughs": {
+      "word": "breakthrough",
+      "ipa": "/ˈbreɪkθruː/",
+      "pos": "n.",
+      "level": "CET-4 核心",
+      "zh_context": "重大突破，破局进展",
+      "zh_general": "突破；重大进展",
+      "chunk": "breakthroughs rarely require...（重大突破很少需要……）"
+    }
+  },
+  "zh_voice": "zh-CN-YunyangNeural",
+  "zh_rate": "1.3x"
+}

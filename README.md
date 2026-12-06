@@ -30,8 +30,8 @@
 
 ## 核心目录与脚本说明
 
-* `index.html` / `styles.css` / `app.js` / `sw.js` / `manifest.json`：iOS 27 液态玻璃 + 极简报刊纸感离线优先 PWA 前端，完整支持 **手机 / 平板 / 桌面 PC 三端自适应排版**（手机单栏双排拇指坞与下滑收起词卡、iPad 双栏杂志对开与单排灵动播放条、PC 双栏伴读工作台 + 右侧常驻三步脉络/篇章导览/全键盘快捷键、切轨自动续播当前句、章节一键伴听、完卷朱砂印日签海报、iOS 206 Range 地铁离线缓存）。
-* `content/`：标准化三幕式双语 JSON 语料库（含逐词校准统计与毫秒级中英/双语单句音频时间轴 `audio_en` / `audio_zh` / `audio_bi`）、`index.json` 索引与 `topics_config.json` 题材池配置。
+* `index.html` / `styles.css` / `app.js` / `sw.js` / `manifest.json`：iOS 27 液态玻璃 + 极简报刊纸感离线优先 PWA 前端，完整支持 **手机 / 平板 / 桌面 PC 三端自适应排版**（3D 随心翻牌 + 卡面金句原声试听与双语浮现、单句跟读录音与「原声→我」A/B 语速对比、阅读下滑智能收起迷你播放坞防遮挡、切轨自动续播当前句、章节一键伴听、完卷朱砂印日签海报、iOS 206 Range 地铁离线缓存）。
+* `content/`：标准化三幕式双语 JSON 语料库（已内置 **35 期** 精选经典思维模型期刊，涵盖商业洞察、科技人文、生活哲思、奇妙心理、沟通表达五大主题，含逐词校准统计与毫秒级中英/双语单句音频时间轴 `audio_en` / `audio_zh` / `audio_bi`）、`index.json` 索引与 `topics_config.json` 题材池配置。
 * `assets/`：自动渲染的高清 3:2 暗黑科技 HUD 每日封面卡（`assets/cards/{date}-cover.png`）、播客级圆形音频封面（`assets/cards/{date}-thumb.jpg`）与机器人头像（`assets/bot-avatar.png`）。
 * `audio/`：`edge-tts` 并发合成的 `1:1` 逐句交替双语导读（`-bilingual.mp3`）、纯英（`-en.mp3`）、纯中（`-zh.mp3`）神经网络音频。
 * `obsidian/`：自动构建的 **Obsidian 四维双链知识图谱**（`00-晨读总览看板`、`01-每日精读` 含 HUD 海报/三轨音频/复述录音嵌入、`02-思维模型库`、`03-高分表达语块库`、`04-个人成长与词库`），保留 `<!-- USER_NOTES_START -->` 手写与语音复盘区。

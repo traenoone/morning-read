@@ -29,6 +29,7 @@ AUDIO_DIR = ROOT / "audio"
 
 VOICE_EN = "en-US-AndrewNeural"
 VOICE_ZH = "zh-CN-YunyangNeural"
+VOICE_ZH_RATE = "+30%"  # 1.3x brisk Chinese baseline set as default 1.0x playback speed
 
 NOTES_START = "<!-- USER_NOTES_START -->"
 NOTES_END = "<!-- USER_NOTES_END -->"
@@ -463,6 +464,7 @@ def _try_clone_zh_clips(zh_texts: list[str]) -> tuple[list[bytes], str] | None:
                         "ref_audio": str(ref_audio),
                         "ref_text": cfg["ref_text"],
                         "speed": cfg.get("speed", 1.02),
+                        "post_tempo": cfg.get("post_tempo", 1.30),
                         "nfe_step": cfg.get("nfe_step", 28),
                         "cfg_strength": cfg.get("cfg_strength", 2.15),
                         "pitch_semitones": cfg.get("pitch_semitones", -0.25),
@@ -565,16 +567,18 @@ async def _synthesize_issue_tracks_with_marks(
             exp_intro_b = b""
             exp_zh_clips = []
         issue["zh_voice"] = voice_label
+        issue["zh_rate"] = "1.3x"
     else:
-        zh_intro_task = asyncio.create_task(_tts_clip_bytes(zh_intro_text, VOICE_ZH, "+0%", sem))
-        sent_zh_tasks = [asyncio.create_task(_tts_clip_bytes(s["zh"], VOICE_ZH, "+0%", sem)) for s in flat_sents]
-        exp_intro_task = asyncio.create_task(_tts_clip_bytes(exp_intro_text, VOICE_ZH, "+0%", sem)) if exps else None
-        exp_zh_tasks = [asyncio.create_task(_tts_clip_bytes(e["zh"], VOICE_ZH, "+0%", sem)) for e in exps]
+        zh_intro_task = asyncio.create_task(_tts_clip_bytes(zh_intro_text, VOICE_ZH, VOICE_ZH_RATE, sem))
+        sent_zh_tasks = [asyncio.create_task(_tts_clip_bytes(s["zh"], VOICE_ZH, VOICE_ZH_RATE, sem)) for s in flat_sents]
+        exp_intro_task = asyncio.create_task(_tts_clip_bytes(exp_intro_text, VOICE_ZH, VOICE_ZH_RATE, sem)) if exps else None
+        exp_zh_tasks = [asyncio.create_task(_tts_clip_bytes(e["zh"], VOICE_ZH, VOICE_ZH_RATE, sem)) for e in exps]
         zh_intro_b = await zh_intro_task
         sent_zh_clips = await asyncio.gather(*sent_zh_tasks)
         exp_intro_b = await exp_intro_task if exp_intro_task else b""
         exp_zh_clips = await asyncio.gather(*exp_zh_tasks) if exp_zh_tasks else []
         issue["zh_voice"] = VOICE_ZH
+        issue["zh_rate"] = "1.3x"
 
     if reused_en is not None:
         en_intro_b, sent_en_clips, exp_en_clips, exp_ex_clips = reused_en
@@ -630,7 +634,7 @@ async def _synthesize_issue_tracks_with_marks(
     bi_path.write_bytes(bytes(bi_buf))
 
 
-def generate_audio_for_issue(issue: dict, jf_path: Path, force: bool = False) -> dict:
+def generate_audio_for_issue(issue: dict, jf_path: Path, force: bool = False, allow_voice_upgrade: bool = True) -> dict:
     date_str = issue["date"]
     en_path = AUDIO_DIR / f"{date_str}-en.mp3"
     zh_path = AUDIO_DIR / f"{date_str}-zh.mp3"
@@ -644,7 +648,10 @@ def generate_audio_for_issue(issue: dict, jf_path: Path, force: bool = False) ->
 
     clone_cfg = _resolve_local_clone_cfg()
     desired_zh_voice = clone_cfg.get("name", "Custom Voice Clone") if clone_cfg else None
-    needs_voice_upgrade = bool(desired_zh_voice and issue.get("zh_voice") != desired_zh_voice)
+    needs_voice_upgrade = bool(
+        (allow_voice_upgrade and desired_zh_voice and issue.get("zh_voice") != desired_zh_voice)
+        or issue.get("zh_rate") != "1.3x"
+    )
 
     if not force and not needs_voice_upgrade and has_marks and en_path.exists() and zh_path.exists() and bi_path.exists():
         return {
@@ -710,6 +717,7 @@ def build_all(
     force_audio: bool = False,
     force_cards: bool = False,
     audio_only: bool = False,
+    upgrade_all_voices: bool = False,
 ) -> None:
     json_files = sorted(
         [p for p in CONTENT_DIR.glob("*.json") if p.name not in ("index.json", "topics_config.json")],
@@ -747,7 +755,10 @@ def build_all(
                 thumb_jpg = ROOT / "assets" / "cards" / f"{date_str}-thumb.jpg"
                 if card_script.exists() and (force_cards or counts_changed or not cover_png.exists() or not thumb_jpg.exists()):
                     subprocess.run([sys.executable, str(card_script), "--date", date_str], check=False)
-            audio_info = generate_audio_for_issue(issue, jf, force=force_audio)
+            allow_upgrade = BooleanUpgrade = bool(
+                upgrade_all_voices or target_date is not None or date_str >= "2026-12-02"
+            )
+            audio_info = generate_audio_for_issue(issue, jf, force=force_audio, allow_voice_upgrade=allow_upgrade)
             if audio_only:
                 return
             print(f"[Audio]    Ready for {date_str}")
@@ -824,10 +835,12 @@ if __name__ == "__main__":
     parser.add_argument("--force-audio", action="store_true", help="Regenerate MP3 audio even if it exists")
     parser.add_argument("--force-cards", action="store_true", help="Regenerate PNG/JPG HUD cards even if they exist")
     parser.add_argument("--audio-only", action="store_true", help="Internal flag: synthesize audio only")
+    parser.add_argument("--upgrade-all-voices", action="store_true", help="Upgrade all historical issues to cloned voice")
     args = parser.parse_args()
     build_all(
         target_date=args.date,
         force_audio=args.force_audio,
         force_cards=args.force_cards,
         audio_only=args.audio_only,
+        upgrade_all_voices=args.upgrade_all_voices,
     )

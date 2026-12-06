@@ -1,0 +1,690 @@
+{
+  "date": "2026-11-30",
+  "issue_number": 29,
+  "category": "科技人文",
+  "mood_tag": "🔭 防错底座",
+  "tags": [
+    "检查清单",
+    "认知卸载",
+    "防错系统",
+    "工程思维"
+  ],
+  "title_en": "The Checklist Manifesto: Why Simple Lists Beat Expert Memory Under Stress",
+  "title_zh": "飞行员的检查清单：为什么越顶尖的专家越不迷信自己的“临场记忆力”？",
+  "hook_zh": "为什么飞行上万小时的机长，起飞前仍要逐条核对一张薄清单？越顶尖的专家越清楚，高压下的临场记忆最不可靠，笨办法才是真正的防错底座。",
+  "source_inspiration": "Atul Gawande · The Checklist Manifesto",
+  "cefr_level": "CET-4 进阶 · 18 句精编",
+  "word_count_en": 311,
+  "char_count_zh": 634,
+  "target_wpm_en": 135,
+  "target_cpm_zh": 230,
+  "mental_model": {
+    "slug": "checklist-cognitive-offload",
+    "domain": "系统工程与效率",
+    "name": "清单认知卸载模型 (Checklist Cognitive Offload)",
+    "formula": "王牌试飞员遗忘小开关坠机 → 卡片清单救活复杂机型 → 手术室验证降事故三分之一 → 固定高风险流程化",
+    "summary_zh": "现代工作的复杂程度早已超出人脑临场记忆的极限；把常规防错点外包给一张简短的检查清单，不是怀疑专业能力，而是把宝贵的脑力释放出来去应对真正的突发难题。",
+    "nodes": [
+      {
+        "step": "01 · 历史教训",
+        "part_ref": "Part 01",
+        "cue_zh": "1935年顶尖试飞员只因漏开一个方向舵开关坠机 → 一张卡片大小的起飞清单让该机型安全飞行百万英里",
+        "cue_en": "1935 ace pilot forgot one rudder switch → index-card checklist saved the plane",
+        "connector_zh": "1935年……掌舵的是……然而升空几秒后……工程师没有要求……而是写了一张……",
+        "connector_en": "In 1935 ... Yet seconds after liftoff ... Instead of demanding ... They wrote a short ..."
+      },
+      {
+        "step": "02 · 跨界验证",
+        "part_ref": "Part 02",
+        "cue_zh": "外科医生起初觉得两分钟清单侮辱专业 → 八家医院启用后严重并发症骤降超三分之一",
+        "cue_en": "surgeons felt insulted at first → complications plunged >1/3 → safety net frees brainpower",
+        "connector_zh": "几十年后……起初许多资深医生觉得……然而一旦启用……清单从来不是……而是……",
+        "connector_en": "Decades later ... At first ... However, once ... A checklist is never A; it is B."
+      },
+      {
+        "step": "03 · 个人落地",
+        "part_ref": "Part 03",
+        "cue_zh": "别把硬记当勋章：针对高频高风险环节建五行防错清单，每次发布或汇报前逐项打钩",
+        "cue_en": "stop treating raw memory like honor → 5-line list for failure points → steady excellence",
+        "connector_zh": "日常工作中……别再把死记硬背当成……每当高频任务关乎重大……简短的清单守护着……",
+        "connector_en": "In everyday work ... Stop treating ... Whenever a recurring task ... Humble checklists protect ..."
+      }
+    ]
+  },
+  "capsules": [
+    {
+      "id": "part-1",
+      "part_code": "PART 01",
+      "label": "现象与起源 · 1935 年改变航空史的一张卡片",
+      "focus": "练故事张力：前三句营造紧迫事故感，读到 simply forgot to unlock a single rudder switch 时放慢揭晓谜底。",
+      "sentences": [
+        {
+          "en": "In 1935, the US Army held a test flight for a brilliant new airplane built with the most advanced engineering.",
+          "en_chunked": "In 1935, / the US Army held a test flight / for a brilliant new airplane / built with the most advanced engineering.",
+          "zh": "1935年，美国陆军为一款凝聚顶尖工程技术的新型飞机举行试飞。",
+          "audio_en": [
+            5.256,
+            12.48
+          ],
+          "audio_zh": [
+            5.28,
+            10.176
+          ],
+          "audio_bi": [
+            10.536,
+            22.656
+          ]
+        },
+        {
+          "en": "At the controls sat the military's most experienced test pilot, a man everyone trusted completely.",
+          "en_chunked": "At the controls / sat the military's most experienced test pilot, / a man everyone trusted completely.",
+          "zh": "坐在驾驶舱里的，是军方经验最丰富的王牌试飞员，所有人都对他绝对放心。",
+          "audio_en": [
+            12.48,
+            18.84
+          ],
+          "audio_zh": [
+            10.176,
+            15.384
+          ],
+          "audio_bi": [
+            22.656,
+            34.224
+          ]
+        },
+        {
+          "en": "Yet seconds after liftoff, the giant plane stalled in midair and crashed in flames.",
+          "en_chunked": "Yet seconds after liftoff, / the giant plane stalled in midair / and crashed in flames.",
+          "zh": "然而离地升空仅仅几秒钟，这架巨型飞机就在半空中失速，化作一团火球坠毁。",
+          "audio_en": [
+            18.84,
+            24.072
+          ],
+          "audio_zh": [
+            15.384,
+            20.928
+          ],
+          "audio_bi": [
+            34.224,
+            45.0
+          ]
+        },
+        {
+          "en": "Investigators found zero mechanical failure; in the rush of managing four engines, the expert pilot simply forgot to unlock a single rudder switch.",
+          "en_chunked": "Investigators found zero mechanical failure; / in the rush of managing four engines, / the expert pilot simply forgot / to unlock a single rudder switch.",
+          "zh": "调查人员没有发现任何机械故障；在同时操控四台引擎的匆忙中，这位顶尖飞行员只是忘了打开一个小小的舵面锁开关。",
+          "audio_en": [
+            24.072,
+            33.24
+          ],
+          "audio_zh": [
+            20.928,
+            29.064
+          ],
+          "audio_bi": [
+            45.0,
+            62.304
+          ]
+        },
+        {
+          "en": "Instead of demanding longer pilot training, a group of engineers tried a humbler fix.",
+          "en_chunked": "Instead of demanding / longer pilot training, / a group of engineers / tried a humbler fix.",
+          "zh": "一群工程师没有要求拉长飞行员的培训时间，而是尝试了一个更朴素的办法。",
+          "audio_en": [
+            33.24,
+            38.592
+          ],
+          "audio_zh": [
+            29.064,
+            33.768
+          ],
+          "audio_bi": [
+            62.304,
+            72.36
+          ]
+        },
+        {
+          "en": "They wrote a short pre-flight checklist that fit on a single index card, and the aircraft went on to fly millions of safe miles.",
+          "en_chunked": "They wrote a short pre-flight checklist / that fit on a single index card, / and the aircraft went on / to fly millions of safe miles.",
+          "zh": "他们把起飞前必查步骤浓缩在一张小小的索引卡上，随后这款飞机安全飞行了数百万英里。",
+          "audio_en": [
+            38.592,
+            46.224
+          ],
+          "audio_zh": [
+            33.768,
+            39.816
+          ],
+          "audio_bi": [
+            72.36,
+            86.04
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-2",
+      "part_code": "PART 02",
+      "label": "核心模型 · 给顶尖大脑兜底的安全网",
+      "focus": "练转折说服力：felt insulted 与 plunged by more than a third 形成反差，最后一句 never A; it is B 读出力量感。",
+      "sentences": [
+        {
+          "en": "Decades later, surgeon Atul Gawande brought this exact aviation tool into modern hospital operating rooms.",
+          "en_chunked": "Decades later, / surgeon Atul Gawande / brought this exact aviation tool / into modern hospital operating rooms.",
+          "zh": "几十年后，外科医生阿图·葛文德把这套航空工具原封不动地搬进了现代医院的手术室。",
+          "audio_en": [
+            46.224,
+            53.16
+          ],
+          "audio_zh": [
+            39.816,
+            45.768
+          ],
+          "audio_bi": [
+            86.04,
+            98.928
+          ]
+        },
+        {
+          "en": "At first, many senior doctors felt insulted by a two-minute list asking whether they had washed hands and checked patient allergies.",
+          "en_chunked": "At first, / many senior doctors felt insulted / by a two-minute list / asking whether they had washed hands / and checked patient allergies.",
+          "zh": "起初，许多资深医生觉得深受冒犯：一张两分钟的清单，居然要核对有没有洗手、有没有确认病人过敏史。",
+          "audio_en": [
+            53.16,
+            60.888
+          ],
+          "audio_zh": [
+            45.768,
+            52.704
+          ],
+          "audio_bi": [
+            98.928,
+            113.592
+          ]
+        },
+        {
+          "en": "To highly trained specialists, reading basic steps aloud felt childish and beneath their skill.",
+          "en_chunked": "To highly trained specialists, / reading basic steps aloud / felt childish / and beneath their skill.",
+          "zh": "在这些受过严苛训练的专家眼里，大声念出基础步骤显得幼稚，简直有损专业尊严。",
+          "audio_en": [
+            60.888,
+            66.696
+          ],
+          "audio_zh": [
+            52.704,
+            58.56
+          ],
+          "audio_bi": [
+            113.592,
+            125.256
+          ]
+        },
+        {
+          "en": "However, once eight hospitals adopted the simple checklist, major surgical complications plunged by more than a third.",
+          "en_chunked": "However, / once eight hospitals adopted / the simple checklist, / major surgical complications plunged / by more than a third.",
+          "zh": "然而，当八家医院真正启用这张简单的清单后，重大手术并发症骤降了三分之一以上。",
+          "audio_en": [
+            66.696,
+            74.256
+          ],
+          "audio_zh": [
+            58.56,
+            64.272
+          ],
+          "audio_bi": [
+            125.256,
+            138.528
+          ]
+        },
+        {
+          "en": "Under time pressure and sudden noise, even the sharpest human brain drops routine details without noticing.",
+          "en_chunked": "Under time pressure and sudden noise, / even the sharpest human brain / drops routine details / without noticing.",
+          "zh": "在时间紧迫与突发干扰之下，哪怕最敏锐的人类大脑，也会在不知不觉间漏掉常规细节。",
+          "audio_en": [
+            74.256,
+            80.616
+          ],
+          "audio_zh": [
+            64.272,
+            70.584
+          ],
+          "audio_bi": [
+            138.528,
+            151.2
+          ]
+        },
+        {
+          "en": "A checklist is never an insult to expertise; it is a safety net that frees experts to think about hard problems.",
+          "en_chunked": "A checklist is never an insult / to expertise; / it is a safety net / that frees experts / to think about hard problems.",
+          "zh": "检查清单从来不是对专业能力的侮辱；它是一张安全网，把专家的脑力解放出来去攻克真正的难题。",
+          "audio_en": [
+            80.616,
+            88.056
+          ],
+          "audio_zh": [
+            70.584,
+            77.28
+          ],
+          "audio_bi": [
+            151.2,
+            165.336
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-3",
+      "part_code": "PART 03",
+      "label": "实战迁移 · 打造你自己的五行防错清单",
+      "focus": "练干脆节奏：Keep it short, keep it visible 三连排比明快有力，尾句 steady excellence 沉稳收官。",
+      "sentences": [
+        {
+          "en": "In everyday work, most of our costly blunders come not from ignorance, but from skipping basic steps when we feel busy.",
+          "en_chunked": "In everyday work, / most of our costly blunders / come not from ignorance, / but from skipping basic steps / when we feel busy.",
+          "zh": "在日常工作中，我们大多数代价高昂的低级失误，并非源于无知，而是因为一忙就跳过了基础步骤。",
+          "audio_en": [
+            88.056,
+            95.544
+          ],
+          "audio_zh": [
+            77.28,
+            83.736
+          ],
+          "audio_bi": [
+            165.336,
+            179.28
+          ]
+        },
+        {
+          "en": "We send important emails without attachments, deploy code without testing one edge case, or pack for trips forgetting chargers.",
+          "en_chunked": "We send important emails / without attachments, / deploy code without testing / one edge case, / or pack for trips forgetting chargers.",
+          "zh": "我们发出重要邮件却漏挂附件，上线代码却漏测一个边界场景，或者出差打包偏偏忘了带充电器。",
+          "audio_en": [
+            95.544,
+            103.44
+          ],
+          "audio_zh": [
+            83.736,
+            90.696
+          ],
+          "audio_bi": [
+            179.28,
+            194.136
+          ]
+        },
+        {
+          "en": "Stop treating willpower and raw memory like badges of honor.",
+          "en_chunked": "Stop treating willpower and raw memory / like badges of honor.",
+          "zh": "别再把硬扛意志力和死记硬背当成什么荣耀勋章了。",
+          "audio_en": [
+            103.44,
+            107.28
+          ],
+          "audio_zh": [
+            90.696,
+            94.224
+          ],
+          "audio_bi": [
+            194.136,
+            201.504
+          ]
+        },
+        {
+          "en": "Whenever a recurring task has high stakes, build a five-line checklist for its most common failure points.",
+          "en_chunked": "Whenever a recurring task / has high stakes, / build a five-line checklist / for its most common failure points.",
+          "zh": "只要一项重复性任务事关重大，就针对最容易翻车的环节，写一份五行以内的检查清单。",
+          "audio_en": [
+            107.28,
+            113.76
+          ],
+          "audio_zh": [
+            94.224,
+            99.864
+          ],
+          "audio_bi": [
+            201.504,
+            213.624
+          ]
+        },
+        {
+          "en": "Keep it short, keep it visible, and tick through it before every launch or client presentation.",
+          "en_chunked": "Keep it short, / keep it visible, / and tick through it / before every launch / or client presentation.",
+          "zh": "让它足够简短、一眼可见，在每次项目上线或客户演示前逐条打钩。",
+          "audio_en": [
+            113.76,
+            119.424
+          ],
+          "audio_zh": [
+            99.864,
+            104.928
+          ],
+          "audio_bi": [
+            213.624,
+            224.352
+          ]
+        },
+        {
+          "en": "Humble checklists protect great minds from tiny slips, turning fragile memory into steady excellence.",
+          "en_chunked": "Humble checklists protect great minds / from tiny slips, / turning fragile memory / into steady excellence.",
+          "zh": "朴素的清单守护着卓越的大脑免受小疏忽拖累，把脆弱的记忆变成稳健的卓越。",
+          "audio_en": [
+            119.424,
+            125.688
+          ],
+          "audio_zh": [
+            104.928,
+            110.64
+          ],
+          "audio_bi": [
+            224.352,
+            236.328
+          ]
+        }
+      ]
+    }
+  ],
+  "expressions": [
+    {
+      "intent": "破题与反差",
+      "en": "try a humbler fix",
+      "zh": "尝试一个更朴素、更接地气的解法",
+      "usage": "在团队盲目追求复杂高大上方案时，温和提议用极简工具解决问题的地道表达。",
+      "example_en": "Before rebuilding the whole software system, let's try a humbler fix first.",
+      "example_zh": "在推翻重做整套软件系统之前，咱们先试试一个更轻巧朴素的解法。",
+      "audio_bi_en": [
+        238.2,
+        240.072
+      ],
+      "audio_bi_example_en": [
+        242.784,
+        247.416
+      ],
+      "audio_bi": [
+        238.2,
+        247.416
+      ]
+    },
+    {
+      "intent": "转折与反驳",
+      "en": "plunge by more than a third",
+      "zh": "骤降三分之一以上",
+      "usage": "描述错误率、成本或风险大幅下降的强力动词搭配，比 drop a lot 专业得多。",
+      "example_en": "Customer complaints plunged by more than a third after we simplified the onboarding guide.",
+      "example_zh": "我们简化新手引导指南后，客户投诉量骤降了三分之一以上。",
+      "audio_bi_en": [
+        247.416,
+        249.48
+      ],
+      "audio_bi_example_en": [
+        251.352,
+        256.632
+      ],
+      "audio_bi": [
+        247.416,
+        256.632
+      ]
+    },
+    {
+      "intent": "转折与反驳",
+      "en": "is never an insult to A; it is a safety net that ...",
+      "zh": "绝不是对 A 的冒犯，而是……的安全网",
+      "usage": "推行流程规范或代码审查遇到老员工抵触时，极具共情力与说服力的破冰句。",
+      "example_en": "Peer review is never an insult to talent; it is a safety net that protects the whole team.",
+      "example_zh": "同行评审绝不是对个人才华的不信任，而是保护整个团队不踩坑的安全网。",
+      "audio_bi_en": [
+        256.632,
+        260.28
+      ],
+      "audio_bi_example_en": [
+        263.088,
+        268.656
+      ],
+      "audio_bi": [
+        256.632,
+        268.656
+      ]
+    },
+    {
+      "intent": "框架与推进",
+      "en": "come not from ignorance, but from ...",
+      "zh": "并非源于无知，而是源于……",
+      "usage": "精准剖析问题根源的黄金结构，把讨论从“能力批评”引向“机制改进”。",
+      "example_en": "Most project delays come not from ignorance, but from unclear handoffs.",
+      "example_zh": "大多数项目延期并非因为大家不懂业务，而是源于交接环节职责不清。",
+      "audio_bi_en": [
+        268.656,
+        271.248
+      ],
+      "audio_bi_example_en": [
+        273.384,
+        277.968
+      ],
+      "audio_bi": [
+        268.656,
+        277.968
+      ]
+    },
+    {
+      "intent": "行动与收尾",
+      "en": "treat A like badges of honor",
+      "zh": "把 A 当成荣耀勋章（常用于批评低效硬扛）",
+      "usage": "现代职场文章高频表达，一针见血地指出“盲目加班、硬靠脑子记”的虚假自豪感。",
+      "example_en": "Healthy teams stop treating sleepless nights like badges of honor.",
+      "example_zh": "健康的团队不会再把通宵熬夜当成值得炫耀的勋章。",
+      "audio_bi_en": [
+        277.968,
+        279.984
+      ],
+      "audio_bi_example_en": [
+        283.224,
+        286.992
+      ],
+      "audio_bi": [
+        277.968,
+        286.992
+      ]
+    }
+  ],
+  "glossary": {
+    "liftoff": {
+      "word": "liftoff",
+      "ipa": "/ˈlɪftɔːf/",
+      "pos": "n.",
+      "level": "科技高频",
+      "zh_context": "（飞机或火箭）离地升空",
+      "zh_general": "发射升空；起飞时刻",
+      "chunk": "seconds after liftoff（升空仅仅几秒后）"
+    },
+    "stalled": {
+      "word": "stall",
+      "ipa": "/stɔːl/",
+      "pos": "v.",
+      "level": "CET-4 进阶",
+      "zh_context": "（飞机）失速；（发动机）熄火",
+      "zh_general": "失速；熄火；拖延停滞",
+      "chunk": "stalled in midair（在半空中失速）"
+    },
+    "investigators": {
+      "word": "investigator",
+      "ipa": "/ɪnˈvestɪɡeɪtər/",
+      "pos": "n.",
+      "level": "CET-4 核心",
+      "zh_context": "事故调查员",
+      "zh_general": "调查者；侦查员",
+      "chunk": "investigators found zero failure（调查员未发现机械故障）"
+    },
+    "mechanical": {
+      "word": "mechanical",
+      "ipa": "/məˈkænɪkl/",
+      "pos": "adj.",
+      "level": "CET-4 核心",
+      "zh_context": "机械方面的",
+      "zh_general": "机械的；呆板的",
+      "chunk": "zero mechanical failure（零机械故障）"
+    },
+    "humbler": {
+      "word": "humble",
+      "ipa": "/ˈhʌmbl/",
+      "pos": "adj.",
+      "level": "CET-4 核心",
+      "zh_context": "更朴素的，不起眼的",
+      "zh_general": "谦逊的；简陋朴素的",
+      "chunk": "tried a humbler fix（尝试了一个更朴素的解法）"
+    },
+    "aviation": {
+      "word": "aviation",
+      "ipa": "/ˌeɪviˈeɪʃn/",
+      "pos": "n.",
+      "level": "CET-4 拓展",
+      "zh_context": "航空领域",
+      "zh_general": "航空；飞机制造业",
+      "chunk": "this exact aviation tool（这套航空界工具）"
+    },
+    "insulted": {
+      "word": "insult",
+      "ipa": "/ɪnˈsʌlt/",
+      "pos": "v. / n.",
+      "level": "CET-4 核心",
+      "zh_context": "受侮辱的，被冒犯的",
+      "zh_general": "侮辱；冒犯",
+      "chunk": "senior doctors felt insulted（资深医生觉得受了冒犯）"
+    },
+    "allergies": {
+      "word": "allergy",
+      "ipa": "/ˈælərdʒi/",
+      "pos": "n.",
+      "level": "日常高频",
+      "zh_context": "过敏反应，过敏史",
+      "zh_general": "过敏症；反感",
+      "chunk": "checked patient allergies（核对患者过敏史）"
+    },
+    "specialists": {
+      "word": "specialist",
+      "ipa": "/ˈspeʃəlɪst/",
+      "pos": "n.",
+      "level": "CET-4 核心",
+      "zh_context": "专科医生，专家",
+      "zh_general": "专家；专科医师",
+      "chunk": "highly trained specialists（受过严格训练的专家）"
+    },
+    "beneath": {
+      "word": "beneath",
+      "ipa": "/bɪˈniːθ/",
+      "pos": "prep.",
+      "level": "CET-4 活用",
+      "zh_context": "有失……的身份，配不上",
+      "zh_general": "在……下方；不值得",
+      "chunk": "beneath their skill（有损他们的专业水准）"
+    },
+    "surgical": {
+      "word": "surgical",
+      "ipa": "/ˈsɜːrdʒɪkl/",
+      "pos": "adj.",
+      "level": "CET-4 拓展",
+      "zh_context": "外科手术的",
+      "zh_general": "外科的；极其精准的",
+      "chunk": "major surgical complications（重大外科手术并发症）"
+    },
+    "complications": {
+      "word": "complication",
+      "ipa": "/ˌkɑːmplɪˈkeɪʃn/",
+      "pos": "n.",
+      "level": "CET-6 / 医疗商业高频",
+      "zh_context": "（医疗）并发症；意外状况",
+      "zh_general": "并发症；复杂化；难题",
+      "chunk": "surgical complications（手术并发症）"
+    },
+    "plunged": {
+      "word": "plunge",
+      "ipa": "/plʌndʒ/",
+      "pos": "v.",
+      "level": "CET-4 进阶",
+      "zh_context": "骤降，大幅跌落",
+      "zh_general": "暴跌；纵身投入",
+      "chunk": "plunged by more than a third（骤降逾三分之一）"
+    },
+    "routine": {
+      "word": "routine",
+      "ipa": "/ruːˈtiːn/",
+      "pos": "adj. / n.",
+      "level": "CET-4 核心",
+      "zh_context": "常规的，例行的",
+      "zh_general": "例行公事；日常的",
+      "chunk": "drops routine details（漏掉常规细节）"
+    },
+    "expertise": {
+      "word": "expertise",
+      "ipa": "/ˌekspɜːrˈtiːz/",
+      "pos": "n.",
+      "level": "CET-6 / 职场核心",
+      "zh_context": "专业造诣，专长",
+      "zh_general": "专门知识；专业技能",
+      "chunk": "an insult to expertise（对专业能力的侮辱）"
+    },
+    "blunders": {
+      "word": "blunder",
+      "ipa": "/ˈblʌndər/",
+      "pos": "n.",
+      "level": "进阶高频",
+      "zh_context": "低级大错，愚蠢疏漏",
+      "zh_general": "大错；疏忽；跌跌撞撞",
+      "chunk": "costly blunders（代价高昂的低级失误）"
+    },
+    "ignorance": {
+      "word": "ignorance",
+      "ipa": "/ˈɪɡnərəns/",
+      "pos": "n.",
+      "level": "CET-4 进阶",
+      "zh_context": "无知，缺乏知识",
+      "zh_general": "无知；不知情",
+      "chunk": "come not from ignorance（并非源于无知）"
+    },
+    "attachments": {
+      "word": "attachment",
+      "ipa": "/əˈtætʃmənt/",
+      "pos": "n.",
+      "level": "办公高频",
+      "zh_context": "（电子邮件）附件",
+      "zh_general": "附件；依恋；连接物",
+      "chunk": "emails without attachments（漏带附件的邮件）"
+    },
+    "deploy": {
+      "word": "deploy",
+      "ipa": "/dɪˈplɔɪ/",
+      "pos": "v.",
+      "level": "科技职场高频",
+      "zh_context": "部署上线（代码或产品）",
+      "zh_general": "部署；调配；展开",
+      "chunk": "deploy code（部署上线代码）"
+    },
+    "recurring": {
+      "word": "recurring",
+      "ipa": "/rɪˈkɜːrɪŋ/",
+      "pos": "adj.",
+      "level": "职场核心词",
+      "zh_context": "周期性重复的，经常发生的",
+      "zh_general": "反复出现的；循环的",
+      "chunk": "a recurring task（一项重复性任务）"
+    },
+    "stakes": {
+      "word": "stake",
+      "ipa": "/steɪk/",
+      "pos": "n.",
+      "level": "CET-4 进阶",
+      "zh_context": "利害关系，风险代价",
+      "zh_general": "赌注；股份；利害关系",
+      "chunk": "has high stakes（事关重大，风险极高）"
+    },
+    "slips": {
+      "word": "slip",
+      "ipa": "/slɪp/",
+      "pos": "n. / v.",
+      "level": "CET-4 活用",
+      "zh_context": "小疏忽，闪失",
+      "zh_general": "滑倒；小差错；纸条",
+      "chunk": "protect great minds from tiny slips（保护顶尖头脑免于小闪失）"
+    }
+  },
+  "zh_voice": "zh-CN-YunyangNeural",
+  "zh_rate": "1.3x"
+}

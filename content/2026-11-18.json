@@ -1,0 +1,690 @@
+{
+  "date": "2026-11-18",
+  "issue_number": 17,
+  "category": "奇妙心理",
+  "mood_tag": "🌱 跨越瓶颈",
+  "tags": [
+    "达克效应",
+    "绝望之谷",
+    "审美先行",
+    "技能突破"
+  ],
+  "title_en": "The Valley of Despair: Why Feeling Clueless Means You Are Growing",
+  "title_zh": "成长的绝望之谷：为什么越深入学习一件事，反而越觉得自己不行？",
+  "hook_zh": "为什么刚入门时信心爆棚，苦练三个月后反而怀疑自己毫无天赋？那种突然觉得自己很菜的挫败感，恰恰是眼界率先升级的铁证。",
+  "source_inspiration": "Dunning-Kruger Learning Curve · Ira Glass on The Taste Gap",
+  "cefr_level": "CET-4 进阶 · 18 句精编",
+  "word_count_en": 285,
+  "char_count_zh": 575,
+  "target_wpm_en": 135,
+  "target_cpm_zh": 230,
+  "mental_model": {
+    "slug": "competence-calibration",
+    "domain": "学习与成长",
+    "name": "能力校准与审美剪刀差 (Competence Calibration & Taste Gap)",
+    "formula": "新手蜜月期 → 跌入绝望之谷 → 眼界跑赢手艺 → 拆解微练习破局",
+    "summary_zh": "深入学习时信心暴跌并非能力倒退，而是你的“鉴赏力与判断标准”升级速度远快于“手上执行力”，看清这道剪刀差就能把挫败感转化为进阶路标。",
+    "nodes": [
+      {
+        "step": "01 · 破题现象",
+        "part_ref": "Part 01",
+        "cue_zh": "入门首周顺风顺水以为有天赋，三个月后处处见拙想放弃",
+        "cue_en": "effortless first week → sudden frustration at three months → misread drop as a sign to quit",
+        "connector_zh": "刚上手第一周……然而三个月后……大多数新手把这种……误以为……",
+        "connector_en": "During the first week ... Yet three months in ... Most beginners read this drop as ..."
+      },
+      {
+        "step": "02 · 核心模型",
+        "part_ref": "Part 02",
+        "cue_zh": "达克曲线“绝望之谷”：不是你变菜了，而是眼光变毒、跑赢了手艺",
+        "cue_en": "Valley of Despair → taste grows faster than hands → sharper eyes, real calibration",
+        "connector_zh": "早期的自信源于……随着练习深入……并不是你退步了，而是……",
+        "connector_en": "Early confidence comes from ... As you practice deeper ... You have not gotten worse; ..."
+      },
+      {
+        "step": "03 · 实战迁移",
+        "part_ref": "Part 03",
+        "cue_zh": "别拿草稿比大师集锦；对比三个月前的盲区，每周只修一个具体动作",
+        "cue_en": "stop comparing with highlight reels → tiny repeatable drills → entry ticket to mastery",
+        "connector_zh": "因此当你觉得笨拙时……别再拿……相反，去对比……说到底……",
+        "connector_en": "So when you feel ... Stop comparing ... Instead, compare ... rarely A; it is B."
+      }
+    ]
+  },
+  "capsules": [
+    {
+      "id": "part-1",
+      "part_code": "PART 01",
+      "label": "现象与钩子 · 新手蜜月期后的信心断崖",
+      "focus": "练情绪起伏对比：effortless and exciting 语调轻快明亮，Yet three months in 转入低沉顿挫。",
+      "sentences": [
+        {
+          "en": "Learning almost any worthwhile skill follows a strange and surprising emotional rollercoaster.",
+          "en_chunked": "Learning almost any worthwhile skill / follows a strange and surprising / emotional rollercoaster.",
+          "zh": "学习任何一项真正有价值的技能，心情几乎都会坐一趟奇特又出人意料的过山车。",
+          "audio_en": [
+            3.936,
+            10.056
+          ],
+          "audio_zh": [
+            5.088,
+            10.44
+          ],
+          "audio_bi": [
+            9.024,
+            20.496
+          ]
+        },
+        {
+          "en": "During the first week of picking up coding, painting, or tennis, early progress feels effortless and exciting.",
+          "en_chunked": "During the first week / of picking up coding, painting, or tennis, / early progress feels effortless / and exciting.",
+          "zh": "刚开始学编程、画画或打网球的头一周，起步阶段的进步总是显得轻松又让人兴奋。",
+          "audio_en": [
+            10.056,
+            17.232
+          ],
+          "audio_zh": [
+            10.44,
+            16.248
+          ],
+          "audio_bi": [
+            20.496,
+            33.48
+          ]
+        },
+        {
+          "en": "Because you only see the simplest surface rules, you quickly feel like a natural talent.",
+          "en_chunked": "Because you only see / the simplest surface rules, / you quickly feel like / a natural talent.",
+          "zh": "因为你眼里只看得到最浅显的表层规则，很快就会产生一种“我天生就是这块料”的错觉。",
+          "audio_en": [
+            17.232,
+            22.248
+          ],
+          "audio_zh": [
+            16.248,
+            21.72
+          ],
+          "audio_bi": [
+            33.48,
+            43.968
+          ]
+        },
+        {
+          "en": "Yet three months in, a sudden wave of frustration hits you out of nowhere.",
+          "en_chunked": "Yet three months in, / a sudden wave of frustration / hits you out of nowhere.",
+          "zh": "可练到第三个月，一股突如其来的挫败感却会毫无征兆地迎面袭来。",
+          "audio_en": [
+            22.248,
+            26.784
+          ],
+          "audio_zh": [
+            21.72,
+            26.352
+          ],
+          "audio_bi": [
+            43.968,
+            53.136
+          ]
+        },
+        {
+          "en": "Every tiny mistake glares back at you, and your own work suddenly looks clumsy compared with true masters.",
+          "en_chunked": "Every tiny mistake / glares back at you, / and your own work / suddenly looks clumsy / compared with true masters.",
+          "zh": "每一个微小的失误都格外刺眼，跟真正的高手一比，自己的作品突然显得笨拙不堪。",
+          "audio_en": [
+            26.784,
+            33.0
+          ],
+          "audio_zh": [
+            26.352,
+            31.944
+          ],
+          "audio_bi": [
+            53.136,
+            64.944
+          ]
+        },
+        {
+          "en": "Most beginners read this sharp drop in confidence as a clear sign to quit, assuming they have hit their limit.",
+          "en_chunked": "Most beginners / read this sharp drop in confidence / as a clear sign to quit, / assuming they have hit their limit.",
+          "zh": "大多数初学者会把这种信心的骤降当成劝退信号，以为自己已经摸到了天赋的天花板。",
+          "audio_en": [
+            33.0,
+            39.408
+          ],
+          "audio_zh": [
+            31.944,
+            37.8
+          ],
+          "audio_bi": [
+            64.944,
+            77.208
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-2",
+      "part_code": "PART 02",
+      "label": "核心模型 · 眼光跑赢手艺的“绝望之谷”",
+      "focus": "练核心金句张力：You have not gotten worse... your eyes have simply become sharper 前抑后扬，读出豁然开朗感。",
+      "sentences": [
+        {
+          "en": "Psychologists David Dunning and Justin Kruger mapped this exact dip on the learning curve and called it the Valley of Despair.",
+          "en_chunked": "Psychologists David Dunning and Justin Kruger / mapped this exact dip / on the learning curve / and called it / the Valley of Despair.",
+          "zh": "心理学家邓宁和克鲁格在学习曲线上精准描绘过这道低谷，并把它命名为“绝望之谷”。",
+          "audio_en": [
+            39.408,
+            46.608
+          ],
+          "audio_zh": [
+            37.8,
+            43.824
+          ],
+          "audio_bi": [
+            77.208,
+            90.432
+          ]
+        },
+        {
+          "en": "Early confidence comes from a huge blind spot: you do not yet know enough to spot your own errors.",
+          "en_chunked": "Early confidence / comes from a huge blind spot: / you do not yet know enough / to spot your own errors.",
+          "zh": "最初的盲目自信其实源于巨大的认知盲区：你懂的还太少，根本看不出自己错在哪。",
+          "audio_en": [
+            46.608,
+            52.824
+          ],
+          "audio_zh": [
+            43.824,
+            49.392
+          ],
+          "audio_bi": [
+            90.432,
+            102.216
+          ]
+        },
+        {
+          "en": "As you practice deeper, your taste and judgment grow much faster than your hands can keep up.",
+          "en_chunked": "As you practice deeper, / your taste and judgment / grow much faster / than your hands can keep up.",
+          "zh": "随着练习不断深入，你的审美和判断力突飞猛进，手上的功夫却暂时跟不上趟。",
+          "audio_en": [
+            52.824,
+            58.272
+          ],
+          "audio_zh": [
+            49.392,
+            55.032
+          ],
+          "audio_bi": [
+            102.216,
+            113.304
+          ]
+        },
+        {
+          "en": "In truth, you have not gotten worse at the craft; your eyes have simply become much sharper.",
+          "en_chunked": "In truth, / you have not gotten worse / at the craft; / your eyes have simply / become much sharper.",
+          "zh": "说白了，并不是你的手艺退步了，纯粹是你的眼光变得比以前毒辣多了。",
+          "audio_en": [
+            58.272,
+            63.792
+          ],
+          "audio_zh": [
+            55.032,
+            59.688
+          ],
+          "audio_bi": [
+            113.304,
+            123.48
+          ]
+        },
+        {
+          "en": "That painful gap between the quality you admire and what you produce today is proof of real calibration.",
+          "en_chunked": "That painful gap / between the quality you admire / and what you produce today / is proof of real calibration.",
+          "zh": "“心向往之的高水准”与“眼下做出的半成品”之间那道刺痛的落差，恰恰是认知完成校准的证明。",
+          "audio_en": [
+            63.792,
+            69.888
+          ],
+          "audio_zh": [
+            59.688,
+            66.072
+          ],
+          "audio_bi": [
+            123.48,
+            135.96
+          ]
+        },
+        {
+          "en": "Stepping into this valley means you have finally left sweet amateur illusions behind.",
+          "en_chunked": "Stepping into this valley / means you have finally left / sweet amateur illusions behind.",
+          "zh": "踏进这片山谷，意味着你终于告别了外行的自我陶醉，真正上了道。",
+          "audio_en": [
+            69.888,
+            74.904
+          ],
+          "audio_zh": [
+            66.072,
+            70.92
+          ],
+          "audio_bi": [
+            135.96,
+            145.824
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-3",
+      "part_code": "PART 03",
+      "label": "实战迁移 · 靠微小刻意练习走出低谷",
+      "focus": "练行动号召感：Stop comparing 与 Instead, compare 形成干脆利落的祈使句对比，末句 entry ticket 清脆收尾。",
+      "sentences": [
+        {
+          "en": "So when you feel unusually clumsy at a skill you have practiced for months, do not panic.",
+          "en_chunked": "So when you feel unusually clumsy / at a skill you have practiced for months, / do not panic.",
+          "zh": "所以，当你对苦练了好几个月的事突然感到束手束脚时，千万别慌。",
+          "audio_en": [
+            74.904,
+            80.16
+          ],
+          "audio_zh": [
+            70.92,
+            75.504
+          ],
+          "audio_bi": [
+            145.824,
+            155.664
+          ]
+        },
+        {
+          "en": "Stop comparing your messy draft with someone else's ten-year highlight reel.",
+          "en_chunked": "Stop comparing your messy draft / with someone else's / ten-year highlight reel.",
+          "zh": "别再拿自己粗糙的练习草稿，去比别人打磨十年的高光集锦。",
+          "audio_en": [
+            80.16,
+            84.408
+          ],
+          "audio_zh": [
+            75.504,
+            79.728
+          ],
+          "audio_bi": [
+            155.664,
+            164.136
+          ]
+        },
+        {
+          "en": "Instead, compare today's awareness with what you failed to notice ninety days ago.",
+          "en_chunked": "Instead, / compare today's awareness / with what you failed to notice / ninety days ago.",
+          "zh": "相反，去比一比你今天的洞察力，看看有哪些细节是九十天前的你根本察觉不到的。",
+          "audio_en": [
+            84.408,
+            88.92
+          ],
+          "audio_zh": [
+            79.728,
+            85.152
+          ],
+          "audio_bi": [
+            164.136,
+            174.072
+          ]
+        },
+        {
+          "en": "Break the gap into tiny, repeatable drills, fixing just one specific flaw each week.",
+          "en_chunked": "Break the gap / into tiny, repeatable drills, / fixing just one specific flaw / each week.",
+          "zh": "把眼高手低的差距拆解成可重复的微练习，每周只死磕并修补一个具体瑕疵。",
+          "audio_en": [
+            88.92,
+            94.68
+          ],
+          "audio_zh": [
+            85.152,
+            90.672
+          ],
+          "audio_bi": [
+            174.072,
+            185.352
+          ]
+        },
+        {
+          "en": "Slowly, steady practice will pull your execution up to match your upgraded taste.",
+          "en_chunked": "Slowly, / steady practice / will pull your execution up / to match your upgraded taste.",
+          "zh": "慢慢地，扎实的练习终会把你的执行力拉上来，配得上你早已升级的品味。",
+          "audio_en": [
+            94.68,
+            99.768
+          ],
+          "audio_zh": [
+            90.672,
+            95.448
+          ],
+          "audio_bi": [
+            185.352,
+            195.216
+          ]
+        },
+        {
+          "en": "Feeling clueless is rarely a sign of failure; it is the entry ticket to real mastery.",
+          "en_chunked": "Feeling clueless / is rarely a sign of failure; / it is the entry ticket / to real mastery.",
+          "zh": "觉得自己一无所知，很少是失败的征兆；它恰恰是通往真正精通的入场券。",
+          "audio_en": [
+            99.768,
+            105.096
+          ],
+          "audio_zh": [
+            95.448,
+            100.824
+          ],
+          "audio_bi": [
+            195.216,
+            205.92
+          ]
+        }
+      ]
+    }
+  ],
+  "expressions": [
+    {
+      "intent": "破题与反差",
+      "en": "three months in",
+      "zh": "投入做某事三个月后",
+      "usage": "极简地道的时间推进短语，用 in 代替冗长的 after doing something for three months。",
+      "example_en": "Two weeks in, the new workflow already saved the team five hours.",
+      "example_zh": "新流程推行两周后，就已经帮团队省下了五个小时。",
+      "audio_bi_en": [
+        207.792,
+        209.664
+      ],
+      "audio_bi_example_en": [
+        211.536,
+        215.88
+      ],
+      "audio_bi": [
+        207.792,
+        215.88
+      ]
+    },
+    {
+      "intent": "破题与反差",
+      "en": "read X as a sign to ...",
+      "zh": "把 X 解读为……的信号",
+      "usage": "剖析人们如何误读现象或趋势的精准动词搭配，read 在此意为“解读、判断”。",
+      "example_en": "Don't read early silence from users as a sign that everything is fine.",
+      "example_zh": "别把用户早期的沉默，误读成一切顺利的信号。",
+      "audio_bi_en": [
+        215.88,
+        217.752
+      ],
+      "audio_bi_example_en": [
+        219.816,
+        224.04
+      ],
+      "audio_bi": [
+        215.88,
+        224.04
+      ]
+    },
+    {
+      "intent": "转折与反驳",
+      "en": "grow much faster than your hands can keep up",
+      "zh": "眼界成长的速度，远快于双手能跟上的节奏",
+      "usage": "解释“眼高手低”瓶颈期最具同理心的地道表达，也可迁移到认知与行动的落差。",
+      "example_en": "Our user base grew much faster than our support system could keep up.",
+      "example_zh": "我们用户增长的速度，远快于客服系统能跟上的节奏。",
+      "audio_bi_en": [
+        224.04,
+        226.8
+      ],
+      "audio_bi_example_en": [
+        229.968,
+        234.024
+      ],
+      "audio_bi": [
+        224.04,
+        234.024
+      ]
+    },
+    {
+      "intent": "框架与推进",
+      "en": "leave amateur illusions behind",
+      "zh": "把外行的幻想彻底抛在身后",
+      "usage": "标志个人或团队迈入专业阶段的利落表达，画面感强且充满进阶力量。",
+      "example_en": "Tracking real cash flow forces founders to leave amateur illusions behind.",
+      "example_zh": "盯紧真实自由现金流，会逼着创业者彻底放下外行的幻想。",
+      "audio_bi_en": [
+        234.024,
+        236.4
+      ],
+      "audio_bi_example_en": [
+        238.824,
+        243.936
+      ],
+      "audio_bi": [
+        234.024,
+        243.936
+      ]
+    },
+    {
+      "intent": "行动与收尾",
+      "en": "the entry ticket to ...",
+      "zh": "通往……的入场券、必经门槛",
+      "usage": "重新定义痛苦、代价或门槛的高级隐喻，适合在演讲或复盘结尾提振士气。",
+      "example_en": "Writing bad first drafts is simply the entry ticket to clear thinking.",
+      "example_zh": "写出糟糕的初稿，不过是通往清晰思考的入场券。",
+      "audio_bi_en": [
+        243.936,
+        245.808
+      ],
+      "audio_bi_example_en": [
+        248.16,
+        252.456
+      ],
+      "audio_bi": [
+        243.936,
+        252.456
+      ]
+    }
+  ],
+  "glossary": {
+    "worthwhile": {
+      "word": "worthwhile",
+      "ipa": "/ˌwɜːrθˈwaɪl/",
+      "pos": "adj.",
+      "level": "CET-4 核心",
+      "zh_context": "值得花心思的，有价值的",
+      "zh_general": "值得做的；有价值的",
+      "chunk": "any worthwhile skill（任何有价值的技能）"
+    },
+    "rollercoaster": {
+      "word": "rollercoaster",
+      "ipa": "/ˈroʊlərkoʊstər/",
+      "pos": "n.",
+      "level": "生活高频",
+      "zh_context": "大起大落的过山车体验",
+      "zh_general": "过山车；剧烈波动的过程",
+      "chunk": "emotional rollercoaster（情绪过山车）"
+    },
+    "effortless": {
+      "word": "effortless",
+      "ipa": "/ˈefərtləs/",
+      "pos": "adj.",
+      "level": "CET-4 进阶",
+      "zh_context": "毫不费力的，顺风顺水的",
+      "zh_general": "轻松的；不费力的；自然的",
+      "chunk": "progress feels effortless（进步显得毫不费力）"
+    },
+    "frustration": {
+      "word": "frustration",
+      "ipa": "/frʌˈstreɪʃn/",
+      "pos": "n.",
+      "level": "CET-4 核心",
+      "zh_context": "挫败感，受挫情绪",
+      "zh_general": "挫败；沮丧；受阻",
+      "chunk": "a sudden wave of frustration（一阵突如其来的挫败感）"
+    },
+    "glares": {
+      "word": "glare",
+      "ipa": "/ɡler/",
+      "pos": "v. / n.",
+      "level": "CET-4 进阶",
+      "zh_context": "刺眼地显露出来",
+      "zh_general": "发出刺眼光芒；怒目而视",
+      "chunk": "every mistake glares back（每个错误都刺眼地显露）"
+    },
+    "clumsy": {
+      "word": "clumsy",
+      "ipa": "/ˈklʌmzi/",
+      "pos": "adj.",
+      "level": "CET-4 核心",
+      "zh_context": "笨拙的，生涩粗糙的",
+      "zh_general": "笨拙的；不灵巧的；不得体的",
+      "chunk": "looks clumsy（看起来笨拙生涩）"
+    },
+    "assuming": {
+      "word": "assume",
+      "ipa": "/əˈsuːm/",
+      "pos": "v.",
+      "level": "CET-4 核心",
+      "zh_context": "想当然地以为，断定",
+      "zh_general": "假定；认为；承担",
+      "chunk": "assuming they have hit their limit（误以为到了极限）"
+    },
+    "dip": {
+      "word": "dip",
+      "ipa": "/dɪp/",
+      "pos": "n. / v.",
+      "level": "CET-4 核心",
+      "zh_context": "低谷，阶段性下滑",
+      "zh_general": "下降；低洼处；浸一下",
+      "chunk": "mapped this exact dip（描绘出这道低谷）"
+    },
+    "despair": {
+      "word": "despair",
+      "ipa": "/dɪˈsper/",
+      "pos": "n. / v.",
+      "level": "CET-4 核心",
+      "zh_context": "绝望，信心谷底",
+      "zh_general": "绝望；丧失信心",
+      "chunk": "the Valley of Despair（绝望之谷）"
+    },
+    "judgment": {
+      "word": "judgment",
+      "ipa": "/ˈdʒʌdʒmənt/",
+      "pos": "n.",
+      "level": "CET-4 核心",
+      "zh_context": "判断力，鉴赏眼光",
+      "zh_general": "判断；评价；裁决",
+      "chunk": "your taste and judgment（你的品味与判断力）"
+    },
+    "craft": {
+      "word": "craft",
+      "ipa": "/kræft/",
+      "pos": "n. / v.",
+      "level": "CET-4 核心",
+      "zh_context": "手艺，专业技能",
+      "zh_general": "工艺；手艺；精心制作",
+      "chunk": "gotten worse at the craft（手艺变差了）"
+    },
+    "admire": {
+      "word": "admire",
+      "ipa": "/ədˈmaɪər/",
+      "pos": "v.",
+      "level": "CET-4 核心",
+      "zh_context": "钦佩，心向往之",
+      "zh_general": "钦佩；赞赏；仰慕",
+      "chunk": "what you admire（你所仰慕的高水准）"
+    },
+    "calibration": {
+      "word": "calibration",
+      "ipa": "/ˌkælɪˈbreɪʃn/",
+      "pos": "n.",
+      "level": "思辨高频",
+      "zh_context": "认知校准，对标修正",
+      "zh_general": "校准；刻度测定；调校",
+      "chunk": "proof of real calibration（真实认知校准的证明）"
+    },
+    "amateur": {
+      "word": "amateur",
+      "ipa": "/ˈæmətər/",
+      "pos": "adj. / n.",
+      "level": "CET-4 核心",
+      "zh_context": "外行的，业余初学的",
+      "zh_general": "业余的；外行；业余爱好者",
+      "chunk": "amateur illusions（外行的盲目幻觉）"
+    },
+    "illusions": {
+      "word": "illusion",
+      "ipa": "/ɪˈluːʒn/",
+      "pos": "n.",
+      "level": "CET-4 核心",
+      "zh_context": "错觉，不切实际的幻想",
+      "zh_general": "幻觉；错觉；假象",
+      "chunk": "leave amateur illusions behind（告别外行的幻想）"
+    },
+    "panic": {
+      "word": "panic",
+      "ipa": "/ˈpænɪk/",
+      "pos": "v. / n.",
+      "level": "CET-4 核心",
+      "zh_context": "惊慌，自乱阵脚",
+      "zh_general": "恐慌；惊慌失措",
+      "chunk": "do not panic（千万别慌）"
+    },
+    "draft": {
+      "word": "draft",
+      "ipa": "/dræft/",
+      "pos": "n. / v.",
+      "level": "CET-4 核心",
+      "zh_context": "粗糙初稿，练习半成品",
+      "zh_general": "草稿；草案；起草",
+      "chunk": "your messy draft（你粗糙的草稿）"
+    },
+    "awareness": {
+      "word": "awareness",
+      "ipa": "/əˈwernəs/",
+      "pos": "n.",
+      "level": "CET-4 核心",
+      "zh_context": "觉察力，洞察敏锐度",
+      "zh_general": "意识；觉察；认知",
+      "chunk": "compare today's awareness（对比今天的洞察力）"
+    },
+    "drills": {
+      "word": "drill",
+      "ipa": "/drɪl/",
+      "pos": "n. / v.",
+      "level": "CET-4 核心",
+      "zh_context": "专项基本功训练，微练习",
+      "zh_general": "反复训练；演习；钻孔",
+      "chunk": "tiny, repeatable drills（微小的可重复训练）"
+    },
+    "execution": {
+      "word": "execution",
+      "ipa": "/ˌeksɪˈkjuːʃn/",
+      "pos": "n.",
+      "level": "商务高频",
+      "zh_context": "手上执行力，落地表现",
+      "zh_general": "执行；实施；完成度",
+      "chunk": "pull your execution up（把执行力拉上来）"
+    },
+    "clueless": {
+      "word": "clueless",
+      "ipa": "/ˈkluːləs/",
+      "pos": "adj.",
+      "level": "口语高频",
+      "zh_context": "摸不着头脑的，觉得自己很菜的",
+      "zh_general": "一无所知的；毫无头绪的",
+      "chunk": "feeling clueless（觉得自己毫无头绪）"
+    },
+    "mastery": {
+      "word": "mastery",
+      "ipa": "/ˈmæstəri/",
+      "pos": "n.",
+      "level": "CET-4 进阶",
+      "zh_context": "真正的精通与炉火纯青",
+      "zh_general": "精通；熟练掌握；掌控力",
+      "chunk": "real mastery（真正的精通）"
+    }
+  },
+  "zh_voice": "zh-CN-YunyangNeural",
+  "zh_rate": "1.3x"
+}

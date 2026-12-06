@@ -187,6 +187,15 @@
     tgCloudAvailable: false,
     speakingBtnEl: null,
     wordAudioPlayer: new Audio(),
+    dockTucked: false,
+    dockManualPinUntil: 0,
+    lastScrollY: 0,
+    shadowIdx: -1,
+    shadowReplayAudio: new Audio(),
+    shadowReplayUrl: "",
+    shadowAbActive: false,
+    shadowAbTimer: null,
+    shadowTakeMeta: {},
     toastTimer: null,
     syncPushTimer: null,
     gistId: localStorage.getItem("reading_gist_id") || "",
@@ -328,9 +337,40 @@
       autoplayWord: $("chk-autoplay-word").checked,
       spotlight: $("chk-spotlight").checked,
       loopSent: $("chk-loop-sent") ? $("chk-loop-sent").checked : false,
-      lyricSync: $("chk-lyric-sync") ? $("chk-lyric-sync").checked : true
+      lyricSync: $("chk-lyric-sync") ? $("chk-lyric-sync").checked : true,
+      autoDock: $("chk-auto-dock") ? $("chk-auto-dock").checked : true
     };
     localStorage.setItem("reading_aids_v1", JSON.stringify(prefs));
+  }
+
+  function updateMiniDockReadout() {
+    const labelEl = $("mini-dock-label");
+    if (!labelEl) return;
+    const audioEl = $("main-audio");
+    const trackNames = { bilingual: "双语", en: "纯英", zh: "纯中" };
+    const tName = trackNames[state.currentTrack] || "伴听";
+    const curSec = audioEl ? audioEl.currentTime : 0;
+    if (audioEl && (!audioEl.paused || curSec > 1)) {
+      labelEl.textContent = `${tName} · ${formatSec(curSec)}`;
+    } else {
+      labelEl.textContent = `${tName} · ${formatSpeedLabel(state.playbackSpeed)}`;
+    }
+  }
+
+  function setDockTucked(tucked, { manual = false } = {}) {
+    const wrap = $("audio-dock-wrap");
+    if (!wrap) return;
+    if (tucked && state.speedPopoverOpen) {
+      setSpeedPopoverOpen(false);
+    }
+    const next = Boolean(tucked);
+    if (manual) {
+      state.dockManualPinUntil = Date.now() + 2600;
+    }
+    if (state.dockTucked === next) return;
+    state.dockTucked = next;
+    wrap.classList.toggle("is-tucked", next);
+    updateMiniDockReadout();
   }
 
   function initThemeAndPrefs() {
@@ -367,6 +407,9 @@
         if ($("chk-lyric-sync") && typeof savedAids.lyricSync === "boolean") {
           $("chk-lyric-sync").checked = savedAids.lyricSync;
         }
+        if ($("chk-auto-dock") && typeof savedAids.autoDock === "boolean") {
+          $("chk-auto-dock").checked = savedAids.autoDock;
+        }
       }
     } catch (_) {}
 
@@ -383,8 +426,12 @@
 
     const updateScrollProgress = () => {
       const docEl = document.documentElement;
+      const curY = window.scrollY || 0;
+      const dy = curY - state.lastScrollY;
+      state.lastScrollY = curY;
+
       const maxScroll = Math.max(1, docEl.scrollHeight - window.innerHeight);
-      const pct = Math.max(0, Math.min(100, (window.scrollY / maxScroll) * 100));
+      const pct = Math.max(0, Math.min(100, (curY / maxScroll) * 100));
       const bar = $("reading-progress-bar");
       if (bar) {
         bar.style.width = `${pct.toFixed(1)}%`;
@@ -392,8 +439,24 @@
       if (window.innerWidth >= 1180) {
         updateDesktopTocSpy();
       }
-      if (!state.deckOpen && state.currentIssue && window.scrollY > 48) {
+      if (!state.deckOpen && state.currentIssue && curY > 48) {
         recordArticleScrollProgress(pct);
+      }
+
+      // Smart Auto-Tuck Audio Dock while scrolling down to read
+      const autoDockOn = !$("chk-auto-dock") || $("chk-auto-dock").checked;
+      if (!state.deckOpen && !document.body.classList.contains("overlay-locked")) {
+        if (curY < 56) {
+          if (state.dockTucked && Date.now() > state.dockManualPinUntil) {
+            setDockTucked(false);
+          }
+        } else if (autoDockOn && !state.speedPopoverOpen && Date.now() > state.dockManualPinUntil) {
+          if (dy > 16 && curY > 104) {
+            setDockTucked(true);
+          } else if (dy < -20 && state.shadowIdx < 0) {
+            setDockTucked(false);
+          }
+        }
       }
     };
     window.addEventListener("scroll", updateScrollProgress, { passive: true });
@@ -1173,8 +1236,20 @@
     return "";
   }
 
+  function stopShadowPlaybackUI() {
+    state.shadowAbActive = false;
+    clearTimeout(state.shadowAbTimer);
+    state.shadowReplayAudio.pause();
+    document.querySelectorAll(".shadow-studio-bar .playing-active").forEach((el) => {
+      el.classList.remove("playing-active");
+      if (el.dataset.shadowCmd === "play-mine") el.textContent = "▶ 我的跟读";
+      if (el.dataset.shadowCmd === "compare-ab") el.textContent = "⇄ 原声→我";
+    });
+  }
+
   function stopAllSecondaryAudio(pauseMain = false) {
     clearSpeakingRow();
+    stopShadowPlaybackUI();
     state.wordAudioPlayer.pause();
     state.sliceAudioPlayer.pause();
     if ("speechSynthesis" in window) window.speechSynthesis.cancel();
@@ -2491,8 +2566,11 @@
       .join("");
 
     // Flowing Essay Sections (No line-number clutter, no nested box borders)
+    closeShadowStudio();
+    state.shadowTakeMeta = {};
     let globalSentNum = 0;
     const speakerSvg = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>`;
+    const micSvg = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="11" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><line x1="12" y1="19" x2="12" y2="22"/></svg>`;
     const tocItems = [];
 
     $("capsules-container").innerHTML = (issue.capsules || [])
@@ -2511,7 +2589,10 @@
               <div class="sentence-body">
                 <div class="sentence-en-wrap">
                   <p class="sentence-en">${tokenizeEnglishHtml(s.en, s.en_chunked, s.en)}</p>
-                  <button type="button" class="btn-speak-sent" title="听本句原声（双击整句可从此处伴听）" data-flat-idx="${flatIdx}" data-sent-en="${escapeAttr(s.en)}">${speakerSvg}</button>
+                  <div class="sent-action-btns">
+                    <button type="button" class="btn-speak-sent" title="听本句原声（双击整句可从此处伴听）" data-flat-idx="${flatIdx}" data-sent-en="${escapeAttr(s.en)}">${speakerSvg}</button>
+                    <button type="button" class="btn-shadow-sent" title="单句跟读录音对比" data-shadow-idx="${flatIdx}" aria-label="单句跟读录音对比">${micSvg}</button>
+                  </div>
                 </div>
                 <p class="sentence-zh">${escapeHtml(s.zh)}</p>
               </div>
@@ -2587,10 +2668,283 @@
     loadAudioTrack(state.currentTrack, false);
     syncMediaSessionMetadata(issue);
     refreshRetellTakeUI();
+    hydrateShadowTakeBadges(issue.date, globalSentNum);
     updateDashboardUI();
     renderWpmPanel();
     renderArchiveList();
     armIssueDwellTracker();
+  }
+
+  // ── Inline Sentence Shadowing Studio (单句跟读录音对比) ───────
+  async function hydrateShadowTakeBadges(dateStr, totalSents) {
+    for (let i = 0; i < totalSents; i++) {
+      if (!state.currentIssue || state.currentIssue.date !== dateStr) return;
+      const take = await loadVoiceTake(`shadow:${dateStr}:${i}`);
+      if (take && take.blob && take.blob.size > 0) {
+        state.shadowTakeMeta[i] = { durationSec: take.durationSec || 0 };
+        const btn = document.querySelector(`.btn-shadow-sent[data-shadow-idx="${i}"]`);
+        btn?.classList.add("has-take");
+      }
+    }
+  }
+
+  function closeShadowStudio() {
+    if (state.voiceCapture && state.voiceCapture.kind === "shadow") {
+      state.voiceCapture.cancel();
+    }
+    stopShadowPlaybackUI();
+    if (state.shadowReplayUrl) {
+      URL.revokeObjectURL(state.shadowReplayUrl);
+      state.shadowReplayUrl = "";
+    }
+    state.shadowIdx = -1;
+    document.querySelectorAll(".sentence-row.is-shadowing").forEach((r) => r.classList.remove("is-shadowing"));
+    document.querySelectorAll(".shadow-studio-bar").forEach((b) => b.remove());
+  }
+
+  function computeShadowPaceText(sObj, durationSec) {
+    if (!sObj || !durationSec || durationSec < 0.6) return "";
+    const words = (String(sObj.en || "").match(/[A-Za-z0-9'-]+/g) || []).length;
+    if (!words) return "";
+    const userWpm = Math.round(words / (durationSec / 60));
+    if (Array.isArray(sObj.audio_en) && sObj.audio_en[1] > sObj.audio_en[0] + 0.4) {
+      const nativeDur = sObj.audio_en[1] - sObj.audio_en[0];
+      const nativeWpm = Math.round(words / (nativeDur / 60));
+      const diff = userWpm - nativeWpm;
+      const hint = Math.abs(diff) <= 18 ? "节奏稳" : diff > 18 ? "偏快" : "可提速";
+      return `${userWpm} 词/分 · ${hint} (原声 ${nativeWpm})`;
+    }
+    return `跟读 ${userWpm} 词/分`;
+  }
+
+  async function renderShadowStudioBar(flatIdx) {
+    const rowEl = document.querySelector(`.sentence-row[data-flat-idx="${flatIdx}"]`);
+    if (!rowEl || !state.currentIssue) return;
+    rowEl.querySelectorAll(".shadow-studio-bar").forEach((b) => b.remove());
+
+    const sObj = getFlatSentences()[flatIdx];
+    if (!sObj) return;
+
+    if (state.shadowReplayUrl) {
+      URL.revokeObjectURL(state.shadowReplayUrl);
+      state.shadowReplayUrl = "";
+    }
+    const take = await loadVoiceTake(`shadow:${state.currentIssue.date}:${flatIdx}`);
+    const hasTake = Boolean(take && take.blob && take.blob.size > 0);
+    let paceHtml = "";
+    if (hasTake) {
+      state.shadowReplayUrl = URL.createObjectURL(take.blob);
+      state.shadowReplayAudio.src = state.shadowReplayUrl;
+      state.shadowTakeMeta[flatIdx] = { durationSec: take.durationSec || 0 };
+      const paceTxt = computeShadowPaceText(sObj, take.durationSec);
+      if (paceTxt) {
+        paceHtml = `<span class="shadow-pace-badge tabular">${escapeHtml(paceTxt)}</span>`;
+      }
+    }
+
+    const bar = document.createElement("div");
+    bar.className = "shadow-studio-bar";
+    bar.dataset.shadowBarIdx = String(flatIdx);
+    bar.innerHTML = `
+      <div class="shadow-studio-left">
+        <button type="button" class="btn-shadow-act" data-shadow-cmd="native">🔊 听原声</button>
+        <button type="button" class="btn-shadow-act primary-rec" data-shadow-cmd="record">
+          <span class="shadow-rec-dot"></span>
+          <span class="shadow-rec-label">${hasTake ? "重录跟读" : "录跟读"}</span>
+        </button>
+        <div class="shadow-mini-meter hidden" aria-hidden="true">${"<span></span>".repeat(10)}</div>
+        ${
+          hasTake
+            ? `<button type="button" class="btn-shadow-act" data-shadow-cmd="play-mine">▶ 我的跟读</button>
+               <button type="button" class="btn-shadow-act" data-shadow-cmd="compare-ab" title="先播母语原声，紧接着播你的录音">⇄ 原声→我</button>`
+            : ""
+        }
+      </div>
+      <div class="shadow-studio-right">
+        ${paceHtml}
+        <button type="button" class="shadow-close-btn" data-shadow-cmd="close" aria-label="收起跟读条">✕</button>
+      </div>
+    `;
+    rowEl.appendChild(bar);
+  }
+
+  async function toggleSentenceShadowStudio(flatIdx) {
+    haptic("selection");
+    if (state.shadowIdx === flatIdx) {
+      closeShadowStudio();
+      return;
+    }
+    closeShadowStudio();
+    state.shadowIdx = flatIdx;
+    const rowEl = document.querySelector(`.sentence-row[data-flat-idx="${flatIdx}"]`);
+    if (!rowEl) return;
+    rowEl.classList.add("is-shadowing");
+    if (window.innerWidth < 768) {
+      setDockTucked(true);
+    }
+    await renderShadowStudioBar(flatIdx);
+  }
+
+  async function handleShadowCommand(cmd, btnEl) {
+    const flatIdx = state.shadowIdx;
+    if (flatIdx < 0 || !state.currentIssue) return;
+    const sObj = getFlatSentences()[flatIdx];
+    const rowEl = document.querySelector(`.sentence-row[data-flat-idx="${flatIdx}"]`);
+    const barEl = rowEl?.querySelector(".shadow-studio-bar");
+    if (!sObj || !rowEl || !barEl) return;
+
+    if (cmd === "close") {
+      haptic("selection");
+      closeShadowStudio();
+      return;
+    }
+
+    if (cmd === "native") {
+      haptic("light");
+      stopAllSecondaryAudio(true);
+      if (Array.isArray(sObj.audio_en)) {
+        playNeuralSlice(`audio/${state.currentIssue.date}-en.mp3`, sObj.audio_en, sObj.en, rowEl, false);
+      } else {
+        pronounceText(sObj.en, "us", rowEl, false);
+      }
+      return;
+    }
+
+    if (cmd === "record") {
+      if (state.voiceCapture && state.voiceCapture.kind === "shadow") {
+        haptic("success");
+        const captured = await state.voiceCapture.stop();
+        btnEl.classList.remove("recording");
+        barEl.querySelector(".shadow-mini-meter")?.classList.add("hidden");
+        if (!captured || !captured.blob || captured.durationSec < 0.7) {
+          showToast("录音时间太短，请完整读出本句");
+          await renderShadowStudioBar(flatIdx);
+          return;
+        }
+        await saveVoiceTake(
+          `shadow:${state.currentIssue.date}:${flatIdx}`,
+          captured.blob,
+          captured.durationSec,
+          captured.mimeType
+        );
+        rowEl.querySelector(".btn-shadow-sent")?.classList.add("has-take");
+        bumpTelemetry("read", 25);
+        bumpTelemetry("retell", 35);
+        await renderShadowStudioBar(flatIdx);
+        showToast("跟读已录好，点「⇄ 原声→我」听对比");
+        return;
+      }
+
+      haptic("medium");
+      const meterEl = barEl.querySelector(".shadow-mini-meter");
+      const labelEl = btnEl.querySelector(".shadow-rec-label");
+      const meterBars = meterEl ? Array.from(meterEl.querySelectorAll("span")) : [];
+      try {
+        await startVoiceCapture({
+          kind: "shadow",
+          onMeter(levels) {
+            for (let i = 0; i < meterBars.length; i++) {
+              const lv = levels[i * 2] || 0.2;
+              meterBars[i].style.height = `${Math.round(3 + lv * 13)}px`;
+            }
+          },
+          onTick(sec) {
+            if (labelEl) labelEl.textContent = `停止 · ${formatSec(sec)}`;
+            if (sec >= 25 && state.voiceCapture && state.voiceCapture.kind === "shadow") {
+              handleShadowCommand("record", btnEl);
+            }
+          }
+        });
+        btnEl.classList.add("recording");
+        if (labelEl) labelEl.textContent = "停止 · 00:00";
+        meterEl?.classList.remove("hidden");
+      } catch (_) {
+        showToast("无法启用麦克风，请检查浏览器录音权限");
+      }
+      return;
+    }
+
+    if (cmd === "play-mine") {
+      if (!state.shadowReplayUrl) return;
+      haptic("light");
+      const wasPlaying = !state.shadowReplayAudio.paused && !state.shadowAbActive;
+      stopAllSecondaryAudio(true);
+      if (wasPlaying) return;
+      btnEl.classList.add("playing-active");
+      btnEl.textContent = "⏸ 播放中";
+      state.shadowReplayAudio.currentTime = 0;
+      state.shadowReplayAudio.onended = () => stopShadowPlaybackUI();
+      state.shadowReplayAudio.play().catch(() => stopShadowPlaybackUI());
+      return;
+    }
+
+    if (cmd === "compare-ab") {
+      if (!state.shadowReplayUrl) return;
+      haptic("light");
+      if (state.shadowAbActive) {
+        stopAllSecondaryAudio(false);
+        return;
+      }
+      stopAllSecondaryAudio(true);
+      state.shadowAbActive = true;
+      btnEl.classList.add("playing-active");
+      btnEl.textContent = "⇄ 1/2 原声…";
+
+      const playUserAfterNative = () => {
+        if (!state.shadowAbActive || state.shadowIdx !== flatIdx) return;
+        state.shadowAbTimer = setTimeout(() => {
+          if (!state.shadowAbActive || state.shadowIdx !== flatIdx) return;
+          btnEl.textContent = "⇄ 2/2 我的跟读…";
+          state.shadowReplayAudio.currentTime = 0;
+          state.shadowReplayAudio.onended = () => stopShadowPlaybackUI();
+          state.shadowReplayAudio.play().catch(() => stopShadowPlaybackUI());
+        }, 260);
+      };
+
+      if (Array.isArray(sObj.audio_en) && sObj.audio_en[1] > sObj.audio_en[0]) {
+        const player = state.sliceAudioPlayer;
+        const [s0, s1] = sObj.audio_en;
+        const srcRel = `audio/${state.currentIssue.date}-en.mp3`;
+        const targetHref = new URL(srcRel, window.location.href).href;
+        const runNative = () => {
+          try {
+            applyPitchPreservation(player);
+            player.playbackRate = 1.0;
+            player.currentTime = s0;
+          } catch (_) {}
+          const watch = () => {
+            if (!state.shadowAbActive || player.paused) return;
+            if (player.currentTime >= s1 - 0.025) {
+              player.pause();
+              playUserAfterNative();
+              return;
+            }
+            requestAnimationFrame(watch);
+          };
+          player
+            .play()
+            .then(() => requestAnimationFrame(watch))
+            .catch(() => playUserAfterNative());
+        };
+        if (player.src !== targetHref) {
+          player.pause();
+          player.src = srcRel;
+          player.onloadedmetadata = () => {
+            player.onloadedmetadata = null;
+            runNative();
+          };
+        } else if (player.readyState >= 1) {
+          runNative();
+        } else {
+          player.onloadedmetadata = () => {
+            player.onloadedmetadata = null;
+            runNative();
+          };
+        }
+      } else {
+        playUserAfterNative();
+      }
+    }
   }
 
   function setReadingMode(mode) {
@@ -2624,6 +2978,10 @@
   function syncPlayIcons(isPlaying) {
     $("icon-play").classList.toggle("hidden", isPlaying);
     $("icon-pause").classList.toggle("hidden", !isPlaying);
+    $("mini-icon-play")?.classList.toggle("hidden", isPlaying);
+    $("mini-icon-pause")?.classList.toggle("hidden", !isPlaying);
+    $("audio-dock-wrap")?.classList.toggle("is-playing", isPlaying);
+    updateMiniDockReadout();
   }
 
   function updateSeekVisualPct(pct) {
@@ -2632,6 +2990,10 @@
     const clamped = Math.max(0, Math.min(100, Number(pct) || 0));
     seekEl.value = clamped.toFixed(1);
     seekEl.style.setProperty("--seek-pct", `${clamped.toFixed(1)}%`);
+    const miniFill = $("dock-mini-fill");
+    if (miniFill) {
+      miniFill.style.width = `${clamped.toFixed(1)}%`;
+    }
   }
 
   function applyPitchPreservation(mediaEl) {
@@ -2661,6 +3023,7 @@
 
     if ($("btn-audio-speed")) $("btn-audio-speed").textContent = label;
     if ($("speed-live-value")) $("speed-live-value").textContent = label;
+    updateMiniDockReadout();
 
     const ratio = (spd - SPEED_MIN) / (SPEED_MAX - SPEED_MIN);
     const dialEl = $("speed-dial");
@@ -2961,7 +3324,7 @@
     window.addEventListener("wheel", markManualScroll, { passive: true });
     window.addEventListener("touchmove", markManualScroll, { passive: true });
 
-    $("btn-audio-play").addEventListener("click", () => {
+    const toggleMainPlay = () => {
       haptic("light");
       stopAllSecondaryAudio(false);
       if (audioEl.paused) {
@@ -2971,7 +3334,55 @@
       } else {
         audioEl.pause();
       }
+    };
+
+    $("btn-audio-play").addEventListener("click", toggleMainPlay);
+    $("btn-mini-play")?.addEventListener("click", toggleMainPlay);
+
+    $("btn-dock-tuck")?.addEventListener("click", () => {
+      haptic("selection");
+      setDockTucked(true, { manual: true });
     });
+
+    $("btn-mini-expand")?.addEventListener("click", () => {
+      haptic("selection");
+      setDockTucked(false, { manual: true });
+    });
+
+    // Swipe down on the floating audio dock to tuck cleanly
+    const dockCard = document.querySelector(".audio-dock");
+    if (dockCard) {
+      let dStartX = 0;
+      let dStartY = 0;
+      let dTracking = false;
+      dockCard.addEventListener(
+        "touchstart",
+        (ev) => {
+          if (ev.target.closest('input[type="range"]')) return;
+          dStartX = ev.touches[0].clientX;
+          dStartY = ev.touches[0].clientY;
+          dTracking = true;
+        },
+        { passive: true }
+      );
+      dockCard.addEventListener(
+        "touchmove",
+        (ev) => {
+          if (!dTracking) return;
+          const dx = ev.touches[0].clientX - dStartX;
+          const dy = ev.touches[0].clientY - dStartY;
+          if (dy > 30 && Math.abs(dy) > Math.abs(dx) * 1.6) {
+            dTracking = false;
+            haptic("selection");
+            setDockTucked(true, { manual: true });
+          }
+        },
+        { passive: true }
+      );
+      dockCard.addEventListener("touchend", () => {
+        dTracking = false;
+      });
+    }
 
     $("btn-audio-rewind").addEventListener("click", () => {
       haptic("selection");
@@ -3014,6 +3425,9 @@
         syncLiveLyricHighlight(audioEl.currentTime);
       }
       const wholeSec = Math.floor(audioEl.currentTime);
+      if (wholeSec !== state.lastAudioLoggedSec) {
+        updateMiniDockReadout();
+      }
       if (wholeSec < state.lastAudioLoggedSec) {
         state.lastAudioLoggedSec = wholeSec;
       } else if (wholeSec - state.lastAudioLoggedSec >= 10) {
@@ -3075,8 +3489,8 @@
   }
 
   function getDeckArtworkSvg(item) {
-    const hay = `${item.title_zh || ""} ${item.title_en || ""} ${item.category || ""}`;
-    if (/门|Door|决策|商业/.test(hay)) {
+    const hay = `${item.title_zh || ""} ${item.title_en || ""} ${item.mental_model_slug || ""} ${item.category || ""}`;
+    if (/门|Door|诺曼|Affordance/.test(hay)) {
       return `
         <svg class="dc-art-svg" viewBox="0 0 280 180" fill="none" aria-hidden="true">
           <circle cx="140" cy="88" r="68" stroke="var(--dc-ink)" stroke-opacity="0.14" stroke-width="1.2"/>
@@ -3086,7 +3500,7 @@
           <circle cx="135" cy="98" r="2.6" fill="var(--dc-ink)"/>
         </svg>`;
     }
-    if (/单车|脚踏车|Bicycle|工具|科技/.test(hay)) {
+    if (/单车|脚踏车|Bicycle/.test(hay)) {
       return `
         <svg class="dc-art-svg" viewBox="0 0 280 180" fill="none" aria-hidden="true">
           <line x1="42" y1="142" x2="238" y2="142" stroke="var(--dc-ink)" stroke-opacity="0.2" stroke-width="1.5"/>
@@ -3098,7 +3512,66 @@
           <circle cx="223" cy="69" r="6.5" fill="var(--dc-accent)"/>
         </svg>`;
     }
-    if (/留白|日程|Slack|哲思/.test(hay)) {
+    if (/望远镜|Lens|费曼|Feynman|弹孔|盲点|地图|Map/.test(hay)) {
+      return `
+        <svg class="dc-art-svg" viewBox="0 0 280 180" fill="none" aria-hidden="true">
+          <circle cx="128" cy="88" r="48" stroke="var(--dc-ink)" stroke-width="2.6"/>
+          <circle cx="128" cy="88" r="30" fill="var(--dc-sec)" fill-opacity="0.22"/>
+          <circle cx="142" cy="76" r="11" fill="var(--dc-accent)"/>
+          <line x1="163" y1="123" x2="206" y2="158" stroke="var(--dc-ink)" stroke-width="6" stroke-linecap="round"/>
+          <circle cx="76" cy="48" r="3" fill="var(--dc-accent)"/>
+        </svg>`;
+    }
+    if (/飞轮|Flywheel|复利|习惯|两分钟|可控|Control/.test(hay)) {
+      return `
+        <svg class="dc-art-svg" viewBox="0 0 280 180" fill="none" aria-hidden="true">
+          <circle cx="140" cy="90" r="58" stroke="var(--dc-ink)" stroke-opacity="0.22" stroke-width="2" stroke-dasharray="6 5"/>
+          <circle cx="140" cy="90" r="38" stroke="var(--dc-ink)" stroke-width="3.2"/>
+          <path d="M140 32 A58 58 0 0 1 198 90" stroke="var(--dc-accent)" stroke-width="4.5" stroke-linecap="round"/>
+          <circle cx="140" cy="90" r="11" fill="var(--dc-accent)"/>
+          <circle cx="198" cy="90" r="5.5" fill="var(--dc-sec)"/>
+        </svg>`;
+    }
+    if (/林迪|Lindy|帕金森|Parkinson|时间|终点|二十英里|March/.test(hay)) {
+      return `
+        <svg class="dc-art-svg" viewBox="0 0 280 180" fill="none" aria-hidden="true">
+          <line x1="88" y1="34" x2="192" y2="34" stroke="var(--dc-ink)" stroke-width="3" stroke-linecap="round"/>
+          <line x1="88" y1="146" x2="192" y2="146" stroke="var(--dc-ink)" stroke-width="3" stroke-linecap="round"/>
+          <path d="M98 34 L140 90 L182 34" fill="var(--dc-sec)" fill-opacity="0.26" stroke="var(--dc-ink)" stroke-width="2.2"/>
+          <path d="M98 146 L140 90 L182 146" fill="var(--dc-accent)" fill-opacity="0.82" stroke="var(--dc-ink)" stroke-width="2.2"/>
+          <circle cx="140" cy="90" r="4.5" fill="var(--dc-ink)"/>
+        </svg>`;
+    }
+    if (/清单|Checklist|双清单|果酱|Choice|三法则|Three/.test(hay)) {
+      return `
+        <svg class="dc-art-svg" viewBox="0 0 280 180" fill="none" aria-hidden="true">
+          <rect x="78" y="32" width="124" height="116" rx="12" stroke="var(--dc-ink)" stroke-width="2.4" fill="var(--dc-sec)" fill-opacity="0.14"/>
+          <circle cx="104" cy="64" r="7" fill="var(--dc-accent)"/>
+          <line x1="122" y1="64" x2="178" y2="64" stroke="var(--dc-ink)" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="104" cy="92" r="7" fill="var(--dc-accent)"/>
+          <line x1="122" y1="92" x2="178" y2="92" stroke="var(--dc-ink)" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="104" cy="120" r="7" stroke="var(--dc-ink)" stroke-opacity="0.4" stroke-width="2"/>
+          <line x1="122" y1="120" x2="164" y2="120" stroke="var(--dc-ink)" stroke-opacity="0.4" stroke-width="2.6" stroke-linecap="round"/>
+        </svg>`;
+    }
+    if (/定价|诱饵|Anchor|沉没|Sunk|奶昔|Jobs|二阶|眼镜蛇/.test(hay)) {
+      return `
+        <svg class="dc-art-svg" viewBox="0 0 280 180" fill="none" aria-hidden="true">
+          <polygon points="140,122 122,150 158,150" fill="var(--dc-ink)"/>
+          <line x1="72" y1="96" x2="208" y2="74" stroke="var(--dc-ink)" stroke-width="3.2" stroke-linecap="round"/>
+          <circle cx="90" cy="76" r="14" fill="var(--dc-sec)" fill-opacity="0.78"/>
+          <rect x="176" y="42" width="26" height="26" rx="5" fill="var(--dc-accent)"/>
+        </svg>`;
+    }
+    if (/金缮|Kintsugi|裂|钢铁侠|Steelman|事前验尸|Pre-Mortem/.test(hay)) {
+      return `
+        <svg class="dc-art-svg" viewBox="0 0 280 180" fill="none" aria-hidden="true">
+          <circle cx="140" cy="90" r="54" fill="var(--dc-ink)" fill-opacity="0.88"/>
+          <path d="M114 42 L134 78 L122 98 L152 138" stroke="var(--dc-accent)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M134 78 L168 68" stroke="var(--dc-sec)" stroke-width="2.6" stroke-linecap="round"/>
+        </svg>`;
+    }
+    if (/留白|日程|Slack|拒绝|Hell Yeah|哲思/.test(hay)) {
       return `
         <svg class="dc-art-svg" viewBox="0 0 280 180" fill="none" aria-hidden="true">
           <ellipse cx="140" cy="90" rx="78" ry="66" stroke="var(--dc-sec)" stroke-opacity="0.32" stroke-width="1.3"/>
@@ -3113,7 +3586,7 @@
           <circle cx="140" cy="90" r="11" fill="var(--dc-accent)"/>
         </svg>`;
     }
-    if (/聚光灯|Spotlight|心理/.test(hay)) {
+    if (/聚光灯|Spotlight|蔡格尼克|绝望之谷|心理/.test(hay)) {
       return `
         <svg class="dc-art-svg" viewBox="0 0 280 180" fill="none" aria-hidden="true">
           <polygon points="133,22 147,22 206,142 74,142" fill="var(--dc-accent)" fill-opacity="0.24"/>
@@ -3169,9 +3642,14 @@
       el.classList.remove("playing");
       el.innerHTML = `<span aria-hidden="true">🎧</span><span>试听金句</span>`;
     });
+    document.querySelectorAll(".dc-quote-en.is-previewing").forEach((qEl) => {
+      qEl.classList.remove("is-previewing");
+      qEl.style.removeProperty("--pv-pct");
+      qEl.querySelector(".dc-quote-zh-sub")?.classList.add("hidden");
+    });
   }
 
-  function toggleDeckAudioPreview(item, btnEl) {
+  function toggleDeckAudioPreview(item, triggerEl) {
     if (!item) return;
     haptic("light");
     if (state.deckPreviewDate === item.date) {
@@ -3182,21 +3660,35 @@
     stopAllSecondaryAudio(true);
     stopDeckAudioPreview();
     state.deckPreviewDate = item.date;
-    btnEl.classList.add("playing");
-    btnEl.innerHTML = `<span aria-hidden="true">ılıl</span><span>试听中…</span>`;
+
+    const cardEl =
+      triggerEl?.closest(".deck-card") ||
+      $("deck-stack")?.querySelector(`.deck-card[data-deck-date="${CSS.escape(item.date)}"]`);
+    const btnEl = cardEl?.querySelector(".dc-audio-preview-btn") || triggerEl;
+    const quoteEl = cardEl?.querySelector(".dc-quote-en");
+    const zhSubEl = quoteEl?.querySelector(".dc-quote-zh-sub");
+
+    if (btnEl && btnEl.classList.contains("dc-audio-preview-btn")) {
+      btnEl.classList.add("playing");
+      btnEl.innerHTML = `<span class="dc-eq-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>试听中</span>`;
+    }
+    if (quoteEl) {
+      quoteEl.classList.add("is-previewing");
+      quoteEl.style.setProperty("--pv-pct", "4%");
+      zhSubEl?.classList.remove("hidden");
+    }
 
     const resetBtn = () => {
       if (state.deckPreviewDate === item.date) {
-        state.deckPreviewDate = "";
-        btnEl.classList.remove("playing");
-        btnEl.innerHTML = `<span aria-hidden="true">🎧</span><span>试听金句</span>`;
+        stopDeckAudioPreview();
       }
     };
 
     const pv = item.preview_sent;
-    if (pv && Array.isArray(pv.audio_en) && pv.audio_en.length === 2) {
+    if (pv && Array.isArray(pv.audio_en) && pv.audio_en.length === 2 && pv.audio_en[1] > pv.audio_en[0]) {
       const player = state.sliceAudioPlayer;
       const [s0, s1] = pv.audio_en;
+      const spanDur = Math.max(0.2, s1 - s0);
       const srcRel = `audio/${item.date}-en.mp3`;
       const targetHref = new URL(srcRel, window.location.href).href;
 
@@ -3208,6 +3700,8 @@
         } catch (_) {}
         const watch = () => {
           if (player.paused || state.deckPreviewDate !== item.date) return;
+          const pct = Math.max(4, Math.min(100, ((player.currentTime - s0) / spanDur) * 100));
+          quoteEl?.style.setProperty("--pv-pct", `${pct.toFixed(1)}%`);
           if (player.currentTime >= s1 - 0.02) {
             player.pause();
             resetBtn();
@@ -3219,7 +3713,8 @@
           .play()
           .then(() => requestAnimationFrame(watch))
           .catch(() => {
-            resetBtn();
+            pronounceText(pv.en || item.title_en || "", "us");
+            setTimeout(resetBtn, 4500);
           });
       };
 
@@ -3232,7 +3727,8 @@
         };
         player.onerror = () => {
           player.onerror = null;
-          resetBtn();
+          pronounceText(pv.en || item.title_en || "", "us");
+          setTimeout(resetBtn, 4500);
         };
       } else if (player.readyState >= 1) {
         startSlice();
@@ -3245,8 +3741,8 @@
       return;
     }
 
-    pronounceText(item.title_en || "", "us");
-    setTimeout(resetBtn, 4200);
+    pronounceText((pv && pv.en) || item.title_en || "", "us");
+    setTimeout(resetBtn, 4500);
   }
 
   function updateDeckMoodCounts() {
@@ -3381,7 +3877,15 @@
 
         <div class="dc-body">
           ${stepsHtml}
-          ${item.preview_sent?.en ? `<blockquote class="dc-quote-en"><p>“${escapeHtml(item.preview_sent.en)}”</p></blockquote>` : ""}
+          ${
+            item.preview_sent?.en
+              ? `<blockquote class="dc-quote-en" data-preview-date="${escapeAttr(item.date)}" title="轻点试听本句英文原声">
+                  <p>“${escapeHtml(item.preview_sent.en)}”</p>
+                  ${item.preview_sent.zh ? `<p class="dc-quote-zh-sub hidden">${escapeHtml(item.preview_sent.zh)}</p>` : ""}
+                  <span class="dc-quote-progress" aria-hidden="true"></span>
+                </blockquote>`
+              : ""
+          }
         </div>
 
         <div class="dc-foot">
@@ -3555,7 +4059,7 @@
     cardEl.addEventListener("pointerdown", (ev) => {
       if (state.deckAnimating || cardEl.dataset.depth !== "0") return;
       if (ev.button && ev.button !== 0) return;
-      if (ev.target.closest("button, a")) return;
+      if (ev.target.closest("button, a, [data-preview-date]")) return;
 
       activePtr = true;
       isDragging = false;
@@ -3669,7 +4173,7 @@
       }
 
       // 1. Clean Tap anywhere on card body -> Unfold & enter reading!
-      if (!isDragging && dist <= TAP_MAX_DIST && elapsed <= TAP_MAX_MS && !ev?.target?.closest("button, a")) {
+      if (!isDragging && dist <= TAP_MAX_DIST && elapsed <= TAP_MAX_MS && !ev?.target?.closest("button, a, [data-preview-date]")) {
         cardEl.style.transform = "";
         resetGlareAndParallax();
         unfoldAndOpenActiveDeckIssue();
@@ -4278,6 +4782,20 @@
         return;
       }
 
+      const shadowCmdBtn = e.target.closest("[data-shadow-cmd]");
+      if (shadowCmdBtn) {
+        e.stopPropagation();
+        handleShadowCommand(shadowCmdBtn.dataset.shadowCmd, shadowCmdBtn);
+        return;
+      }
+
+      const shadowToggleBtn = e.target.closest(".btn-shadow-sent");
+      if (shadowToggleBtn && shadowToggleBtn.dataset.shadowIdx !== undefined) {
+        e.stopPropagation();
+        toggleSentenceShadowStudio(Number(shadowToggleBtn.dataset.shadowIdx));
+        return;
+      }
+
       const sentBtn = e.target.closest(".btn-speak-sent");
       if (sentBtn) {
         haptic("light");
@@ -4451,6 +4969,14 @@
     $("chk-highlights").addEventListener("change", onAidChange);
     $("chk-autoplay-word").addEventListener("change", saveAidPrefs);
     $("chk-spotlight").addEventListener("change", onAidChange);
+    if ($("chk-auto-dock")) {
+      $("chk-auto-dock").addEventListener("change", () => {
+        saveAidPrefs();
+        if (!$("chk-auto-dock").checked) {
+          setDockTucked(false);
+        }
+      });
+    }
     if ($("chk-loop-sent")) $("chk-loop-sent").addEventListener("change", onAidChange);
     if ($("chk-lyric-sync")) {
       $("chk-lyric-sync").addEventListener("change", () => {

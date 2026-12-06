@@ -3,7 +3,7 @@
   "issues": [
     {
       "date": "2026-12-06",
-      "issue_number": 5,
+      "issue_number": 35,
       "category": "商业洞察",
       "mood_tag": "⚡️ 破除纠结",
       "tags": [
@@ -52,7 +52,7 @@
     },
     {
       "date": "2026-12-05",
-      "issue_number": 4,
+      "issue_number": 34,
       "category": "科技人文",
       "mood_tag": "🔭 认知升级",
       "tags": [
@@ -101,7 +101,7 @@
     },
     {
       "date": "2026-12-04",
-      "issue_number": 3,
+      "issue_number": 33,
       "category": "生活哲思",
       "mood_tag": "☕️ 松弛反内耗",
       "tags": [
@@ -150,7 +150,7 @@
     },
     {
       "date": "2026-12-03",
-      "issue_number": 2,
+      "issue_number": 32,
       "category": "奇妙心理",
       "mood_tag": "🌱 卸下包袱",
       "tags": [
@@ -199,7 +199,7 @@
     },
     {
       "date": "2026-12-02",
-      "issue_number": 1,
+      "issue_number": 31,
       "category": "沟通表达",
       "mood_tag": "🎯 开口不绕弯",
       "tags": [
@@ -245,6 +245,1476 @@
         "zh": "audio/2026-12-02-zh.mp3"
       },
       "archive_md": "archive/2026-12-02.md"
+    },
+    {
+      "date": "2026-12-01",
+      "issue_number": 30,
+      "category": "商业洞察",
+      "mood_tag": "⚡️ 二阶思考",
+      "tags": [
+        "眼镜蛇效应",
+        "二阶思考",
+        "激励机制",
+        "制度设计"
+      ],
+      "title_zh": "眼镜蛇效应：为什么初衷极好的激励规则，常常催生出最荒唐的后果？",
+      "title_en": "Second-Order Thinking: Always Ask \"And Then What?\" Before Changing Rules",
+      "hook_zh": "为什么重金悬赏捕杀毒蛇，最后街头的眼镜蛇反而越来越多？商业管理中最危险的盲区，就是只盯着眼前的奖励，却忘了追问一句“然后呢”。",
+      "mental_model_slug": "second-order-consequences",
+      "mental_model_name": "眼镜蛇效应与二阶思考模型 (Cobra Effect & Second-Order Thinking)",
+      "mental_model_formula": "悬赏捕蛇初见奇效 → 民众养蛇骗赏反噬 → 一阶看直觉vs二阶问“然后呢” → 指标配齐质量护栏",
+      "steps": [
+        {
+          "step": "荒诞寓言",
+          "cue_zh": "德里悬赏死眼镜蛇 → 民众在家养蛇领赏 → 取消悬赏后放生，街上毒蛇反而翻倍"
+        },
+        {
+          "step": "思维分野",
+          "cue_zh": "一阶思考只看眼前直线结果 vs. 二阶思考追问“然后呢”（人会顺着奖励最大化自身利益）"
+        },
+        {
+          "step": "管理落地",
+          "cue_zh": "出台 KPI 前先做压力测试：问聪明又疲惫的人会怎么刷数据，给每个速度目标加上质量护栏"
+        }
+      ],
+      "word_count_en": 316,
+      "char_count_zh": 627,
+      "cover": "assets/cards/2026-12-01-cover.png",
+      "preview_sent": {
+        "en": "Average thinkers celebrate good intentions, while wise thinkers ask \"And then what?\" before setting the rule.",
+        "zh": "平庸的思考者只顾着为良好初衷鼓掌，而明智的思考者会在立规矩前先追问一句“然后呢”。",
+        "audio_en": [
+          118.296,
+          124.92
+        ]
+      },
+      "audio": {
+        "bilingual": "audio/2026-12-01-bilingual.mp3",
+        "en": "audio/2026-12-01-en.mp3",
+        "zh": "audio/2026-12-01-zh.mp3"
+      },
+      "archive_md": "archive/2026-12-01.md"
+    },
+    {
+      "date": "2026-11-30",
+      "issue_number": 29,
+      "category": "科技人文",
+      "mood_tag": "🔭 防错底座",
+      "tags": [
+        "检查清单",
+        "认知卸载",
+        "防错系统",
+        "工程思维"
+      ],
+      "title_zh": "飞行员的检查清单：为什么越顶尖的专家越不迷信自己的“临场记忆力”？",
+      "title_en": "The Checklist Manifesto: Why Simple Lists Beat Expert Memory Under Stress",
+      "hook_zh": "为什么飞行上万小时的机长，起飞前仍要逐条核对一张薄清单？越顶尖的专家越清楚，高压下的临场记忆最不可靠，笨办法才是真正的防错底座。",
+      "mental_model_slug": "checklist-cognitive-offload",
+      "mental_model_name": "清单认知卸载模型 (Checklist Cognitive Offload)",
+      "mental_model_formula": "王牌试飞员遗忘小开关坠机 → 卡片清单救活复杂机型 → 手术室验证降事故三分之一 → 固定高风险流程化",
+      "steps": [
+        {
+          "step": "历史教训",
+          "cue_zh": "1935年顶尖试飞员只因漏开一个方向舵开关坠机 → 一张卡片大小的起飞清单让该机型安全飞行百万英里"
+        },
+        {
+          "step": "跨界验证",
+          "cue_zh": "外科医生起初觉得两分钟清单侮辱专业 → 八家医院启用后严重并发症骤降超三分之一"
+        },
+        {
+          "step": "个人落地",
+          "cue_zh": "别把硬记当勋章：针对高频高风险环节建五行防错清单，每次发布或汇报前逐项打钩"
+        }
+      ],
+      "word_count_en": 311,
+      "char_count_zh": 634,
+      "cover": "assets/cards/2026-11-30-cover.png",
+      "preview_sent": {
+        "en": "Humble checklists protect great minds from tiny slips, turning fragile memory into steady excellence.",
+        "zh": "朴素的清单守护着卓越的大脑免受小疏忽拖累，把脆弱的记忆变成稳健的卓越。",
+        "audio_en": [
+          119.424,
+          125.688
+        ]
+      },
+      "audio": {
+        "bilingual": "audio/2026-11-30-bilingual.mp3",
+        "en": "audio/2026-11-30-en.mp3",
+        "zh": "audio/2026-11-30-zh.mp3"
+      },
+      "archive_md": "archive/2026-11-30.md"
+    },
+    {
+      "date": "2026-11-29",
+      "issue_number": 28,
+      "category": "生活哲思",
+      "mood_tag": "☕️ 反脆弱力",
+      "tags": [
+        "金缮美学",
+        "反脆弱力",
+        "复盘成长",
+        "接纳不完美"
+      ],
+      "title_zh": "陶罐的金缮哲学：为什么真正的成长不是掩盖裂痕，而是把失误变成勋章？",
+      "title_en": "Kintsugi Thinking: How Repairing Cracks Makes Us Stronger Than Before",
+      "hook_zh": "为什么我们总想拼命掩盖人生里的每一次失误？日本流传五百年的“金缮”工艺告诉我们，真正让器物独一无二的，恰恰是那道镀满黄金的裂痕。",
+      "mental_model_slug": "setback-to-strength",
+      "mental_model_name": "金缮修复思维模型 (Kintsugi Resilience Model)",
+      "mental_model_formula": "摔碎后掩盖伪装 → 金漆描摹裂痕更坚固 → 正视失误加固薄弱处 → 裂痕化作独特勋章",
+      "steps": [
+        {
+          "step": "破题本能",
+          "cue_zh": "碗碎用透明胶水遮丑 = 职场受挫拼命掩饰，表面无瑕实则脆弱恐慌"
+        },
+        {
+          "step": "核心意象",
+          "cue_zh": "五百年金缮工艺：天然生漆混金粉修补，金线独一无二且接合处比原胎更坚固"
+        },
+        {
+          "step": "成长迁移",
+          "cue_zh": "别把失误扫进地毯下：摊开复盘、加固薄弱点，坦荡修复比假装完美更赢信任"
+        }
+      ],
+      "word_count_en": 302,
+      "char_count_zh": 618,
+      "cover": "assets/cards/2026-11-29-cover.png",
+      "preview_sent": {
+        "en": "We do not grow strong by staying whole; we grow strong by turning our cracks into gold.",
+        "zh": "让我们变得强大的，从来不是一生完美无损，而是把每一次碎裂的缝隙都锻造成金。",
+        "audio_en": [
+          105.6,
+          111.12
+        ]
+      },
+      "audio": {
+        "bilingual": "audio/2026-11-29-bilingual.mp3",
+        "en": "audio/2026-11-29-en.mp3",
+        "zh": "audio/2026-11-29-zh.mp3"
+      },
+      "archive_md": "archive/2026-11-29.md"
+    },
+    {
+      "date": "2026-11-28",
+      "issue_number": 27,
+      "category": "奇妙心理",
+      "mood_tag": "🌱 决策减负",
+      "tags": [
+        "选择过载",
+        "果酱实验",
+        "注意力管理",
+        "主动做减法"
+      ],
+      "title_zh": "果酱实验与选择过载：为什么二十四种口味摆在眼前，顾客反而一瓶不买？",
+      "title_en": "The Jam Study: Why Too Many Choices Paralyze Action",
+      "hook_zh": "为什么摊位上摆满二十四种果酱，真正掏钱买单的顾客反而少得可怜？心理学发现，过度的自由并不会带来满足，反而会让大脑陷入瘫痪与懊悔。",
+      "mental_model_slug": "choice-overload-curation",
+      "mental_model_name": "选择过载与三选一精简法则 (Choice Overload & Rule of Three)",
+      "mental_model_formula": "选项越多越幸福错觉 → 24种vs6种果酱反差 → 比较耗能与错失恐惧 → 先砍清单再做决定",
+      "steps": [
+        {
+          "step": "经典实验",
+          "cue_zh": "常识以为选择越多越好 → 超市果酱试吃台在 24 种与 6 种口味间切换"
+        },
+        {
+          "step": "心理机制",
+          "cue_zh": "6种摊位购买率高达30%（是24种的十倍）→ 比较耗尽精力 + 怕错过更好的而干脆不买"
+        },
+        {
+          "step": "减负行动",
+          "cue_zh": "先精简再选择：每日聚焦三件事，给客户或团队提案也控制在三个选项内"
+        }
+      ],
+      "word_count_en": 291,
+      "char_count_zh": 568,
+      "cover": "assets/cards/2026-11-28-cover.png",
+      "preview_sent": {
+        "en": "True freedom rarely comes from endless options; it comes from trimming the noise so you can move.",
+        "zh": "真正的自由很少来自无穷无尽的选项，而是来自剪除杂音之后，你终于能够轻装前行。",
+        "audio_en": [
+          106.608,
+          112.008
+        ]
+      },
+      "audio": {
+        "bilingual": "audio/2026-11-28-bilingual.mp3",
+        "en": "audio/2026-11-28-en.mp3",
+        "zh": "audio/2026-11-28-zh.mp3"
+      },
+      "archive_md": "archive/2026-11-28.md"
+    },
+    {
+      "date": "2026-11-27",
+      "issue_number": 26,
+      "category": "沟通表达",
+      "mood_tag": "🎯 提问艺术",
+      "tags": [
+        "校准提问",
+        "谈判沟通",
+        "化解抵触",
+        "向上管理"
+      ],
+      "title_zh": "校准式提问：为什么高明的谈判者很少说“不”，而是问“我们怎么解决”？",
+      "title_en": "Calibrated Questions: How Asking How and What Unlocks Tough Conversations",
+      "hook_zh": "为什么越是硬邦邦地直接说“不”，对方反而越是寸步不让？真正高明的谈判者从不正面顶牛，而是用一句“怎么解决”，让对方主动替你想办法。",
+      "mental_model_slug": "calibrated-open-questions",
+      "mental_model_name": "校准式开放提问法 (Calibrated Open Questions)",
+      "mental_model_formula": "硬拒激起防御 → 避开Why改问How/What → 转移解题责任 → 亮出代价促成让步",
+      "steps": [
+        {
+          "step": "破题现象",
+          "cue_zh": "遭遇无理要求本能硬拒 → 表面干脆，实则激发防御变成拉锯战"
+        },
+        {
+          "step": "核心机制",
+          "cue_zh": "避开带指责感的 Why，改问 How/What，让对方在掌控感中直面你的限制"
+        },
+        {
+          "step": "实战迁移",
+          "cue_zh": "停顿两秒抛出优先级或预算之问，让对方亲眼看见取舍代价"
+        }
+      ],
+      "word_count_en": 286,
+      "char_count_zh": 566,
+      "cover": "assets/cards/2026-11-27-cover.png",
+      "preview_sent": {
+        "en": "After all, a calm question disarms resistance far faster than the sharpest refusal ever could.",
+        "zh": "说到底，一句平静的提问，远比最锋利的拒绝更能瞬间卸下对方的防备。",
+        "audio_en": [
+          106.344,
+          112.272
+        ]
+      },
+      "audio": {
+        "bilingual": "audio/2026-11-27-bilingual.mp3",
+        "en": "audio/2026-11-27-en.mp3",
+        "zh": "audio/2026-11-27-zh.mp3"
+      },
+      "archive_md": "archive/2026-11-27.md"
+    },
+    {
+      "date": "2026-11-26",
+      "issue_number": 25,
+      "category": "商业洞察",
+      "mood_tag": "⚡️ 定价心理",
+      "tags": [
+        "诱饵效应",
+        "价格锚点",
+        "行为经济学",
+        "理性消费"
+      ],
+      "title_zh": "菜单上的诱饵：为什么最贵的那道菜根本不是为了卖出去？",
+      "title_en": "The Decoy Effect: How Price Anchors Quietly Guide Every Choice",
+      "hook_zh": "为什么菜单上总有一道贵得离谱的菜，哪怕根本没人点也不下架？它从来不是为了卖出去，而是专门让旁边那道次贵菜显得格外划算的隐形诱饵。",
+      "mental_model_slug": "price-anchoring-decoy",
+      "mental_model_name": "价格锚点与诱饵效应 (Price Anchoring & Decoy Effect)",
+      "mental_model_formula": "天价牛排不撤单 → 相对比较本能 → 中杯爆米花诱饵 → 遮住诱饵问真需求",
+      "steps": [
+        {
+          "step": "破题现象",
+          "cue_zh": "餐厅保留无人问津的 60 美元牛排：只为当价格锚点，衬托 38 美元意面显得温和划算"
+        },
+        {
+          "step": "核心机制",
+          "cue_zh": "诱饵效应：单看 7 元大桶爆米花嫌贵，加个 6.5 元中杯，加五毛升大桶瞬间像捡漏"
+        },
+        {
+          "step": "实战法则",
+          "cue_zh": "破除套路：掏钱升级前划掉陪跑中间档，拿选项跟真实需求比，绝不跟商家诱饵比"
+        }
+      ],
+      "word_count_en": 288,
+      "char_count_zh": 575,
+      "cover": "assets/cards/2026-11-26-cover.png",
+      "preview_sent": {
+        "en": "Compare choices against your real needs, never against a seller's clever decoy.",
+        "zh": "永远拿选项跟你的真实需求比，绝不要跟商家精心设计的诱饵比。",
+        "audio_en": [
+          102.12,
+          106.728
+        ]
+      },
+      "audio": {
+        "bilingual": "audio/2026-11-26-bilingual.mp3",
+        "en": "audio/2026-11-26-en.mp3",
+        "zh": "audio/2026-11-26-zh.mp3"
+      },
+      "archive_md": "archive/2026-11-26.md"
+    },
+    {
+      "date": "2026-11-25",
+      "issue_number": 24,
+      "category": "科技人文",
+      "mood_tag": "🔭 盲点透视",
+      "tags": [
+        "幸存者偏差",
+        "统计思维",
+        "认知盲区",
+        "独立判断"
+      ],
+      "title_zh": "看不见的弹孔：为什么只模仿成功者的经验反而最容易踩坑？",
+      "title_en": "Survivorship Bias: What Missing Bullet Holes Try to Teach Us",
+      "hook_zh": "为什么照搬独角兽创始人的成功秘籍，绝大多数人却依然折戟沉沙？因为聚光灯只照见活下来的极少数幸存者，而沉默的大多数早已无法开口警告你。",
+      "mental_model_slug": "survivorship-bias-check",
+      "mental_model_name": "幸存者偏差与沉默分母校验 (Survivorship Bias & Silent Denominator)",
+      "mental_model_formula": "返航战机弹孔 → 沃尔德逆向洞察 → 商业幸存错觉 → 寻找隐形坟场",
+      "steps": [
+        {
+          "step": "经典破题",
+          "cue_zh": "二战返航战机机翼弹孔密集、引擎干净：沃尔德指出该加固干净引擎，因中弹者根本回不来"
+        },
+        {
+          "step": "认知盲区",
+          "cue_zh": "幸存者偏差：畅销书歌颂退学豪赌，却看不见用同一套打法默默破产的成千上万创业者"
+        },
+        {
+          "step": "实战法则",
+          "cue_zh": "照搬秘籍前先找“隐形坟场”：补全分母，赢家启发梦想，沉默的失败者才教你如何活下来"
+        }
+      ],
+      "word_count_en": 284,
+      "char_count_zh": 559,
+      "cover": "assets/cards/2026-11-25-cover.png",
+      "preview_sent": {
+        "en": "Visible winners inspire bold dreams, but silent failures show you how to survive.",
+        "zh": "看得见的赢家点燃大胆的梦想，而沉默的失败者才教你如何活下来。",
+        "audio_en": [
+          107.496,
+          112.752
+        ]
+      },
+      "audio": {
+        "bilingual": "audio/2026-11-25-bilingual.mp3",
+        "en": "audio/2026-11-25-en.mp3",
+        "zh": "audio/2026-11-25-zh.mp3"
+      },
+      "archive_md": "archive/2026-11-25.md"
+    },
+    {
+      "date": "2026-11-24",
+      "issue_number": 23,
+      "category": "生活哲思",
+      "mood_tag": "☕️ 清醒取舍",
+      "tags": [
+        "精力管理",
+        "少即是多",
+        "边界感",
+        "机会成本"
+      ],
+      "title_zh": "非笃定即拒绝：为什么对“还行吧”说不，人生才会真正宽敞？",
+      "title_en": "Hell Yeah or No: How Saying No Protects Room for What Matters",
+      "hook_zh": "为什么你每天忙得连轴转，年底回头看却觉得一事无成？偷走你人生空间的往往不是糟糕的烂事，而是那些让你随口答应、食之无味的“还行吧”。",
+      "mental_model_slug": "hell-yeah-or-no",
+      "mental_model_name": "非笃定即拒绝法则 (Hell Yeah or No Filter)",
+      "mental_model_formula": "日程塞满平庸事 → 非笃定即拒绝 → 明天九点测试法 → 留白迎接真正热爱",
+      "steps": [
+        {
+          "step": "破题现象",
+          "cue_zh": "日程表很少被烂事塞满，却毁在提前三周随口答应的“还行吧”社交与支线任务"
+        },
+        {
+          "step": "核心过滤器",
+          "cue_zh": "西弗斯铁律：不让你喊出 Hell yeah 就干脆说不，平庸的点头会堵死未来的惊喜"
+        },
+        {
+          "step": "实战法则",
+          "cue_zh": "明天早九点测试：若明天就要去还愿意推掉手头事吗？温和拒绝，守护人生留白"
+        }
+      ],
+      "word_count_en": 291,
+      "char_count_zh": 582,
+      "cover": "assets/cards/2026-11-24-cover.png",
+      "preview_sent": {
+        "en": "Say no to almost everything decent so you can say yes wholeheartedly.",
+        "zh": "对绝大多数“还凑合”的事说不，你才能对真正重要的事全力以赴。",
+        "audio_en": [
+          102.864,
+          106.92
+        ]
+      },
+      "audio": {
+        "bilingual": "audio/2026-11-24-bilingual.mp3",
+        "en": "audio/2026-11-24-en.mp3",
+        "zh": "audio/2026-11-24-zh.mp3"
+      },
+      "archive_md": "archive/2026-11-24.md"
+    },
+    {
+      "date": "2026-11-23",
+      "issue_number": 22,
+      "category": "奇妙心理",
+      "mood_tag": "🌱 习惯重塑",
+      "tags": [
+        "微习惯",
+        "行为设计",
+        "克服拖延",
+        "启动阻力"
+      ],
+      "title_zh": "两分钟法则：为什么年度健身卡总在吃灰，而“只系好跑鞋”却能坚持一年？",
+      "title_en": "The Two-Minute Rule: Make Every New Habit Too Small to Fail",
+      "hook_zh": "为什么年初办的健身卡总在吃灰，立志每天读一小时书却撑不过三天？击败你的从来不是懒惰，而是把起步门槛设得太高，还没开始就被大脑劝退。",
+      "mental_model_slug": "two-minute-gateway",
+      "mental_model_name": "两分钟启动门户法则 (The Two-Minute Gateway Rule)",
+      "mental_model_formula": "宏大计划崩盘 → 启动摩擦诊断 → 缩减至两分钟 → 先在场再优化",
+      "steps": [
+        {
+          "step": "破题现象",
+          "cue_zh": "年初立志日跑五公里，加班疲惫后断卡弃坑：错不在意志力，而在起步门槛太高"
+        },
+        {
+          "step": "核心机制",
+          "cue_zh": "两分钟法则：读三十页缩成翻开读一页，跑五公里缩成系好跑鞋走出家门"
+        },
+        {
+          "step": "实战法则",
+          "cue_zh": "在场即投票：系上鞋带出门后自然会走几步，把门槛降到借口失效，惯性自会接管"
+        }
+      ],
+      "word_count_en": 288,
+      "char_count_zh": 514,
+      "cover": "assets/cards/2026-11-23-cover.png",
+      "preview_sent": {
+        "en": "Make the first two minutes effortless, and momentum will carry the rest.",
+        "zh": "让前两分钟毫不费力，剩下的路，惯性自然会推着你走完。",
+        "audio_en": [
+          96.36,
+          100.56
+        ]
+      },
+      "audio": {
+        "bilingual": "audio/2026-11-23-bilingual.mp3",
+        "en": "audio/2026-11-23-en.mp3",
+        "zh": "audio/2026-11-23-zh.mp3"
+      },
+      "archive_md": "archive/2026-11-23.md"
+    },
+    {
+      "date": "2026-11-22",
+      "issue_number": 21,
+      "category": "沟通表达",
+      "mood_tag": "🎯 故事张力",
+      "tags": [
+        "故事思维",
+        "汇报说服力",
+        "具象化表达",
+        "黏性创意"
+      ],
+      "title_zh": "数字让人点头，故事让人行动：为什么干巴巴的汇报总被转头忘光？",
+      "title_en": "Why One Concrete Story Beats Ten Slides of Abstract Numbers",
+      "hook_zh": "为什么你熬夜做的二十页数据汇报，大家听完频频点头，散会却没人行动？统计数字只能说服理智，唯有带画面感的具体故事才能真正撬动人心。",
+      "mental_model_slug": "concrete-story-hook",
+      "mental_model_name": "数据定信 × 个案促动模型 (Data-for-Scale, Story-for-Action)",
+      "mental_model_formula": "汇报痛点 → 抽象失灵机制 → 具象故事对比 → 一数一故事组合",
+      "steps": [
+        {
+          "step": "破题现象",
+          "cue_zh": "二十页图表汇报散会即忘：纯数字让人挑刺计算，而非感受痛点"
+        },
+        {
+          "step": "核心对比",
+          "cue_zh": "大脑为画面演化：报 3% 故障率全场沉默，讲夜班护士丢记录立刻追问怎么修"
+        },
+        {
+          "step": "实战法则",
+          "cue_zh": "克制堆砌均值：留一张图证趋势，聚焦一个真实受阻瞬间，让数字与故事并肩发力"
+        }
+      ],
+      "word_count_en": 287,
+      "char_count_zh": 546,
+      "cover": "assets/cards/2026-11-22-cover.png",
+      "preview_sent": {
+        "en": "Numbers make people nod politely, but one concrete story makes them act today.",
+        "zh": "数字只能让人礼貌点头，而一个具体的故事才能让人今天就行动。",
+        "audio_en": [
+          99.912,
+          104.592
+        ]
+      },
+      "audio": {
+        "bilingual": "audio/2026-11-22-bilingual.mp3",
+        "en": "audio/2026-11-22-en.mp3",
+        "zh": "audio/2026-11-22-zh.mp3"
+      },
+      "archive_md": "archive/2026-11-22.md"
+    },
+    {
+      "date": "2026-11-21",
+      "issue_number": 20,
+      "category": "商业洞察",
+      "mood_tag": "⚡️ 原点破局",
+      "tags": [
+        "第一性原理",
+        "底层逻辑",
+        "成本重构",
+        "破除惯例"
+      ],
+      "title_zh": "第一性原理：当所有人都说“行业惯例太贵”，如何把问题拆回物理常识？",
+      "title_en": "First Principles: Breaking Hard Problems Down to Basic Truths",
+      "hook_zh": "为什么跟着同行抄作业，最多只能做到便宜一成？颠覆者从不看市场现成报价，而是把昂贵的难题直接拆回最底层的原材料。",
+      "mental_model_slug": "first-principles-breakdown",
+      "mental_model_name": "第一性原理拆解法 (First-Principles Thinking)",
+      "mental_model_formula": "类比微调困局 → 拆解到底层事实 → 区分物理定律与人为惯例 → 从零重构方案",
+      "steps": [
+        {
+          "step": "破题现象",
+          "cue_zh": "类比思维习惯照搬模板微调 10%，把历史高价误当成自然铁律"
+        },
+        {
+          "step": "核心模型",
+          "cue_zh": "第一性原理：不看成品标价看原材料，揭开 98% 的历史惯性与中间溢价"
+        },
+        {
+          "step": "实战迁移",
+          "cue_zh": "听到“行业历来如此”就拿白纸，只留客户核心结果与真实硬约束"
+        }
+      ],
+      "word_count_en": 305,
+      "char_count_zh": 619,
+      "cover": "assets/cards/2026-11-21-cover.png",
+      "preview_sent": {
+        "en": "Conventions tell you what people did yesterday; first principles show you what is possible tomorrow.",
+        "zh": "行业惯例只告诉你昨天人们做过什么，而第一性原理会向你揭示明天什么是可能的。",
+        "audio_en": [
+          110.328,
+          115.92
+        ]
+      },
+      "audio": {
+        "bilingual": "audio/2026-11-21-bilingual.mp3",
+        "en": "audio/2026-11-21-en.mp3",
+        "zh": "audio/2026-11-21-zh.mp3"
+      },
+      "archive_md": "archive/2026-11-21.md"
+    },
+    {
+      "date": "2026-11-20",
+      "issue_number": 19,
+      "category": "科技人文",
+      "mood_tag": "🔭 走出报表",
+      "tags": [
+        "地图与领土",
+        "数据盲区",
+        "古德哈特定律",
+        "一线洞察"
+      ],
+      "title_zh": "地图不是领土：为什么越精致的数据看板，有时离真实世界越远？",
+      "title_en": "The Map Is Not the Territory: When Clean Metrics Hide Real Problems",
+      "hook_zh": "为什么报表上的指标一路飘红，一线客户却在悄悄流失？再精致的地图也只是简化的草图，错把看板当现场，是现代职场最隐蔽的盲区。",
+      "mental_model_slug": "map-vs-territory",
+      "mental_model_name": "地图与领土认知模型 (The Map Is Not the Territory)",
+      "mental_model_formula": "报表飘红与现场脱节 → 模型必有信息压缩 → 唯指标论导致刷分 → 重返一线校准",
+      "steps": [
+        {
+          "step": "破题现象",
+          "cue_zh": "看板指标全线达标，客服为凑单量秒关工单，真实用户却失望流失"
+        },
+        {
+          "step": "核心模型",
+          "cue_zh": "地图之所以好用是因为删繁就简，一旦只考核分数，团队就会刷分忘本"
+        },
+        {
+          "step": "实战迁移",
+          "cue_zh": "每张图表都要配一线走访；指标与亲眼所见冲突时，信现场并重绘地图"
+        }
+      ],
+      "word_count_en": 294,
+      "char_count_zh": 612,
+      "cover": "assets/cards/2026-11-20-cover.png",
+      "preview_sent": {
+        "en": "Dashboards can point you toward the truth, but only real contact lets you touch it.",
+        "zh": "数据看板能为你指明真相的方向，但唯有走进现场，你才能真正触摸到真相。",
+        "audio_en": [
+          108.048,
+          113.136
+        ]
+      },
+      "audio": {
+        "bilingual": "audio/2026-11-20-bilingual.mp3",
+        "en": "audio/2026-11-20-en.mp3",
+        "zh": "audio/2026-11-20-zh.mp3"
+      },
+      "archive_md": "archive/2026-11-20.md"
+    },
+    {
+      "date": "2026-11-19",
+      "issue_number": 18,
+      "category": "生活哲思",
+      "mood_tag": "☕️ 知足清醒",
+      "tags": [
+        "金钱心理学",
+        "知足边界",
+        "欲望管理",
+        "摩根·豪泽尔"
+      ],
+      "title_zh": "移动的终点线：为什么最难的财富技能不是赚更多，而是让目标停下来？",
+      "title_en": "Moving Goalposts: Why Knowing What Is Enough Beats Chasing More",
+      "hook_zh": "为什么收入翻了两倍，焦虑却一点没少？人生最难的财务技能不是跑得更快，而是不让你的终点线跟着欲望偷偷往前挪。",
+      "mental_model_slug": "moving-goalpost-trap",
+      "mental_model_name": "移动球门陷阱与够用哲学 (Moving Goalposts & Philosophy of Enough)",
+      "mental_model_formula": "愿望达成即褪色 → 球门随攀比前移 → 幸福=结果-预期 → 锁定自由而非消费",
+      "steps": [
+        {
+          "step": "破题现象",
+          "cue_zh": "五年前梦寐以求的薪水到手几周就无感，圈子升级重置了欲望基线"
+        },
+        {
+          "step": "核心模型",
+          "cue_zh": "豪泽尔法则：让球门停下来最难；“够用”不是躺平，是不拿自由赌虚荣"
+        },
+        {
+          "step": "实战迁移",
+          "cue_zh": "冷静时写下普通周二的确幸，加薪时优先兑换自由时间而非昂贵习惯"
+        }
+      ],
+      "word_count_en": 298,
+      "char_count_zh": 607,
+      "cover": "assets/cards/2026-11-19-cover.png",
+      "preview_sent": {
+        "en": "True wealth begins the day you stop letting strangers set your finish line.",
+        "zh": "真正的富有，始于你不再让陌生人替你划定人生终点线的那一天。",
+        "audio_en": [
+          104.736,
+          108.936
+        ]
+      },
+      "audio": {
+        "bilingual": "audio/2026-11-19-bilingual.mp3",
+        "en": "audio/2026-11-19-en.mp3",
+        "zh": "audio/2026-11-19-zh.mp3"
+      },
+      "archive_md": "archive/2026-11-19.md"
+    },
+    {
+      "date": "2026-11-18",
+      "issue_number": 17,
+      "category": "奇妙心理",
+      "mood_tag": "🌱 跨越瓶颈",
+      "tags": [
+        "达克效应",
+        "绝望之谷",
+        "审美先行",
+        "技能突破"
+      ],
+      "title_zh": "成长的绝望之谷：为什么越深入学习一件事，反而越觉得自己不行？",
+      "title_en": "The Valley of Despair: Why Feeling Clueless Means You Are Growing",
+      "hook_zh": "为什么刚入门时信心爆棚，苦练三个月后反而怀疑自己毫无天赋？那种突然觉得自己很菜的挫败感，恰恰是眼界率先升级的铁证。",
+      "mental_model_slug": "competence-calibration",
+      "mental_model_name": "能力校准与审美剪刀差 (Competence Calibration & Taste Gap)",
+      "mental_model_formula": "新手蜜月期 → 跌入绝望之谷 → 眼界跑赢手艺 → 拆解微练习破局",
+      "steps": [
+        {
+          "step": "破题现象",
+          "cue_zh": "入门首周顺风顺水以为有天赋，三个月后处处见拙想放弃"
+        },
+        {
+          "step": "核心模型",
+          "cue_zh": "达克曲线“绝望之谷”：不是你变菜了，而是眼光变毒、跑赢了手艺"
+        },
+        {
+          "step": "实战迁移",
+          "cue_zh": "别拿草稿比大师集锦；对比三个月前的盲区，每周只修一个具体动作"
+        }
+      ],
+      "word_count_en": 285,
+      "char_count_zh": 575,
+      "cover": "assets/cards/2026-11-18-cover.png",
+      "preview_sent": {
+        "en": "Feeling clueless is rarely a sign of failure; it is the entry ticket to real mastery.",
+        "zh": "觉得自己一无所知，很少是失败的征兆；它恰恰是通往真正精通的入场券。",
+        "audio_en": [
+          99.768,
+          105.096
+        ]
+      },
+      "audio": {
+        "bilingual": "audio/2026-11-18-bilingual.mp3",
+        "en": "audio/2026-11-18-en.mp3",
+        "zh": "audio/2026-11-18-zh.mp3"
+      },
+      "archive_md": "archive/2026-11-18.md"
+    },
+    {
+      "date": "2026-11-17",
+      "issue_number": 16,
+      "category": "沟通表达",
+      "mood_tag": "🎯 化解分歧",
+      "tags": [
+        "钢铁侠论证",
+        "高阶沟通",
+        "批判性思维",
+        "化解对立"
+      ],
+      "title_zh": "稻草人与钢铁侠：顶尖高手争论时，为什么先帮对方把话说圆满？",
+      "title_en": "Steelmanning: The Smartest Way to Disagree and Persuade",
+      "hook_zh": "为什么越是据理力争，对方反而越听不进去？真正的高手从不抓别人的语病，而是先帮对方把道理讲到无懈可击。",
+      "mental_model_slug": "steelman-argument",
+      "mental_model_name": "钢铁侠论证法则 (Steelmanning Principle)",
+      "mental_model_formula": "稻草人误区 → 补强对方论点 → 赢得认同点头 → 共同逼近真相",
+      "steps": [
+        {
+          "step": "破题现象",
+          "cue_zh": "争论本能是挑最弱漏洞打“稻草人”，赢了嘴仗却让对方更加固执"
+        },
+        {
+          "step": "核心模型",
+          "cue_zh": "丹尼特“钢铁侠法则”：先帮对方构建最强、最公允的论点，再谈分歧"
+        },
+        {
+          "step": "实战迁移",
+          "cue_zh": "暂停反驳六十秒，先复述对方方案的最大亮点，卸下防备才能真正说服"
+        }
+      ],
+      "word_count_en": 301,
+      "char_count_zh": 571,
+      "cover": "assets/cards/2026-11-17-cover.png",
+      "preview_sent": {
+        "en": "After all, you earn the right to critique an idea only after proving you truly understand it.",
+        "zh": "说到底，只有先证明你真正听懂了一个观点，你才赢得了批评它的资格。",
+        "audio_en": [
+          100.656,
+          106.32
+        ]
+      },
+      "audio": {
+        "bilingual": "audio/2026-11-17-bilingual.mp3",
+        "en": "audio/2026-11-17-en.mp3",
+        "zh": "audio/2026-11-17-zh.mp3"
+      },
+      "archive_md": "archive/2026-11-17.md"
+    },
+    {
+      "date": "2026-11-16",
+      "issue_number": 15,
+      "category": "商业洞察",
+      "mood_tag": "⚡️ 复利增长",
+      "tags": [
+        "飞轮效应",
+        "从优秀到卓越",
+        "复利增长",
+        "长期主义"
+      ],
+      "title_zh": "飞轮效应：伟大的商业突破，为什么外人看像奇迹、内部看像推磨？",
+      "title_en": "The Flywheel Effect: How Small Steady Pushes Build Unstoppable Momentum",
+      "hook_zh": "为什么那些一夜爆红的商业奇迹，创始团队自己回忆起来却觉得枯燥得像推石磨？局外人总爱找神来之笔，真正的护城河却是成千上万次同向发力。",
+      "mental_model_slug": "flywheel-momentum",
+      "mental_model_name": "飞轮效应模型 (The Flywheel Effect)",
+      "mental_model_formula": "局外人奇迹错觉 → 铁飞轮蓄力临界点 → 设计个人每日微闭环",
+      "steps": [
+        {
+          "step": "视角反差",
+          "cue_zh": "外人以为突破靠某次天才发布或豪赌转型，局内人却说日常枯燥平常，全靠同一方向多年施压"
+        },
+        {
+          "step": "铁轮机制",
+          "cue_zh": "推动五千磅铁飞轮：前几圈汗流浃背只挪几寸，推过五十圈后惯性接管；失败者因总换方向而断功"
+        },
+        {
+          "step": "个人飞轮",
+          "cue_zh": "别找七天速成捷径：设计今天让明天更顺手的每日微闭环，在笨重的前几圈熬到速度涌现"
+        }
+      ],
+      "word_count_en": 303,
+      "char_count_zh": 644,
+      "cover": "assets/cards/2026-11-16-cover.png",
+      "preview_sent": {
+        "en": "Miracles rarely come from one giant leap; they come from pushing the same wheel every day.",
+        "zh": "所谓奇迹，很少源自某一次惊天跳跃，而是源于每天推着同一扇轮子往前走。",
+        "audio_en": [
+          115.416,
+          120.504
+        ]
+      },
+      "audio": {
+        "bilingual": "audio/2026-11-16-bilingual.mp3",
+        "en": "audio/2026-11-16-en.mp3",
+        "zh": "audio/2026-11-16-zh.mp3"
+      },
+      "archive_md": "archive/2026-11-16.md"
+    },
+    {
+      "date": "2026-11-15",
+      "issue_number": 14,
+      "category": "科技人文",
+      "mood_tag": "🔭 设计直觉",
+      "tags": [
+        "诺曼门",
+        "示能设计",
+        "环境重塑",
+        "交互体验"
+      ],
+      "title_zh": "诺曼门法则：如果你推不开一扇门，错的其实不是你而是设计师",
+      "title_en": "Norman Doors: Why Good Design Never Needs a Warning Label",
+      "hook_zh": "为什么你明明受过高等教育，却还是会在玻璃门前尴尬地把“拉”当成“推”？别再怪自己粗心了，任何需要贴字提醒的设计本质上都是偷懒。",
+      "mental_model_slug": "affordance-design",
+      "mental_model_name": "诺曼门与示能设计法则 (Norman Doors & Affordances)",
+      "mental_model_formula": "推错门尴尬自责 → 示能线索决定直觉 → 改环境而非训人性",
+      "steps": [
+        {
+          "step": "尴尬瞬间",
+          "cue_zh": "玻璃门装大把手却贴“推”字：把手喊着去拉，合页却要求去推，是门在对你的手撒谎"
+        },
+        {
+          "step": "示能原理",
+          "cue_zh": "平板天然邀手掌去推，竖杆天然邀手指去拉；凡是靠贴纸条补救的结构都已经失败了"
+        },
+        {
+          "step": "系统迁移",
+          "cue_zh": "同事总填错表就改字段，睡前总刷手机就把充电器放厨房：重塑环境远胜责备人性"
+        }
+      ],
+      "word_count_en": 302,
+      "char_count_zh": 592,
+      "cover": "assets/cards/2026-11-15-cover.png",
+      "preview_sent": {
+        "en": "Never blame the user for getting lost when you can build a clearer path instead.",
+        "zh": "当你完全能修出一条更清晰的路时，永远别怪走路的人迷失方向。",
+        "audio_en": [
+          106.272,
+          110.52
+        ]
+      },
+      "audio": {
+        "bilingual": "audio/2026-11-15-bilingual.mp3",
+        "en": "audio/2026-11-15-en.mp3",
+        "zh": "audio/2026-11-15-zh.mp3"
+      },
+      "archive_md": "archive/2026-11-15.md"
+    },
+    {
+      "date": "2026-11-14",
+      "issue_number": 13,
+      "category": "生活哲思",
+      "mood_tag": "☕️ 内心秩序",
+      "tags": [
+        "控制二分法",
+        "斯多葛哲学",
+        "情绪内耗",
+        "专注当下"
+      ],
+      "title_zh": "控制二分法：为什么越想掌控一切的人反而越容易心累？",
+      "title_en": "The Dichotomy of Control: Where Calm Focus Actually Comes From",
+      "hook_zh": "为什么明明什么重活都没干，刷完半小时手机却觉得心累到极点？消耗你的往往不是眼前的挑战，而是拼命想替老天爷和别人做主的执念。",
+      "mental_model_slug": "dichotomy-of-control",
+      "mental_model_name": "控制二分法模型 (The Dichotomy of Control)",
+      "mental_model_formula": "越界掌控焦虑 → 可控与不可控二分 → 纸面划线聚焦当下行动",
+      "steps": [
+        {
+          "step": "内耗根源",
+          "cue_zh": "深夜失眠回放别人的冷话与明天的天气：越想死死攥住管不了的事，内心越无力"
+        },
+        {
+          "step": "二分滤网",
+          "cue_zh": "爱比克泰德的两个盒子：堵车、市场与别人评价在盒外；准备、诚实与回应归自己"
+        },
+        {
+          "step": "划线行动",
+          "cue_zh": "白纸画竖线：左边放下外在结果，右边列出接下来一小时能做的具体动作"
+        }
+      ],
+      "word_count_en": 312,
+      "char_count_zh": 584,
+      "cover": "assets/cards/2026-11-14-cover.png",
+      "preview_sent": {
+        "en": "Peace begins the moment you stop fighting the weather and start steering your own boat.",
+        "zh": "真正的平静，始于你不再跟老天爷较劲，而是专心握稳自己手里的船舵。",
+        "audio_en": [
+          106.368,
+          111.144
+        ]
+      },
+      "audio": {
+        "bilingual": "audio/2026-11-14-bilingual.mp3",
+        "en": "audio/2026-11-14-en.mp3",
+        "zh": "audio/2026-11-14-zh.mp3"
+      },
+      "archive_md": "archive/2026-11-14.md"
+    },
+    {
+      "date": "2026-11-13",
+      "issue_number": 12,
+      "category": "奇妙心理",
+      "mood_tag": "🌱 摆脱拖延",
+      "tags": [
+        "帕金森定律",
+        "时间盒",
+        "克服拖延",
+        "精力管理"
+      ],
+      "title_zh": "帕金森定律：为什么给一周时间做的事，最后还是拖到周五晚上？",
+      "title_en": "Parkinson's Law: Why Work Expands to Fill Every Extra Hour",
+      "hook_zh": "为什么给你整整一周写份报告，最后还是拖到周五深夜才赶完？消耗你精力的往往不是任务本身，而是宽松截止期喂出来的完美主义内耗。",
+      "mental_model_slug": "timeboxing-constraint",
+      "mental_model_name": "帕金森定律与时间盒约束 (Parkinson's Law & Timeboxing)",
+      "mental_model_formula": "宽松期限内耗 → 任务自动膨胀机制 → 主动设时间盒破局",
+      "steps": [
+        {
+          "step": "拖延怪圈",
+          "cue_zh": "给一周写两页报告：前四天挑字体开二十个网页，周五晚靠恐慌九十分钟写完"
+        },
+        {
+          "step": "膨胀机制",
+          "cue_zh": "帕金森定律：充裕时间不会换来高质量，反而放大细枝末节、滋生犹豫内耗"
+        },
+        {
+          "step": "时间盒法",
+          "cue_zh": "别问要花多久，先定配得上多久：设45分钟倒计时先出粗糙初稿，到点收工"
+        }
+      ],
+      "word_count_en": 295,
+      "char_count_zh": 607,
+      "cover": "assets/cards/2026-11-13-cover.png",
+      "preview_sent": {
+        "en": "Tight deadlines do not rush good work; they rescue your focus from fake perfection.",
+        "zh": "紧凑的期限并不会催糙好作品，它只是把你的专注力从虚假的完美主义里救出来。",
+        "audio_en": [
+          108.336,
+          113.448
+        ]
+      },
+      "audio": {
+        "bilingual": "audio/2026-11-13-bilingual.mp3",
+        "en": "audio/2026-11-13-en.mp3",
+        "zh": "audio/2026-11-13-zh.mp3"
+      },
+      "archive_md": "archive/2026-11-13.md"
+    },
+    {
+      "date": "2026-11-12",
+      "issue_number": 11,
+      "category": "沟通表达",
+      "mood_tag": "🎯 说服有力",
+      "tags": [
+        "三法则",
+        "说服沟通",
+        "结构化表达",
+        "工作记忆"
+      ],
+      "title_zh": "三法则的魔力：为什么人的大脑天生只记得住“三件事”？",
+      "title_en": "The Rule of Three: Why Three Points Stick When Ten Points Vanish",
+      "hook_zh": "为什么你熬夜准备了十条绝佳理由，听众散会后却一条都记不住？说服力从来不靠堆砌论据，当信息超过三个，每多说一句都在稀释重点。",
+      "mental_model_slug": "rule-of-three-anchoring",
+      "mental_model_name": "三法则记忆锚点模型 (The Rule of Three)",
+      "mental_model_formula": "信息过载痛点 → 三点成律机制 → 归类合并与克制留白",
+      "steps": [
+        {
+          "step": "堆砌误区",
+          "cue_zh": "准备十条理由却全被忘光：大脑工作记忆像小书桌，塞下第四件就会挤掉前面的"
+        },
+        {
+          "step": "底层机制",
+          "cue_zh": "“三”是构成完整节奏的最小数字：乔布斯发布初代 iPhone 只讲三合一，砍掉几十项参数"
+        },
+        {
+          "step": "实战克制",
+          "cue_zh": "把零散汇报归入三个篮子；砍掉第四点虽痛，却能让留下的话锋利有力"
+        }
+      ],
+      "word_count_en": 287,
+      "char_count_zh": 558,
+      "cover": "assets/cards/2026-11-12-cover.png",
+      "preview_sent": {
+        "en": "Three clear points that people remember will always beat ten brilliant points they instantly forget.",
+        "zh": "让人牢牢记住的三个清晰要点，永远胜过转头就忘的十个绝妙高论。",
+        "audio_en": [
+          98.544,
+          104.208
+        ]
+      },
+      "audio": {
+        "bilingual": "audio/2026-11-12-bilingual.mp3",
+        "en": "audio/2026-11-12-en.mp3",
+        "zh": "audio/2026-11-12-zh.mp3"
+      },
+      "archive_md": "archive/2026-11-12.md"
+    },
+    {
+      "date": "2026-11-11",
+      "issue_number": 10,
+      "category": "商业洞察",
+      "mood_tag": "⚡️ 逆向避坑",
+      "tags": [
+        "事前验尸",
+        "风险预判",
+        "逆向思维",
+        "团队决策"
+      ],
+      "title_zh": "事前验尸法：如何在项目启动前就揪出九成的致命隐患？",
+      "title_en": "The Pre-Mortem: How Imagining Failure Early Saves Your Project",
+      "hook_zh": "为什么项目崩盘后大家全是事后诸葛亮，启动会上却鸦雀无声？团队缺的从来不是预判风险的眼光，而是一张允许大家光明正大“唱反调”的通行证。",
+      "mental_model_slug": "pre-mortem-inversion",
+      "mental_model_name": "事前验尸逆向排雷法 (Pre-Mortem Inversion)",
+      "mental_model_formula": "启动会盲目乐观 → 快进一年宣布崩盘 → 安全唱衰提前补漏",
+      "steps": [
+        {
+          "step": "沉默盲区",
+          "cue_zh": "启动会怪象：人人心里都藏着隐忧，却没人想当泼冷水的“扫兴鬼”，直到崩盘后才叹气早知道"
+        },
+        {
+          "step": "时间快进",
+          "cue_zh": "事前验尸法：不问“可能出什么错”，而是宣布“一年后项目已惨败”，请每人写下崩盘死因"
+        },
+        {
+          "step": "排雷加固",
+          "cue_zh": "给说真话发合法通行证：启动前花二十分钟安全悲观，才能换来执行时真正的底气"
+        }
+      ],
+      "word_count_en": 297,
+      "char_count_zh": 628,
+      "cover": "assets/cards/2026-11-11-cover.png",
+      "preview_sent": {
+        "en": "Optimism builds the rocket, but five minutes of honest pessimism keeps it from blowing up.",
+        "zh": "乐观精神帮我们造出火箭，而五分钟坦诚的悲观推演，能保住它不在半空爆炸。",
+        "audio_en": [
+          107.808,
+          113.592
+        ]
+      },
+      "audio": {
+        "bilingual": "audio/2026-11-11-bilingual.mp3",
+        "en": "audio/2026-11-11-en.mp3",
+        "zh": "audio/2026-11-11-zh.mp3"
+      },
+      "archive_md": "archive/2026-11-11.md"
+    },
+    {
+      "date": "2026-11-10",
+      "issue_number": 9,
+      "category": "科技人文",
+      "mood_tag": "🔭 跨界好奇",
+      "tags": [
+        "跨界创新",
+        "科学史",
+        "工具迁移",
+        "好奇心"
+      ],
+      "title_zh": "伽利略的望远镜：颠覆时代的突破，往往始于把旧工具抬高仰角",
+      "title_en": "Pointing the Glass Upward: How Curiosity Turns Everyday Tools into Breakthroughs",
+      "hook_zh": "望远镜根本不是伽利略发明的，为什么改变人类宇宙观的偏偏是他？颠覆时代的突破很少靠凭空造新轮子，而是把成熟工具借到没人看过的角落。",
+      "mental_model_slug": "cross-domain-lens",
+      "mental_model_name": "跨界仰角迁移模型 (Cross-Domain Lens Shift)",
+      "mental_model_formula": "原创神话破除 → 航海工具抬向夜空 → 跨界借镜破局",
+      "steps": [
+        {
+          "step": "破除迷思",
+          "cue_zh": "大众误区：以为伽利略发明了望远镜；其实荷兰工匠早造出来了，大家都只拿它平视海面"
+        },
+        {
+          "step": "关键抬手",
+          "cue_zh": "伽利略磨好镜片后做了一个微小却颠覆的动作：把镜筒向上抬高九十度，首次看清月球环形山与木星卫星"
+        },
+        {
+          "step": "跨界借镜",
+          "cue_zh": "创新的本质是“旧工具+新方向”：别苦等全新发明，把手头熟悉的技能对准隔壁行业的盲区"
+        }
+      ],
+      "word_count_en": 294,
+      "char_count_zh": 613,
+      "cover": "assets/cards/2026-11-10-cover.png",
+      "preview_sent": {
+        "en": "Breakthroughs rarely require a brand-new tool; sometimes you just need to tilt an old lens upward.",
+        "zh": "真正的突破很少需要一件全新工具；有时候，你只需要把旧镜头往上抬高一点。",
+        "audio_en": [
+          105.504,
+          111.312
+        ]
+      },
+      "audio": {
+        "bilingual": "audio/2026-11-10-bilingual.mp3",
+        "en": "audio/2026-11-10-en.mp3",
+        "zh": "audio/2026-11-10-zh.mp3"
+      },
+      "archive_md": "archive/2026-11-10.md"
+    },
+    {
+      "date": "2026-11-09",
+      "issue_number": 8,
+      "category": "生活哲思",
+      "mood_tag": "☕️ 专注减法",
+      "tags": [
+        "双清单法则",
+        "巴菲特专注力",
+        "战略减法",
+        "精力管理"
+      ],
+      "title_zh": "双清单法则：真正拖垮你的，往往是“排第六名的好机会”",
+      "title_en": "The Two-List Rule: Why Your Second-Best Goals Are Your Biggest Trap",
+      "hook_zh": "为什么你每天忙到飞起，年底回头看却没做成一件大事？偷走你人生成就的从不是刷手机发呆，而是那些排在第六到第二十五名的“好机会”。",
+      "mental_model_slug": "two-list-elimination",
+      "mental_model_name": "巴菲特 5/25 双清单剔除法 (5/25 Two-List Elimination)",
+      "mental_model_formula": "勤奋无果之惑 → 25选5划清界限 → 拉黑第6至25名次优诱惑",
+      "steps": [
+        {
+          "step": "忙碌假象",
+          "cue_zh": "日程排满却原地踏步：大家都以为敌人是懒惰，其实真正偷走突破的是“次优好点子”"
+        },
+        {
+          "step": "双清单反转",
+          "cue_zh": "写下 25 个目标圈出前 5：剩下的 20 个不是“备选支线”，而是头号“绝对回避清单”"
+        },
+        {
+          "step": "减法勇气",
+          "cue_zh": "烂主意谁都会拒绝，好主意才最致命：在头五件事做成前，对第六名狠心说不"
+        }
+      ],
+      "word_count_en": 300,
+      "char_count_zh": 628,
+      "cover": "assets/cards/2026-11-09-cover.png",
+      "preview_sent": {
+        "en": "Saying no to noisy distractions is easy; true focus begins when you say no to good ideas.",
+        "zh": "拒绝嘈杂的垃圾干扰很容易；当你有勇气对“好主意”说不时，真正的专注才刚刚开始。",
+        "audio_en": [
+          107.328,
+          113.328
+        ]
+      },
+      "audio": {
+        "bilingual": "audio/2026-11-09-bilingual.mp3",
+        "en": "audio/2026-11-09-en.mp3",
+        "zh": "audio/2026-11-09-zh.mp3"
+      },
+      "archive_md": "archive/2026-11-09.md"
+    },
+    {
+      "date": "2026-11-08",
+      "issue_number": 7,
+      "category": "奇妙心理",
+      "mood_tag": "🌱 及时止损",
+      "tags": [
+        "沉没成本",
+        "行为经济学",
+        "零基思维",
+        "及时止损"
+      ],
+      "title_zh": "沉没成本陷阱：烂片看了一半，到底该硬撑还是起身离场？",
+      "title_en": "The Sunk Cost Trap: Why Smart People Keep Watching Bad Movies",
+      "hook_zh": "买票进场二十分钟就发现是部大烂片，你为什么还是忍着坐到散场？真正绑架你的不是那张电影票钱，而是人类天生对“承认白费功夫”的恐惧。",
+      "mental_model_slug": "zero-base-reset",
+      "mental_model_name": "零基止损重置法 (Zero-Base Sunk Cost Reset)",
+      "mental_model_formula": "烂片硬撑怪象 → 沉没成本不可追 → 零基提问止损",
+      "steps": [
+        {
+          "step": "怪象钩子",
+          "cue_zh": "花 15 美元看烂片硬熬两小时：以为在“把票价看回本”，其实赔了钱又搭上周末时光"
+        },
+        {
+          "step": "心理真相",
+          "cue_zh": "沉没成本谬误：票钱早已花掉收不回；硬撑不是节俭，而是害怕承认当初选错了"
+        },
+        {
+          "step": "零基破局",
+          "cue_zh": "零基提问法：假设还没入场，按今天已知情况还会重新开始吗？不会就果断离场"
+        }
+      ],
+      "word_count_en": 298,
+      "char_count_zh": 578,
+      "cover": "assets/cards/2026-11-08-cover.png",
+      "preview_sent": {
+        "en": "You cannot refund yesterday's ticket, so stop paying for it with the rest of your afternoon.",
+        "zh": "你退不回昨天的那张旧船票，就别再拿今天剩下的好时光继续替它买单。",
+        "audio_en": [
+          98.232,
+          103.44
+        ]
+      },
+      "audio": {
+        "bilingual": "audio/2026-11-08-bilingual.mp3",
+        "en": "audio/2026-11-08-en.mp3",
+        "zh": "audio/2026-11-08-zh.mp3"
+      },
+      "archive_md": "archive/2026-11-08.md"
+    },
+    {
+      "date": "2026-11-07",
+      "issue_number": 6,
+      "category": "沟通表达",
+      "mood_tag": "🎯 高情商反馈",
+      "tags": [
+        "非暴力沟通",
+        "职场反馈",
+        "去标签化",
+        "建设性对话"
+      ],
+      "title_zh": "对事不对人：如何指出关键问题却不激起对方的防卫心？",
+      "title_en": "Facts Before Labels: How to Give Candid Feedback Without Drama",
+      "hook_zh": "为什么你一片好心指出问题，对方却立刻黑脸反驳？真正激起防卫心的从来不是事实本身，而是你开口前顺手贴上的那张性格标签。",
+      "mental_model_slug": "observation-impact-request",
+      "mental_model_name": "事实—影响—请求反馈模型 (Observation-Impact-Request)",
+      "mental_model_formula": "性格贴标陷阱 → 镜头事实剥离 → 客观影响与具体动作",
+      "steps": [
+        {
+          "step": "沟通雷区",
+          "cue_zh": "反馈两难陷阱：忍着不说问题发酵，一开口贴上“粗心”标签对方立刻竖起盾牌"
+        },
+        {
+          "step": "摄像机原则",
+          "cue_zh": "区分评价与事实：把“你太敷衍”替换成摄像机能拍下的客观记录，并讲清实际影响"
+        },
+        {
+          "step": "朝前落地",
+          "cue_zh": "用具体下一步请求收尾：不翻旧账算罪名，把对方拉回同一边共同填平差距"
+        }
+      ],
+      "word_count_en": 293,
+      "char_count_zh": 597,
+      "cover": "assets/cards/2026-11-07-cover.png",
+      "preview_sent": {
+        "en": "Attack the gap on the table, never the person across it, and tough talks turn into trust.",
+        "zh": "对准桌面上的问题差距，永远别攻击桌子对面的人，棘手的谈话自然会变成信任。",
+        "audio_en": [
+          105.024,
+          110.424
+        ]
+      },
+      "audio": {
+        "bilingual": "audio/2026-11-07-bilingual.mp3",
+        "en": "audio/2026-11-07-en.mp3",
+        "zh": "audio/2026-11-07-zh.mp3"
+      },
+      "archive_md": "archive/2026-11-07.md"
+    },
+    {
+      "date": "2026-11-06",
+      "issue_number": 5,
+      "category": "商业洞察",
+      "mood_tag": "⚡️ 抓准本质",
+      "tags": [
+        "待办任务理论",
+        "用户洞察",
+        "克里斯坦森",
+        "产品思维"
+      ],
+      "title_zh": "奶昔被雇来做什么：为什么问用户“想要什么”常常颗粒无收？",
+      "title_en": "Jobs to Be Done: Why Commuters Hire a Milkshake at Eight A.M.",
+      "hook_zh": "为什么快餐店按顾客反馈把奶昔改得更甜更浓，销量却纹丝不动？人们买的从来不是杯子里的饮品，而是帮自己熬过早高峰无聊通勤的救星。",
+      "mental_model_slug": "jobs-to-be-done",
+      "mental_model_name": "待办任务雇用模型 (Jobs-to-Be-Done Framework)",
+      "mental_model_formula": "问卷盲区 → 早上八点的怪异现场 → 真实竞品现身 → 转换“被雇来做什么”视角",
+      "steps": [
+        {
+          "step": "问卷陷阱",
+          "cue_zh": "请顾客填问卷改口味，甜度浓度全升级，销量却一动不动"
+        },
+        {
+          "step": "现场破案",
+          "cue_zh": "早八点独自开车的通勤族“雇”奶昔解闷顶饿，真正对手是香蕉和甜甜圈"
+        },
+        {
+          "step": "视角迁移",
+          "cue_zh": "看清场景后把奶昔做稠、机器挪到门口；别只夸产品好，要问被雇来干嘛"
+        }
+      ],
+      "word_count_en": 296,
+      "char_count_zh": 596,
+      "cover": "assets/cards/2026-11-06-cover.png",
+      "preview_sent": {
+        "en": "People rarely buy your product for its features; they hire it to make life easier.",
+        "zh": "人们很少因为参数漂亮而买单；他们只是雇用你的产品，让生活少一点麻烦。",
+        "audio_en": [
+          108.216,
+          113.04
+        ]
+      },
+      "audio": {
+        "bilingual": "audio/2026-11-06-bilingual.mp3",
+        "en": "audio/2026-11-06-en.mp3",
+        "zh": "audio/2026-11-06-zh.mp3"
+      },
+      "archive_md": "archive/2026-11-06.md"
+    },
+    {
+      "date": "2026-11-05",
+      "issue_number": 4,
+      "category": "科技人文",
+      "mood_tag": "🔭 逆向洞察",
+      "tags": [
+        "林迪效应",
+        "时间过滤",
+        "信息降噪",
+        "经典阅读"
+      ],
+      "title_zh": "林迪效应：在追逐新风口前，先看什么东西活过了五十年？",
+      "title_en": "The Lindy Effect: How Time Separates Real Value from Passing Hype",
+      "hook_zh": "为什么我们总在熬夜追逐最新工具，半年后却发现它们早已无人问津？预测未来最稳的标尺不在热搜榜上，而在那些已经活过五十年的老东西里。",
+      "mental_model_slug": "lindy-time-filter",
+      "mental_model_name": "林迪时间过滤器 (The Lindy Time Filter)",
+      "mental_model_formula": "追新焦虑 → 生物衰老 vs. 思想抗衰 → 存活期等于预期寿命 → 八二精力配比",
+      "steps": [
+        {
+          "step": "追新困局",
+          "cue_zh": "每周都被新概念刷屏，生怕掉队，结果学了一堆速朽泡沫"
+        },
+        {
+          "step": "逆向寿命",
+          "cue_zh": "人与机器越老越近终点；但书本、思想与基础习惯每多活一年，预期寿命就翻倍"
+        },
+        {
+          "step": "时间配比",
+          "cue_zh": "时间是最严苛的同行评审；八成精力押注经典底层，两成好奇留给前沿"
+        }
+      ],
+      "word_count_en": 294,
+      "char_count_zh": 578,
+      "cover": "assets/cards/2026-11-05-cover.png",
+      "preview_sent": {
+        "en": "Before chasing what is brand new, anchor your mind in what refuses to age.",
+        "zh": "在追逐最新风口之前，先把心智扎根在那些拒绝衰老的事物里。",
+        "audio_en": [
+          107.256,
+          111.864
+        ]
+      },
+      "audio": {
+        "bilingual": "audio/2026-11-05-bilingual.mp3",
+        "en": "audio/2026-11-05-en.mp3",
+        "zh": "audio/2026-11-05-zh.mp3"
+      },
+      "archive_md": "archive/2026-11-05.md"
+    },
+    {
+      "date": "2026-11-04",
+      "issue_number": 3,
+      "category": "生活哲思",
+      "mood_tag": "☕️ 长期主义",
+      "tags": [
+        "二十英里法则",
+        "日拱一卒",
+        "长期主义",
+        "自我节制"
+      ],
+      "title_zh": "日拱一卒的二十英里法则：为什么爆发式努力总是半途而废？",
+      "title_en": "The Twenty-Mile March: Why Steady Pace Beats Heroic Sprints",
+      "hook_zh": "为什么年底立下的热血计划，往往撑不过三周就彻底断更？真正拉开差距的从不是顺风时的猛冲，而是连晴天都舍得踩刹车的恒定配速。",
+      "mental_model_slug": "twenty-mile-march",
+      "mental_model_name": "二十英里恒速法则 (The Twenty-Mile March)",
+      "mental_model_formula": "热血透支 → 南极双雄对照 → 下限抗逆与上限克制 → 双边界自律",
+      "steps": [
+        {
+          "step": "爆发陷阱",
+          "cue_zh": "兴头上来熬夜猛学三小时，累瘫后断更两周，误把透支当自律"
+        },
+        {
+          "step": "历史对照",
+          "cue_zh": "1911 南极竞赛：斯科特看天吃饭最终遇难，阿蒙森晴天也强制停在二十英里"
+        },
+        {
+          "step": "上下双限",
+          "cue_zh": "给日常习惯设“保底线”也设“封顶线”，留三分余力给明天"
+        }
+      ],
+      "word_count_en": 302,
+      "char_count_zh": 546,
+      "cover": "assets/cards/2026-11-04-cover.png",
+      "preview_sent": {
+        "en": "Steady pacing on ordinary days always outlasts heroic sprints that burn you out.",
+        "zh": "平凡日子里的恒定配速，永远比燃尽自己的热血冲刺走得更远。",
+        "audio_en": [
+          107.232,
+          112.296
+        ]
+      },
+      "audio": {
+        "bilingual": "audio/2026-11-04-bilingual.mp3",
+        "en": "audio/2026-11-04-en.mp3",
+        "zh": "audio/2026-11-04-zh.mp3"
+      },
+      "archive_md": "archive/2026-11-04.md"
+    },
+    {
+      "date": "2026-11-03",
+      "issue_number": 2,
+      "category": "奇妙心理",
+      "mood_tag": "🌱 启动破冰",
+      "tags": [
+        "蔡格尼克效应",
+        "克服拖延",
+        "五分钟启动",
+        "心理张力"
+      ],
+      "title_zh": "蔡格尼克效应：为什么只要写下第一行字就不再拖延？",
+      "title_en": "The Zeigarnik Effect: Why Starting Five Minutes Beats Waiting for Mood",
+      "hook_zh": "为什么越等“状态好了再干活”，一天就越容易在刷手机中荒废？大脑从不靠鸡血启动，只要撕开五分钟的未完成缺口，注意力就会自动把事推完。",
+      "mental_model_slug": "zeigarnik-five-minute-start",
+      "mental_model_name": "未完成张力启动法 (Zeigarnik Open-Loop Trigger)",
+      "mental_model_formula": "等状态陷阱 → 侍者账单实验 → 开启后台挂起 → 五分钟破冰法则",
+      "steps": [
+        {
+          "step": "认知误区",
+          "cue_zh": "盯着空白文档等灵感，误以为必须先攒够动力才能开工"
+        },
+        {
+          "step": "实验机制",
+          "cue_zh": "维也纳咖啡馆侍者只记得未结账单：一旦开启，大脑会自动挂起追着闭环"
+        },
+        {
+          "step": "破冰行动",
+          "cue_zh": "别立写完十页的宏愿，只签五分钟契约；行动生动力，开个烂头胜过空等"
+        }
+      ],
+      "word_count_en": 285,
+      "char_count_zh": 546,
+      "cover": "assets/cards/2026-11-03-cover.png",
+      "preview_sent": {
+        "en": "A messy five-minute start always beats waiting all day for mood.",
+        "zh": "粗糙地先干五分钟，永远胜过苦等一整天的完美状态。",
+        "audio_en": [
+          99.888,
+          103.776
+        ]
+      },
+      "audio": {
+        "bilingual": "audio/2026-11-03-bilingual.mp3",
+        "en": "audio/2026-11-03-en.mp3",
+        "zh": "audio/2026-11-03-zh.mp3"
+      },
+      "archive_md": "archive/2026-11-03.md"
+    },
+    {
+      "date": "2026-11-02",
+      "issue_number": 1,
+      "category": "沟通表达",
+      "mood_tag": "🎯 化繁为简",
+      "tags": [
+        "费曼技巧",
+        "清晰表达",
+        "去术语化",
+        "深度理解"
+      ],
+      "title_zh": "费曼技巧：为什么听不懂往往不是因为你笨？",
+      "title_en": "The Feynman Technique: Why Jargon Hides Fuzzy Thinking",
+      "hook_zh": "为什么开会时总有人满嘴行业黑话，听得你直怀疑自己不够聪明？真正透彻的思考从不靠术语撑场面，听不懂往往是因为讲的人自己也没想明白。",
+      "mental_model_slug": "feynman-plain-speech",
+      "mental_model_name": "费曼白话检验法 (The Feynman Plain-Speech Filter)",
+      "mental_model_formula": "术语错觉 → 命名与理解剥离 → 十二岁听众测试 → 卡壳处回炉重造",
+      "steps": [
+        {
+          "step": "破除迷信",
+          "cue_zh": "满嘴黑话常让人自我怀疑，实则是用大词掩盖半生不熟的想法"
+        },
+        {
+          "step": "本质拆解",
+          "cue_zh": "记住名词不等于懂原理；假装讲给十二岁孩子听，逻辑漏洞无处藏身"
+        },
+        {
+          "step": "实战闭环",
+          "cue_zh": "白纸写下核心逻辑，卡壳或想拽大词的地方，正是理解断裂之处"
+        }
+      ],
+      "word_count_en": 288,
+      "char_count_zh": 537,
+      "cover": "assets/cards/2026-11-02-cover.png",
+      "preview_sent": {
+        "en": "If you cannot explain an idea simply, you do not truly own it yet.",
+        "zh": "如果你没法把一个想法讲得足够简单，说明你还没有真正拥有它。",
+        "audio_en": [
+          99.96,
+          104.016
+        ]
+      },
+      "audio": {
+        "bilingual": "audio/2026-11-02-bilingual.mp3",
+        "en": "audio/2026-11-02-en.mp3",
+        "zh": "audio/2026-11-02-zh.mp3"
+      },
+      "archive_md": "archive/2026-11-02.md"
     }
   ]
 }

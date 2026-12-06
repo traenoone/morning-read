@@ -1,0 +1,689 @@
+{
+  "date": "2026-11-11",
+  "issue_number": 10,
+  "category": "商业洞察",
+  "mood_tag": "⚡️ 逆向避坑",
+  "tags": [
+    "事前验尸",
+    "风险预判",
+    "逆向思维",
+    "团队决策"
+  ],
+  "title_en": "The Pre-Mortem: How Imagining Failure Early Saves Your Project",
+  "title_zh": "事前验尸法：如何在项目启动前就揪出九成的致命隐患？",
+  "hook_zh": "为什么项目崩盘后大家全是事后诸葛亮，启动会上却鸦雀无声？团队缺的从来不是预判风险的眼光，而是一张允许大家光明正大“唱反调”的通行证。",
+  "source_inspiration": "Gary Klein (Harvard Business Review) · Daniel Kahneman (Thinking, Fast and Slow)",
+  "cefr_level": "CET-4 进阶 · 19 句精编",
+  "word_count_en": 297,
+  "char_count_zh": 628,
+  "target_wpm_en": 135,
+  "target_cpm_zh": 230,
+  "mental_model": {
+    "slug": "pre-mortem-inversion",
+    "domain": "风险与决策",
+    "name": "事前验尸逆向排雷法 (Pre-Mortem Inversion)",
+    "formula": "启动会盲目乐观 → 快进一年宣布崩盘 → 安全唱衰提前补漏",
+    "summary_zh": "启动会上直接问“有没有风险”，聪明人往往怕扫兴而保持沉默；用心理学家加里·克莱因的“事前验尸法”把时间快进到一年后宣布“项目已彻底惨败”，就能把唱反调变成比拼洞察力的排雷智力赛。",
+    "nodes": [
+      {
+        "step": "01 · 沉默盲区",
+        "part_ref": "Part 01",
+        "cue_zh": "启动会怪象：人人心里都藏着隐忧，却没人想当泼冷水的“扫兴鬼”，直到崩盘后才叹气早知道",
+        "cue_en": "kickoff cheer → quiet doubts hidden to look loyal → post-crash 'I knew it all along'",
+        "connector_zh": "在大多数项目启动会上……可等到半年后项目砸了……为什么聪明人明明看见了雷……",
+        "connector_en": "At most kickoff meetings ... Six months later, when the plan crashes ... Why do smart teammates ..."
+      },
+      {
+        "step": "02 · 时间快进",
+        "part_ref": "Part 02",
+        "cue_zh": "事前验尸法：不问“可能出什么错”，而是宣布“一年后项目已惨败”，请每人写下崩盘死因",
+        "cue_en": "Gary Klein's pre-mortem → jump one year ahead: 'our project failed badly' → write the history of why",
+        "connector_zh": "为了打破这种集体沉默……他不问“可能会出什么问题”……神奇的事情瞬间发生了……",
+        "connector_en": "To break this polite silence ... Instead of asking what might go wrong ... Suddenly, the room's rules flip ..."
+      },
+      {
+        "step": "03 · 排雷加固",
+        "part_ref": "Part 03",
+        "cue_zh": "给说真话发合法通行证：启动前花二十分钟安全悲观，才能换来执行时真正的底气",
+        "cue_en": "safe license for honesty → fix hidden cracks before launch → optimism builds, honest pessimism protects",
+        "connector_zh": "这短短三十分钟……在做最终拍板前……乐观造出火箭，但五分钟诚实的悲观……",
+        "connector_en": "In thirty short minutes ... Before you launch your next big plan ... Optimism builds the rocket ..."
+      }
+    ]
+  },
+  "capsules": [
+    {
+      "id": "part-1",
+      "part_code": "PART 01",
+      "label": "职场怪象 · 启动会上的礼貌性沉默",
+      "focus": "练前后反差：kickoff meeting 读得热闹轻快，转到 nobody wants to look negative 时压低声音，表现群体沉默的压力。",
+      "sentences": [
+        {
+          "en": "At most project kickoff meetings, the room is full of high energy and polite smiles.",
+          "en_chunked": "At most project kickoff meetings, / the room is full of high energy / and polite smiles.",
+          "zh": "在大多数项目启动会上，满屋子都是高涨的热情和礼貌的微笑。",
+          "audio_en": [
+            4.296,
+            9.864
+          ],
+          "audio_zh": [
+            4.8,
+            9.384
+          ],
+          "audio_bi": [
+            9.096,
+            19.248
+          ]
+        },
+        {
+          "en": "Even when teammates spot a weak link in the plan, they usually keep quiet.",
+          "en_chunked": "Even when teammates / spot a weak link in the plan, / they usually keep quiet.",
+          "zh": "哪怕团队成员一眼看出了方案里的薄弱环节，通常也会选择把话咽回去。",
+          "audio_en": [
+            9.864,
+            14.352
+          ],
+          "audio_zh": [
+            9.384,
+            14.16
+          ],
+          "audio_bi": [
+            19.248,
+            28.512
+          ]
+        },
+        {
+          "en": "Nobody wants to look like the negative troublemaker who ruins the boss's excitement.",
+          "en_chunked": "Nobody wants to look like / the negative troublemaker / who ruins the boss's excitement.",
+          "zh": "没人愿意当那个在兴头上泼冷水、扫老板兴致的“麻烦制造者”。",
+          "audio_en": [
+            14.352,
+            19.2
+          ],
+          "audio_zh": [
+            14.16,
+            18.384
+          ],
+          "audio_bi": [
+            28.512,
+            37.584
+          ]
+        },
+        {
+          "en": "Six months later, however, the project crashes into the exact iceberg everyone silently feared.",
+          "en_chunked": "Six months later, however, / the project crashes into / the exact iceberg / everyone silently feared.",
+          "zh": "可到了半年后，项目偏偏就撞上了当初每个人心里暗暗担心的那座冰山。",
+          "audio_en": [
+            19.2,
+            25.584
+          ],
+          "audio_zh": [
+            18.384,
+            22.896
+          ],
+          "audio_bi": [
+            37.584,
+            48.48
+          ]
+        },
+        {
+          "en": "Only after the wreck do people sigh in the hallway and whisper that they saw it coming.",
+          "en_chunked": "Only after the wreck / do people sigh in the hallway / and whisper / that they saw it coming.",
+          "zh": "直到彻底搞砸之后，大家才在走廊里叹着气小声嘀咕：“我早就觉得这儿要出事。”",
+          "audio_en": [
+            25.584,
+            30.36
+          ],
+          "audio_zh": [
+            22.896,
+            28.344
+          ],
+          "audio_bi": [
+            48.48,
+            58.704
+          ]
+        },
+        {
+          "en": "Teams rarely fail from a lack of foresight; they fail because speaking up early feels socially unsafe.",
+          "en_chunked": "Teams rarely fail / from a lack of foresight; / they fail because speaking up early / feels socially unsafe.",
+          "zh": "团队翻车很少是因为缺乏预判眼光，而是因为提前挑刺在人情氛围上显得“不安全”。",
+          "audio_en": [
+            30.36,
+            36.888
+          ],
+          "audio_zh": [
+            28.344,
+            33.768
+          ],
+          "audio_bi": [
+            58.704,
+            70.656
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-2",
+      "part_code": "PART 02",
+      "label": "核心模型 · 快进到一年后的“事前验尸”",
+      "focus": "练戏剧指令感：Imagine it is one year from today 放慢语速营造时空穿越感，has failed completely 干脆落锤。",
+      "sentences": [
+        {
+          "en": "Psychologist Gary Klein designed a brilliant tool called the pre-mortem to cure this silence.",
+          "en_chunked": "Psychologist Gary Klein / designed a brilliant tool / called the pre-mortem / to cure this silence.",
+          "zh": "心理学家加里·克莱因设计了一套绝妙的工具，叫作“事前验尸法”，专门治愈这种集体沉默。",
+          "audio_en": [
+            36.888,
+            42.336
+          ],
+          "audio_zh": [
+            33.768,
+            39.96
+          ],
+          "audio_bi": [
+            70.656,
+            82.296
+          ]
+        },
+        {
+          "en": "In medicine, a post-mortem examines why a patient died, which helps doctors later but never saves the patient.",
+          "en_chunked": "In medicine, / a post-mortem examines / why a patient died, / which helps doctors later / but never saves the patient.",
+          "zh": "在医学上，“事后验尸”能查清病人的死因，虽然对日后的医生有帮助，却救不活眼前的病人。",
+          "audio_en": [
+            42.336,
+            49.416
+          ],
+          "audio_zh": [
+            39.96,
+            45.984
+          ],
+          "audio_bi": [
+            82.296,
+            95.4
+          ]
+        },
+        {
+          "en": "A pre-mortem flips the timeline right before a project launches.",
+          "en_chunked": "A pre-mortem flips the timeline / right before a project launches.",
+          "zh": "而“事前验尸”则是在项目正式点火前，把时间线倒过来用。",
+          "audio_en": [
+            49.416,
+            53.352
+          ],
+          "audio_zh": [
+            45.984,
+            50.184
+          ],
+          "audio_bi": [
+            95.4,
+            103.536
+          ]
+        },
+        {
+          "en": "Instead of asking what might go wrong, the leader says: imagine it is one year from today, and our project has failed completely.",
+          "en_chunked": "Instead of asking what might go wrong, / the leader says: / imagine it is one year from today, / and our project has failed completely.",
+          "zh": "负责人不再问“大家觉得可能会出什么错”，而是直接宣布：“想象今天是一年之后，我们的项目已经彻头彻尾地惨败了。”",
+          "audio_en": [
+            53.352,
+            61.224
+          ],
+          "audio_zh": [
+            50.184,
+            57.336
+          ],
+          "audio_bi": [
+            103.536,
+            118.56
+          ]
+        },
+        {
+          "en": "Everyone then spends five quiet minutes writing down the exact story of what killed it.",
+          "en_chunked": "Everyone then spends five quiet minutes / writing down the exact story / of what killed it.",
+          "zh": "接着，所有人安静五分钟，各自写下导致项目暴毙的具体死因经过。",
+          "audio_en": [
+            61.224,
+            66.264
+          ],
+          "audio_zh": [
+            57.336,
+            62.088
+          ],
+          "audio_bi": [
+            118.56,
+            128.352
+          ]
+        },
+        {
+          "en": "Overnight, pointing out flaws stops looking like disloyalty and becomes a contest of sharp insight.",
+          "en_chunked": "Overnight, / pointing out flaws / stops looking like disloyalty / and becomes a contest / of sharp insight.",
+          "zh": "一瞬间，指出漏洞不再像是“拆台唱衰”，反而变成了一场比拼谁眼光更毒辣的智力竞赛。",
+          "audio_en": [
+            66.264,
+            72.648
+          ],
+          "audio_zh": [
+            62.088,
+            68.064
+          ],
+          "audio_bi": [
+            128.352,
+            140.712
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-3",
+      "part_code": "PART 03",
+      "label": "实战价值 · 五分钟悲观换一整年踏实",
+      "focus": "练力量感收束：plug the leaks 读得短促有力，最后一句金句在 rocket 与 blowing up 上精准发力，余音干脆。",
+      "sentences": [
+        {
+          "en": "When everyone reads their short notes aloud around the table, hidden blind spots surface fast.",
+          "en_chunked": "When everyone reads their short notes aloud / around the table, / hidden blind spots / surface fast.",
+          "zh": "当大家围着桌子把纸条上的短句大声念出来时，原本藏在暗处的盲点就会迅速浮出水面。",
+          "audio_en": [
+            72.648,
+            78.168
+          ],
+          "audio_zh": [
+            68.064,
+            74.016
+          ],
+          "audio_bi": [
+            140.712,
+            152.184
+          ]
+        },
+        {
+          "en": "A quiet engineer mentions a fragile server limit, while a frontline salesperson flags a confusing pricing page.",
+          "en_chunked": "A quiet engineer mentions / a fragile server limit, / while a frontline salesperson flags / a confusing pricing page.",
+          "zh": "平时话不多的工程师会提到某个脆弱的服务器上限，一线销售同事则会标出让人一头雾水的报价页面。",
+          "audio_en": [
+            78.168,
+            85.224
+          ],
+          "audio_zh": [
+            74.016,
+            80.688
+          ],
+          "audio_bi": [
+            152.184,
+            165.912
+          ]
+        },
+        {
+          "en": "Studies show this single imagination trick boosts a group's ability to spot real future causes by thirty percent.",
+          "en_chunked": "Studies show / this single imagination trick / boosts a group's ability / to spot real future causes / by thirty percent.",
+          "zh": "研究表明，单单这一个“先假设已失败”的想象力转换，就能让团队揪出真实未来隐患的能力提升三成。",
+          "audio_en": [
+            85.224,
+            92.064
+          ],
+          "audio_zh": [
+            80.688,
+            87.384
+          ],
+          "audio_bi": [
+            165.912,
+            179.448
+          ]
+        },
+        {
+          "en": "Now the team can plug those leaks early while fixes are still cheap and calm.",
+          "en_chunked": "Now the team / can plug those leaks early / while fixes are still / cheap and calm.",
+          "zh": "趁着修补代价还极低、大家心态也从容，团队尽早就能把这些窟窿一个个堵上。",
+          "audio_en": [
+            92.064,
+            96.696
+          ],
+          "audio_zh": [
+            87.384,
+            92.952
+          ],
+          "audio_bi": [
+            179.448,
+            189.648
+          ]
+        },
+        {
+          "en": "You can run this same five-minute exercise on a solo career move or a big purchase.",
+          "en_chunked": "You can run / this same five-minute exercise / on a solo career move / or a big purchase.",
+          "zh": "你完全可以把这套五分钟小练习，用到个人的跳槽决定或大额消费上。",
+          "audio_en": [
+            96.696,
+            102.192
+          ],
+          "audio_zh": [
+            92.952,
+            97.896
+          ],
+          "audio_bi": [
+            189.648,
+            200.088
+          ]
+        },
+        {
+          "en": "Assume the choice went poorly six months from now, then trace the most likely culprit today.",
+          "en_chunked": "Assume the choice went poorly / six months from now, / then trace the most likely culprit / today.",
+          "zh": "先假设半年后这件事搞砸后悔了，然后今天就顺藤摸瓜揪出最可能的罪魁祸首。",
+          "audio_en": [
+            102.192,
+            107.808
+          ],
+          "audio_zh": [
+            97.896,
+            103.224
+          ],
+          "audio_bi": [
+            200.088,
+            211.032
+          ]
+        },
+        {
+          "en": "Optimism builds the rocket, but five minutes of honest pessimism keeps it from blowing up.",
+          "en_chunked": "Optimism builds the rocket, / but five minutes of honest pessimism / keeps it from blowing up.",
+          "zh": "乐观精神帮我们造出火箭，而五分钟坦诚的悲观推演，能保住它不在半空爆炸。",
+          "audio_en": [
+            107.808,
+            113.592
+          ],
+          "audio_zh": [
+            103.224,
+            108.912
+          ],
+          "audio_bi": [
+            211.032,
+            222.504
+          ]
+        }
+      ]
+    }
+  ],
+  "expressions": [
+    {
+      "intent": "破题与反差",
+      "en": "spot a weak link in the plan",
+      "zh": "一眼看出方案里的薄弱一环",
+      "usage": "极其地道的商务英语隐喻（源自链条最脆弱的一环），比 find a problem 精准生动得多。",
+      "example_en": "Frontline staff often spot a weak link in the plan long before executives do.",
+      "example_zh": "一线员工往往比高管早得多看出方案里的薄弱环节。",
+      "audio_bi_en": [
+        224.376,
+        226.368
+      ],
+      "audio_bi_example_en": [
+        228.768,
+        233.664
+      ],
+      "audio_bi": [
+        224.376,
+        233.664
+      ]
+    },
+    {
+      "intent": "转折与反驳",
+      "en": "Teams rarely fail from A; they fail because B",
+      "zh": "团队翻车很少是因为缺 A，真正栽跟头是因为 B",
+      "usage": "组织复盘或管理分享时的破题利器，把视角从个人能力拔高到机制与心理安全感。",
+      "example_en": "Teams rarely fail from a lack of ideas; they fail because priorities shift every week.",
+      "example_zh": "团队失败很少是因为缺想法，真正栽跟头是因为优先级每周都在变。",
+      "audio_bi_en": [
+        233.664,
+        236.808
+      ],
+      "audio_bi_example_en": [
+        240.312,
+        245.736
+      ],
+      "audio_bi": [
+        233.664,
+        245.736
+      ]
+    },
+    {
+      "intent": "框架与推进",
+      "en": "pointing out flaws stops looking like disloyalty and becomes...",
+      "zh": "挑毛病不再显得像不合群拆台，而变成了……",
+      "usage": "推动团队建立敢讲真话文化时的高阶表达，解释好制度如何改变人性激励。",
+      "example_en": "With a bug bounty, pointing out flaws stops looking like disloyalty and becomes a badge of honor.",
+      "example_zh": "有了漏洞悬赏机制，挑错就不再像是拆台，而成了荣誉勋章。",
+      "audio_bi_en": [
+        245.736,
+        249.888
+      ],
+      "audio_bi_example_en": [
+        252.984,
+        258.696
+      ],
+      "audio_bi": [
+        245.736,
+        258.696
+      ]
+    },
+    {
+      "intent": "框架与推进",
+      "en": "plug those leaks while fixes are still cheap",
+      "zh": "趁着修补成本还低，提前把窟窿堵上",
+      "usage": "说服业务方预留测试或风控时间时最有说服力的成本账话术。",
+      "example_en": "A two-day pilot lets us plug those leaks while fixes are still cheap.",
+      "example_zh": "先跑两天小范围灰度测试，能帮我们趁修补成本还低时把漏洞堵上。",
+      "audio_bi_en": [
+        258.696,
+        261.528
+      ],
+      "audio_bi_example_en": [
+        264.384,
+        268.512
+      ],
+      "audio_bi": [
+        258.696,
+        268.512
+      ]
+    },
+    {
+      "intent": "行动与收尾",
+      "en": "Optimism builds the rocket, but honest pessimism keeps it from blowing up",
+      "zh": "乐观造出火箭，但坦诚的悲观防止它半空爆炸",
+      "usage": "完美平衡愿景激情与严谨风控的压轴金句，在立项会收尾引用令人印象深刻。",
+      "example_en": "Dream big, then test hard—optimism builds the rocket, but honest pessimism keeps it from blowing up.",
+      "example_zh": "大胆设想，严苛测试——乐观造出火箭，坦诚的悲观保它平安升空。",
+      "audio_bi_en": [
+        268.512,
+        273.432
+      ],
+      "audio_bi_example_en": [
+        277.032,
+        283.704
+      ],
+      "audio_bi": [
+        268.512,
+        283.704
+      ]
+    }
+  ],
+  "glossary": {
+    "kickoff": {
+      "word": "kickoff",
+      "ipa": "/ˈkɪkɔːf/",
+      "pos": "n.",
+      "level": "职场高频词",
+      "zh_context": "项目启动（会），开局",
+      "zh_general": "（比赛、项目的）开始；开球",
+      "chunk": "project kickoff meetings（项目启动会）"
+    },
+    "troublemaker": {
+      "word": "troublemaker",
+      "ipa": "/ˈtrʌblmeɪkər/",
+      "pos": "n.",
+      "level": "CET-4 核心",
+      "zh_context": "唱反调捣乱的人，麻烦制造者",
+      "zh_general": "捣乱者；惹是生非的人",
+      "chunk": "the negative troublemaker（爱泼冷水的麻烦制造者）"
+    },
+    "iceberg": {
+      "word": "iceberg",
+      "ipa": "/ˈaɪsbɜːrɡ/",
+      "pos": "n.",
+      "level": "CET-4 核心",
+      "zh_context": "冰山（比喻潜伏的巨大危机）",
+      "zh_general": "冰山",
+      "chunk": "crashes into the exact iceberg（撞上那座大家暗暗担心的冰山）"
+    },
+    "wreck": {
+      "word": "wreck",
+      "ipa": "/rek/",
+      "pos": "n. / v.",
+      "level": "CET-4 进阶",
+      "zh_context": "惨败事故，残骸翻车现场",
+      "zh_general": "沉船；残骸；严重毁坏",
+      "chunk": "only after the wreck（直到事故崩盘之后）"
+    },
+    "whisper": {
+      "word": "whisper",
+      "ipa": "/ˈwɪspər/",
+      "pos": "v. / n.",
+      "level": "CET-4 核心",
+      "zh_context": "小声嘀咕，低语",
+      "zh_general": "耳语；低声说",
+      "chunk": "whisper that they saw it coming（小声嘀咕自己早就料到了）"
+    },
+    "foresight": {
+      "word": "foresight",
+      "ipa": "/ˈfɔːrsaɪt/",
+      "pos": "n.",
+      "level": "CET-4 进阶",
+      "zh_context": "远见，预判力",
+      "zh_general": "先见之明；深谋远虑",
+      "chunk": "a lack of foresight（缺乏预判眼光）"
+    },
+    "pre-mortem": {
+      "word": "pre-mortem",
+      "ipa": "/ˌpriː ˈmɔːrtəm/",
+      "pos": "n.",
+      "level": "核心思维词",
+      "zh_context": "事前验尸（启动前假设失败并倒推死因）",
+      "zh_general": "事前剖析；事前验尸分析",
+      "chunk": "a brilliant tool called the pre-mortem（叫作“事前验尸”的妙招）"
+    },
+    "flips": {
+      "word": "flip",
+      "ipa": "/flɪp/",
+      "pos": "v.",
+      "level": "CET-4 核心",
+      "zh_context": "翻转，倒置（时间线）",
+      "zh_general": "翻转；快速翻动",
+      "chunk": "flips the timeline（把时间线倒过来翻转）"
+    },
+    "flaws": {
+      "word": "flaw",
+      "ipa": "/flɔː/",
+      "pos": "n.",
+      "level": "CET-4 进阶",
+      "zh_context": "漏洞，缺陷",
+      "zh_general": "瑕疵；缺陷；错误",
+      "chunk": "pointing out flaws（指出方案漏洞）"
+    },
+    "disloyalty": {
+      "word": "disloyalty",
+      "ipa": "/dɪsˈlɔɪəlti/",
+      "pos": "n.",
+      "level": "CET-4 进阶",
+      "zh_context": "不忠，拆台唱反调",
+      "zh_general": "不忠；背叛",
+      "chunk": "stops looking like disloyalty（不再显得像是拆台不忠）"
+    },
+    "insight": {
+      "word": "insight",
+      "ipa": "/ˈɪnsaɪt/",
+      "pos": "n.",
+      "level": "CET-4 核心",
+      "zh_context": "洞察力，毒辣眼光",
+      "zh_general": "洞察力；深刻见解",
+      "chunk": "a contest of sharp insight（敏锐洞察力的比拼）"
+    },
+    "surface": {
+      "word": "surface",
+      "ipa": "/ˈsɜːrfɪs/",
+      "pos": "v. / n.",
+      "level": "CET-4 核心",
+      "zh_context": "浮出水面，显露出来",
+      "zh_general": "表面；浮现；显露",
+      "chunk": "hidden blind spots surface fast（隐藏盲点迅速浮出水面）"
+    },
+    "fragile": {
+      "word": "fragile",
+      "ipa": "/ˈfrædʒl/",
+      "pos": "adj.",
+      "level": "CET-4 进阶",
+      "zh_context": "脆弱易崩的",
+      "zh_general": "脆弱的；易碎的",
+      "chunk": "a fragile server limit（脆弱的服务器承载上限）"
+    },
+    "flags": {
+      "word": "flag",
+      "ipa": "/flæɡ/",
+      "pos": "v. / n.",
+      "level": "CET-4 核心",
+      "zh_context": "标出警示，指出（风险问题）",
+      "zh_general": "标示；引起注意；旗帜",
+      "chunk": "flags a confusing pricing page（标出令人困惑的报价页）"
+    },
+    "plug": {
+      "word": "plug",
+      "ipa": "/plʌɡ/",
+      "pos": "v. / n.",
+      "level": "CET-4 核心",
+      "zh_context": "堵住（漏洞、窟窿）",
+      "zh_general": "堵住；塞住；插头",
+      "chunk": "plug those leaks（把那些漏洞窟窿堵上）"
+    },
+    "leaks": {
+      "word": "leak",
+      "ipa": "/liːk/",
+      "pos": "n. / v.",
+      "level": "CET-4 核心",
+      "zh_context": "漏洞，隐患缺口",
+      "zh_general": "漏洞；泄露；漏水",
+      "chunk": "plug those leaks（堵上那些漏洞）"
+    },
+    "solo": {
+      "word": "solo",
+      "ipa": "/ˈsoʊloʊ/",
+      "pos": "adj. / n.",
+      "level": "CET-4 核心",
+      "zh_context": "个人的，独自的",
+      "zh_general": "单独的；独奏",
+      "chunk": "a solo career move（个人的职业变动决定）"
+    },
+    "trace": {
+      "word": "trace",
+      "ipa": "/treɪs/",
+      "pos": "v. / n.",
+      "level": "CET-4 核心",
+      "zh_context": "顺藤摸瓜追查，追溯",
+      "zh_general": "追踪；查出；痕迹",
+      "chunk": "trace the most likely culprit（追查最可能的罪魁祸首）"
+    },
+    "culprit": {
+      "word": "culprit",
+      "ipa": "/ˈkʌlprɪt/",
+      "pos": "n.",
+      "level": "CET-4 进阶",
+      "zh_context": "罪魁祸首，肇事根源",
+      "zh_general": "罪魁祸首；起因；犯人",
+      "chunk": "the most likely culprit（最可能的败因祸首）"
+    },
+    "pessimism": {
+      "word": "pessimism",
+      "ipa": "/ˈpesɪmɪzəm/",
+      "pos": "n.",
+      "level": "CET-4 进阶",
+      "zh_context": "悲观推演，忧患审视",
+      "zh_general": "悲观；悲观主义",
+      "chunk": "five minutes of honest pessimism（五分钟坦诚的悲观推演）"
+    }
+  },
+  "zh_voice": "zh-CN-YunyangNeural",
+  "zh_rate": "1.3x"
+}

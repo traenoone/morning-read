@@ -1,0 +1,698 @@
+{
+  "date": "2026-11-06",
+  "issue_number": 5,
+  "category": "商业洞察",
+  "mood_tag": "⚡️ 抓准本质",
+  "tags": [
+    "待办任务理论",
+    "用户洞察",
+    "克里斯坦森",
+    "产品思维"
+  ],
+  "title_en": "Jobs to Be Done: Why Commuters Hire a Milkshake at Eight A.M.",
+  "title_zh": "奶昔被雇来做什么：为什么问用户“想要什么”常常颗粒无收？",
+  "hook_zh": "为什么快餐店按顾客反馈把奶昔改得更甜更浓，销量却纹丝不动？人们买的从来不是杯子里的饮品，而是帮自己熬过早高峰无聊通勤的救星。",
+  "source_inspiration": "Clayton Christensen · Competing Against Luck (Milkshake Study)",
+  "cefr_level": "CET-4 进阶 · 19 句精编",
+  "word_count_en": 296,
+  "char_count_zh": 596,
+  "target_wpm_en": 135,
+  "target_cpm_zh": 230,
+  "mental_model": {
+    "slug": "jobs-to-be-done",
+    "domain": "产品与洞察",
+    "name": "待办任务雇用模型 (Jobs-to-Be-Done Framework)",
+    "formula": "问卷盲区 → 早上八点的怪异现场 → 真实竞品现身 → 转换“被雇来做什么”视角",
+    "summary_zh": "研究用户需求或说服他人时，跳出对产品参数本身的自嗨打磨，回到真实生活场景，追问对方在哪个具体时刻“雇”这个方案来解决什么麻烦。",
+    "nodes": [
+      {
+        "step": "01 · 问卷陷阱",
+        "part_ref": "Part 01",
+        "cue_zh": "请顾客填问卷改口味，甜度浓度全升级，销量却一动不动",
+        "cue_en": "ask customers via surveys → sweeter & cheaper milkshakes → sales stay flat",
+        "connector_zh": "一家快餐连锁想提升销量……顾客嘴上说想要……可改完后……",
+        "connector_en": "A fast-food chain wanted ... Customers asked for ... Yet after months ..."
+      },
+      {
+        "step": "02 · 现场破案",
+        "part_ref": "Part 02",
+        "cue_zh": "早八点独自开车的通勤族“雇”奶昔解闷顶饿，真正对手是香蕉和甜甜圈",
+        "cue_en": "8 a.m. solo drivers → hire milkshake for long boring drive → real rivals are bananas & bagels",
+        "connector_zh": "克里斯坦森团队守在店里发现……他们需要单手解闷抗饿……香蕉消化太快，甜甜圈掉渣……",
+        "connector_en": "Christensen's team watched ... Nearly half were bought before 9 a.m. ... Bananas vanished too fast ..."
+      },
+      {
+        "step": "03 · 视角迁移",
+        "part_ref": "Part 03",
+        "cue_zh": "看清场景后把奶昔做稠、机器挪到门口；别只夸产品好，要问被雇来干嘛",
+        "cue_en": "thicken shake & speed up checkout → ask what job people hire your work to do",
+        "connector_zh": "一旦看懂这份“差事”……在你的工作里也一样……人们很少为参数买单……",
+        "connector_en": "Once the chain saw the real job ... In your own work ... People rarely buy ..."
+      }
+    ]
+  },
+  "capsules": [
+    {
+      "id": "part-1",
+      "part_code": "PART 01",
+      "label": "现象与钩子 · 失灵的完美顾客问卷",
+      "focus": "练悬念铺垫：sweeter flavors, thicker chocolate, lower prices 逐层递进，did not budge an inch 干脆顿住。",
+      "sentences": [
+        {
+          "en": "Years ago, a major fast-food chain tried everything to boost its milkshake sales.",
+          "en_chunked": "Years ago, / a major fast-food chain / tried everything / to boost its milkshake sales.",
+          "zh": "多年前，一家大型快餐连锁店费尽心思，想把店里的奶昔销量提上去。",
+          "audio_en": [
+            5.04,
+            10.176
+          ],
+          "audio_zh": [
+            4.272,
+            9.072
+          ],
+          "audio_bi": [
+            9.312,
+            19.248
+          ]
+        },
+        {
+          "en": "Marketers invited target customers into a room and asked how to make the drink better.",
+          "en_chunked": "Marketers invited target customers / into a room / and asked how to make / the drink better.",
+          "zh": "营销团队把目标顾客请进会议室，虚心询问怎样才能把奶昔做得更合心意。",
+          "audio_en": [
+            10.176,
+            15.456
+          ],
+          "audio_zh": [
+            9.072,
+            14.232
+          ],
+          "audio_bi": [
+            19.248,
+            29.688
+          ]
+        },
+        {
+          "en": "People gave clear feedback: sweeter fruit flavors, richer chocolate, and slightly lower prices.",
+          "en_chunked": "People gave clear feedback: / sweeter fruit flavors, / richer chocolate, / and slightly lower prices.",
+          "zh": "大家提的意见格外清晰：果味再甜一点、巧克力更浓郁些，价格再稍微便宜几分。",
+          "audio_en": [
+            15.456,
+            22.152
+          ],
+          "audio_zh": [
+            14.232,
+            19.656
+          ],
+          "audio_bi": [
+            29.688,
+            41.808
+          ]
+        },
+        {
+          "en": "The company dutifully upgraded every recipe, yet sales did not budge an inch.",
+          "en_chunked": "The company dutifully upgraded / every recipe, / yet sales did not budge / an inch.",
+          "zh": "公司老老实实照着改遍了所有配方，结果销量却纹丝不动。",
+          "audio_en": [
+            22.152,
+            27.24
+          ],
+          "audio_zh": [
+            19.656,
+            23.808
+          ],
+          "audio_bi": [
+            41.808,
+            51.048
+          ]
+        },
+        {
+          "en": "Asking what people wanted failed because nobody drinks a milkshake in an empty survey room.",
+          "en_chunked": "Asking what people wanted failed / because nobody drinks a milkshake / in an empty survey room.",
+          "zh": "直接问“你想要什么”之所以失灵，是因为现实中没人坐在空荡荡的调研室里喝奶昔。",
+          "audio_en": [
+            27.24,
+            32.448
+          ],
+          "audio_zh": [
+            23.808,
+            28.896
+          ],
+          "audio_bi": [
+            51.048,
+            61.344
+          ]
+        },
+        {
+          "en": "Real choices always happen inside a specific, messy moment of daily life.",
+          "en_chunked": "Real choices always happen / inside a specific, messy moment / of daily life.",
+          "zh": "真实的消费决定，永远发生在日常生活某个具体而琐碎的瞬间里。",
+          "audio_en": [
+            32.448,
+            37.584
+          ],
+          "audio_zh": [
+            28.896,
+            33.36
+          ],
+          "audio_bi": [
+            61.344,
+            70.944
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-2",
+      "part_code": "PART 02",
+      "label": "核心模型 · 清晨八点被雇用的奶昔",
+      "focus": "练故事还原感：hire 一词重音突出，对比 bananas 与 donuts 的缺陷时语气生动自然。",
+      "sentences": [
+        {
+          "en": "Harvard professor Clayton Christensen stepped in with a completely different question.",
+          "en_chunked": "Harvard professor Clayton Christensen / stepped in / with a completely different question.",
+          "zh": "哈佛商学院教授克里斯坦森接手后，换了一个截然不同的追问角度。",
+          "audio_en": [
+            37.584,
+            42.144
+          ],
+          "audio_zh": [
+            33.36,
+            37.656
+          ],
+          "audio_bi": [
+            70.944,
+            79.8
+          ]
+        },
+        {
+          "en": "Instead of studying customer profiles, his team stood inside a restaurant for eighteen hours and watched when people actually bought shakes.",
+          "en_chunked": "Instead of studying customer profiles, / his team stood inside a restaurant / for eighteen hours / and watched when people / actually bought shakes.",
+          "zh": "他们不再研究顾客画像，而是站在店里连续盯了十八个小时，观察人们到底在什么时刻买奶昔。",
+          "audio_en": [
+            42.144,
+            50.184
+          ],
+          "audio_zh": [
+            37.656,
+            43.92
+          ],
+          "audio_bi": [
+            79.8,
+            94.104
+          ]
+        },
+        {
+          "en": "To everyone's surprise, nearly half of all milkshakes were sold before nine in the morning to lone commuters.",
+          "en_chunked": "To everyone's surprise, / nearly half of all milkshakes / were sold before nine in the morning / to lone commuters.",
+          "zh": "结果令所有人意外：近一半奶昔竟是在早上九点前，卖给了独自开车上班的通勤族。",
+          "audio_en": [
+            50.184,
+            56.448
+          ],
+          "audio_zh": [
+            43.92,
+            49.824
+          ],
+          "audio_bi": [
+            94.104,
+            106.272
+          ]
+        },
+        {
+          "en": "Christensen asked what practical job these drivers were hiring the milkshake to do.",
+          "en_chunked": "Christensen asked / what practical job / these drivers were hiring / the milkshake to do.",
+          "zh": "克里斯坦森追问道：这些司机究竟是“雇”这杯奶昔来干什么活的？",
+          "audio_en": [
+            56.448,
+            61.2
+          ],
+          "audio_zh": [
+            49.824,
+            54.024
+          ],
+          "audio_bi": [
+            106.272,
+            115.224
+          ]
+        },
+        {
+          "en": "They faced a long, boring drive with one hand on the wheel, needing something tidy that kept their stomach full until noon.",
+          "en_chunked": "They faced a long, boring drive / with one hand on the wheel, / needing something tidy / that kept their stomach full / until noon.",
+          "zh": "他们一手扶着方向盘，面对漫长枯燥的早高峰，急需一样干净利落、还能一直顶饿到中午的东西。",
+          "audio_en": [
+            61.2,
+            68.184
+          ],
+          "audio_zh": [
+            54.024,
+            60.528
+          ],
+          "audio_bi": [
+            115.224,
+            128.712
+          ]
+        },
+        {
+          "en": "Its true competitors were not rival burgers; they were bananas that digested too fast and donuts that dropped sticky crumbs on clean suits.",
+          "en_chunked": "Its true competitors / were not rival burgers; / they were bananas / that digested too fast / and donuts that dropped sticky crumbs / on clean suits.",
+          "zh": "奶昔真正的竞争对手根本不是别家汉堡，而是消化太快的香蕉，以及直往干净西装上掉黏渣的甜甜圈。",
+          "audio_en": [
+            68.184,
+            76.8
+          ],
+          "audio_zh": [
+            60.528,
+            67.68
+          ],
+          "audio_bi": [
+            128.712,
+            144.48
+          ]
+        },
+        {
+          "en": "A thick milkshake took twenty minutes to sip through a thin straw, beating boredom and hunger at once.",
+          "en_chunked": "A thick milkshake / took twenty minutes to sip / through a thin straw, / beating boredom and hunger at once.",
+          "zh": "而一杯浓稠的奶昔顺着细吸管能慢慢吸上二十分钟，一举解决了无聊和饥饿两大难题。",
+          "audio_en": [
+            76.8,
+            82.752
+          ],
+          "audio_zh": [
+            67.68,
+            73.824
+          ],
+          "audio_bi": [
+            144.48,
+            156.576
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-3",
+      "part_code": "PART 03",
+      "label": "实战迁移 · 从打磨参数到解决真麻烦",
+      "focus": "练洞察升华：最后一句 15 词金句把 buy features 与 hire it to make life easier 读出鲜明张力。",
+      "sentences": [
+        {
+          "en": "Once the chain saw the real morning job, the right upgrades became obvious.",
+          "en_chunked": "Once the chain saw / the real morning job, / the right upgrades became obvious.",
+          "zh": "一旦看清了清晨这桩“待办差事”，正确的改进方向瞬间清晰无比。",
+          "audio_en": [
+            82.752,
+            87.408
+          ],
+          "audio_zh": [
+            73.824,
+            78.528
+          ],
+          "audio_bi": [
+            156.576,
+            165.936
+          ]
+        },
+        {
+          "en": "They made morning shakes even thicker so they lasted longer, and moved a self-serve machine near the door so drivers never waited in line.",
+          "en_chunked": "They made morning shakes even thicker / so they lasted longer, / and moved a self-serve machine / near the door / so drivers never waited in line.",
+          "zh": "他们把早间奶昔调得更浓稠以拉长陪伴时间，又把自助机挪到门口，让赶时间的司机免去排队之苦。",
+          "audio_en": [
+            87.408,
+            95.4
+          ],
+          "audio_zh": [
+            78.528,
+            85.344
+          ],
+          "audio_bi": [
+            165.936,
+            180.744
+          ]
+        },
+        {
+          "en": "Morning sales soon jumped without a single discount.",
+          "en_chunked": "Morning sales soon jumped / without a single discount.",
+          "zh": "没靠一分钱打折促销，早间销量很快迎来了暴涨。",
+          "audio_en": [
+            95.4,
+            98.568
+          ],
+          "audio_zh": [
+            85.344,
+            88.92
+          ],
+          "audio_bi": [
+            180.744,
+            187.488
+          ]
+        },
+        {
+          "en": "In your own work, resist the urge to polish features inside a vacuum.",
+          "en_chunked": "In your own work, / resist the urge / to polish features / inside a vacuum.",
+          "zh": "回到我们自己的工作里，也要克制住闭门造车、盲目死磕参数的冲动。",
+          "audio_en": [
+            98.568,
+            103.344
+          ],
+          "audio_zh": [
+            88.92,
+            93.432
+          ],
+          "audio_bi": [
+            187.488,
+            196.776
+          ]
+        },
+        {
+          "en": "Step into the messy moment of your user's day and ask what struggle they need solved.",
+          "en_chunked": "Step into the messy moment / of your user's day / and ask what struggle / they need solved.",
+          "zh": "走进对方一天中最狼狈的具体时刻，去看看他们正急着解决什么真麻烦。",
+          "audio_en": [
+            103.344,
+            108.216
+          ],
+          "audio_zh": [
+            93.432,
+            98.256
+          ],
+          "audio_bi": [
+            196.776,
+            206.472
+          ]
+        },
+        {
+          "en": "People rarely buy your product for its features; they hire it to make life easier.",
+          "en_chunked": "People rarely buy your product / for its features; / they hire it / to make life easier.",
+          "zh": "人们很少因为参数漂亮而买单；他们只是雇用你的产品，让生活少一点麻烦。",
+          "audio_en": [
+            108.216,
+            113.04
+          ],
+          "audio_zh": [
+            98.256,
+            103.584
+          ],
+          "audio_bi": [
+            206.472,
+            216.624
+          ]
+        }
+      ]
+    }
+  ],
+  "expressions": [
+    {
+      "intent": "破题与反差",
+      "en": "did not budge an inch",
+      "zh": "纹丝不动，半点起色也没有",
+      "usage": "比 did not change at all 生动得多的地道口语表达，常用于描述数据、销量或某人的固执立场。",
+      "example_en": "We doubled our ad budget last month, yet user retention did not budge an inch.",
+      "example_zh": "上个月我们把广告预算翻了一倍，可用户留存率却纹丝不动。",
+      "audio_bi_en": [
+        218.496,
+        220.368
+      ],
+      "audio_bi_example_en": [
+        222.408,
+        227.376
+      ],
+      "audio_bi": [
+        218.496,
+        227.376
+      ]
+    },
+    {
+      "intent": "转折与反驳",
+      "en": "step in with a different question",
+      "zh": "介入并换一个截然不同的提问角度",
+      "usage": "描述高手破局时的关键动作——不急着给答案，而是先换掉错误的问题。",
+      "example_en": "When the team argued over pricing, she stepped in with a different question.",
+      "example_zh": "当团队为定价争执不下时，她切入讨论，抛出了一个截然不同的问题。",
+      "audio_bi_en": [
+        227.376,
+        229.392
+      ],
+      "audio_bi_example_en": [
+        231.864,
+        235.848
+      ],
+      "audio_bi": [
+        227.376,
+        235.848
+      ]
+    },
+    {
+      "intent": "框架与推进",
+      "en": "hire a product to do a job",
+      "zh": "“雇用”一款产品来完成某项差事",
+      "usage": "克里斯坦森商业洞察的核心隐喻，瞬间把视角从“卖货思维”切换到“用户场景思维”。",
+      "example_en": "Readers hire a morning newsletter to filter noise before work begins.",
+      "example_zh": "读者“雇用”一份晨间通讯，是为了在开工前帮自己过滤信息噪音。",
+      "audio_bi_en": [
+        235.848,
+        238.032
+      ],
+      "audio_bi_example_en": [
+        240.528,
+        245.016
+      ],
+      "audio_bi": [
+        235.848,
+        245.016
+      ]
+    },
+    {
+      "intent": "行动与收尾",
+      "en": "polish features inside a vacuum",
+      "zh": "脱离真实场景闭门死磕功能",
+      "usage": "in a vacuum 意为“在真空中/脱离现实语境”，做产品复盘或方案评审时一针见血。",
+      "example_en": "Engineers love to polish features inside a vacuum instead of talking to buyers.",
+      "example_zh": "工程师很容易脱离真实场景闭门打磨功能，却忘了去跟买家聊聊。",
+      "audio_bi_en": [
+        245.016,
+        247.416
+      ],
+      "audio_bi_example_en": [
+        249.792,
+        254.784
+      ],
+      "audio_bi": [
+        245.016,
+        254.784
+      ]
+    },
+    {
+      "intent": "行动与收尾",
+      "en": "resist the urge to ...",
+      "zh": "克制住想要……的本能冲动",
+      "usage": "给出反直觉建议时的温和引导句式，体现深度思考后的克制。",
+      "example_en": "During user interviews, resist the urge to defend your own design.",
+      "example_zh": "做用户访谈时，要克制住为自己设计辩护的冲动。",
+      "audio_bi_en": [
+        254.784,
+        256.656
+      ],
+      "audio_bi_example_en": [
+        258.864,
+        263.064
+      ],
+      "audio_bi": [
+        254.784,
+        263.064
+      ]
+    }
+  ],
+  "glossary": {
+    "boost": {
+      "word": "boost",
+      "ipa": "/buːst/",
+      "pos": "v. / n.",
+      "level": "CET-4 核心",
+      "zh_context": "提振，拉升",
+      "zh_general": "促进；提高；推动",
+      "chunk": "boost its milkshake sales（提振奶昔销量）"
+    },
+    "flavors": {
+      "word": "flavor",
+      "ipa": "/ˈfleɪvər/",
+      "pos": "n. / v.",
+      "level": "CET-4 核心",
+      "zh_context": "口味，风味",
+      "zh_general": "味道；风味；特色",
+      "chunk": "sweeter fruit flavors（更甜的水果口味）"
+    },
+    "dutifully": {
+      "word": "dutifully",
+      "ipa": "/ˈduːtɪfəli/",
+      "pos": "adv.",
+      "level": "CET-4 拓展",
+      "zh_context": "老老实实地，尽责地",
+      "zh_general": "尽职地；顺从地",
+      "chunk": "dutifully upgrade every recipe（老老实实升级每款配方）"
+    },
+    "recipe": {
+      "word": "recipe",
+      "ipa": "/ˈresəpi/",
+      "pos": "n.",
+      "level": "CET-4 核心",
+      "zh_context": "配方，制作方法",
+      "zh_general": "食谱；配方；秘诀",
+      "chunk": "upgrade every recipe（改进每一款配方）"
+    },
+    "budge": {
+      "word": "budge",
+      "ipa": "/bʌdʒ/",
+      "pos": "v.",
+      "level": "CET-4 拓展",
+      "zh_context": "微微移动，松动",
+      "zh_general": "挪动；改变主意",
+      "chunk": "sales did not budge an inch（销量纹丝不动）"
+    },
+    "profiles": {
+      "word": "profile",
+      "ipa": "/ˈproʊfaɪl/",
+      "pos": "n.",
+      "level": "CET-4 核心",
+      "zh_context": "用户画像，特征档案",
+      "zh_general": "简介；侧面轮廓；形象",
+      "chunk": "study customer profiles（研究顾客画像）"
+    },
+    "lone": {
+      "word": "lone",
+      "ipa": "/loʊn/",
+      "pos": "adj.",
+      "level": "CET-4 进阶",
+      "zh_context": "独自一人的",
+      "zh_general": "单独的；孤单的",
+      "chunk": "lone commuters（独自开车的通勤族）"
+    },
+    "commuters": {
+      "word": "commuter",
+      "ipa": "/kəˈmjuːtər/",
+      "pos": "n.",
+      "level": "CET-4 进阶",
+      "zh_context": "上下班通勤族",
+      "zh_general": "通勤者；往返上班的人",
+      "chunk": "sold to lone commuters（卖给独自开车的通勤族）"
+    },
+    "hiring": {
+      "word": "hire",
+      "ipa": "/ˈhaɪər/",
+      "pos": "v. / n.",
+      "level": "CET-4 核心",
+      "zh_context": "“雇用”（借用某产品解决特定问题）",
+      "zh_general": "雇用；聘用；租用",
+      "chunk": "hire the milkshake to do a job（雇这杯奶昔来干一份差事）"
+    },
+    "tidy": {
+      "word": "tidy",
+      "ipa": "/ˈtaɪdi/",
+      "pos": "adj. / v.",
+      "level": "CET-4 核心",
+      "zh_context": "干净利落的，不弄脏手的",
+      "zh_general": "整洁的；整齐的；整理",
+      "chunk": "need something tidy（需要一样干净利落的吃食）"
+    },
+    "competitors": {
+      "word": "competitor",
+      "ipa": "/kəmˈpetɪtər/",
+      "pos": "n.",
+      "level": "CET-4 核心",
+      "zh_context": "竞争对手，替代品",
+      "zh_general": "竞争者；对手",
+      "chunk": "its true competitors（它真正的竞争对手）"
+    },
+    "digested": {
+      "word": "digest",
+      "ipa": "/daɪˈdʒest/",
+      "pos": "v.",
+      "level": "CET-4 核心",
+      "zh_context": "消化，不抗饿",
+      "zh_general": "消化；领会",
+      "chunk": "bananas that digested too fast（消化得太快的香蕉）"
+    },
+    "crumbs": {
+      "word": "crumb",
+      "ipa": "/krʌm/",
+      "pos": "n.",
+      "level": "CET-4 拓展",
+      "zh_context": "面包碎屑，掉渣",
+      "zh_general": "碎屑；少许",
+      "chunk": "drop sticky crumbs（掉下黏糊糊的碎屑）"
+    },
+    "sip": {
+      "word": "sip",
+      "ipa": "/sɪp/",
+      "pos": "v. / n.",
+      "level": "CET-4 核心",
+      "zh_context": "小口慢吸，啜饮",
+      "zh_general": "小口喝；抿",
+      "chunk": "sip through a thin straw（顺着细吸管慢慢吸）"
+    },
+    "boredom": {
+      "word": "boredom",
+      "ipa": "/ˈbɔːrdəm/",
+      "pos": "n.",
+      "level": "CET-4 核心",
+      "zh_context": "枯燥，无聊感",
+      "zh_general": "无聊；厌倦",
+      "chunk": "beat boredom and hunger（同时击败无聊与饥饿）"
+    },
+    "obvious": {
+      "word": "obvious",
+      "ipa": "/ˈɑːbviəs/",
+      "pos": "adj.",
+      "level": "CET-4 核心",
+      "zh_context": "显而易见的，豁然开朗的",
+      "zh_general": "明显的；显而易见的",
+      "chunk": "the right upgrades became obvious（正确的改进方向变得一目了然）"
+    },
+    "resist": {
+      "word": "resist",
+      "ipa": "/rɪˈzɪst/",
+      "pos": "v.",
+      "level": "CET-4 核心",
+      "zh_context": "克制，抵挡住",
+      "zh_general": "抵抗；忍住；抗拒",
+      "chunk": "resist the urge to...（克制住……的冲动）"
+    },
+    "urge": {
+      "word": "urge",
+      "ipa": "/ɜːrdʒ/",
+      "pos": "n. / v.",
+      "level": "CET-4 核心",
+      "zh_context": "强烈的冲动",
+      "zh_general": "冲动；敦促；力劝",
+      "chunk": "resist the urge（忍住那股冲动）"
+    },
+    "polish": {
+      "word": "polish",
+      "ipa": "/ˈpɑːlɪʃ/",
+      "pos": "v. / n.",
+      "level": "CET-4 核心",
+      "zh_context": "打磨，死磕润色",
+      "zh_general": "擦亮；润色；打磨",
+      "chunk": "polish features（打磨产品功能）"
+    },
+    "vacuum": {
+      "word": "vacuum",
+      "ipa": "/ˈvækjuːm/",
+      "pos": "n.",
+      "level": "CET-4 核心",
+      "zh_context": "真空（比喻脱离现实闭门造车）",
+      "zh_general": "真空；空白；吸尘器",
+      "chunk": "inside a vacuum（脱离真实场景闭门造车）"
+    },
+    "struggle": {
+      "word": "struggle",
+      "ipa": "/ˈstrʌɡl/",
+      "pos": "n. / v.",
+      "level": "CET-4 核心",
+      "zh_context": "棘手难题，困扰",
+      "zh_general": "挣扎；奋斗；难事",
+      "chunk": "what struggle they need solved（他们急需解决什么困扰）"
+    }
+  },
+  "zh_voice": "zh-CN-YunyangNeural",
+  "zh_rate": "1.3x"
+}

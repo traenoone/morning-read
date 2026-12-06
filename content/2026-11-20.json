@@ -1,0 +1,681 @@
+{
+  "date": "2026-11-20",
+  "issue_number": 19,
+  "category": "科技人文",
+  "mood_tag": "🔭 走出报表",
+  "tags": [
+    "地图与领土",
+    "数据盲区",
+    "古德哈特定律",
+    "一线洞察"
+  ],
+  "title_en": "The Map Is Not the Territory: When Clean Metrics Hide Real Problems",
+  "title_zh": "地图不是领土：为什么越精致的数据看板，有时离真实世界越远？",
+  "hook_zh": "为什么报表上的指标一路飘红，一线客户却在悄悄流失？再精致的地图也只是简化的草图，错把看板当现场，是现代职场最隐蔽的盲区。",
+  "source_inspiration": "Alfred Korzybski · General Semantics & Farnam Street",
+  "cefr_level": "CET-4 进阶 · 18 句精编",
+  "word_count_en": 294,
+  "char_count_zh": 612,
+  "target_wpm_en": 135,
+  "target_cpm_zh": 230,
+  "mental_model": {
+    "slug": "map-vs-territory",
+    "domain": "认知与系统",
+    "name": "地图与领土认知模型 (The Map Is Not the Territory)",
+    "formula": "报表飘红与现场脱节 → 模型必有信息压缩 → 唯指标论导致刷分 → 重返一线校准",
+    "summary_zh": "一切数据看板、财报和简历都只是对现实世界的“抽象地图”；地图的价值在于简化，但一旦忘记它删掉了鲜活细节、把刷高指标当成终极目标，就会在漂亮的报表里输掉真实的战场。",
+    "nodes": [
+      {
+        "step": "01 · 破题现象",
+        "part_ref": "Part 01",
+        "cue_zh": "看板指标全线达标，客服为凑单量秒关工单，真实用户却失望流失",
+        "cue_en": "green dashboard numbers → close tickets fast to hit quota → confuse tidy summary with messy reality",
+        "connector_zh": "打开任何一家现代公司的看板……然而在真实世界里……为什么在屏幕上全赢，在现场却输了？",
+        "connector_en": "Open any modern company dashboard ... Yet out in the real world ... How can a team win on screen while ..."
+      },
+      {
+        "step": "02 · 核心模型",
+        "part_ref": "Part 02",
+        "cue_zh": "地图之所以好用是因为删繁就简，一旦只考核分数，团队就会刷分忘本",
+        "cue_en": "the map is not the territory → compress life into flat symbols → game the score while territory falls apart",
+        "connector_zh": "地铁图之所以有用，恰恰是因为……危险发生在我们忘记……当管理者只奖励分数时……",
+        "connector_en": "A subway map is useful precisely because ... Danger strikes the moment ... When leaders reward only ..."
+      },
+      {
+        "step": "03 · 实战迁移",
+        "part_ref": "Part 03",
+        "cue_zh": "每张图表都要配一线走访；指标与亲眼所见冲突时，信现场并重绘地图",
+        "cue_en": "pair clean charts with trips to raw territory → witness firsthand → trust the ground and update your map",
+        "connector_zh": "这并不意味着丢掉数据……它意味着……每当指标与亲眼所见冲突时……",
+        "connector_en": "That does not mean ... It means pairing ... Whenever a metric clashes with ..."
+      }
+    ]
+  },
+  "capsules": [
+    {
+      "id": "part-1",
+      "part_code": "PART 01",
+      "label": "现象与钩子 · 屏幕上的满堂彩与现场的败局",
+      "focus": "练反讽对比语调：neat rows of green numbers 读得井井有条，Yet out in the real world 陡然转折，带出反问张力。",
+      "sentences": [
+        {
+          "en": "Open almost any modern company dashboard, and you will see neat rows of green numbers and smooth charts.",
+          "en_chunked": "Open almost any modern company dashboard, / and you will see / neat rows of green numbers / and smooth charts.",
+          "zh": "打开几乎任何一家现代企业的数据看板，映入眼帘的都是整整齐齐的达标数字和平滑曲线。",
+          "audio_en": [
+            4.44,
+            11.16
+          ],
+          "audio_zh": [
+            5.04,
+            11.232
+          ],
+          "audio_bi": [
+            9.48,
+            22.392
+          ]
+        },
+        {
+          "en": "Average response time is down, click rates are climbing, and weekly targets look safely met.",
+          "en_chunked": "Average response time is down, / click rates are climbing, / and weekly targets / look safely met.",
+          "zh": "平均响应时长降了，点击率涨了，每周的考核指标看起来稳稳拿下。",
+          "audio_en": [
+            11.16,
+            17.304
+          ],
+          "audio_zh": [
+            11.232,
+            15.984
+          ],
+          "audio_bi": [
+            22.392,
+            33.288
+          ]
+        },
+        {
+          "en": "Yet out in the real world, loyal customers are quietly walking away out of frustration.",
+          "en_chunked": "Yet out in the real world, / loyal customers / are quietly walking away / out of frustration.",
+          "zh": "然而在屏幕之外的真实世界里，老客户却满怀失望，悄悄转身离开。",
+          "audio_en": [
+            17.304,
+            22.824
+          ],
+          "audio_zh": [
+            15.984,
+            20.544
+          ],
+          "audio_bi": [
+            33.288,
+            43.368
+          ]
+        },
+        {
+          "en": "Support agents close tickets in two minutes just to hit their daily quota, leaving the user's real problem unsolved.",
+          "en_chunked": "Support agents close tickets / in two minutes / just to hit their daily quota, / leaving the user's real problem unsolved.",
+          "zh": "客服人员为了凑够每日考核单量，两分钟就匆匆关掉工单，把用户真正的难题晾在一边。",
+          "audio_en": [
+            22.824,
+            29.592
+          ],
+          "audio_zh": [
+            20.544,
+            26.52
+          ],
+          "audio_bi": [
+            43.368,
+            56.112
+          ]
+        },
+        {
+          "en": "How can a smart team win on every screen while losing on the actual ground?",
+          "en_chunked": "How can a smart team / win on every screen / while losing / on the actual ground?",
+          "zh": "为什么一支聪明的团队，在每一块屏幕上都赢麻了，在真实的战场上却节节败退？",
+          "audio_en": [
+            29.592,
+            33.864
+          ],
+          "audio_zh": [
+            26.52,
+            31.776
+          ],
+          "audio_bi": [
+            56.112,
+            65.64
+          ]
+        },
+        {
+          "en": "They have fallen into a timeless cognitive trap: confusing a tidy summary with messy reality.",
+          "en_chunked": "They have fallen into / a timeless cognitive trap: / confusing a tidy summary / with messy reality.",
+          "zh": "因为他们掉进了一个古老的认知陷阱：把整洁的纸面摘要，错当成了粗粝复杂的现实本身。",
+          "audio_en": [
+            33.864,
+            40.008
+          ],
+          "audio_zh": [
+            31.776,
+            37.68
+          ],
+          "audio_bi": [
+            65.64,
+            77.688
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-2",
+      "part_code": "PART 02",
+      "label": "核心模型 · 为什么“地图绝不等于领土”",
+      "focus": "练概念拆解的清晰度：precisely because 重读强调地图的本质，game the score 与 falls apart 读出警示感。",
+      "sentences": [
+        {
+          "en": "In 1931, scholar Alfred Korzybski captured this blind spot in one famous line: the map is not the territory.",
+          "en_chunked": "In 1931, / scholar Alfred Korzybski / captured this blind spot / in one famous line: / the map is not the territory.",
+          "zh": "1931 年，学者阿尔弗雷德·柯日布斯基用一句名言点破了这个盲区：“地图并非领土。”",
+          "audio_en": [
+            40.008,
+            48.192
+          ],
+          "audio_zh": [
+            37.68,
+            43.536
+          ],
+          "audio_bi": [
+            77.688,
+            91.728
+          ]
+        },
+        {
+          "en": "A city subway map is useful precisely because it leaves out trees, potholes, and rainy traffic.",
+          "en_chunked": "A city subway map is useful / precisely because it leaves out / trees, potholes, / and rainy traffic.",
+          "zh": "一张城市地铁图之所以好用，恰恰在于它果断省去了路边的树木、泥坑和雨天的拥堵。",
+          "audio_en": [
+            48.192,
+            54.768
+          ],
+          "audio_zh": [
+            43.536,
+            49.704
+          ],
+          "audio_bi": [
+            91.728,
+            104.472
+          ]
+        },
+        {
+          "en": "Business metrics, resumes, and financial models work the exact same way by compressing rich life into flat symbols.",
+          "en_chunked": "Business metrics, resumes, / and financial models / work the exact same way / by compressing rich life / into flat symbols.",
+          "zh": "商业指标、个人简历和财务模型也是同样的道理，它们把丰满鲜活的现实压缩成了扁平的符号。",
+          "audio_en": [
+            54.768,
+            62.472
+          ],
+          "audio_zh": [
+            49.704,
+            56.304
+          ],
+          "audio_bi": [
+            104.472,
+            118.776
+          ]
+        },
+        {
+          "en": "Danger strikes the moment we forget what the map left out and start worshiping the lines on paper.",
+          "en_chunked": "Danger strikes the moment / we forget what the map left out / and start worshiping / the lines on paper.",
+          "zh": "一旦我们忘了地图删掉过什么、开始盲目膜拜纸上的线条，真正的危机就降临了。",
+          "audio_en": [
+            62.472,
+            67.944
+          ],
+          "audio_zh": [
+            56.304,
+            61.8
+          ],
+          "audio_bi": [
+            118.776,
+            129.744
+          ]
+        },
+        {
+          "en": "When leaders reward only the score, smart teams inevitably game the score instead of serving the customer.",
+          "en_chunked": "When leaders reward only the score, / smart teams inevitably / game the score / instead of serving the customer.",
+          "zh": "当管理者眼里只认那个分数，聪明人就不可避免地去钻研怎么“刷分”，而不是怎么服务好客户。",
+          "audio_en": [
+            67.944,
+            74.328
+          ],
+          "audio_zh": [
+            61.8,
+            68.088
+          ],
+          "audio_bi": [
+            129.744,
+            142.416
+          ]
+        },
+        {
+          "en": "Before long, the map looks prettier every quarter while the actual territory quietly falls apart.",
+          "en_chunked": "Before long, / the map looks prettier every quarter / while the actual territory / quietly falls apart.",
+          "zh": "用不了多久，纸面上的地图每个季度都越画越漂亮，而脚下真实的领土却在无声崩塌。",
+          "audio_en": [
+            74.328,
+            80.424
+          ],
+          "audio_zh": [
+            68.088,
+            74.448
+          ],
+          "audio_bi": [
+            142.416,
+            154.872
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-3",
+      "part_code": "PART 03",
+      "label": "实战迁移 · 让脚底沾上真实世界的泥土",
+      "focus": "练并列结构与金句收束：as a compass... never as a wall 对仗铿锵，末句 point 与 touch 形成动作呼应。",
+      "sentences": [
+        {
+          "en": "Of course, that does not mean we should throw away our data or fly blind.",
+          "en_chunked": "Of course, / that does not mean / we should throw away our data / or fly blind.",
+          "zh": "当然，这绝不是要我们扔掉数据、闭着眼睛瞎撞。",
+          "audio_en": [
+            80.424,
+            85.056
+          ],
+          "audio_zh": [
+            74.448,
+            77.928
+          ],
+          "audio_bi": [
+            154.872,
+            162.984
+          ]
+        },
+        {
+          "en": "It means pairing every clean chart with regular trips into the raw, unfiltered territory.",
+          "en_chunked": "It means pairing every clean chart / with regular trips / into the raw, unfiltered territory.",
+          "zh": "它的真正含义是：每看一张干净的图表，都要配上几次深入一线、不加滤镜的实地探访。",
+          "audio_en": [
+            85.056,
+            90.72
+          ],
+          "audio_zh": [
+            77.928,
+            83.736
+          ],
+          "audio_bi": [
+            162.984,
+            174.456
+          ]
+        },
+        {
+          "en": "Sit beside five real users as they struggle with your product, or listen to three unedited complaint calls.",
+          "en_chunked": "Sit beside five real users / as they struggle with your product, / or listen to three / unedited complaint calls.",
+          "zh": "坐到五位真实用户身边，亲眼看他们用你的产品时卡在哪里；或者原汁原味地听完三通没剪辑过的投诉录音。",
+          "audio_en": [
+            90.72,
+            97.248
+          ],
+          "audio_zh": [
+            83.736,
+            90.936
+          ],
+          "audio_bi": [
+            174.456,
+            188.184
+          ]
+        },
+        {
+          "en": "Whenever a metric clashes with what you witness firsthand, trust the ground and update your map.",
+          "en_chunked": "Whenever a metric clashes / with what you witness firsthand, / trust the ground / and update your map.",
+          "zh": "每当报表上的数字与你亲眼所见的事实打架，请相信脚下的现场，然后动手修正你的地图。",
+          "audio_en": [
+            97.248,
+            102.864
+          ],
+          "audio_zh": [
+            90.936,
+            96.912
+          ],
+          "audio_bi": [
+            188.184,
+            199.776
+          ]
+        },
+        {
+          "en": "Use numbers as a compass to ask sharper questions, never as a wall to hide behind.",
+          "en_chunked": "Use numbers as a compass / to ask sharper questions, / never as a wall / to hide behind.",
+          "zh": "把数字当成帮你追问真问题的指南针，而绝不要把它砌成逃避现实的挡箭牌。",
+          "audio_en": [
+            102.864,
+            108.048
+          ],
+          "audio_zh": [
+            96.912,
+            102.096
+          ],
+          "audio_bi": [
+            199.776,
+            210.144
+          ]
+        },
+        {
+          "en": "Dashboards can point you toward the truth, but only real contact lets you touch it.",
+          "en_chunked": "Dashboards can point you / toward the truth, / but only real contact / lets you touch it.",
+          "zh": "数据看板能为你指明真相的方向，但唯有走进现场，你才能真正触摸到真相。",
+          "audio_en": [
+            108.048,
+            113.136
+          ],
+          "audio_zh": [
+            102.096,
+            107.352
+          ],
+          "audio_bi": [
+            210.144,
+            220.488
+          ]
+        }
+      ]
+    }
+  ],
+  "expressions": [
+    {
+      "intent": "破题与反差",
+      "en": "hit their daily quota",
+      "zh": "凑够、完成每日定额指标",
+      "usage": "描述销售、客服或流水线完成硬性KPI的常用地道搭配，动词用 hit 最简练。",
+      "example_en": "Salespeople sometimes offer steep discounts at month-end just to hit their quota.",
+      "example_zh": "销售人员有时为了月底冲业绩达标，会给出过猛的折扣。",
+      "audio_bi_en": [
+        222.36,
+        224.232
+      ],
+      "audio_bi_example_en": [
+        226.464,
+        231.408
+      ],
+      "audio_bi": [
+        222.36,
+        231.408
+      ]
+    },
+    {
+      "intent": "破题与反差",
+      "en": "confusing A with B",
+      "zh": "把 A 和 B 混为一谈，错把 A 当成 B",
+      "usage": "一针见血指出概念混淆的思辨句型，常作句尾同位语或状语总结症结所在。",
+      "example_en": "Many busy teams fall into the trap of confusing motion with real progress.",
+      "example_zh": "许多忙碌的团队掉进了误区，错把原地打转的忙碌当成了实质进展。",
+      "audio_bi_en": [
+        231.408,
+        233.28
+      ],
+      "audio_bi_example_en": [
+        236.208,
+        240.912
+      ],
+      "audio_bi": [
+        231.408,
+        240.912
+      ]
+    },
+    {
+      "intent": "转折与反驳",
+      "en": "game the score",
+      "zh": "钻规则空子刷分，迎合考核指标",
+      "usage": "game 作动词意为“操纵规则以投机取巧（game the system）”，是剖析组织失效的核心短语。",
+      "example_en": "Once any single metric becomes the sole target, people find ways to game the score.",
+      "example_zh": "一旦某个单一指标变成唯一考核标准，大家总会想出办法去刷分。",
+      "audio_bi_en": [
+        240.912,
+        242.784
+      ],
+      "audio_bi_example_en": [
+        245.472,
+        250.68
+      ],
+      "audio_bi": [
+        240.912,
+        250.68
+      ]
+    },
+    {
+      "intent": "框架与推进",
+      "en": "fly blind",
+      "zh": "盲飞，在缺乏数据或指引时凭感觉乱撞",
+      "usage": "源自航空术语（无仪表盲飞），商业汇报中常用来强调关键监控与用户反馈不可或缺。",
+      "example_en": "Without honest feedback from early users, our product team is basically flying blind.",
+      "example_zh": "如果没有早期用户的真实反馈，我们的产品团队基本是在闭眼盲飞。",
+      "audio_bi_en": [
+        250.68,
+        252.552
+      ],
+      "audio_bi_example_en": [
+        255.888,
+        261.576
+      ],
+      "audio_bi": [
+        250.68,
+        261.576
+      ]
+    },
+    {
+      "intent": "行动与收尾",
+      "en": "clashes with what you witness firsthand",
+      "zh": "与你在一线亲眼目睹的事实相冲突",
+      "usage": "强调一手调研（firsthand）优先于二手汇报的有力表达，clash with 比 differ from 更具张力。",
+      "example_en": "When a market report clashes with what you witness firsthand in stores, dig deeper.",
+      "example_zh": "当行业报告与你在门店亲眼看到的情况相冲突时，一定要深挖原因。",
+      "audio_bi_en": [
+        261.576,
+        264.168
+      ],
+      "audio_bi_example_en": [
+        266.88,
+        272.088
+      ],
+      "audio_bi": [
+        261.576,
+        272.088
+      ]
+    }
+  ],
+  "glossary": {
+    "dashboard": {
+      "word": "dashboard",
+      "ipa": "/ˈdæʃbɔːrd/",
+      "pos": "n.",
+      "level": "商务高频",
+      "zh_context": "数据看板，业务监控面板",
+      "zh_general": "仪表盘；数据看板",
+      "chunk": "modern company dashboard（现代企业数据看板）"
+    },
+    "neat": {
+      "word": "neat",
+      "ipa": "/niːt/",
+      "pos": "adj.",
+      "level": "CET-4 核心",
+      "zh_context": "整洁漂亮的，井井有条的",
+      "zh_general": "整洁的；巧妙的；利落的",
+      "chunk": "neat rows of green numbers（整整齐齐的一排排绿字）"
+    },
+    "loyal": {
+      "word": "loyal",
+      "ipa": "/ˈlɔɪəl/",
+      "pos": "adj.",
+      "level": "CET-4 核心",
+      "zh_context": "忠实的，长期复购的",
+      "zh_general": "忠诚的；忠实的",
+      "chunk": "loyal customers（忠实老客户）"
+    },
+    "quota": {
+      "word": "quota",
+      "ipa": "/ˈkwoʊtə/",
+      "pos": "n.",
+      "level": "CET-4 进阶",
+      "zh_context": "考核定额，硬性任务指标",
+      "zh_general": "配额；定额；指标",
+      "chunk": "hit their daily quota（完成每日考核定额）"
+    },
+    "timeless": {
+      "word": "timeless",
+      "ipa": "/ˈtaɪmləs/",
+      "pos": "adj.",
+      "level": "CET-4 进阶",
+      "zh_context": "跨越时代的，屡见不鲜的",
+      "zh_general": "永恒的；不受时间影响的",
+      "chunk": "a timeless cognitive trap（一个亘古不变的认知陷阱）"
+    },
+    "cognitive": {
+      "word": "cognitive",
+      "ipa": "/ˈkɑːɡnətɪv/",
+      "pos": "adj.",
+      "level": "CET-4 进阶",
+      "zh_context": "认知的，思维层面的",
+      "zh_general": "认知的；认识能力的",
+      "chunk": "cognitive trap（认知陷阱）"
+    },
+    "scholar": {
+      "word": "scholar",
+      "ipa": "/ˈskɑːlər/",
+      "pos": "n.",
+      "level": "CET-4 核心",
+      "zh_context": "学者，思想研究者",
+      "zh_general": "学者；奖学金获得者",
+      "chunk": "scholar Alfred Korzybski（学者柯日布斯基）"
+    },
+    "territory": {
+      "word": "territory",
+      "ipa": "/ˈterətɔːri/",
+      "pos": "n.",
+      "level": "CET-4 核心",
+      "zh_context": "真实的疆域、客观现实世界",
+      "zh_general": "领土；版图；领域",
+      "chunk": "the map is not the territory（地图不等于领土）"
+    },
+    "precisely": {
+      "word": "precisely",
+      "ipa": "/prɪˈsaɪsli/",
+      "pos": "adv.",
+      "level": "CET-4 核心",
+      "zh_context": "恰恰，正因为",
+      "zh_general": "精确地；恰好；正是",
+      "chunk": "precisely because it leaves out...（恰恰因为它省去了……）"
+    },
+    "potholes": {
+      "word": "pothole",
+      "ipa": "/ˈpɑːthoʊl/",
+      "pos": "n.",
+      "level": "生活高频",
+      "zh_context": "路面坑洼（比喻现实中的琐碎障碍）",
+      "zh_general": "路面坑洞；泥坑",
+      "chunk": "trees, potholes, and rainy traffic（树木、坑洼与雨天拥堵）"
+    },
+    "metrics": {
+      "word": "metric",
+      "ipa": "/ˈmetrɪk/",
+      "pos": "n.",
+      "level": "商务高频",
+      "zh_context": "量化指标，考核数据",
+      "zh_general": "度量标准；衡量指标",
+      "chunk": "business metrics（商业量化指标）"
+    },
+    "compressing": {
+      "word": "compress",
+      "ipa": "/kəmˈpres/",
+      "pos": "v.",
+      "level": "CET-4 核心",
+      "zh_context": "压缩，浓缩提炼",
+      "zh_general": "压缩；压紧；精简",
+      "chunk": "compressing rich life into flat symbols（把鲜活现实压缩成扁平符号）"
+    },
+    "worshiping": {
+      "word": "worship",
+      "ipa": "/ˈwɜːrʃɪp/",
+      "pos": "v. / n.",
+      "level": "CET-4 核心",
+      "zh_context": "盲目崇拜，迷信（纸面数据）",
+      "zh_general": "崇拜；敬奉；礼拜",
+      "chunk": "worshiping the lines on paper（盲目崇拜纸上的线条）"
+    },
+    "inevitably": {
+      "word": "inevitably",
+      "ipa": "/ɪnˈevɪtəbli/",
+      "pos": "adv.",
+      "level": "CET-4 核心",
+      "zh_context": "不可避免地，必然会",
+      "zh_general": "不可避免地；必然地",
+      "chunk": "inevitably game the score（不可避免地去刷分）"
+    },
+    "quarter": {
+      "word": "quarter",
+      "ipa": "/ˈkwɔːrtər/",
+      "pos": "n.",
+      "level": "CET-4 核心",
+      "zh_context": "财季，季度",
+      "zh_general": "季度；四分之一；一刻钟",
+      "chunk": "prettier every quarter（每个季度看起来更漂亮）"
+    },
+    "pairing": {
+      "word": "pair",
+      "ipa": "/per/",
+      "pos": "v. / n.",
+      "level": "CET-4 核心",
+      "zh_context": "将……配对结合使用",
+      "zh_general": "配对；成双；一双",
+      "chunk": "pairing every clean chart with...（把每张干净图表与……结合）"
+    },
+    "unfiltered": {
+      "word": "unfiltered",
+      "ipa": "/ʌnˈfɪltərd/",
+      "pos": "adj.",
+      "level": "口语高频",
+      "zh_context": "未加滤镜的，原汁原味的",
+      "zh_general": "未过滤的；直白真实的",
+      "chunk": "raw, unfiltered territory（未经修饰的真实一线）"
+    },
+    "unedited": {
+      "word": "unedited",
+      "ipa": "/ʌnˈedɪtɪd/",
+      "pos": "adj.",
+      "level": "CET-4 进阶",
+      "zh_context": "未经剪辑粉饰的",
+      "zh_general": "未编辑的；未删节的",
+      "chunk": "unedited complaint calls（未剪辑过的真实投诉电话）"
+    },
+    "clashes": {
+      "word": "clash",
+      "ipa": "/klæʃ/",
+      "pos": "v. / n.",
+      "level": "CET-4 核心",
+      "zh_context": "发生冲突，互相矛盾",
+      "zh_general": "冲突；抵触；撞击声",
+      "chunk": "clashes with what you witness（与你亲眼所见相冲突）"
+    },
+    "firsthand": {
+      "word": "firsthand",
+      "ipa": "/ˌfɜːrstˈhænd/",
+      "pos": "adv. / adj.",
+      "level": "CET-4 进阶",
+      "zh_context": "亲身地，第一手地",
+      "zh_general": "直接地；第一手的；亲眼所见的",
+      "chunk": "witness firsthand（亲眼目睹）"
+    },
+    "compass": {
+      "word": "compass",
+      "ipa": "/ˈkʌmpəs/",
+      "pos": "n.",
+      "level": "CET-4 核心",
+      "zh_context": "指南针，方向罗盘",
+      "zh_general": "指南针；罗盘；界限",
+      "chunk": "use numbers as a compass（把数字当成指南针）"
+    }
+  },
+  "zh_voice": "zh-CN-YunyangNeural",
+  "zh_rate": "1.3x"
+}

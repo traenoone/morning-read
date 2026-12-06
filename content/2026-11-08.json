@@ -1,0 +1,689 @@
+{
+  "date": "2026-11-08",
+  "issue_number": 7,
+  "category": "奇妙心理",
+  "mood_tag": "🌱 及时止损",
+  "tags": [
+    "沉没成本",
+    "行为经济学",
+    "零基思维",
+    "及时止损"
+  ],
+  "title_en": "The Sunk Cost Trap: Why Smart People Keep Watching Bad Movies",
+  "title_zh": "沉没成本陷阱：烂片看了一半，到底该硬撑还是起身离场？",
+  "hook_zh": "买票进场二十分钟就发现是部大烂片，你为什么还是忍着坐到散场？真正绑架你的不是那张电影票钱，而是人类天生对“承认白费功夫”的恐惧。",
+  "source_inspiration": "Richard Thaler (Misbehaving) · Behavioral Economics",
+  "cefr_level": "CET-4 进阶 · 19 句精编",
+  "word_count_en": 298,
+  "char_count_zh": 578,
+  "target_wpm_en": 135,
+  "target_cpm_zh": 230,
+  "mental_model": {
+    "slug": "zero-base-reset",
+    "domain": "决策与心理",
+    "name": "零基止损重置法 (Zero-Base Sunk Cost Reset)",
+    "formula": "烂片硬撑怪象 → 沉没成本不可追 → 零基提问止损",
+    "summary_zh": "人们常为了“不浪费已经投入的钱和时间”，继续在错误的电影、项目或关系里追加双倍损耗；用“假如今天一切归零重选，我还会入场吗？”一键切掉历史包袱，只为未来买单。",
+    "nodes": [
+      {
+        "step": "01 · 怪象钩子",
+        "part_ref": "Part 01",
+        "cue_zh": "花 15 美元看烂片硬熬两小时：以为在“把票价看回本”，其实赔了钱又搭上周末时光",
+        "cue_en": "$15 bad movie → suffer two hours to get money's worth → lose both cash and time",
+        "connector_zh": "想象你花了……理智告诉你……可奇怪的是，大多数人……",
+        "connector_en": "Imagine you pay ... Your brain knows ... Yet strangely, most of us ..."
+      },
+      {
+        "step": "02 · 心理真相",
+        "part_ref": "Part 02",
+        "cue_zh": "沉没成本谬误：票钱早已花掉收不回；硬撑不是节俭，而是害怕承认当初选错了",
+        "cue_en": "sunk cost trap → money is gone either way → staying only protects ego from admitting waste",
+        "connector_zh": "经济学家称之为……无论你走还是留……真正把你钉在座位上的是……",
+        "connector_en": "Economists call this ... Whether you leave or stay ... What pins you to the seat is ..."
+      },
+      {
+        "step": "03 · 零基破局",
+        "part_ref": "Part 03",
+        "cue_zh": "零基提问法：假设还没入场，按今天已知情况还会重新开始吗？不会就果断离场",
+        "cue_en": "zero-base question → knowing what I know today, would I start fresh? → if no, walk out",
+        "connector_zh": "要挣脱这个陷阱……如果答案是“绝不”……你退不回昨天的票钱，所以别再……",
+        "connector_en": "To escape this trap ... If the honest answer is no ... You cannot refund yesterday's ticket ..."
+      }
+    ]
+  },
+  "capsules": [
+    {
+      "id": "part-1",
+      "part_code": "PART 01",
+      "label": "生活切片 · 电影院里的自我惩罚",
+      "focus": "练叙事画面感：fifteen dollars 与 twenty minutes 轻快带出，在 suffer through 处压重语气，读出“花钱买罪受”的荒诞感。",
+      "sentences": [
+        {
+          "en": "Imagine you pay fifteen dollars for a movie ticket on a sunny Sunday afternoon.",
+          "en_chunked": "Imagine you pay fifteen dollars / for a movie ticket / on a sunny Sunday afternoon.",
+          "zh": "想象在一个阳光明媚的周日下午，你花十五美元买了张电影票。",
+          "audio_en": [
+            4.368,
+            8.88
+          ],
+          "audio_zh": [
+            4.848,
+            9.24
+          ],
+          "audio_bi": [
+            9.216,
+            18.12
+          ]
+        },
+        {
+          "en": "Twenty minutes in, the plot makes no sense and the acting is painful to watch.",
+          "en_chunked": "Twenty minutes in, / the plot makes no sense / and the acting / is painful to watch.",
+          "zh": "刚看二十分钟，你就发现剧情不知所云，演技更是尴尬到脚趾扣地。",
+          "audio_en": [
+            8.88,
+            13.704
+          ],
+          "audio_zh": [
+            9.24,
+            14.208
+          ],
+          "audio_bi": [
+            18.12,
+            27.912
+          ]
+        },
+        {
+          "en": "Clearly, walking out into the sunshine would make your afternoon much happier.",
+          "en_chunked": "Clearly, / walking out into the sunshine / would make your afternoon / much happier.",
+          "zh": "很明显，现在起身走到外面的阳光下，整个下午都会愉快得多。",
+          "audio_en": [
+            13.704,
+            18.36
+          ],
+          "audio_zh": [
+            14.208,
+            18.504
+          ],
+          "audio_bi": [
+            27.912,
+            36.864
+          ]
+        },
+        {
+          "en": "Yet strangely, most of us stay glued to the dark seat and suffer through two full hours.",
+          "en_chunked": "Yet strangely, / most of us stay glued / to the dark seat / and suffer through two full hours.",
+          "zh": "可奇怪的是，大多数人还是像被胶水粘在黑漆漆的座位上一样，硬生生煎熬满两个小时。",
+          "audio_en": [
+            18.36,
+            23.64
+          ],
+          "audio_zh": [
+            18.504,
+            24.36
+          ],
+          "audio_bi": [
+            36.864,
+            48.0
+          ]
+        },
+        {
+          "en": "We tell ourselves we cannot waste the ticket we already bought.",
+          "en_chunked": "We tell ourselves / we cannot waste the ticket / we already bought.",
+          "zh": "我们在心里安慰自己：票都买了，半途走掉多浪费。",
+          "audio_en": [
+            23.64,
+            27.264
+          ],
+          "audio_zh": [
+            24.36,
+            27.888
+          ],
+          "audio_bi": [
+            48.0,
+            55.152
+          ]
+        },
+        {
+          "en": "In trying to rescue fifteen lost dollars, we throw away two priceless hours on top of it.",
+          "en_chunked": "In trying to rescue / fifteen lost dollars, / we throw away / two priceless hours on top of it.",
+          "zh": "结果为了“抢救”那十五块早就花出去的钱，我们反而又白白搭上了两小时宝贵的周末时光。",
+          "audio_en": [
+            27.264,
+            32.832
+          ],
+          "audio_zh": [
+            27.888,
+            33.552
+          ],
+          "audio_bi": [
+            55.152,
+            66.384
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-2",
+      "part_code": "PART 02",
+      "label": "底层机制 · 为什么聪明人也怕“认栽”",
+      "focus": "练逻辑拆解重音：Either way 后稍作停顿，把 gone 读得干脆彻底，凸显历史成本不可追回的铁律。",
+      "sentences": [
+        {
+          "en": "Behavioral economists like Nobel winner Richard Thaler call this mental glitch the sunk cost trap.",
+          "en_chunked": "Behavioral economists / like Nobel winner Richard Thaler / call this mental glitch / the sunk cost trap.",
+          "zh": "诺贝尔奖得主理查德·塞勒等行为经济学家，把大脑的这个思维漏洞称作“沉没成本陷阱”。",
+          "audio_en": [
+            32.832,
+            38.664
+          ],
+          "audio_zh": [
+            33.552,
+            39.792
+          ],
+          "audio_bi": [
+            66.384,
+            78.456
+          ]
+        },
+        {
+          "en": "A sunk cost is any money, time, or effort you have already spent and can never get back.",
+          "en_chunked": "A sunk cost is any money, / time, or effort / you have already spent / and can never get back.",
+          "zh": "所谓沉没成本，就是那些你已经花出去、无论如何都收不回来的金钱、时间或心血。",
+          "audio_en": [
+            38.664,
+            44.664
+          ],
+          "audio_zh": [
+            39.792,
+            45.84
+          ],
+          "audio_bi": [
+            78.456,
+            90.504
+          ]
+        },
+        {
+          "en": "Whether you leave the theater now or sit until the credits roll, that fifteen-dollar ticket money is gone forever.",
+          "en_chunked": "Whether you leave the theater now / or sit until the credits roll, / that fifteen-dollar ticket money / is gone forever.",
+          "zh": "不管你现在转身走出影院，还是硬坐到片尾字幕滚完，那十五美元票钱都已经彻底回不来了。",
+          "audio_en": [
+            44.664,
+            51.48
+          ],
+          "audio_zh": [
+            45.84,
+            51.888
+          ],
+          "audio_bi": [
+            90.504,
+            103.368
+          ]
+        },
+        {
+          "en": "The only real choice left on the table is how you spend the next ninety minutes.",
+          "en_chunked": "The only real choice / left on the table / is how you spend / the next ninety minutes.",
+          "zh": "眼下摆在桌面上的唯一真选择，其实是你打算怎么度过接下来的九十分钟。",
+          "audio_en": [
+            51.48,
+            55.992
+          ],
+          "audio_zh": [
+            51.888,
+            56.688
+          ],
+          "audio_bi": [
+            103.368,
+            112.68
+          ]
+        },
+        {
+          "en": "Sadly, this same trap shows up far beyond movie seats in our daily lives.",
+          "en_chunked": "Sadly, / this same trap shows up / far beyond movie seats / in our daily lives.",
+          "zh": "遗憾的是，在日常生活里，同样的陷阱远远不止出现在电影院的座椅上。",
+          "audio_en": [
+            55.992,
+            60.768
+          ],
+          "audio_zh": [
+            56.688,
+            61.608
+          ],
+          "audio_bi": [
+            112.68,
+            122.376
+          ]
+        },
+        {
+          "en": "People pour years into a dead-end project or an unhappy career simply because they already invested so much.",
+          "en_chunked": "People pour years / into a dead-end project / or an unhappy career / simply because they already invested so much.",
+          "zh": "很多人把几年光阴砸进一个没出路的项目或痛苦的职业里，仅仅因为“前面已经投入太多了”。",
+          "audio_en": [
+            60.768,
+            67.344
+          ],
+          "audio_zh": [
+            61.608,
+            67.128
+          ],
+          "audio_bi": [
+            122.376,
+            134.472
+          ]
+        },
+        {
+          "en": "What pins us down is rarely thrift; it is the painful fear of admitting our earlier choice missed the mark.",
+          "en_chunked": "What pins us down / is rarely thrift; / it is the painful fear / of admitting our earlier choice / missed the mark.",
+          "zh": "真正把我们死死钉在原地的很少是节俭，而是不敢承认自己当初看走了眼。",
+          "audio_en": [
+            67.344,
+            73.704
+          ],
+          "audio_zh": [
+            67.128,
+            72.432
+          ],
+          "audio_bi": [
+            134.472,
+            146.136
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-3",
+      "part_code": "PART 03",
+      "label": "破局工具 · 一句话完成零基重启",
+      "focus": "练提问与金句张力：If I had invested nothing yet 语调上扬引发思考，最后一句 refund 与 paying 形成鲜明对照。",
+      "sentences": [
+        {
+          "en": "To escape this trap, run a quick zero-base reset whenever you feel stuck.",
+          "en_chunked": "To escape this trap, / run a quick zero-base reset / whenever you feel stuck.",
+          "zh": "想要跳出这个陷阱，每当你骑虎难下时，不妨做一次快速的“零基重置”。",
+          "audio_en": [
+            73.704,
+            78.312
+          ],
+          "audio_zh": [
+            72.432,
+            77.04
+          ],
+          "audio_bi": [
+            146.136,
+            155.352
+          ]
+        },
+        {
+          "en": "Wipe the past slate clean and ask yourself one sharp question.",
+          "en_chunked": "Wipe the past slate clean / and ask yourself / one sharp question.",
+          "zh": "把过去的账本彻底清零，只问自己一个锋利的问题。",
+          "audio_en": [
+            78.312,
+            82.224
+          ],
+          "audio_zh": [
+            77.04,
+            80.616
+          ],
+          "audio_bi": [
+            155.352,
+            162.84
+          ]
+        },
+        {
+          "en": "If I had invested nothing yet, knowing what I know today, would I buy into this right now?",
+          "en_chunked": "If I had invested nothing yet, / knowing what I know today, / would I buy into this / right now?",
+          "zh": "“假设我之前一分钱、一分钟都没投过，凭我今天看到的真实情况，我现在还会掏钱入场吗？”",
+          "audio_en": [
+            82.224,
+            87.312
+          ],
+          "audio_zh": [
+            80.616,
+            86.184
+          ],
+          "audio_bi": [
+            162.84,
+            173.496
+          ]
+        },
+        {
+          "en": "If the honest answer is no, staying longer is not persistence; it is just a slow tax on your future.",
+          "en_chunked": "If the honest answer is no, / staying longer is not persistence; / it is just a slow tax / on your future.",
+          "zh": "如果诚实的答案是“不会”，那继续耗着就不是坚持，而是在对你的未来慢性征税。",
+          "audio_en": [
+            87.312,
+            93.6
+          ],
+          "audio_zh": [
+            86.184,
+            91.656
+          ],
+          "audio_bi": [
+            173.496,
+            185.256
+          ]
+        },
+        {
+          "en": "Walking away early does not mean you failed; it means you just got wiser.",
+          "en_chunked": "Walking away early / does not mean you failed; / it means you just got wiser.",
+          "zh": "提早离场并不代表你失败了，它只说明你比昨天更清醒了。",
+          "audio_en": [
+            93.6,
+            98.232
+          ],
+          "audio_zh": [
+            91.656,
+            95.688
+          ],
+          "audio_bi": [
+            185.256,
+            193.92
+          ]
+        },
+        {
+          "en": "You cannot refund yesterday's ticket, so stop paying for it with the rest of your afternoon.",
+          "en_chunked": "You cannot refund yesterday's ticket, / so stop paying for it / with the rest of your afternoon.",
+          "zh": "你退不回昨天的那张旧船票，就别再拿今天剩下的好时光继续替它买单。",
+          "audio_en": [
+            98.232,
+            103.44
+          ],
+          "audio_zh": [
+            95.688,
+            100.344
+          ],
+          "audio_bi": [
+            193.92,
+            203.784
+          ]
+        }
+      ]
+    }
+  ],
+  "expressions": [
+    {
+      "intent": "破题与反差",
+      "en": "In trying to rescue A, we throw away B on top of it",
+      "zh": "为了抢救已经损失的 A，反而把更宝贵的 B 也搭了进去",
+      "usage": "剖析“因小失大”或“越补越亏”决策误区时极有穿透力的句式。",
+      "example_en": "In trying to rescue an old codebase, we threw away three months of launch time on top of it.",
+      "example_zh": "为了挽救那套老旧代码，我们反而又白白搭进去了三个月的上线窗口期。",
+      "audio_bi_en": [
+        205.656,
+        209.064
+      ],
+      "audio_bi_example_en": [
+        213.024,
+        218.472
+      ],
+      "audio_bi": [
+        205.656,
+        218.472
+      ]
+    },
+    {
+      "intent": "转折与反驳",
+      "en": "What pins us down is rarely A; it is B",
+      "zh": "真正把我们困在原地的很少是 A，而是 B",
+      "usage": "比 what stops us 更有束缚画面感的动词短语，适合揭示行动受阻背后的心理真相。",
+      "example_en": "What pins us down is rarely lack of skill; it is fear of looking clumsy at first.",
+      "example_zh": "真正困住我们的很少是能力不足，而是害怕刚开始显得笨拙。",
+      "audio_bi_en": [
+        218.472,
+        221.592
+      ],
+      "audio_bi_example_en": [
+        224.904,
+        229.992
+      ],
+      "audio_bi": [
+        218.472,
+        229.992
+      ]
+    },
+    {
+      "intent": "框架与推进",
+      "en": "knowing what I know today, would I buy into this right now?",
+      "zh": "凭今天掌握的实情，假如重头再来，我现在还会入局吗？",
+      "usage": "经典的德鲁克/塞勒式“零基决策问句”，在项目复盘或去留评估会上能瞬间刺破惯性泡沫。",
+      "example_en": "Ask the team: knowing what we know today, would we buy into this feature right now?",
+      "example_zh": "问问团队：凭我们今天了解的真实反馈，现在还会立项做这个功能吗？",
+      "audio_bi_en": [
+        229.992,
+        233.232
+      ],
+      "audio_bi_example_en": [
+        237.048,
+        241.704
+      ],
+      "audio_bi": [
+        229.992,
+        241.704
+      ]
+    },
+    {
+      "intent": "转折与反驳",
+      "en": "staying longer is not persistence; it is a slow tax on your future",
+      "zh": "继续死磕不是坚持，而是在对未来慢性征税",
+      "usage": "帮团队区分“长期主义”和“盲目死扛”的高光金句。",
+      "example_en": "Keeping a broken product line alive is not persistence; it is a slow tax on our best engineers.",
+      "example_zh": "硬保一条跑不通的产品线不是坚持，而是在慢性消耗我们最优秀的工程师。",
+      "audio_bi_en": [
+        241.704,
+        246.24
+      ],
+      "audio_bi_example_en": [
+        249.648,
+        255.96
+      ],
+      "audio_bi": [
+        241.704,
+        255.96
+      ]
+    },
+    {
+      "intent": "行动与收尾",
+      "en": "You cannot refund yesterday's ticket, so stop paying for it with...",
+      "zh": "退不回昨天的旧票，就别拿……继续替它买单",
+      "usage": "劝慰朋友走出内耗或果断止损时的温暖金句，形象好记，余韵悠长。",
+      "example_en": "You cannot refund yesterday's mistake, so stop paying for it with tonight's sleep.",
+      "example_zh": "昨天的失误已经无法撤回，就别再拿今晚的睡眠继续替它买单了。",
+      "audio_bi_en": [
+        255.96,
+        260.16
+      ],
+      "audio_bi_example_en": [
+        263.352,
+        268.224
+      ],
+      "audio_bi": [
+        255.96,
+        268.224
+      ]
+    }
+  ],
+  "glossary": {
+    "plot": {
+      "word": "plot",
+      "ipa": "/plɑːt/",
+      "pos": "n.",
+      "level": "CET-4 核心",
+      "zh_context": "（电影、小说的）情节，剧情",
+      "zh_general": "情节；阴谋；小块土地",
+      "chunk": "the plot makes no sense（剧情毫无逻辑）"
+    },
+    "glued": {
+      "word": "glue",
+      "ipa": "/ɡluː/",
+      "pos": "v. / n.",
+      "level": "CET-4 核心",
+      "zh_context": "像粘住一样动弹不得",
+      "zh_general": "胶水；粘贴；紧盯不放",
+      "chunk": "stay glued to the dark seat（像粘在黑座位上一样不肯走）"
+    },
+    "suffer": {
+      "word": "suffer",
+      "ipa": "/ˈsʌfər/",
+      "pos": "v.",
+      "level": "CET-4 核心",
+      "zh_context": "硬熬，忍受煎熬",
+      "zh_general": "遭受；受苦；忍受",
+      "chunk": "suffer through two full hours（硬熬满两个小时）"
+    },
+    "rescue": {
+      "word": "rescue",
+      "ipa": "/ˈreskjuː/",
+      "pos": "v. / n.",
+      "level": "CET-4 核心",
+      "zh_context": "挽回，抢救（已花掉的钱）",
+      "zh_general": "营救；挽救",
+      "chunk": "rescue fifteen lost dollars（挽回损失的十五美元）"
+    },
+    "priceless": {
+      "word": "priceless",
+      "ipa": "/ˈpraɪsləs/",
+      "pos": "adj.",
+      "level": "CET-4 核心",
+      "zh_context": "宝贵的，无价的",
+      "zh_general": "无价的；极其珍贵的",
+      "chunk": "two priceless hours（两小时宝贵的时光）"
+    },
+    "glitch": {
+      "word": "glitch",
+      "ipa": "/ɡlɪtʃ/",
+      "pos": "n.",
+      "level": "CET-4 进阶",
+      "zh_context": "（大脑的）小故障，思维漏洞",
+      "zh_general": "小故障；差错；失灵",
+      "chunk": "this mental glitch（这个思维小漏洞）"
+    },
+    "sunk": {
+      "word": "sunk",
+      "ipa": "/sʌŋk/",
+      "pos": "adj.",
+      "level": "CET-4 进阶",
+      "zh_context": "沉没的，已投入且不可收回的",
+      "zh_general": "沉没的（sink 的过去分词）",
+      "chunk": "the sunk cost trap（沉没成本陷阱）"
+    },
+    "credits": {
+      "word": "credit",
+      "ipa": "/ˈkredɪt/",
+      "pos": "n.",
+      "level": "CET-4 核心",
+      "zh_context": "片尾演职员字幕",
+      "zh_general": "演职员表；信用；学分；赞扬",
+      "chunk": "until the credits roll（直到片尾字幕滚动）"
+    },
+    "pour": {
+      "word": "pour",
+      "ipa": "/pɔːr/",
+      "pos": "v.",
+      "level": "CET-4 核心",
+      "zh_context": "倾注，大量砸入（时间、金钱）",
+      "zh_general": "倾倒；涌流；倾注",
+      "chunk": "pour years into...（把数年光阴砸进……）"
+    },
+    "dead-end": {
+      "word": "dead-end",
+      "ipa": "/ˌded ˈend/",
+      "pos": "adj.",
+      "level": "核心复合词",
+      "zh_context": "没有前途的，死胡同式的",
+      "zh_general": "死胡同的；无出路的",
+      "chunk": "a dead-end project（一个没出路的项目）"
+    },
+    "invested": {
+      "word": "invest",
+      "ipa": "/ɪnˈvest/",
+      "pos": "v.",
+      "level": "CET-4 核心",
+      "zh_context": "投入（精力、时间、资金）",
+      "zh_general": "投资；投入",
+      "chunk": "already invested so much（已经投入了这么多）"
+    },
+    "pins": {
+      "word": "pin",
+      "ipa": "/pɪn/",
+      "pos": "v. / n.",
+      "level": "CET-4 核心",
+      "zh_context": "死死钉住，束缚住",
+      "zh_general": "钉住；别住；大头针",
+      "chunk": "what pins us down（真正把我们钉在原地的东西）"
+    },
+    "thrift": {
+      "word": "thrift",
+      "ipa": "/θrɪft/",
+      "pos": "n.",
+      "level": "CET-4 进阶",
+      "zh_context": "节俭，精打细算",
+      "zh_general": "节俭；节约",
+      "chunk": "is rarely thrift（很少是因为节俭）"
+    },
+    "admitting": {
+      "word": "admit",
+      "ipa": "/ədˈmɪt/",
+      "pos": "v.",
+      "level": "CET-4 核心",
+      "zh_context": "承认（失误）",
+      "zh_general": "承认；准许进入",
+      "chunk": "fear of admitting...（害怕承认……）"
+    },
+    "escape": {
+      "word": "escape",
+      "ipa": "/ɪˈskeɪp/",
+      "pos": "v. / n.",
+      "level": "CET-4 核心",
+      "zh_context": "挣脱，跳出（陷阱）",
+      "zh_general": "逃脱；摆脱；避开",
+      "chunk": "escape this trap（跳出这个陷阱）"
+    },
+    "stuck": {
+      "word": "stuck",
+      "ipa": "/stʌk/",
+      "pos": "adj.",
+      "level": "CET-4 核心",
+      "zh_context": "骑虎难下的，卡住的",
+      "zh_general": "卡住的；陷入困境的",
+      "chunk": "whenever you feel stuck（每当你觉得进退两难时）"
+    },
+    "slate": {
+      "word": "slate",
+      "ipa": "/sleɪt/",
+      "pos": "n.",
+      "level": "CET-4 进阶",
+      "zh_context": "旧账本，过往记录板",
+      "zh_general": "石板；记录板；候选人名单",
+      "chunk": "wipe the past slate clean（把过往账本彻底清零）"
+    },
+    "persistence": {
+      "word": "persistence",
+      "ipa": "/pərˈsɪstəns/",
+      "pos": "n.",
+      "level": "CET-4 进阶",
+      "zh_context": "坚持不懈，毅力",
+      "zh_general": "坚持；持续存在",
+      "chunk": "is not persistence（并不是真正的坚持）"
+    },
+    "wiser": {
+      "word": "wise",
+      "ipa": "/waɪz/",
+      "pos": "adj.",
+      "level": "CET-4 核心",
+      "zh_context": "更清醒明智的",
+      "zh_general": "明智的；有智慧的",
+      "chunk": "just got wiser（变得更明智清醒了）"
+    },
+    "refund": {
+      "word": "refund",
+      "ipa": "/ˈriːfʌnd/",
+      "pos": "v. / n.",
+      "level": "CET-4 核心",
+      "zh_context": "退票，退款",
+      "zh_general": "退款；退还",
+      "chunk": "refund yesterday's ticket（退回昨天的旧票）"
+    }
+  },
+  "zh_voice": "zh-CN-YunyangNeural",
+  "zh_rate": "1.3x"
+}

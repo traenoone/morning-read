@@ -3541,7 +3541,7 @@ button {
     margin-bottom: 0;
   }
 
-  .dock-speed-btn {
+  .dock-right-cluster {
     order: 4;
   }
 
@@ -4772,3 +4772,417 @@ button {
     transition-duration: 0.12s !important;
   }
 }
+
+/* ══════════════════════════════════════════════════════════════
+   SMART AUTO-TUCK AUDIO DOCK (Zero Reading Obstruction)
+   ══════════════════════════════════════════════════════════════ */
+.dock-right-cluster {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.dock-tuck-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: none;
+  background: transparent;
+  color: var(--ink-tertiary);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background 0.16s ease, color 0.16s ease, transform 0.16s var(--spring);
+}
+
+.dock-tuck-btn:hover {
+  background: var(--lg-well-bg);
+  color: var(--ink);
+}
+
+.dock-tuck-btn:active {
+  transform: scale(0.9);
+}
+
+.audio-dock {
+  transition:
+    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.22s ease;
+  transform-origin: bottom center;
+}
+
+.dock-mini-pill {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translate3d(-50%, 18px, 0) scale(0.9);
+  opacity: 0;
+  pointer-events: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 40px;
+  padding: 4px 10px 4px 6px;
+  border-radius: 999px;
+  background: var(--lg-dock-bg);
+  backdrop-filter: saturate(205%) blur(30px);
+  -webkit-backdrop-filter: saturate(205%) blur(30px);
+  border: 1px solid var(--lg-outline);
+  box-shadow: var(--lg-shadow-pill);
+  overflow: hidden;
+  white-space: nowrap;
+  transition:
+    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.22s ease;
+}
+
+.audio-dock-wrap.is-tucked .audio-dock {
+  transform: translate3d(0, 28px, 0) scale(0.93);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.audio-dock-wrap.is-tucked .dock-mini-pill {
+  transform: translate3d(-50%, 0, 0) scale(1);
+  opacity: 0.96;
+  pointer-events: auto;
+}
+
+.mini-play-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: none;
+  background: var(--ink);
+  color: var(--surface);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: transform 0.15s var(--spring);
+}
+
+.mini-play-btn:active {
+  transform: scale(0.9);
+}
+
+.mini-expand-trigger {
+  border: none;
+  background: transparent;
+  color: var(--ink);
+  height: 30px;
+  padding: 0 4px 0 2px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.mini-dock-label {
+  color: var(--ink-secondary);
+}
+
+.audio-dock-wrap.is-playing .mini-dock-label {
+  color: var(--ink);
+}
+
+.mini-progress-rail {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 0;
+  height: 2px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: transparent;
+  pointer-events: none;
+}
+
+.mini-progress-rail > span {
+  display: block;
+  height: 100%;
+  width: 0%;
+  background: var(--accent);
+  transition: width 0.16s linear;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   SENTENCE SHADOWING STUDIO (单句跟读录音对比)
+   ══════════════════════════════════════════════════════════════ */
+.sent-action-btns {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.btn-shadow-sent {
+  position: relative;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: none;
+  background: transparent;
+  color: var(--ink-tertiary);
+  opacity: 0.62;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s ease;
+}
+
+.btn-shadow-sent:hover,
+.sentence-row.is-shadowing .btn-shadow-sent {
+  opacity: 1;
+  background: var(--lg-well-bg);
+  color: var(--accent);
+}
+
+.sentence-row.is-shadowing .btn-shadow-sent {
+  background: var(--accent);
+  color: #fff;
+}
+
+.btn-shadow-sent.has-take::after {
+  content: "";
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 5.5px;
+  height: 5.5px;
+  border-radius: 50%;
+  background: var(--vermilion, #c84b31);
+}
+
+.sentence-row.is-shadowing .btn-shadow-sent.has-take::after {
+  background: #fff;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn-shadow-sent:not(.has-take) {
+    opacity: 0.36;
+  }
+  .sentence-row:hover .btn-shadow-sent {
+    opacity: 0.92;
+  }
+}
+
+.sentence-row.is-shadowing {
+  background: var(--accent-soft);
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+
+.shadow-studio-bar {
+  margin-top: 10px;
+  padding: 9px 11px;
+  border-radius: 14px;
+  background: var(--lg-capsule-bg);
+  backdrop-filter: var(--lg-blur);
+  -webkit-backdrop-filter: var(--lg-blur);
+  border: 1px solid var(--lg-outline);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  animation: lgPopIn 0.2s var(--spring);
+}
+
+.shadow-studio-left {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.btn-shadow-act {
+  height: 31px;
+  padding: 0 11px;
+  border-radius: 999px;
+  border: 1px solid var(--hairline);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+  transition: all 0.15s ease;
+}
+
+.btn-shadow-act:hover {
+  border-color: var(--hairline-strong);
+}
+
+.btn-shadow-act:active {
+  transform: scale(0.96);
+}
+
+.btn-shadow-act.primary-rec {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--surface);
+}
+
+.btn-shadow-act.recording {
+  background: #c84b31;
+  border-color: #c84b31;
+  color: #fff;
+}
+
+.btn-shadow-act.playing-active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.shadow-rec-dot {
+  width: 6.5px;
+  height: 6.5px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.btn-shadow-act.recording .shadow-rec-dot {
+  animation: shadowPulseDot 0.9s ease-in-out infinite;
+}
+
+@keyframes shadowPulseDot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.35; transform: scale(0.75); }
+}
+
+.shadow-mini-meter {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  height: 16px;
+  padding: 0 4px;
+}
+
+.shadow-mini-meter span {
+  width: 2.5px;
+  height: 4px;
+  border-radius: 2px;
+  background: #c84b31;
+  transition: height 0.08s ease;
+}
+
+.shadow-studio-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.shadow-pace-badge {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--lg-well-bg);
+}
+
+.shadow-close-btn {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: none;
+  background: transparent;
+  color: var(--ink-tertiary);
+  font-size: 13px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.shadow-close-btn:hover {
+  background: var(--lg-well-bg);
+  color: var(--ink);
+}
+
+/* ══════════════════════════════════════════════════════════════
+   INTERACTIVE DECK GOLDEN QUOTE PREVIEW & WAVEFORM
+   ══════════════════════════════════════════════════════════════ */
+.dc-quote-en[data-preview-date] {
+  position: relative;
+  cursor: pointer;
+  overflow: hidden;
+  transition: background 0.18s ease, transform 0.15s var(--spring);
+}
+
+.dc-quote-en[data-preview-date]:hover {
+  background: rgba(0, 0, 0, 0.2);
+}
+
+.deck-pal-ivory .dc-quote-en[data-preview-date]:hover,
+.deck-pal-sage .dc-quote-en[data-preview-date]:hover {
+  background: rgba(24, 24, 20, 0.09);
+}
+
+.dc-quote-en[data-preview-date]:active {
+  transform: scale(0.985);
+}
+
+.dc-quote-en.is-previewing {
+  border-left-width: 3.5px;
+}
+
+.dc-quote-en .dc-quote-progress {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 2.5px;
+  width: var(--pv-pct, 0%);
+  background: var(--dc-accent);
+  transition: width 0.08s linear;
+  pointer-events: none;
+}
+
+.dc-quote-zh-sub {
+  margin: 4px 0 0 !important;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif !important;
+  font-style: normal !important;
+  font-size: 11.5px !important;
+  line-height: 1.38 !important;
+  opacity: 0.78;
+  -webkit-line-clamp: 1 !important;
+}
+
+.dc-eq-bars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 12px;
+}
+
+.dc-eq-bars i {
+  display: block;
+  width: 2.2px;
+  border-radius: 2px;
+  background: currentColor;
+  animation: dcEqBounce 0.68s ease-in-out infinite alternate;
+}
+
+.dc-eq-bars i:nth-child(1) { height: 5px; animation-delay: 0s; }
+.dc-eq-bars i:nth-child(2) { height: 11px; animation-delay: 0.16s; }
+.dc-eq-bars i:nth-child(3) { height: 7px; animation-delay: 0.31s; }
+.dc-eq-bars i:nth-child(4) { height: 10px; animation-delay: 0.09s; }
+
+@keyframes dcEqBounce {
+  0% { transform: scaleY(0.38); }
+  100% { transform: scaleY(1); }
+}
+

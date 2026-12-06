@@ -1,0 +1,690 @@
+{
+  "date": "2026-11-15",
+  "issue_number": 14,
+  "category": "科技人文",
+  "mood_tag": "🔭 设计直觉",
+  "tags": [
+    "诺曼门",
+    "示能设计",
+    "环境重塑",
+    "交互体验"
+  ],
+  "title_en": "Norman Doors: Why Good Design Never Needs a Warning Label",
+  "title_zh": "诺曼门法则：如果你推不开一扇门，错的其实不是你而是设计师",
+  "hook_zh": "为什么你明明受过高等教育，却还是会在玻璃门前尴尬地把“拉”当成“推”？别再怪自己粗心了，任何需要贴字提醒的设计本质上都是偷懒。",
+  "source_inspiration": "Don Norman · The Design of Everyday Things",
+  "cefr_level": "CET-4 进阶 · 18 句精编",
+  "word_count_en": 302,
+  "char_count_zh": 592,
+  "target_wpm_en": 135,
+  "target_cpm_zh": 230,
+  "mental_model": {
+    "slug": "affordance-design",
+    "domain": "产品与行为设计",
+    "name": "诺曼门与示能设计法则 (Norman Doors & Affordances)",
+    "formula": "推错门尴尬自责 → 示能线索决定直觉 → 改环境而非训人性",
+    "summary_zh": "人为失误往往是糟糕设计的症状，而非使用者的愚蠢。好的产品、协作流程和个人习惯从不依赖贴便签或靠意志力硬扛，而是通过物理与环境“示能（Affordance）”，让正确动作顺理成章。",
+    "nodes": [
+      {
+        "step": "01 · 尴尬瞬间",
+        "part_ref": "Part 01",
+        "cue_zh": "玻璃门装大把手却贴“推”字：把手喊着去拉，合页却要求去推，是门在对你的手撒谎",
+        "cue_en": "pull shiny handle & hit a stop → handle shouts pull, hinges demand push",
+        "connector_zh": "几乎每个人都……尴尬之余……认知科学家诺曼却指出……人为失误往往是……",
+        "connector_en": "Almost everyone has ... Flustered, you spot ... Human error is almost always A rather than B."
+      },
+      {
+        "step": "02 · 示能原理",
+        "part_ref": "Part 02",
+        "cue_zh": "平板天然邀手掌去推，竖杆天然邀手指去拉；凡是靠贴纸条补救的结构都已经失败了",
+        "cue_en": "affordances = physical clues → flat plate invites push → sticky notes mean failure",
+        "connector_zh": "优秀的设计依赖……平板自然邀请……一旦产品需要贴便签……",
+        "connector_en": "Great design relies on ... A flat plate invites ... Whenever a product needs a sticky note ..."
+      },
+      {
+        "step": "03 · 系统迁移",
+        "part_ref": "Part 03",
+        "cue_zh": "同事总填错表就改字段，睡前总刷手机就把充电器放厨房：重塑环境远胜责备人性",
+        "cue_en": "teammates fill form wrong → redesign fields → charge phone in kitchen → clearer path",
+        "connector_zh": "如果同事总是……别再发火提醒，而是……别试图重塑人性，去重塑环境",
+        "connector_en": "If teammates keep ..., stop ... and redesign ... Stop trying to retrain ... when you can reshape ..."
+      }
+    ]
+  },
+  "capsules": [
+    {
+      "id": "part-1",
+      "part_code": "PART 01",
+      "label": "生活切片 · 玻璃门前的半秒尴尬",
+      "focus": "练叙事画面感：walked confidently、pulled、hit a solid stop 三个动词连贯递进，hit a solid stop 干脆顿住。",
+      "sentences": [
+        {
+          "en": "Almost everyone has walked confidently up to a glass office door, pulled the shiny handle, and hit a solid stop.",
+          "en_chunked": "Almost everyone has walked confidently / up to a glass office door, / pulled the shiny handle, / and hit a solid stop.",
+          "zh": "几乎每个人都经历过这一幕：自信满满地走到写字楼玻璃门前，伸手一拉亮闪闪的把手，结果纹丝不动。",
+          "audio_en": [
+            3.816,
+            10.848
+          ],
+          "audio_zh": [
+            4.824,
+            11.664
+          ],
+          "audio_bi": [
+            8.64,
+            22.512
+          ]
+        },
+        {
+          "en": "Flustered, you spot a tiny printed sign at eye level that reads \"PUSH,\" while people behind you quietly smile.",
+          "en_chunked": "Flustered, / you spot a tiny printed sign / at eye level that reads \"PUSH,\" / while people behind you quietly smile.",
+          "zh": "一阵慌乱中，你才瞥见视线高度贴着一张印有“推”字的小纸条，身后排队的人正忍俊不禁。",
+          "audio_en": [
+            10.848,
+            17.664
+          ],
+          "audio_zh": [
+            11.664,
+            18.192
+          ],
+          "audio_bi": [
+            22.512,
+            35.856
+          ]
+        },
+        {
+          "en": "Most of us walk away feeling clumsy, wondering how we failed such a basic daily test.",
+          "en_chunked": "Most of us walk away / feeling clumsy, / wondering how we failed / such a basic daily test.",
+          "zh": "大多数人走开时都会觉得自己有点笨手笨脚，纳闷怎么连这么简单的日常小事都会搞砸。",
+          "audio_en": [
+            17.664,
+            22.704
+          ],
+          "audio_zh": [
+            18.192,
+            24.408
+          ],
+          "audio_bi": [
+            35.856,
+            47.112
+          ]
+        },
+        {
+          "en": "Cognitive scientist Don Norman argues that you should never apologize to a confusing door.",
+          "en_chunked": "Cognitive scientist Don Norman argues / that you should never apologize / to a confusing door.",
+          "zh": "认知科学家唐·诺曼却明确指出：你永远不必向一扇让人犯迷糊的门道歉。",
+          "audio_en": [
+            22.704,
+            28.224
+          ],
+          "audio_zh": [
+            24.408,
+            29.232
+          ],
+          "audio_bi": [
+            47.112,
+            57.456
+          ]
+        },
+        {
+          "en": "When a handle shouts \"grab and pull\" while the hinges demand a push, the object itself is lying to your hands.",
+          "en_chunked": "When a handle shouts \"grab and pull\" / while the hinges demand a push, / the object itself / is lying to your hands.",
+          "zh": "当门把手大喊着“抓紧往外拉”，门轴却偏偏要求往里推，是这件器物本身在对你的双手撒谎。",
+          "audio_en": [
+            28.224,
+            35.28
+          ],
+          "audio_zh": [
+            29.232,
+            35.352
+          ],
+          "audio_bi": [
+            57.456,
+            70.632
+          ]
+        },
+        {
+          "en": "Human error is almost always a symptom of clumsy design rather than careless users.",
+          "en_chunked": "Human error is almost always / a symptom of clumsy design / rather than careless users.",
+          "zh": "所谓的人为失误，十有八九都是拙劣设计的症状，而不是使用者粗心大意。",
+          "audio_en": [
+            35.28,
+            40.608
+          ],
+          "audio_zh": [
+            35.352,
+            40.248
+          ],
+          "audio_bi": [
+            70.632,
+            80.856
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-2",
+      "part_code": "PART 02",
+      "label": "核心模型 · 示能线索胜过千言万语",
+      "focus": "练专业概念阐释：affordances 重音清晰，A flat metal plate 与 A vertical bar 用平稳对仗语调读出直觉差异。",
+      "sentences": [
+        {
+          "en": "Today, designers call any everyday tool that tricks its user a Norman Door.",
+          "en_chunked": "Today, designers call / any everyday tool that tricks its user / a Norman Door.",
+          "zh": "如今，设计师们把任何会误导使用者的日常器物，统称为“诺曼门”。",
+          "audio_en": [
+            40.608,
+            45.36
+          ],
+          "audio_zh": [
+            40.248,
+            45.048
+          ],
+          "audio_bi": [
+            80.856,
+            90.408
+          ]
+        },
+        {
+          "en": "Great design relies on clear physical clues, which Norman calls affordances, so people know what to do at a single glance.",
+          "en_chunked": "Great design relies on / clear physical clues, / which Norman calls affordances, / so people know what to do / at a single glance.",
+          "zh": "优秀的设计依靠清晰的物理线索——诺曼称之为“示能”——让人看一眼就知道该怎么操作。",
+          "audio_en": [
+            45.36,
+            53.232
+          ],
+          "audio_zh": [
+            45.048,
+            50.568
+          ],
+          "audio_bi": [
+            90.408,
+            103.8
+          ]
+        },
+        {
+          "en": "A flat metal plate naturally invites your palm to push, because your fingers have nowhere to hook and pull.",
+          "en_chunked": "A flat metal plate / naturally invites your palm to push, / because your fingers have nowhere / to hook and pull.",
+          "zh": "一块平整的金属板，自然会引导你的手掌去推，因为手指根本没地方勾住往回拉。",
+          "audio_en": [
+            53.232,
+            59.592
+          ],
+          "audio_zh": [
+            50.568,
+            56.04
+          ],
+          "audio_bi": [
+            103.8,
+            115.632
+          ]
+        },
+        {
+          "en": "A vertical bar naturally invites your hand to grip and pull toward your body.",
+          "en_chunked": "A vertical bar / naturally invites your hand / to grip and pull / toward your body.",
+          "zh": "而一根竖直的金属杆，天生就会召唤你的手握上去，顺势往自己怀里拉。",
+          "audio_en": [
+            59.592,
+            64.44
+          ],
+          "audio_zh": [
+            56.04,
+            60.936
+          ],
+          "audio_bi": [
+            115.632,
+            125.376
+          ]
+        },
+        {
+          "en": "Whenever a product needs a sticky note, a long manual, or a warning label, the underlying structure has already failed.",
+          "en_chunked": "Whenever a product needs / a sticky note, a long manual, / or a warning label, / the underlying structure / has already failed.",
+          "zh": "只要一件产品还需要贴便利贴、配厚说明书或挂警示牌，它的底层结构其实就已经失败了。",
+          "audio_en": [
+            64.44,
+            71.76
+          ],
+          "audio_zh": [
+            60.936,
+            67.272
+          ],
+          "audio_bi": [
+            125.376,
+            139.032
+          ]
+        },
+        {
+          "en": "Words cannot fix a habit that our eyes and hands trigger in half a second.",
+          "en_chunked": "Words cannot fix a habit / that our eyes and hands trigger / in half a second.",
+          "zh": "眼睛和双手在半秒钟内触发的本能反应，靠贴几行字是改不过来的。",
+          "audio_en": [
+            71.76,
+            76.368
+          ],
+          "audio_zh": [
+            67.272,
+            72.12
+          ],
+          "audio_bi": [
+            139.032,
+            148.488
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-3",
+      "part_code": "PART 03",
+      "label": "跨界迁移 · 改环境，别和人性硬刚",
+      "focus": "练成对动词对比：effortless 与 awkward、retrain human nature 与 reshape the environment 读出干脆利落的节奏。",
+      "sentences": [
+        {
+          "en": "This simple lens extends far beyond glass doors into software, teamwork, and personal habits.",
+          "en_chunked": "This simple lens / extends far beyond glass doors / into software, teamwork, / and personal habits.",
+          "zh": "这个简单的视角早已跳出玻璃门之外，同样适用于软件设计、团队协作与个人习惯。",
+          "audio_en": [
+            76.368,
+            82.8
+          ],
+          "audio_zh": [
+            72.12,
+            77.712
+          ],
+          "audio_bi": [
+            148.488,
+            160.512
+          ]
+        },
+        {
+          "en": "If teammates keep filling out a shared form wrong, stop sending angry reminders and redesign the confusing fields instead.",
+          "en_chunked": "If teammates keep filling out / a shared form wrong, / stop sending angry reminders / and redesign the confusing fields instead.",
+          "zh": "如果同事们老是填错同一张共享表格，别再恼火地群发提醒了，直接去把让人犯晕的字段改清楚。",
+          "audio_en": [
+            82.8,
+            90.288
+          ],
+          "audio_zh": [
+            77.712,
+            83.976
+          ],
+          "audio_bi": [
+            160.512,
+            174.264
+          ]
+        },
+        {
+          "en": "If you keep checking social media in bed, stop blaming your willpower and charge your phone in the kitchen overnight.",
+          "en_chunked": "If you keep checking social media in bed, / stop blaming your willpower / and charge your phone / in the kitchen overnight.",
+          "zh": "如果你总在床上刷社交媒体停不下来，别再怪自己意志力薄弱，晚上直接把手机放在厨房充电。",
+          "audio_en": [
+            90.288,
+            96.984
+          ],
+          "audio_zh": [
+            83.976,
+            90.312
+          ],
+          "audio_bi": [
+            174.264,
+            187.296
+          ]
+        },
+        {
+          "en": "Good systems make the right action effortless and the wrong action awkward to perform.",
+          "en_chunked": "Good systems make / the right action effortless / and the wrong action / awkward to perform.",
+          "zh": "好的系统会让正确的行为顺手省力，让错误的行为做起来别扭费劲。",
+          "audio_en": [
+            96.984,
+            101.736
+          ],
+          "audio_zh": [
+            90.312,
+            95.064
+          ],
+          "audio_bi": [
+            187.296,
+            196.8
+          ]
+        },
+        {
+          "en": "Stop trying to retrain human nature when you can reshape the environment around it.",
+          "en_chunked": "Stop trying to retrain human nature / when you can reshape / the environment around it.",
+          "zh": "明明可以顺手改造周围的环境，就别总费力去重新训练人性。",
+          "audio_en": [
+            101.736,
+            106.272
+          ],
+          "audio_zh": [
+            95.064,
+            99.336
+          ],
+          "audio_bi": [
+            196.8,
+            205.608
+          ]
+        },
+        {
+          "en": "Never blame the user for getting lost when you can build a clearer path instead.",
+          "en_chunked": "Never blame the user / for getting lost / when you can build / a clearer path instead.",
+          "zh": "当你完全能修出一条更清晰的路时，永远别怪走路的人迷失方向。",
+          "audio_en": [
+            106.272,
+            110.52
+          ],
+          "audio_zh": [
+            99.336,
+            103.752
+          ],
+          "audio_bi": [
+            205.608,
+            214.272
+          ]
+        }
+      ]
+    }
+  ],
+  "expressions": [
+    {
+      "intent": "破题与反差",
+      "en": "is a symptom of A rather than B",
+      "zh": "其实是 A 的症状，而不是 B 的问题",
+      "usage": "透过表象看系统本质的经典诊断句式，瞬间把讨论从“追责个人”升维到“优化机制”。",
+      "example_en": "Frequent overtime is often a symptom of unclear priorities rather than heavy workload.",
+      "example_zh": "频繁加班往往是优先级混乱的症状，而不单纯是因为活太多。",
+      "audio_bi_en": [
+        216.144,
+        218.28
+      ],
+      "audio_bi_example_en": [
+        220.872,
+        226.368
+      ],
+      "audio_bi": [
+        216.144,
+        226.368
+      ]
+    },
+    {
+      "intent": "框架与推进",
+      "en": "at a single glance",
+      "zh": "一眼看过去，无需多想",
+      "usage": "评价图表、PPT、产品界面或报告清晰度时的地道短语。",
+      "example_en": "A good dashboard shows whether we are winning or losing at a single glance.",
+      "example_zh": "一张好的数据看板，能让人一眼看清我们眼下是赢是输。",
+      "audio_bi_en": [
+        226.368,
+        228.24
+      ],
+      "audio_bi_example_en": [
+        230.112,
+        234.744
+      ],
+      "audio_bi": [
+        226.368,
+        234.744
+      ]
+    },
+    {
+      "intent": "转折与反驳",
+      "en": "stop sending reminders and redesign ... instead",
+      "zh": "别再一遍遍发提醒了，直接重新设计……",
+      "usage": "推动团队用工具和流程防呆替代口头叮嘱的实战句式。",
+      "example_en": "Let's stop sending reminders and build an automatic check into the form instead.",
+      "example_zh": "咱们别再人工催促提醒了，直接在表单里加一道自动校验吧。",
+      "audio_bi_en": [
+        234.744,
+        238.056
+      ],
+      "audio_bi_example_en": [
+        240.864,
+        245.4
+      ],
+      "audio_bi": [
+        234.744,
+        245.4
+      ]
+    },
+    {
+      "intent": "框架与推进",
+      "en": "make the right action effortless",
+      "zh": "让正确的动作变得毫不费力",
+      "usage": "探讨习惯养成、用户体验与制度设计时的黄金准则表达。",
+      "example_en": "Putting a water bottle on your desk makes the right action effortless.",
+      "example_zh": "把水杯直接摆在桌面上，就能让多喝水这件正确的事变得毫不费力。",
+      "audio_bi_en": [
+        245.4,
+        247.56
+      ],
+      "audio_bi_example_en": [
+        249.984,
+        253.944
+      ],
+      "audio_bi": [
+        245.4,
+        253.944
+      ]
+    },
+    {
+      "intent": "行动与收尾",
+      "en": "reshape the environment around it",
+      "zh": "重塑它周围的环境",
+      "usage": "从靠意志力硬扛转向环境设计的收尾表达，短促有力。",
+      "example_en": "Instead of fighting temptation all night, reshape the environment around your desk.",
+      "example_zh": "与其整晚用意志力对抗诱惑，不如直接改造书桌周围的环境。",
+      "audio_bi_en": [
+        253.944,
+        256.104
+      ],
+      "audio_bi_example_en": [
+        257.976,
+        262.896
+      ],
+      "audio_bi": [
+        253.944,
+        262.896
+      ]
+    }
+  ],
+  "glossary": {
+    "confidently": {
+      "word": "confidently",
+      "ipa": "/ˈkɑːnfɪdəntli/",
+      "pos": "adv.",
+      "level": "CET-4 核心",
+      "zh_context": "自信满满地",
+      "zh_general": "自信地；确信地",
+      "chunk": "walk confidently up to...（自信地走向……）"
+    },
+    "shiny": {
+      "word": "shiny",
+      "ipa": "/ˈʃaɪni/",
+      "pos": "adj.",
+      "level": "CET-4 核心",
+      "zh_context": "亮闪闪的，光滑铮亮的",
+      "zh_general": "闪亮的；有光泽的",
+      "chunk": "pull the shiny handle（拉动亮闪闪的门把手）"
+    },
+    "flustered": {
+      "word": "flustered",
+      "ipa": "/ˈflʌstərd/",
+      "pos": "adj.",
+      "level": "CET-6 / 进阶",
+      "zh_context": "慌乱局促的，窘迫的",
+      "zh_general": "慌乱的；手足无措的",
+      "chunk": "feel flustered in public（在公共场合感到局促慌乱）"
+    },
+    "spot": {
+      "word": "spot",
+      "ipa": "/spɑːt/",
+      "pos": "v. / n.",
+      "level": "CET-4 核心",
+      "zh_context": "瞥见，注意到",
+      "zh_general": "看见；认出；地点；斑点",
+      "chunk": "spot a tiny printed sign（瞥见一张小小的打印标志）"
+    },
+    "clumsy": {
+      "word": "clumsy",
+      "ipa": "/ˈklʌmzi/",
+      "pos": "adj.",
+      "level": "CET-4 核心",
+      "zh_context": "笨拙的；设计拙劣的",
+      "zh_general": "笨拙的；不灵巧的；难用的",
+      "chunk": "clumsy design（拙劣别扭的设计）"
+    },
+    "apologize": {
+      "word": "apologize",
+      "ipa": "/əˈpɑːlədʒaɪz/",
+      "pos": "v.",
+      "level": "CET-4 核心",
+      "zh_context": "道歉，感到抱歉",
+      "zh_general": "道歉；认错",
+      "chunk": "apologize to a confusing door（向一扇让人犯迷糊的门道歉）"
+    },
+    "hinges": {
+      "word": "hinge",
+      "ipa": "/hɪndʒ/",
+      "pos": "n. / v.",
+      "level": "CET-6 / 进阶",
+      "zh_context": "门轴，合页",
+      "zh_general": "铰链；合页；取决于（hinge on）",
+      "chunk": "the hinges demand a push（合页结构要求往里推）"
+    },
+    "symptom": {
+      "word": "symptom",
+      "ipa": "/ˈsɪmptəm/",
+      "pos": "n.",
+      "level": "CET-4 核心",
+      "zh_context": "症状，外在表征",
+      "zh_general": "症状；征兆",
+      "chunk": "a symptom of clumsy design（拙劣设计的症状）"
+    },
+    "careless": {
+      "word": "careless",
+      "ipa": "/ˈkerləs/",
+      "pos": "adj.",
+      "level": "CET-4 核心",
+      "zh_context": "粗心大意的",
+      "zh_general": "粗心的；疏忽的",
+      "chunk": "careless users（粗心的用户）"
+    },
+    "tricks": {
+      "word": "trick",
+      "ipa": "/trɪk/",
+      "pos": "v. / n.",
+      "level": "CET-4 核心",
+      "zh_context": "误导，耍花招骗过",
+      "zh_general": "欺骗；捉弄；窍门",
+      "chunk": "a tool that tricks its user（误导使用者的工具）"
+    },
+    "clues": {
+      "word": "clue",
+      "ipa": "/kluː/",
+      "pos": "n.",
+      "level": "CET-4 核心",
+      "zh_context": "线索，提示",
+      "zh_general": "线索；提示",
+      "chunk": "clear physical clues（清晰的物理线索）"
+    },
+    "affordances": {
+      "word": "affordance",
+      "ipa": "/əˈfɔːrdəns/",
+      "pos": "n.",
+      "level": "专业核心词",
+      "zh_context": "示能（器物外观暗示的操作方式）",
+      "zh_general": "示能；可供性（设计学术语）",
+      "chunk": "what Norman calls affordances（诺曼所说的“示能”）"
+    },
+    "glance": {
+      "word": "glance",
+      "ipa": "/ɡlæns/",
+      "pos": "n. / v.",
+      "level": "CET-4 核心",
+      "zh_context": "一瞥，看一眼",
+      "zh_general": "扫视；匆匆一看",
+      "chunk": "at a single glance（看一眼就明白）"
+    },
+    "palm": {
+      "word": "palm",
+      "ipa": "/pɑːm/",
+      "pos": "n.",
+      "level": "CET-4 核心",
+      "zh_context": "手掌，掌心",
+      "zh_general": "手掌；棕榈树",
+      "chunk": "invite your palm to push（引导手掌去推）"
+    },
+    "vertical": {
+      "word": "vertical",
+      "ipa": "/ˈvɜːrtɪkl/",
+      "pos": "adj.",
+      "level": "CET-4 核心",
+      "zh_context": "竖直的，垂直的",
+      "zh_general": "垂直的；纵向的",
+      "chunk": "a vertical bar（一根竖直的把手杆）"
+    },
+    "manual": {
+      "word": "manual",
+      "ipa": "/ˈmænjuəl/",
+      "pos": "n. / adj.",
+      "level": "CET-4 核心",
+      "zh_context": "使用说明书，手册",
+      "zh_general": "说明书；手工的；手动的",
+      "chunk": "a long manual（冗长的使用说明书）"
+    },
+    "underlying": {
+      "word": "underlying",
+      "ipa": "/ˌʌndərˈlaɪɪŋ/",
+      "pos": "adj.",
+      "level": "CET-4 进阶",
+      "zh_context": "底层的，根本的",
+      "zh_general": "潜在的；根本的；底层的",
+      "chunk": "the underlying structure（底层结构）"
+    },
+    "trigger": {
+      "word": "trigger",
+      "ipa": "/ˈtrɪɡər/",
+      "pos": "v. / n.",
+      "level": "CET-4 核心",
+      "zh_context": "触发，引发",
+      "zh_general": "触发；引起；扳机",
+      "chunk": "trigger in half a second（在半秒内触发）"
+    },
+    "extends": {
+      "word": "extend",
+      "ipa": "/ɪkˈstend/",
+      "pos": "v.",
+      "level": "CET-4 核心",
+      "zh_context": "延伸，扩展适用到",
+      "zh_general": "延伸；扩大；延长",
+      "chunk": "extend far beyond...（远远延伸到……之外）"
+    },
+    "effortless": {
+      "word": "effortless",
+      "ipa": "/ˈefərtləs/",
+      "pos": "adj.",
+      "level": "CET-4 进阶",
+      "zh_context": "顺手省力的，毫不费力的",
+      "zh_general": "不费力的；轻松自如的",
+      "chunk": "make the right action effortless（让正确的行为毫不费力）"
+    },
+    "awkward": {
+      "word": "awkward",
+      "ipa": "/ˈɔːkwərd/",
+      "pos": "adj.",
+      "level": "CET-4 核心",
+      "zh_context": "别扭费劲的，不便操作的",
+      "zh_general": "尴尬的；笨拙的；别扭的",
+      "chunk": "awkward to perform（操作起来很别扭）"
+    },
+    "reshape": {
+      "word": "reshape",
+      "ipa": "/ˌriːˈʃeɪp/",
+      "pos": "v.",
+      "level": "CET-4 进阶",
+      "zh_context": "重塑，改造",
+      "zh_general": "重塑；改变……的形态",
+      "chunk": "reshape the environment（重塑周围的环境）"
+    }
+  },
+  "zh_voice": "zh-CN-YunyangNeural",
+  "zh_rate": "1.3x"
+}

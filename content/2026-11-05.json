@@ -1,0 +1,681 @@
+{
+  "date": "2026-11-05",
+  "issue_number": 4,
+  "category": "科技人文",
+  "mood_tag": "🔭 逆向洞察",
+  "tags": [
+    "林迪效应",
+    "时间过滤",
+    "信息降噪",
+    "经典阅读"
+  ],
+  "title_en": "The Lindy Effect: How Time Separates Real Value from Passing Hype",
+  "title_zh": "林迪效应：在追逐新风口前，先看什么东西活过了五十年？",
+  "hook_zh": "为什么我们总在熬夜追逐最新工具，半年后却发现它们早已无人问津？预测未来最稳的标尺不在热搜榜上，而在那些已经活过五十年的老东西里。",
+  "source_inspiration": "Nassim Nicholas Taleb · Antifragile (The Lindy Effect)",
+  "cefr_level": "CET-4 进阶 · 18 句精编",
+  "word_count_en": 294,
+  "char_count_zh": 578,
+  "target_wpm_en": 135,
+  "target_cpm_zh": 230,
+  "mental_model": {
+    "slug": "lindy-time-filter",
+    "domain": "时间与判断",
+    "name": "林迪时间过滤器 (The Lindy Time Filter)",
+    "formula": "追新焦虑 → 生物衰老 vs. 思想抗衰 → 存活期等于预期寿命 → 八二精力配比",
+    "summary_zh": "在技术与资讯高速迭代的时代，区分“会磨损的生物硬件”与“越久越稳的非易腐观念”，用时间存活期代替热度榜，筛选真正值得深耕的知识与工具。",
+    "nodes": [
+      {
+        "step": "01 · 追新困局",
+        "part_ref": "Part 01",
+        "cue_zh": "每周都被新概念刷屏，生怕掉队，结果学了一堆速朽泡沫",
+        "cue_en": "endless shiny trends → fear of falling behind → exhausted by short-lived noise",
+        "connector_zh": "每天打开手机……生怕错过……可回头一看……",
+        "connector_en": "Every week, our feeds ... We rush to learn ... Six months later ..."
+      },
+      {
+        "step": "02 · 逆向寿命",
+        "part_ref": "Part 02",
+        "cue_zh": "人与机器越老越近终点；但书本、思想与基础习惯每多活一年，预期寿命就翻倍",
+        "cue_en": "living things age toward an end vs. ideas gain life expectancy with every year survived",
+        "connector_zh": "塔勒布指出……生物越老剩余越少……然而思想与习惯截然相反……",
+        "connector_en": "Thinker Nassim Taleb explains ... Humans have a fixed limit ... Ideas work in reverse ..."
+      },
+      {
+        "step": "03 · 时间配比",
+        "part_ref": "Part 03",
+        "cue_zh": "时间是最严苛的同行评审；八成精力押注经典底层，两成好奇留给前沿",
+        "cue_en": "time as toughest judge → invest 80% in timeless basics → explore new trends calmly",
+        "connector_zh": "说到底，时间才是最严苛的评委……把主体精力投向……在追新之前……",
+        "connector_en": "Time is the strictest judge ... Put most of your hours into ... Before chasing ..."
+      }
+    ]
+  },
+  "capsules": [
+    {
+      "id": "part-1",
+      "part_code": "PART 01",
+      "label": "现象与钩子 · 追不完的新概念焦虑",
+      "focus": "练排比推进与停顿：shiny apps, viral frameworks, must-read reports 语速紧凑，vanished without a trace 放缓收低。",
+      "sentences": [
+        {
+          "en": "Every week, our screens flood us with shiny apps, viral frameworks, and urgent must-read reports.",
+          "en_chunked": "Every week, / our screens flood us / with shiny apps, / viral frameworks, / and urgent must-read reports.",
+          "zh": "每个星期，屏幕都会向我们倾泻炫目的新软件、刷屏的方法论，还有仿佛不看就会落伍的必读报告。",
+          "audio_en": [
+            4.488,
+            11.064
+          ],
+          "audio_zh": [
+            4.704,
+            11.016
+          ],
+          "audio_bi": [
+            9.192,
+            22.08
+          ]
+        },
+        {
+          "en": "Driven by the fear of falling behind, we stay up late trying to master every fresh trend.",
+          "en_chunked": "Driven by the fear / of falling behind, / we stay up late / trying to master every fresh trend.",
+          "zh": "被害怕掉队的焦虑推着走，我们频频熬夜，试图把每一个新风口都赶紧学到手。",
+          "audio_en": [
+            11.064,
+            16.8
+          ],
+          "audio_zh": [
+            11.016,
+            16.176
+          ],
+          "audio_bi": [
+            22.08,
+            32.976
+          ]
+        },
+        {
+          "en": "Yet look back at the hot tools you bookmarked just two years ago.",
+          "en_chunked": "Yet look back / at the hot tools / you bookmarked / just two years ago.",
+          "zh": "可不妨回头翻翻，仅仅两年前被你郑重放进收藏夹的那些热门工具。",
+          "audio_en": [
+            16.8,
+            20.352
+          ],
+          "audio_zh": [
+            16.176,
+            20.928
+          ],
+          "audio_bi": [
+            32.976,
+            41.28
+          ]
+        },
+        {
+          "en": "Most of them have already vanished without a trace, taking your hard-earned study hours with them.",
+          "en_chunked": "Most of them / have already vanished without a trace, / taking your hard-earned study hours / with them.",
+          "zh": "其中绝大多数早已销声匿迹，顺带把你辛苦熬出来的学习时间也一并清零。",
+          "audio_en": [
+            20.352,
+            25.68
+          ],
+          "audio_zh": [
+            20.928,
+            26.352
+          ],
+          "audio_bi": [
+            41.28,
+            52.032
+          ]
+        },
+        {
+          "en": "We often mistake loud novelty for lasting importance, simply because new things shout the loudest.",
+          "en_chunked": "We often mistake loud novelty / for lasting importance, / simply because new things / shout the loudest.",
+          "zh": "我们常常把喧嚣的新鲜感错当成恒久的价值，只因为新东西总是叫嚷得最响。",
+          "audio_en": [
+            25.68,
+            31.824
+          ],
+          "audio_zh": [
+            26.352,
+            31.488
+          ],
+          "audio_bi": [
+            52.032,
+            63.312
+          ]
+        },
+        {
+          "en": "To escape this exhausting treadmill, we need a calmer way to tell real value from passing hype.",
+          "en_chunked": "To escape this exhausting treadmill, / we need a calmer way / to tell real value / from passing hype.",
+          "zh": "想跳出这台让人疲惫不堪的跑步机，我们需要一把更冷静的标尺，把真价值从过眼云烟的炒作里筛出来。",
+          "audio_en": [
+            31.824,
+            37.44
+          ],
+          "audio_zh": [
+            31.488,
+            38.112
+          ],
+          "audio_bi": [
+            63.312,
+            75.552
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-2",
+      "part_code": "PART 02",
+      "label": "核心模型 · 越老越年轻的逆向寿命律",
+      "focus": "练对照逻辑：living creatures（正向衰老）与 non-perishable things（逆向长寿）分界清晰，重读 work in reverse。",
+      "sentences": [
+        {
+          "en": "Thinker Nassim Nicholas Taleb points us to a powerful rule known as the Lindy Effect, named after a famous New York Broadway deli where actors judged how long shows would survive.",
+          "en_chunked": "Thinker Nassim Nicholas Taleb / points us to a powerful rule / known as the Lindy Effect, / named after a famous New York Broadway deli / where actors judged / how long shows would survive.",
+          "zh": "思想家纳西姆·塔勒布指出了著名的“林迪效应”——它得名于纽约百老汇一家老餐馆，演员们常在那儿预测新剧能演多久。",
+          "audio_en": [
+            37.44,
+            47.88
+          ],
+          "audio_zh": [
+            38.112,
+            46.008
+          ],
+          "audio_bi": [
+            75.552,
+            93.888
+          ]
+        },
+        {
+          "en": "For living creatures like cats or humans, every passing year shrinks the time left ahead.",
+          "en_chunked": "For living creatures / like cats or humans, / every passing year shrinks / the time left ahead.",
+          "zh": "对于猫或人类这样的生命体，每多活一年，剩下的余生就会缩短一截。",
+          "audio_en": [
+            47.88,
+            53.28
+          ],
+          "audio_zh": [
+            46.008,
+            50.856
+          ],
+          "audio_bi": [
+            93.888,
+            104.136
+          ]
+        },
+        {
+          "en": "However, non-perishable things such as books, math principles, and daily habits work in reverse.",
+          "en_chunked": "However, / non-perishable things / such as books, math principles, / and daily habits / work in reverse.",
+          "zh": "然而，书籍、数学原理、日常习惯这类“不会腐烂的事物”，遵循的规律却恰恰相反。",
+          "audio_en": [
+            53.28,
+            59.856
+          ],
+          "audio_zh": [
+            50.856,
+            56.616
+          ],
+          "audio_bi": [
+            104.136,
+            116.472
+          ]
+        },
+        {
+          "en": "Every extra year an idea survives actually lengthens its expected future life.",
+          "en_chunked": "Every extra year / an idea survives / actually lengthens / its expected future life.",
+          "zh": "一个观念每多存活一年，它在未来继续活下去的预期寿命反而会变得更长。",
+          "audio_en": [
+            59.856,
+            65.112
+          ],
+          "audio_zh": [
+            56.616,
+            61.872
+          ],
+          "audio_bi": [
+            116.472,
+            126.984
+          ]
+        },
+        {
+          "en": "A buzzword born last Tuesday will likely fade by next month.",
+          "en_chunked": "A buzzword born last Tuesday / will likely fade / by next month.",
+          "zh": "上周二才冒出来的时髦新词，大概率下个月就无人再提。",
+          "audio_en": [
+            65.112,
+            69.12
+          ],
+          "audio_zh": [
+            61.872,
+            65.832
+          ],
+          "audio_bi": [
+            126.984,
+            134.952
+          ]
+        },
+        {
+          "en": "Meanwhile, a classic book read for two hundred years has survived wars, fashion shifts, and harsh critics, so it will likely guide people two hundred years from now.",
+          "en_chunked": "Meanwhile, / a classic book read for two hundred years / has survived wars, fashion shifts, / and harsh critics, / so it will likely guide people / two hundred years from now.",
+          "zh": "而一本被传颂了两百年的经典，早已扛过战火、潮流更迭与严苛挑剔，因此大概率在两百年后依然能指引人心。",
+          "audio_en": [
+            69.12,
+            79.44
+          ],
+          "audio_zh": [
+            65.832,
+            74.136
+          ],
+          "audio_bi": [
+            134.952,
+            153.576
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-3",
+      "part_code": "PART 03",
+      "label": "实战迁移 · 让时间替你做第一道筛选",
+      "focus": "练定力收尾：Time is the strictest critic 读得沉稳有力，最后一句 14 词金句重读 brand new 与 refuses to age。",
+      "sentences": [
+        {
+          "en": "In short, time is the strictest critic we will ever have, and its verdict is completely free.",
+          "en_chunked": "In short, / time is the strictest critic / we will ever have, / and its verdict is completely free.",
+          "zh": "简而言之，时间是我们拥有的最严苛的评审官，而且它的判决分文不取。",
+          "audio_en": [
+            79.44,
+            85.416
+          ],
+          "audio_zh": [
+            74.136,
+            79.176
+          ],
+          "audio_bi": [
+            153.576,
+            164.592
+          ]
+        },
+        {
+          "en": "This does not mean we should ignore modern tools or refuse fresh ideas.",
+          "en_chunked": "This does not mean / we should ignore modern tools / or refuse fresh ideas.",
+          "zh": "这并不是让我们闭目塞听，去排斥现代工具或新鲜思想。",
+          "audio_en": [
+            85.416,
+            89.88
+          ],
+          "audio_zh": [
+            79.176,
+            83.064
+          ],
+          "audio_bi": [
+            164.592,
+            172.944
+          ]
+        },
+        {
+          "en": "Instead, try investing eighty percent of your learning energy in skills that have stayed useful for decades.",
+          "en_chunked": "Instead, / try investing eighty percent / of your learning energy / in skills that have stayed useful / for decades.",
+          "zh": "更聪明的做法，是把八成学习精力投向那些几十年来始终管用的底层能力。",
+          "audio_en": [
+            89.88,
+            96.024
+          ],
+          "audio_zh": [
+            83.064,
+            88.056
+          ],
+          "audio_bi": [
+            172.944,
+            184.08
+          ]
+        },
+        {
+          "en": "Clear writing, honest persuasion, and sound logic never go out of style when software updates.",
+          "en_chunked": "Clear writing, / honest persuasion, / and sound logic / never go out of style / when software updates.",
+          "zh": "清晰的写作、真诚的说服、严密的逻辑，绝不会因为软件版本更新就沦为废品。",
+          "audio_en": [
+            96.024,
+            102.0
+          ],
+          "audio_zh": [
+            88.056,
+            93.48
+          ],
+          "audio_bi": [
+            184.08,
+            195.48
+          ]
+        },
+        {
+          "en": "Use your remaining twenty percent to explore new frontiers with a calm, playful mind.",
+          "en_chunked": "Use your remaining twenty percent / to explore new frontiers / with a calm, playful mind.",
+          "zh": "再用剩下的两成精力，怀着从容好玩的心态去探索前沿新事物。",
+          "audio_en": [
+            102.0,
+            107.256
+          ],
+          "audio_zh": [
+            93.48,
+            97.992
+          ],
+          "audio_bi": [
+            195.48,
+            205.248
+          ]
+        },
+        {
+          "en": "Before chasing what is brand new, anchor your mind in what refuses to age.",
+          "en_chunked": "Before chasing what is brand new, / anchor your mind / in what refuses to age.",
+          "zh": "在追逐最新风口之前，先把心智扎根在那些拒绝衰老的事物里。",
+          "audio_en": [
+            107.256,
+            111.864
+          ],
+          "audio_zh": [
+            97.992,
+            102.336
+          ],
+          "audio_bi": [
+            205.248,
+            214.2
+          ]
+        }
+      ]
+    }
+  ],
+  "expressions": [
+    {
+      "intent": "破题与反差",
+      "en": "vanish without a trace",
+      "zh": "销声匿迹，消失得无影无踪",
+      "usage": "形容曾经喧嚣一时的热点、风口或产品彻底退场的地道习语。",
+      "example_en": "Dozens of hyped startups from three years ago have vanished without a trace.",
+      "example_zh": "三年前被热捧的几十家明星初创公司，如今已消失得无影无踪。",
+      "audio_bi_en": [
+        216.072,
+        217.992
+      ],
+      "audio_bi_example_en": [
+        220.224,
+        224.64
+      ],
+      "audio_bi": [
+        216.072,
+        224.64
+      ]
+    },
+    {
+      "intent": "框架与推进",
+      "en": "tell real value from passing hype",
+      "zh": "把真正价值从短暂炒作中区分出来",
+      "usage": "tell A from B 是比 distinguish A from B 更简洁自然的口语高频表达。",
+      "example_en": "Good investors know how to tell real value from passing market hype.",
+      "example_zh": "优秀的投资者懂得如何区分真正的长期价值与短暂的市场炒作。",
+      "audio_bi_en": [
+        224.64,
+        227.04
+      ],
+      "audio_bi_example_en": [
+        230.088,
+        234.048
+      ],
+      "audio_bi": [
+        224.64,
+        234.048
+      ]
+    },
+    {
+      "intent": "转折与反驳",
+      "en": "work in reverse",
+      "zh": "反向运作，遵循截然相反的规律",
+      "usage": "引出反直觉机制时极其干脆的三词短语，瞬间制造认知张力。",
+      "example_en": "Physical tools wear out with use, whereas mental muscles work in reverse.",
+      "example_zh": "物理工具越用越磨损，而心智肌肉的规律恰恰相反——越练越强。",
+      "audio_bi_en": [
+        234.048,
+        235.92
+      ],
+      "audio_bi_example_en": [
+        238.44,
+        243.072
+      ],
+      "audio_bi": [
+        234.048,
+        243.072
+      ]
+    },
+    {
+      "intent": "转折与反驳",
+      "en": "never go out of style",
+      "zh": "永不过时",
+      "usage": "强调底层素养或经典原则穿越周期的生命力，口语与写作皆宜。",
+      "example_en": "Listening carefully and keeping promises never go out of style in business.",
+      "example_zh": "认真倾听与信守承诺，在商业世界里永远不会过时。",
+      "audio_bi_en": [
+        243.072,
+        244.944
+      ],
+      "audio_bi_example_en": [
+        246.816,
+        251.376
+      ],
+      "audio_bi": [
+        243.072,
+        251.376
+      ]
+    },
+    {
+      "intent": "行动与收尾",
+      "en": "anchor your mind in ...",
+      "zh": "把心智扎根于 / 锚定在……",
+      "usage": "anchor 作动词意为“抛锚固定”，用来表达在浮躁环境中守住定力极具质感。",
+      "example_en": "When markets panic, anchor your mind in facts rather than headlines.",
+      "example_zh": "当市场恐慌时，要把判断锚定在基本事实而非耸动的标题上。",
+      "audio_bi_en": [
+        251.376,
+        253.248
+      ],
+      "audio_bi_example_en": [
+        255.312,
+        259.56
+      ],
+      "audio_bi": [
+        251.376,
+        259.56
+      ]
+    }
+  ],
+  "glossary": {
+    "flood": {
+      "word": "flood",
+      "ipa": "/flʌd/",
+      "pos": "v. / n.",
+      "level": "CET-4 核心",
+      "zh_context": "铺天盖地涌来，淹没",
+      "zh_general": "淹没；涌入；洪水",
+      "chunk": "screens flood us with shiny apps（屏幕向我们倾泻炫目应用）"
+    },
+    "viral": {
+      "word": "viral",
+      "ipa": "/ˈvaɪrəl/",
+      "pos": "adj.",
+      "level": "CET-4 拓展",
+      "zh_context": "病毒式刷屏的",
+      "zh_general": "走红网络的；病毒性的",
+      "chunk": "viral frameworks（刷屏的方法论框架）"
+    },
+    "bookmarked": {
+      "word": "bookmark",
+      "ipa": "/ˈbʊkmɑːrk/",
+      "pos": "v. / n.",
+      "level": "CET-4 拓展",
+      "zh_context": "收藏，加入书签",
+      "zh_general": "加书签；收藏网址；书签",
+      "chunk": "hot tools you bookmarked（你放进收藏夹的热门工具）"
+    },
+    "trace": {
+      "word": "trace",
+      "ipa": "/treɪs/",
+      "pos": "n. / v.",
+      "level": "CET-4 核心",
+      "zh_context": "踪迹，痕迹",
+      "zh_general": "痕迹；踪迹；追溯",
+      "chunk": "vanish without a trace（消失得无影无踪）"
+    },
+    "treadmill": {
+      "word": "treadmill",
+      "ipa": "/ˈtredmɪl/",
+      "pos": "n.",
+      "level": "CET-4 拓展",
+      "zh_context": "原地空转的苦差事，跑步机",
+      "zh_general": "跑步机；单调乏味的重复劳作",
+      "chunk": "escape this exhausting treadmill（跳出这台让人精疲力竭的跑步机）"
+    },
+    "hype": {
+      "word": "hype",
+      "ipa": "/haɪp/",
+      "pos": "n. / v.",
+      "level": "CET-4 拓展",
+      "zh_context": "噱头，过度炒作",
+      "zh_general": "大肆宣传；炒作",
+      "chunk": "tell real value from passing hype（把真价值与短暂炒作区分开）"
+    },
+    "creatures": {
+      "word": "creature",
+      "ipa": "/ˈkriːtʃər/",
+      "pos": "n.",
+      "level": "CET-4 核心",
+      "zh_context": "生物，生命体",
+      "zh_general": "生物；动物",
+      "chunk": "for living creatures（对于生命体而言）"
+    },
+    "non-perishable": {
+      "word": "non-perishable",
+      "ipa": "/ˌnɑːn ˈperɪʃəbl/",
+      "pos": "adj.",
+      "level": "CET-4 拓展",
+      "zh_context": "不会腐烂磨损的（指思想、书籍等）",
+      "zh_general": "不易腐败的；耐久的",
+      "chunk": "non-perishable things（不会腐烂消亡的事物）"
+    },
+    "reverse": {
+      "word": "reverse",
+      "ipa": "/rɪˈvɜːrs/",
+      "pos": "n. / v. / adj.",
+      "level": "CET-4 核心",
+      "zh_context": "相反方向，逆向",
+      "zh_general": "相反；逆转；倒车",
+      "chunk": "work in reverse（按相反规律运作）"
+    },
+    "lengthens": {
+      "word": "lengthen",
+      "ipa": "/ˈleŋθən/",
+      "pos": "v.",
+      "level": "CET-4 核心",
+      "zh_context": "延长，拉长",
+      "zh_general": "使变长；延长",
+      "chunk": "lengthen its expected future life（延长其未来的预期寿命）"
+    },
+    "fade": {
+      "word": "fade",
+      "ipa": "/feɪd/",
+      "pos": "v.",
+      "level": "CET-4 核心",
+      "zh_context": "消退，被人遗忘",
+      "zh_general": "褪色；逐渐消失",
+      "chunk": "will likely fade by next month（下个月大概率就会消退）"
+    },
+    "harsh": {
+      "word": "harsh",
+      "ipa": "/hɑːrʃ/",
+      "pos": "adj.",
+      "level": "CET-4 核心",
+      "zh_context": "严苛的，无情的",
+      "zh_general": "严厉的；刺耳的；恶劣的",
+      "chunk": "harsh critics（严苛的批评者）"
+    },
+    "critic": {
+      "word": "critic",
+      "ipa": "/ˈkrɪtɪk/",
+      "pos": "n.",
+      "level": "CET-4 核心",
+      "zh_context": "评审官，批评家",
+      "zh_general": "评论家；批评者",
+      "chunk": "time is the strictest critic（时间是最严苛的评审官）"
+    },
+    "verdict": {
+      "word": "verdict",
+      "ipa": "/ˈvɜːrdɪkt/",
+      "pos": "n.",
+      "level": "CET-4 进阶",
+      "zh_context": "裁决，定论",
+      "zh_general": "裁定；结论；意见",
+      "chunk": "its verdict is completely free（它的判决分文不取）"
+    },
+    "ignore": {
+      "word": "ignore",
+      "ipa": "/ɪɡˈnɔːr/",
+      "pos": "v.",
+      "level": "CET-4 核心",
+      "zh_context": "无视，忽视",
+      "zh_general": "忽视；不理睬",
+      "chunk": "ignore modern tools（无视现代工具）"
+    },
+    "investing": {
+      "word": "invest",
+      "ipa": "/ɪnˈvest/",
+      "pos": "v.",
+      "level": "CET-4 核心",
+      "zh_context": "投入（精力、时间）",
+      "zh_general": "投资；投入",
+      "chunk": "invest eighty percent of your energy（投入八成精力）"
+    },
+    "decades": {
+      "word": "decade",
+      "ipa": "/ˈdekeɪd/",
+      "pos": "n.",
+      "level": "CET-4 核心",
+      "zh_context": "数十年",
+      "zh_general": "十年；十年期",
+      "chunk": "stay useful for decades（几十年来始终管用）"
+    },
+    "persuasion": {
+      "word": "persuasion",
+      "ipa": "/pərˈsweɪʒn/",
+      "pos": "n.",
+      "level": "CET-4 进阶",
+      "zh_context": "说服力，沟通劝导",
+      "zh_general": "说服；劝说；信念",
+      "chunk": "honest persuasion（真诚的说服力）"
+    },
+    "sound": {
+      "word": "sound",
+      "ipa": "/saʊnd/",
+      "pos": "adj. / n. / v.",
+      "level": "CET-4 核心",
+      "zh_context": "严密可靠的，健全的",
+      "zh_general": "合理的；健康的；声音；听起来",
+      "chunk": "sound logic（严密可靠的逻辑）"
+    },
+    "frontiers": {
+      "word": "frontier",
+      "ipa": "/frʌnˈtɪr/",
+      "pos": "n.",
+      "level": "CET-4 进阶",
+      "zh_context": "前沿领域，新天地",
+      "zh_general": "前沿；边界；边疆",
+      "chunk": "explore new frontiers（探索前沿新领域）"
+    },
+    "anchor": {
+      "word": "anchor",
+      "ipa": "/ˈæŋkər/",
+      "pos": "v. / n.",
+      "level": "CET-4 进阶",
+      "zh_context": "扎根，锚定",
+      "zh_general": "抛锚；使稳固；锚；支柱",
+      "chunk": "anchor your mind in...（把心智扎根于……）"
+    }
+  },
+  "zh_voice": "zh-CN-YunyangNeural",
+  "zh_rate": "1.3x"
+}

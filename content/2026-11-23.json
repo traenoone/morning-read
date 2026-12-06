@@ -1,0 +1,690 @@
+{
+  "date": "2026-11-23",
+  "issue_number": 22,
+  "category": "奇妙心理",
+  "mood_tag": "🌱 习惯重塑",
+  "tags": [
+    "微习惯",
+    "行为设计",
+    "克服拖延",
+    "启动阻力"
+  ],
+  "title_en": "The Two-Minute Rule: Make Every New Habit Too Small to Fail",
+  "title_zh": "两分钟法则：为什么年度健身卡总在吃灰，而“只系好跑鞋”却能坚持一年？",
+  "hook_zh": "为什么年初办的健身卡总在吃灰，立志每天读一小时书却撑不过三天？击败你的从来不是懒惰，而是把起步门槛设得太高，还没开始就被大脑劝退。",
+  "source_inspiration": "James Clear · Atomic Habits",
+  "cefr_level": "CET-4 进阶 · 18 句精编",
+  "word_count_en": 288,
+  "char_count_zh": 514,
+  "target_wpm_en": 135,
+  "target_cpm_zh": 230,
+  "mental_model": {
+    "slug": "two-minute-gateway",
+    "domain": "习惯与自律",
+    "name": "两分钟启动门户法则 (The Two-Minute Gateway Rule)",
+    "formula": "宏大计划崩盘 → 启动摩擦诊断 → 缩减至两分钟 → 先在场再优化",
+    "summary_zh": "培养长期习惯时，不要在疲惫下班后考验意志力；把任何宏大目标拆解成一个两分钟内绝对能做完的“开门动作”（如系好跑鞋、翻开一页书），先让习惯活下来，再谈跑多远。",
+    "nodes": [
+      {
+        "step": "01 · 破题现象",
+        "part_ref": "Part 01",
+        "cue_zh": "年初立志日跑五公里，加班疲惫后断卡弃坑：错不在意志力，而在起步门槛太高",
+        "cue_en": "grand January goals → tired workday → starting line demands too much effort",
+        "connector_zh": "起初头两天……可一旦遇上……大多数人怪罪……但真相是……",
+        "connector_en": "For the first two evenings ... Then a long workday hits ... Most people blame ... In truth ..."
+      },
+      {
+        "step": "02 · 核心机制",
+        "part_ref": "Part 02",
+        "cue_zh": "两分钟法则：读三十页缩成翻开读一页，跑五公里缩成系好跑鞋走出家门",
+        "cue_en": "shrink opening move under 2 minutes → read one page / lace up shoes → exist before improving",
+        "connector_zh": "每当培养新习惯，把……缩减到……乍听起来……但正如他指出的……",
+        "connector_en": "Whenever you build a new habit, shrink ... At first glance ... Yet Clear points out ..."
+      },
+      {
+        "step": "03 · 实战法则",
+        "part_ref": "Part 03",
+        "cue_zh": "在场即投票：系上鞋带出门后自然会走几步，把门槛降到借口失效，惯性自会接管",
+        "cue_en": "show up for 2 minutes → cast a vote for identity → make first 2 minutes effortless",
+        "connector_zh": "哪怕只在场两分钟……一旦……先练好……让前两分钟毫不费力，惯性自然会……",
+        "connector_en": "Showing up for two minutes ... Once ... Master ... before ... Make the first two minutes effortless, and ..."
+      }
+    ]
+  },
+  "capsules": [
+    {
+      "id": "part-1",
+      "part_code": "PART 01",
+      "label": "现象与钩子 · 被高门槛劝退的三分钟热度",
+      "focus": "练叙事节奏：前两句轻快带出年初热情，读到 climbing a mountain 时拉长重音，体会疲惫夜晚的心理阻力。",
+      "sentences": [
+        {
+          "en": "Every January, millions of us set grand goals like running five kilometers daily or reading fifty books a year.",
+          "en_chunked": "Every January, / millions of us set grand goals / like running five kilometers daily / or reading fifty books a year.",
+          "zh": "每年一月，成百上千万的人都会立下宏伟目标，比如每天跑五公里，或者一年读完五十本书。",
+          "audio_en": [
+            3.792,
+            10.704
+          ],
+          "audio_zh": [
+            5.904,
+            12.168
+          ],
+          "audio_bi": [
+            9.696,
+            22.872
+          ]
+        },
+        {
+          "en": "For the first two evenings, pure excitement carries us through the hard work.",
+          "en_chunked": "For the first two evenings, / pure excitement carries us / through the hard work.",
+          "zh": "头两个晚上，纯粹的新鲜劲儿还能推着我们咬牙坚持。",
+          "audio_en": [
+            10.704,
+            15.048
+          ],
+          "audio_zh": [
+            12.168,
+            15.984
+          ],
+          "audio_bi": [
+            22.872,
+            31.032
+          ]
+        },
+        {
+          "en": "Then a long workday hits, energy drops to zero, and an hour at the gym feels like climbing a mountain.",
+          "en_chunked": "Then a long workday hits, / energy drops to zero, / and an hour at the gym / feels like climbing a mountain.",
+          "zh": "可一旦遇上漫长的加班，精力跌到谷底，去健身房练一小时就像爬大山一样沉重。",
+          "audio_en": [
+            15.048,
+            21.192
+          ],
+          "audio_zh": [
+            15.984,
+            21.576
+          ],
+          "audio_bi": [
+            31.032,
+            42.768
+          ]
+        },
+        {
+          "en": "We skip once, feel guilty twice, and quietly abandon the plan by the end of the month.",
+          "en_chunked": "We skip once, / feel guilty twice, / and quietly abandon the plan / by the end of the month.",
+          "zh": "断更一次，内疚两次，不到月底，整份计划就悄无声息地吃灰了。",
+          "audio_en": [
+            21.192,
+            26.736
+          ],
+          "audio_zh": [
+            21.576,
+            26.184
+          ],
+          "audio_bi": [
+            42.768,
+            52.92
+          ]
+        },
+        {
+          "en": "Most people blame weak willpower for quitting so early.",
+          "en_chunked": "Most people blame weak willpower / for quitting so early.",
+          "zh": "大多数人总把半途而废怪罪于自己意志力太薄弱。",
+          "audio_en": [
+            26.736,
+            30.168
+          ],
+          "audio_zh": [
+            26.184,
+            29.904
+          ],
+          "audio_bi": [
+            52.92,
+            60.072
+          ]
+        },
+        {
+          "en": "In truth, the habit failed because the starting line demanded way too much effort on a tired day.",
+          "en_chunked": "In truth, / the habit failed / because the starting line demanded / way too much effort on a tired day.",
+          "zh": "但真相是，习惯之所以夭折，是因为起跑线在疲惫的日子里索要了太高的启动成本。",
+          "audio_en": [
+            30.168,
+            35.832
+          ],
+          "audio_zh": [
+            29.904,
+            35.52
+          ],
+          "audio_bi": [
+            60.072,
+            71.352
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-2",
+      "part_code": "PART 02",
+      "label": "核心模型 · 把起跑动作压缩进两分钟",
+      "focus": "练指令式对仗：Read thirty pages 对比 read just one page，把“大目标降维成小动作”的轻盈感读出来。",
+      "sentences": [
+        {
+          "en": "In Atomic Habits, writer James Clear offers a surprisingly gentle fix called the Two-Minute Rule.",
+          "en_chunked": "In Atomic Habits, / writer James Clear offers / a surprisingly gentle fix / called the Two-Minute Rule.",
+          "zh": "在《掌控习惯》一书中，作家詹姆斯·克利尔提出了一剂出奇温和的解药，叫做“两分钟法则”。",
+          "audio_en": [
+            35.832,
+            41.712
+          ],
+          "audio_zh": [
+            35.52,
+            41.4
+          ],
+          "audio_bi": [
+            71.352,
+            83.112
+          ]
+        },
+        {
+          "en": "Whenever you build a new habit, shrink its opening move until it takes less than two minutes to finish.",
+          "en_chunked": "Whenever you build a new habit, / shrink its opening move / until it takes less than two minutes / to finish.",
+          "zh": "每当你培养一个新习惯，把它的起手动作不断缩小，直到两分钟之内就能轻松做完。",
+          "audio_en": [
+            41.712,
+            47.4
+          ],
+          "audio_zh": [
+            41.4,
+            46.92
+          ],
+          "audio_bi": [
+            83.112,
+            94.32
+          ]
+        },
+        {
+          "en": "Reading thirty pages tonight becomes reading just one page before turning off the lamp.",
+          "en_chunked": "Reading thirty pages tonight / becomes reading just one page / before turning off the lamp.",
+          "zh": "“今晚读三十页书”，缩减成“关灯睡觉前只读一页”。",
+          "audio_en": [
+            47.4,
+            52.608
+          ],
+          "audio_zh": [
+            46.92,
+            50.64
+          ],
+          "audio_bi": [
+            94.32,
+            103.248
+          ]
+        },
+        {
+          "en": "Running five kilometers after work becomes putting on your running shoes and stepping outside the door.",
+          "en_chunked": "Running five kilometers after work / becomes putting on your running shoes / and stepping outside the door.",
+          "zh": "“下班跑五公里”，缩减成“换好跑鞋、系上鞋带走出家门”。",
+          "audio_en": [
+            52.608,
+            58.32
+          ],
+          "audio_zh": [
+            50.64,
+            54.696
+          ],
+          "audio_bi": [
+            103.248,
+            113.016
+          ]
+        },
+        {
+          "en": "At first glance, tying your running shoes without actually running a step sounds almost silly.",
+          "en_chunked": "At first glance, / tying your running shoes / without actually running a step / sounds almost silly.",
+          "zh": "乍听起来，只系好跑鞋却连一步都不规定跑，简直像在自欺欺人。",
+          "audio_en": [
+            58.32,
+            63.96
+          ],
+          "audio_zh": [
+            54.696,
+            59.568
+          ],
+          "audio_bi": [
+            113.016,
+            123.528
+          ]
+        },
+        {
+          "en": "Yet Clear points out a simple truth: a new habit must exist in your daily routine before you can ever improve it.",
+          "en_chunked": "Yet Clear points out a simple truth: / a new habit must exist / in your daily routine / before you can ever improve it.",
+          "zh": "但克利尔点破了一个朴素的真相：一个新习惯必须先在日常作息里活下来，你才有机会去升级它。",
+          "audio_en": [
+            63.96,
+            70.56
+          ],
+          "audio_zh": [
+            59.568,
+            65.64
+          ],
+          "audio_bi": [
+            123.528,
+            136.2
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-3",
+      "part_code": "PART 03",
+      "label": "实战迁移 · 先让双脚站上起跑线",
+      "focus": "练坚定收束：cast a real vote（投下真实一票）语调上扬，最后一句 effortless 与 momentum 读得干净有力。",
+      "sentences": [
+        {
+          "en": "Showing up for two minutes keeps your identity alive even on your busiest, hardest days.",
+          "en_chunked": "Showing up for two minutes / keeps your identity alive / even on your busiest, hardest days.",
+          "zh": "哪怕只是到场两分钟，也能在最忙最累的日子里，守住你对自己的身份认同。",
+          "audio_en": [
+            70.56,
+            75.816
+          ],
+          "audio_zh": [
+            65.64,
+            70.632
+          ],
+          "audio_bi": [
+            136.2,
+            146.448
+          ]
+        },
+        {
+          "en": "Once your shoes are laced and fresh air hits your face, jogging down the street feels natural rather than forced.",
+          "en_chunked": "Once your shoes are laced / and fresh air hits your face, / jogging down the street / feels natural rather than forced.",
+          "zh": "一旦鞋带系紧、晚风拂面，顺势沿着街角慢跑几步就会水到渠成，不再像受刑。",
+          "audio_en": [
+            75.816,
+            82.392
+          ],
+          "audio_zh": [
+            70.632,
+            76.44
+          ],
+          "audio_bi": [
+            146.448,
+            158.832
+          ]
+        },
+        {
+          "en": "Even if you walk right back home after two minutes, you still cast a real vote for an active life.",
+          "en_chunked": "Even if you walk right back home / after two minutes, / you still cast a real vote / for an active life.",
+          "zh": "退一万步讲，哪怕两分钟后你转身回家，你也依然为“不放弃的自己”投下了真实一票。",
+          "audio_en": [
+            82.392,
+            88.008
+          ],
+          "audio_zh": [
+            76.44,
+            81.984
+          ],
+          "audio_bi": [
+            158.832,
+            169.992
+          ]
+        },
+        {
+          "en": "Master the art of showing up small before you worry about impressive results.",
+          "en_chunked": "Master the art / of showing up small / before you worry about / impressive results.",
+          "zh": "先练好“小步出场”的基本功，再去操心那些亮眼的成绩单。",
+          "audio_en": [
+            88.008,
+            92.496
+          ],
+          "audio_zh": [
+            81.984,
+            85.824
+          ],
+          "audio_bi": [
+            169.992,
+            178.32
+          ]
+        },
+        {
+          "en": "Lower the entry bar until tired excuses lose all their power.",
+          "en_chunked": "Lower the entry bar / until tired excuses / lose all their power.",
+          "zh": "把入场门槛降到足够低，低到任何疲惫的借口都失去杀伤力。",
+          "audio_en": [
+            92.496,
+            96.36
+          ],
+          "audio_zh": [
+            85.824,
+            90.072
+          ],
+          "audio_bi": [
+            178.32,
+            186.432
+          ]
+        },
+        {
+          "en": "Make the first two minutes effortless, and momentum will carry the rest.",
+          "en_chunked": "Make the first two minutes effortless, / and momentum will carry the rest.",
+          "zh": "让前两分钟毫不费力，剩下的路，惯性自然会推着你走完。",
+          "audio_en": [
+            96.36,
+            100.56
+          ],
+          "audio_zh": [
+            90.072,
+            94.224
+          ],
+          "audio_bi": [
+            186.432,
+            194.784
+          ]
+        }
+      ]
+    }
+  ],
+  "expressions": [
+    {
+      "intent": "破题与反差",
+      "en": "blame weak willpower for ...",
+      "zh": "把……归咎于意志力薄弱",
+      "usage": "剖析个人效率或团队执行问题时，先点出人们常见的归因误区。",
+      "example_en": "People often blame weak willpower for late-night snacking when poor sleep is the real cause.",
+      "example_zh": "人们常把熬夜吃宵夜怪罪于意志力差，其实睡眠不足才是真凶。",
+      "audio_bi_en": [
+        196.656,
+        198.864
+      ],
+      "audio_bi_example_en": [
+        200.928,
+        206.184
+      ],
+      "audio_bi": [
+        196.656,
+        206.184
+      ]
+    },
+    {
+      "intent": "转折与反驳",
+      "en": "At first glance ... Yet ...",
+      "zh": "乍听起来……然而……",
+      "usage": "引出反直觉方法时极好用的缓冲句式，先承认对方的怀疑，再亮出底层逻辑。",
+      "example_en": "At first glance, writing just three sentences a day seems tiny. Yet it builds an unbroken habit.",
+      "example_zh": "乍一看，每天只写三句话微不足道；然而它能帮你养成不断更的习惯。",
+      "audio_bi_en": [
+        206.184,
+        208.704
+      ],
+      "audio_bi_example_en": [
+        210.576,
+        217.032
+      ],
+      "audio_bi": [
+        206.184,
+        217.032
+      ]
+    },
+    {
+      "intent": "框架与推进",
+      "en": "must exist before you can ever improve it",
+      "zh": "必须先存在，你才谈得上优化它",
+      "usage": "对抗完美主义拖延症的王牌金句，适用于写作、做产品、练口语等一切起步场景。",
+      "example_en": "Write a messy first draft today—a page must exist before you can ever improve it.",
+      "example_zh": "今天先把粗糙的初稿写出来——文章得先存在，你才谈得上打磨它。",
+      "audio_bi_en": [
+        217.032,
+        219.72
+      ],
+      "audio_bi_example_en": [
+        222.264,
+        227.424
+      ],
+      "audio_bi": [
+        217.032,
+        227.424
+      ]
+    },
+    {
+      "intent": "框架与推进",
+      "en": "cast a real vote for ...",
+      "zh": "为……投下真实的一票",
+      "usage": "用“投票”比喻日常微小行动如何塑造长期身份，画面感强且充满正能量。",
+      "example_en": "Every time you speak up in meetings, you cast a real vote for your confidence.",
+      "example_zh": "每次你在会上主动开口，都是在为自己的自信投下真实一票。",
+      "audio_bi_en": [
+        227.424,
+        229.416
+      ],
+      "audio_bi_example_en": [
+        231.336,
+        235.704
+      ],
+      "audio_bi": [
+        227.424,
+        235.704
+      ]
+    },
+    {
+      "intent": "行动与收尾",
+      "en": "Lower the entry bar until ...",
+      "zh": "把起步门槛降到……为止",
+      "usage": "给出实操落地建议时的利落祈使句，强调减少启动阻力。",
+      "example_en": "Lower the entry bar until starting takes less energy than making an excuse.",
+      "example_zh": "把起步门槛不断调低，直到“直接开始”比“找个借口”更省力为止。",
+      "audio_bi_en": [
+        235.704,
+        237.864
+      ],
+      "audio_bi_example_en": [
+        239.976,
+        244.392
+      ],
+      "audio_bi": [
+        235.704,
+        244.392
+      ]
+    }
+  ],
+  "glossary": {
+    "grand": {
+      "word": "grand",
+      "ipa": "/ɡrænd/",
+      "pos": "adj.",
+      "level": "CET-4 核心",
+      "zh_context": "宏大的，雄心勃勃的",
+      "zh_general": "宏伟的；盛大的；重大的",
+      "chunk": "set grand goals（立下宏伟目标）"
+    },
+    "pure": {
+      "word": "pure",
+      "ipa": "/pjʊr/",
+      "pos": "adj.",
+      "level": "CET-4 核心",
+      "zh_context": "纯粹的，十足的",
+      "zh_general": "纯的；纯粹的；干净的",
+      "chunk": "pure excitement（纯粹的新鲜劲儿）"
+    },
+    "skip": {
+      "word": "skip",
+      "ipa": "/skɪp/",
+      "pos": "v.",
+      "level": "CET-4 核心",
+      "zh_context": "偷懒跳过，断更缺席",
+      "zh_general": "跳过；略过；蹦跳",
+      "chunk": "skip once, feel guilty twice（断更一次，内疚两次）"
+    },
+    "guilty": {
+      "word": "guilty",
+      "ipa": "/ˈɡɪlti/",
+      "pos": "adj.",
+      "level": "CET-4 核心",
+      "zh_context": "内疚的，自责的",
+      "zh_general": "内疚的；有罪的",
+      "chunk": "feel guilty（感到内疚自责）"
+    },
+    "abandon": {
+      "word": "abandon",
+      "ipa": "/əˈbændən/",
+      "pos": "v.",
+      "level": "CET-4 核心",
+      "zh_context": "彻底放弃，半途而废",
+      "zh_general": "放弃；遗弃；中止",
+      "chunk": "quietly abandon the plan（悄悄放弃计划）"
+    },
+    "willpower": {
+      "word": "willpower",
+      "ipa": "/ˈwɪlpaʊər/",
+      "pos": "n.",
+      "level": "CET-4 进阶",
+      "zh_context": "意志力，自控力",
+      "zh_general": "毅力；意志力",
+      "chunk": "blame weak willpower（怪罪意志力薄弱）"
+    },
+    "quitting": {
+      "word": "quit",
+      "ipa": "/kwɪt/",
+      "pos": "v.",
+      "level": "CET-4 核心",
+      "zh_context": "半途退出，放弃",
+      "zh_general": "停止；辞职；放弃",
+      "chunk": "quitting so early（这么早就放弃）"
+    },
+    "demanded": {
+      "word": "demand",
+      "ipa": "/dɪˈmænd/",
+      "pos": "v. / n.",
+      "level": "CET-4 核心",
+      "zh_context": "索要，耗费（大量精力）",
+      "zh_general": "要求；需要；需求",
+      "chunk": "demanded way too much effort（索要了太高的精力成本）"
+    },
+    "gentle": {
+      "word": "gentle",
+      "ipa": "/ˈdʒentl/",
+      "pos": "adj.",
+      "level": "CET-4 核心",
+      "zh_context": "温和不费力的",
+      "zh_general": "温和的；轻柔的",
+      "chunk": "a surprisingly gentle fix（出奇温和的解决方法）"
+    },
+    "shrink": {
+      "word": "shrink",
+      "ipa": "/ʃrɪŋk/",
+      "pos": "v.",
+      "level": "CET-4 核心",
+      "zh_context": "压缩，把……缩小",
+      "zh_general": "缩水；缩小；退缩",
+      "chunk": "shrink its opening move（压缩它的起手动作）"
+    },
+    "glance": {
+      "word": "glance",
+      "ipa": "/ɡlæns/",
+      "pos": "n. / v.",
+      "level": "CET-4 核心",
+      "zh_context": "一瞥，初看",
+      "zh_general": "扫视；匆匆一看",
+      "chunk": "at first glance（乍一看，乍听起来）"
+    },
+    "identity": {
+      "word": "identity",
+      "ipa": "/aɪˈdentəti/",
+      "pos": "n.",
+      "level": "CET-4 核心",
+      "zh_context": "自我身份认同",
+      "zh_general": "身份；认同；特性",
+      "chunk": "keeps your identity alive（守住你的身份认同）"
+    },
+    "laced": {
+      "word": "lace",
+      "ipa": "/leɪs/",
+      "pos": "v. / n.",
+      "level": "CET-4 进阶",
+      "zh_context": "系紧鞋带",
+      "zh_general": "系鞋带；鞋带；蕾丝",
+      "chunk": "once your shoes are laced（一旦系紧鞋带）"
+    },
+    "jogging": {
+      "word": "jog",
+      "ipa": "/dʒɑːɡ/",
+      "pos": "v.",
+      "level": "CET-4 核心",
+      "zh_context": "慢跑",
+      "zh_general": "慢跑；轻推",
+      "chunk": "jogging down the street（沿着街道慢跑）"
+    },
+    "forced": {
+      "word": "forced",
+      "ipa": "/fɔːrst/",
+      "pos": "adj.",
+      "level": "CET-4 核心",
+      "zh_context": "勉强的，硬逼出来的",
+      "zh_general": "被迫的；勉强的",
+      "chunk": "natural rather than forced（自然而非勉强）"
+    },
+    "cast": {
+      "word": "cast",
+      "ipa": "/kæst/",
+      "pos": "v.",
+      "level": "CET-4 核心",
+      "zh_context": "投下（选票）",
+      "zh_general": "投票；投射；选角",
+      "chunk": "cast a real vote（投下真实的一票）"
+    },
+    "master": {
+      "word": "master",
+      "ipa": "/ˈmæstər/",
+      "pos": "v. / n.",
+      "level": "CET-4 核心",
+      "zh_context": "熟练掌握，练好",
+      "zh_general": "精通；掌握；大师",
+      "chunk": "master the art of...（掌握……的艺术）"
+    },
+    "impressive": {
+      "word": "impressive",
+      "ipa": "/ɪmˈpresɪv/",
+      "pos": "adj.",
+      "level": "CET-4 核心",
+      "zh_context": "亮眼的，令人赞叹的",
+      "zh_general": "令人印象深刻的；出色的",
+      "chunk": "impressive results（亮眼的成绩）"
+    },
+    "entry": {
+      "word": "entry",
+      "ipa": "/ˈentri/",
+      "pos": "n.",
+      "level": "CET-4 核心",
+      "zh_context": "入场，起步阶段",
+      "zh_general": "进入；入口；条目",
+      "chunk": "lower the entry bar（调低起步门槛）"
+    },
+    "excuses": {
+      "word": "excuse",
+      "ipa": "/ɪkˈskjuːs/",
+      "pos": "n.",
+      "level": "CET-4 核心",
+      "zh_context": "借口，托词",
+      "zh_general": "借口；理由",
+      "chunk": "tired excuses（疲惫时的借口）"
+    },
+    "effortless": {
+      "word": "effortless",
+      "ipa": "/ˈefərtləs/",
+      "pos": "adj.",
+      "level": "CET-4 进阶",
+      "zh_context": "毫不费力的，轻巧的",
+      "zh_general": "不费力的；轻松自如的",
+      "chunk": "make the first two minutes effortless（让前两分钟毫不费力）"
+    },
+    "momentum": {
+      "word": "momentum",
+      "ipa": "/moʊˈmentəm/",
+      "pos": "n.",
+      "level": "CET-4 进阶",
+      "zh_context": "前进惯性，势头",
+      "zh_general": "势头；冲力；动量",
+      "chunk": "momentum will carry the rest（惯性会带你走完剩下的路）"
+    }
+  },
+  "zh_voice": "zh-CN-YunyangNeural",
+  "zh_rate": "1.3x"
+}

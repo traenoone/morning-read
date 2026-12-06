@@ -1,0 +1,681 @@
+{
+  "date": "2026-11-28",
+  "issue_number": 27,
+  "category": "奇妙心理",
+  "mood_tag": "🌱 决策减负",
+  "tags": [
+    "选择过载",
+    "果酱实验",
+    "注意力管理",
+    "主动做减法"
+  ],
+  "title_en": "The Jam Study: Why Too Many Choices Paralyze Action",
+  "title_zh": "果酱实验与选择过载：为什么二十四种口味摆在眼前，顾客反而一瓶不买？",
+  "hook_zh": "为什么摊位上摆满二十四种果酱，真正掏钱买单的顾客反而少得可怜？心理学发现，过度的自由并不会带来满足，反而会让大脑陷入瘫痪与懊悔。",
+  "source_inspiration": "Sheena Iyengar · Columbia University Choice Overload Study",
+  "cefr_level": "CET-4 进阶 · 18 句精编",
+  "word_count_en": 291,
+  "char_count_zh": 568,
+  "target_wpm_en": 135,
+  "target_cpm_zh": 230,
+  "mental_model": {
+    "slug": "choice-overload-curation",
+    "domain": "认知心理与行动",
+    "name": "选择过载与三选一精简法则 (Choice Overload & Rule of Three)",
+    "formula": "选项越多越幸福错觉 → 24种vs6种果酱反差 → 比较耗能与错失恐惧 → 先砍清单再做决定",
+    "summary_zh": "当相似选项超过大脑工作记忆负荷时，人会因耗尽心力与害怕选错而直接放弃行动；在给自己定目标或给别人提方案时，主动把选项压缩到三个以内，才能真正释放行动力。",
+    "nodes": [
+      {
+        "step": "01 · 经典实验",
+        "part_ref": "Part 01",
+        "cue_zh": "常识以为选择越多越好 → 超市果酱试吃台在 24 种与 6 种口味间切换",
+        "cue_en": "more options = more freedom belief → grocery booth switches 24 vs. 6 jams",
+        "connector_zh": "我们大多以为……为了验证……正如预料……然而到了买单时……",
+        "connector_en": "Most of us grow up believing ... As expected ... Yet when it came time ..."
+      },
+      {
+        "step": "02 · 心理机制",
+        "part_ref": "Part 02",
+        "cue_zh": "6种摊位购买率高达30%（是24种的十倍）→ 比较耗尽精力 + 怕错过更好的而干脆不买",
+        "cue_en": "3% vs. 30% conversion (10x) → comparing drains energy + fear of choosing wrong",
+        "connector_zh": "看到24瓶的人只有……反观……心理学家称之为……更糟的是……",
+        "connector_en": "Only three percent ... Meanwhile ... Psychologists call this ... Worse still ..."
+      },
+      {
+        "step": "03 · 减负行动",
+        "part_ref": "Part 03",
+        "cue_zh": "先精简再选择：每日聚焦三件事，给客户或团队提案也控制在三个选项内",
+        "cue_en": "cut the list first → three daily tasks & three clear options for clients",
+        "connector_zh": "解药在于主动筛选……把每日重点压缩到……说到底，真正的自由并非……而是……",
+        "connector_en": "The cure is deliberate curation ... Narrow your priorities ... True freedom rarely comes from ..."
+      }
+    ]
+  },
+  "capsules": [
+    {
+      "id": "part-1",
+      "part_code": "PART 01",
+      "label": "现象与实验 · 加州超市里的试吃摊位",
+      "focus": "练叙事悬念感：前五句铺垫热闹试吃场景，第六句 Yet when it came time to buy 放慢停顿，吊起听众胃口。",
+      "sentences": [
+        {
+          "en": "Most of us grow up believing that having more options always leads to greater freedom and happiness.",
+          "en_chunked": "Most of us grow up believing / that having more options / always leads to / greater freedom and happiness.",
+          "zh": "我们大多数人从小都以为，选择越多，就越自由、越幸福。",
+          "audio_en": [
+            3.864,
+            9.72
+          ],
+          "audio_zh": [
+            5.616,
+            9.792
+          ],
+          "audio_bi": [
+            9.48,
+            19.512
+          ]
+        },
+        {
+          "en": "Whether we browse streaming movies or compare career paths, we want every possible door wide open.",
+          "en_chunked": "Whether we browse streaming movies / or compare career paths, / we want every possible door / wide open.",
+          "zh": "无论是刷视频挑电影，还是比较职业方向，我们总希望每一扇门都向自己敞开。",
+          "audio_en": [
+            9.72,
+            15.84
+          ],
+          "audio_zh": [
+            9.792,
+            15.048
+          ],
+          "audio_bi": [
+            19.512,
+            30.888
+          ]
+        },
+        {
+          "en": "On a sunny Saturday in California, psychologist Sheena Iyengar decided to test this belief inside an upscale grocery store.",
+          "en_chunked": "On a sunny Saturday in California, / psychologist Sheena Iyengar / decided to test this belief / inside an upscale grocery store.",
+          "zh": "在加州一个阳光明媚的周六，心理学家希娜·艾扬格决定在一家高档超市里检验这个常识。",
+          "audio_en": [
+            15.84,
+            23.88
+          ],
+          "audio_zh": [
+            15.048,
+            21.24
+          ],
+          "audio_bi": [
+            30.888,
+            45.12
+          ]
+        },
+        {
+          "en": "Every few hours, her research team switched a tasting booth between twenty-four flavors of jam and just six flavors.",
+          "en_chunked": "Every few hours, / her research team switched a tasting booth / between twenty-four flavors of jam / and just six flavors.",
+          "zh": "每隔几个小时，她的研究团队就在试吃摊位上轮换摆出二十四种果酱，或者仅仅六种果酱。",
+          "audio_en": [
+            23.88,
+            31.176
+          ],
+          "audio_zh": [
+            21.24,
+            27.432
+          ],
+          "audio_bi": [
+            45.12,
+            58.608
+          ]
+        },
+        {
+          "en": "As expected, the giant display attracted far more curious shoppers to stop and taste.",
+          "en_chunked": "As expected, / the giant display attracted / far more curious shoppers / to stop and taste.",
+          "zh": "不出所料，摆满二十四种果酱的大摊位，吸引了多得多的顾客驻足品尝。",
+          "audio_en": [
+            31.176,
+            36.72
+          ],
+          "audio_zh": [
+            27.432,
+            32.16
+          ],
+          "audio_bi": [
+            58.608,
+            68.88
+          ]
+        },
+        {
+          "en": "Yet when it came time to buy, something strange happened at the checkout counter.",
+          "en_chunked": "Yet when it came time to buy, / something strange happened / at the checkout counter.",
+          "zh": "可真正到了掏钱买单的时候，收银台前却出现了令人意外的一幕。",
+          "audio_en": [
+            36.72,
+            40.968
+          ],
+          "audio_zh": [
+            32.16,
+            36.408
+          ],
+          "audio_bi": [
+            68.88,
+            77.376
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-2",
+      "part_code": "PART 02",
+      "label": "核心模型 · 十倍差距背后的“选择过载”",
+      "focus": "练数字对比重音：three percent 与 thirty percent、ten times 清晰重读，凸显反直觉实验结果。",
+      "sentences": [
+        {
+          "en": "Only three percent of people who saw twenty-four jars actually bought one.",
+          "en_chunked": "Only three percent of people / who saw twenty-four jars / actually bought one.",
+          "zh": "面对二十四瓶果酱的顾客里，最终掏钱买下一瓶的人只有区区百分之三。",
+          "audio_en": [
+            40.968,
+            45.288
+          ],
+          "audio_zh": [
+            36.408,
+            41.112
+          ],
+          "audio_bi": [
+            77.376,
+            86.4
+          ]
+        },
+        {
+          "en": "Meanwhile, among shoppers who faced only six jars, a remarkable thirty percent walked away with a jar in hand.",
+          "en_chunked": "Meanwhile, / among shoppers who faced only six jars, / a remarkable thirty percent / walked away with a jar in hand.",
+          "zh": "反观只看到六瓶果酱的顾客，竟然有高达三成的人开开心心地拎走了一瓶。",
+          "audio_en": [
+            45.288,
+            52.488
+          ],
+          "audio_zh": [
+            41.112,
+            46.224
+          ],
+          "audio_bi": [
+            86.4,
+            98.712
+          ]
+        },
+        {
+          "en": "Customers at the smaller table were ten times more likely to take action.",
+          "en_chunked": "Customers at the smaller table / were ten times more likely / to take action.",
+          "zh": "小摊位前的顾客，实际下单行动的概率足足高出了十倍。",
+          "audio_en": [
+            52.488,
+            56.928
+          ],
+          "audio_zh": [
+            46.224,
+            50.064
+          ],
+          "audio_bi": [
+            98.712,
+            106.992
+          ]
+        },
+        {
+          "en": "Psychologists call this mental trap choice overload.",
+          "en_chunked": "Psychologists call this mental trap / choice overload.",
+          "zh": "心理学家把这种思维困局称为“选择过载”。",
+          "audio_en": [
+            56.928,
+            60.384
+          ],
+          "audio_zh": [
+            50.064,
+            53.184
+          ],
+          "audio_bi": [
+            106.992,
+            113.568
+          ]
+        },
+        {
+          "en": "When twenty-four similar options compete for our attention, comparing every tiny detail drains our mental energy.",
+          "en_chunked": "When twenty-four similar options / compete for our attention, / comparing every tiny detail / drains our mental energy.",
+          "zh": "当二十四个相似的选项同时争夺注意力时，逐一比对细微差别会迅速榨干我们的脑力。",
+          "audio_en": [
+            60.384,
+            66.888
+          ],
+          "audio_zh": [
+            53.184,
+            58.968
+          ],
+          "audio_bi": [
+            113.568,
+            125.856
+          ]
+        },
+        {
+          "en": "Worse still, we fear that picking one flavor means losing twenty-three potentially better ones, so walking away feels safer than choosing wrong.",
+          "en_chunked": "Worse still, / we fear that picking one flavor / means losing twenty-three potentially better ones, / so walking away feels safer / than choosing wrong.",
+          "zh": "更糟的是，我们害怕选定一种口味就等于错失另外二十三种更好的可能，于是干脆放弃显得比选错更安全。",
+          "audio_en": [
+            66.888,
+            75.48
+          ],
+          "audio_zh": [
+            58.968,
+            66.24
+          ],
+          "audio_bi": [
+            125.856,
+            141.72
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-3",
+      "part_code": "PART 03",
+      "label": "实战迁移 · 先砍清单，再做决定",
+      "focus": "练行动号召力：cut the list、three clear tasks 读得干脆利落，尾句 trimming the noise 稳稳收束。",
+      "sentences": [
+        {
+          "en": "Today, digital life surrounds us with endless menus, from thousand-item shopping feeds to dozens of daily to-do tasks.",
+          "en_chunked": "Today, / digital life surrounds us / with endless menus, / from thousand-item shopping feeds / to dozens of daily to-do tasks.",
+          "zh": "今天，数字生活把我们包围在无尽的菜单里，从上千件商品信息流，到每天几十项待办事项。",
+          "audio_en": [
+            75.48,
+            82.728
+          ],
+          "audio_zh": [
+            66.24,
+            72.576
+          ],
+          "audio_bi": [
+            141.72,
+            155.304
+          ]
+        },
+        {
+          "en": "If you let every option sit on your desk, your brain will spend all morning comparing instead of doing.",
+          "en_chunked": "If you let every option / sit on your desk, / your brain will spend all morning / comparing instead of doing.",
+          "zh": "如果你任由所有选项堆在案头，大脑一整个上午都会耗在反复纠结上，半件正事也推不动。",
+          "audio_en": [
+            82.728,
+            88.44
+          ],
+          "audio_zh": [
+            72.576,
+            78.6
+          ],
+          "audio_bi": [
+            155.304,
+            167.04
+          ]
+        },
+        {
+          "en": "The cure is deliberate curation: cut the list before you try to choose.",
+          "en_chunked": "The cure is deliberate curation: / cut the list / before you try to choose.",
+          "zh": "破解之道在于“主动筛选”：在做决定之前，先狠心砍掉清单。",
+          "audio_en": [
+            88.44,
+            92.76
+          ],
+          "audio_zh": [
+            78.6,
+            82.896
+          ],
+          "audio_bi": [
+            167.04,
+            175.656
+          ]
+        },
+        {
+          "en": "Narrow your daily priorities down to three clear tasks, and limit product research to three solid candidates.",
+          "en_chunked": "Narrow your daily priorities / down to three clear tasks, / and limit product research / to three solid candidates.",
+          "zh": "把每天的核心要务压缩到清晰的三件事，买东西做功课时也只留三个靠谱备选。",
+          "audio_en": [
+            92.76,
+            99.6
+          ],
+          "audio_zh": [
+            82.896,
+            88.416
+          ],
+          "audio_bi": [
+            175.656,
+            188.016
+          ]
+        },
+        {
+          "en": "Even when you help clients or teammates decide, offering three clear options beats dumping ten raw ideas on them.",
+          "en_chunked": "Even when you help / clients or teammates decide, / offering three clear options / beats dumping ten raw ideas on them.",
+          "zh": "哪怕是帮客户或同事做决策，给出三个清晰的方案，也远胜过一股脑儿甩过去十个粗糙点子。",
+          "audio_en": [
+            99.6,
+            106.608
+          ],
+          "audio_zh": [
+            88.416,
+            94.608
+          ],
+          "audio_bi": [
+            188.016,
+            201.216
+          ]
+        },
+        {
+          "en": "True freedom rarely comes from endless options; it comes from trimming the noise so you can move.",
+          "en_chunked": "True freedom rarely comes / from endless options; / it comes from trimming the noise / so you can move.",
+          "zh": "真正的自由很少来自无穷无尽的选项，而是来自剪除杂音之后，你终于能够轻装前行。",
+          "audio_en": [
+            106.608,
+            112.008
+          ],
+          "audio_zh": [
+            94.608,
+            100.224
+          ],
+          "audio_bi": [
+            201.216,
+            212.232
+          ]
+        }
+      ]
+    }
+  ],
+  "expressions": [
+    {
+      "intent": "破题与反差",
+      "en": "grow up believing that ...",
+      "zh": "从小一直以为……（常用于引出即将被颠覆的常识）",
+      "usage": "演讲与写作极好用的开篇破题句，先温和说出大众共识，再顺势抛出反直觉真相。",
+      "example_en": "Many of us grow up believing that working longer hours guarantees better output.",
+      "example_zh": "我们很多人从小以为，熬更长的时间就一定能换来更好的产出。",
+      "audio_bi_en": [
+        214.104,
+        216.024
+      ],
+      "audio_bi_example_en": [
+        219.432,
+        223.992
+      ],
+      "audio_bi": [
+        214.104,
+        223.992
+      ]
+    },
+    {
+      "intent": "转折与反驳",
+      "en": "drain our mental energy",
+      "zh": "榨干脑力，耗尽心力",
+      "usage": "比 make us tired 地道十倍的表达，精准描述琐碎决策带来的隐形精神内耗。",
+      "example_en": "Checking notifications every five minutes quietly drains our mental energy.",
+      "example_zh": "每五分钟看一眼消息弹窗，会在不知不觉中榨干我们的脑力。",
+      "audio_bi_en": [
+        223.992,
+        225.768
+      ],
+      "audio_bi_example_en": [
+        227.64,
+        232.368
+      ],
+      "audio_bi": [
+        223.992,
+        232.368
+      ]
+    },
+    {
+      "intent": "框架与推进",
+      "en": "cut the list before you try to choose",
+      "zh": "先砍短清单，再去挑选",
+      "usage": "简洁有力的两步决策口诀，适合在个人复盘或团队收敛方案时直接引用。",
+      "example_en": "When hiring for a key role, cut the list before you try to choose.",
+      "example_zh": "为关键岗位招人时，先筛掉不匹配的简历，再做深度比较。",
+      "audio_bi_en": [
+        232.368,
+        234.72
+      ],
+      "audio_bi_example_en": [
+        236.736,
+        240.6
+      ],
+      "audio_bi": [
+        232.368,
+        240.6
+      ]
+    },
+    {
+      "intent": "框架与推进",
+      "en": "narrow A down to B",
+      "zh": "把 A 范围缩小、精简到 B",
+      "usage": "职场讨论与推进共识的超高频短语动词，清晰表达从发散走向聚焦。",
+      "example_en": "Let's narrow these twelve campaign slogans down to our top three favorites.",
+      "example_zh": "咱们把这十二条宣传口号精简到大家最看好的三条吧。",
+      "audio_bi_en": [
+        240.6,
+        242.472
+      ],
+      "audio_bi_example_en": [
+        244.848,
+        249.288
+      ],
+      "audio_bi": [
+        240.6,
+        249.288
+      ]
+    },
+    {
+      "intent": "行动与收尾",
+      "en": "trim the noise",
+      "zh": "剪除杂音，剔除干扰项",
+      "usage": "用修剪树枝（trim）比喻信息减负，画面感极强，非常适合做收尾金句。",
+      "example_en": "A great editor knows how to trim the noise so the core message shines.",
+      "example_zh": "优秀的编辑懂得剪除冗余杂音，让核心观点真正发光。",
+      "audio_bi_en": [
+        249.288,
+        251.16
+      ],
+      "audio_bi_example_en": [
+        253.176,
+        257.16
+      ],
+      "audio_bi": [
+        249.288,
+        257.16
+      ]
+    }
+  ],
+  "glossary": {
+    "browse": {
+      "word": "browse",
+      "ipa": "/braʊz/",
+      "pos": "v.",
+      "level": "CET-4 核心",
+      "zh_context": "浏览，随手翻看",
+      "zh_general": "浏览；随便翻阅",
+      "chunk": "browse streaming movies（刷流媒体电影）"
+    },
+    "streaming": {
+      "word": "streaming",
+      "ipa": "/ˈstriːmɪŋ/",
+      "pos": "adj. / n.",
+      "level": "现代高频",
+      "zh_context": "流媒体的，在线点播的",
+      "zh_general": "流媒体播放；流动的",
+      "chunk": "streaming movies（在线流媒体电影）"
+    },
+    "upscale": {
+      "word": "upscale",
+      "ipa": "/ˈʌpskeɪl/",
+      "pos": "adj.",
+      "level": "商业高频",
+      "zh_context": "高档的，面向中高端客群的",
+      "zh_general": "高端的；高消费阶层的",
+      "chunk": "an upscale grocery store（一家精品高档超市）"
+    },
+    "booth": {
+      "word": "booth",
+      "ipa": "/buːð/",
+      "pos": "n.",
+      "level": "CET-4 核心",
+      "zh_context": "试吃台，展位摊位",
+      "zh_general": "摊位；隔间；电话亭",
+      "chunk": "switched a tasting booth（轮换试吃摊位）"
+    },
+    "flavors": {
+      "word": "flavor",
+      "ipa": "/ˈfleɪvər/",
+      "pos": "n.",
+      "level": "CET-4 核心",
+      "zh_context": "口味，风味",
+      "zh_general": "味道；风味；特色",
+      "chunk": "twenty-four flavors of jam（二十四种口味的果酱）"
+    },
+    "display": {
+      "word": "display",
+      "ipa": "/dɪˈspleɪ/",
+      "pos": "n. / v.",
+      "level": "CET-4 核心",
+      "zh_context": "陈列展台，摆放展示",
+      "zh_general": "展示；陈列品；显示屏",
+      "chunk": "the giant display（庞大的陈列展台）"
+    },
+    "checkout": {
+      "word": "checkout",
+      "ipa": "/ˈtʃekaʊt/",
+      "pos": "n.",
+      "level": "日常高频",
+      "zh_context": "收银结账处",
+      "zh_general": "付款台；退房手续",
+      "chunk": "at the checkout counter（在收银台前）"
+    },
+    "remarkable": {
+      "word": "remarkable",
+      "ipa": "/rɪˈmɑːrkəbl/",
+      "pos": "adj.",
+      "level": "CET-4 核心",
+      "zh_context": "惊人的，引人注目的",
+      "zh_general": "非凡的；显著的",
+      "chunk": "a remarkable thirty percent（惊人的百分之三十）"
+    },
+    "overload": {
+      "word": "overload",
+      "ipa": "/ˈoʊvərloʊd/",
+      "pos": "n. / v.",
+      "level": "CET-4 进阶",
+      "zh_context": "过载，超负荷",
+      "zh_general": "超载；负荷过多",
+      "chunk": "choice overload（选择过载）"
+    },
+    "compete": {
+      "word": "compete",
+      "ipa": "/kəmˈpiːt/",
+      "pos": "v.",
+      "level": "CET-4 核心",
+      "zh_context": "争夺，竞争",
+      "zh_general": "竞争；参加比赛",
+      "chunk": "compete for our attention（争夺我们的注意力）"
+    },
+    "drains": {
+      "word": "drain",
+      "ipa": "/dreɪn/",
+      "pos": "v.",
+      "level": "CET-4 核心",
+      "zh_context": "耗尽，榨干（精力或资源）",
+      "zh_general": "排空；消耗；排水管",
+      "chunk": "drain our mental energy（榨干我们的脑力）"
+    },
+    "potentially": {
+      "word": "potentially",
+      "ipa": "/pəˈtenʃəli/",
+      "pos": "adv.",
+      "level": "CET-4 进阶",
+      "zh_context": "潜在地，可能地",
+      "zh_general": "可能地；潜在地",
+      "chunk": "potentially better ones（潜在更好的选项）"
+    },
+    "surrounds": {
+      "word": "surround",
+      "ipa": "/səˈraʊnd/",
+      "pos": "v.",
+      "level": "CET-4 核心",
+      "zh_context": "包围，环绕",
+      "zh_general": "围绕；包围",
+      "chunk": "digital life surrounds us（数字生活包围着我们）"
+    },
+    "feeds": {
+      "word": "feed",
+      "ipa": "/fiːd/",
+      "pos": "n.",
+      "level": "现代高频",
+      "zh_context": "信息流，推荐列表",
+      "zh_general": "信息流；饲料；喂养",
+      "chunk": "thousand-item shopping feeds（成千上万条商品流）"
+    },
+    "cure": {
+      "word": "cure",
+      "ipa": "/kjʊr/",
+      "pos": "n. / v.",
+      "level": "CET-4 核心",
+      "zh_context": "破解之道，解药",
+      "zh_general": "疗法；解药；治愈",
+      "chunk": "the cure is deliberate curation（解药在于主动精选）"
+    },
+    "deliberate": {
+      "word": "deliberate",
+      "ipa": "/dɪˈlɪbərət/",
+      "pos": "adj.",
+      "level": "CET-6 / 进阶高频",
+      "zh_context": "有意识的，主动刻意的",
+      "zh_general": "故意的；深思熟虑的",
+      "chunk": "deliberate curation（有意识的精选减法）"
+    },
+    "curation": {
+      "word": "curation",
+      "ipa": "/kjʊˈreɪʃn/",
+      "pos": "n.",
+      "level": "主题核心词",
+      "zh_context": "精选，筛选整理",
+      "zh_general": "策展；精选归类",
+      "chunk": "deliberate curation（主动筛选精简）"
+    },
+    "narrow": {
+      "word": "narrow",
+      "ipa": "/ˈnæroʊ/",
+      "pos": "v. / adj.",
+      "level": "CET-4 核心",
+      "zh_context": "缩小范围，压缩",
+      "zh_general": "变窄；狭窄的；缩减",
+      "chunk": "narrow your priorities down to three（把重点缩减到三项）"
+    },
+    "candidates": {
+      "word": "candidate",
+      "ipa": "/ˈkændɪdət/",
+      "pos": "n.",
+      "level": "CET-4 核心",
+      "zh_context": "备选方案，入围产品",
+      "zh_general": "候选人；备选对象",
+      "chunk": "three solid candidates（三个靠谱备选）"
+    },
+    "dumping": {
+      "word": "dump",
+      "ipa": "/dʌmp/",
+      "pos": "v.",
+      "level": "CET-4 核心",
+      "zh_context": "一股脑儿甩给，倾倒",
+      "zh_general": "倾倒；丢弃；甩卖",
+      "chunk": "dump ten raw ideas on them（一股脑甩给他们十个毛坯点子）"
+    },
+    "trimming": {
+      "word": "trim",
+      "ipa": "/trɪm/",
+      "pos": "v.",
+      "level": "CET-4 进阶",
+      "zh_context": "修剪，剔除多余部分",
+      "zh_general": "修剪；削减；整齐的",
+      "chunk": "trimming the noise（剪除冗余杂音）"
+    }
+  },
+  "zh_voice": "zh-CN-YunyangNeural",
+  "zh_rate": "1.3x"
+}

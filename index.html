@@ -110,6 +110,10 @@
               <span class="aa-label">单句循环跟读</span>
               <input type="checkbox" id="chk-loop-sent" class="ios-switch" />
             </label>
+            <label class="aa-switch-row">
+              <span class="aa-label">阅读下滑收起播放坞</span>
+              <input type="checkbox" id="chk-auto-dock" class="ios-switch" checked />
+            </label>
           </div>
         </div>
 
@@ -300,7 +304,7 @@
   </div>
 
   <!-- iOS 27 Liquid Glass Podcast Player Dock & Tactile Speed Dial -->
-  <aside class="audio-dock-wrap" aria-label="音频伴听控制台">
+  <aside id="audio-dock-wrap" class="audio-dock-wrap" aria-label="音频伴听控制台">
     <!-- iOS 27 Podcasts-Style Speed Selector Popover (Tap Presets + Slide Vernier Ruler 0.8x–2.0x) -->
     <div id="speed-popover" class="lg-popover speed-popover hidden" role="dialog" aria-label="语速调节">
       <div class="speed-popover-head">
@@ -376,9 +380,29 @@
           </button>
         </div>
 
-        <button id="btn-audio-speed" class="dock-speed-btn tabular" title="点击或左右滑动调节倍速 (0.8×–2.0×)" aria-expanded="false">1.0×</button>
+        <div class="dock-right-cluster">
+          <button id="btn-audio-speed" class="dock-speed-btn tabular" title="点击或左右滑动调节倍速 (0.8×–2.0×)" aria-expanded="false">1.0×</button>
+          <button type="button" id="btn-dock-tuck" class="dock-tuck-btn" title="收起为迷你胶囊（下滑阅读也会自动收起）" aria-label="收起播放坞">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+        </div>
       </div>
       <audio id="main-audio" preload="metadata"></audio>
+    </div>
+
+    <!-- Unobtrusive Mini Capsule when tucked during focused reading -->
+    <div id="dock-mini-pill" class="dock-mini-pill" role="group" aria-label="迷你伴听条">
+      <button type="button" id="btn-mini-play" class="mini-play-btn" aria-label="播放或暂停">
+        <svg id="mini-icon-play" width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><polygon points="6.5 4 20 12 6.5 20 6.5 4"/></svg>
+        <svg id="mini-icon-pause" class="hidden" width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4.5" width="4.2" height="15" rx="1.4"/><rect x="13.8" y="4.5" width="4.2" height="15" rx="1.4"/></svg>
+      </button>
+      <button type="button" id="btn-mini-expand" class="mini-expand-trigger" title="展开完整伴听控制台">
+        <span id="mini-dock-label" class="mini-dock-label tabular">双语 · 1.0×</span>
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="18 15 12 9 6 15"/></svg>
+      </button>
+      <div class="mini-progress-rail" aria-hidden="true">
+        <span id="dock-mini-fill"></span>
+      </div>
     </div>
   </aside>
 

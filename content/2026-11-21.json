@@ -1,0 +1,681 @@
+{
+  "date": "2026-11-21",
+  "issue_number": 20,
+  "category": "商业洞察",
+  "mood_tag": "⚡️ 原点破局",
+  "tags": [
+    "第一性原理",
+    "底层逻辑",
+    "成本重构",
+    "破除惯例"
+  ],
+  "title_en": "First Principles: Breaking Hard Problems Down to Basic Truths",
+  "title_zh": "第一性原理：当所有人都说“行业惯例太贵”，如何把问题拆回物理常识？",
+  "hook_zh": "为什么跟着同行抄作业，最多只能做到便宜一成？颠覆者从不看市场现成报价，而是把昂贵的难题直接拆回最底层的原材料。",
+  "source_inspiration": "Aristotle Metaphysics · Elon Musk Engineering Interviews",
+  "cefr_level": "CET-4 进阶 · 18 句精编",
+  "word_count_en": 305,
+  "char_count_zh": 619,
+  "target_wpm_en": 135,
+  "target_cpm_zh": 230,
+  "mental_model": {
+    "slug": "first-principles-breakdown",
+    "domain": "创新与破局",
+    "name": "第一性原理拆解法 (First-Principles Thinking)",
+    "formula": "类比微调困局 → 拆解到底层事实 → 区分物理定律与人为惯例 → 从零重构方案",
+    "summary_zh": "参照同行“类比行事”只能带来 10% 的渐进改良；遇到看似无解的高昂成本或流程僵局时，剥离一切行业成见，追问最不可动摇的物理与数学基本事实，才能找到十倍破局空间。",
+    "nodes": [
+      {
+        "step": "01 · 破题现象",
+        "part_ref": "Part 01",
+        "cue_zh": "类比思维习惯照搬模板微调 10%，把历史高价误当成自然铁律",
+        "cue_en": "reasoning by analogy → tweak template by 10% → treat past supplier prices like laws of nature",
+        "connector_zh": "大多数时候，我们靠模仿解决问题……平时能省力，可一旦市场变化……当所有人照抄旧食谱时……",
+        "connector_en": "Most of the time ... Copying saves energy, yet ... When everyone copies ..."
+      },
+      {
+        "step": "02 · 核心模型",
+        "part_ref": "Part 02",
+        "cue_zh": "第一性原理：不看成品标价看原材料，揭开 98% 的历史惯性与中间溢价",
+        "cue_en": "boil down to basic truths → raw materials cost 2% → separate physical limits from human convention",
+        "connector_zh": "与其借用别人的现成结论，不如……一旦列出大宗原材料……另外九成八从来不是物理定律，而是……",
+        "connector_en": "Instead of borrowing ... Once you list raw materials ... The other 98% was never A; it was B."
+      },
+      {
+        "step": "03 · 实战迁移",
+        "part_ref": "Part 03",
+        "cue_zh": "听到“行业历来如此”就拿白纸，只留客户核心结果与真实硬约束",
+        "cue_en": "mental scalpel → strip away legacy steps → conventions show yesterday, first principles show tomorrow",
+        "connector_zh": "你不必造火箭也能用上这把手术刀……下次听到“行规如此”时……往往一半的“必走流程”只是……",
+        "connector_en": "You do not need to ... Next time someone says ... Often, half your process turns out to be ..."
+      }
+    ]
+  },
+  "capsules": [
+    {
+      "id": "part-1",
+      "part_code": "PART 01",
+      "label": "现象与钩子 · 被“行业惯例”锁死的想象力",
+      "focus": "练叙事铺垫与反讽：reasoning by analogy 平稳引出，law of nature 重读，点破盲从历史报价的荒谬。",
+      "sentences": [
+        {
+          "en": "Most of the time, we solve new problems by copying what neighbors or competitors already do.",
+          "en_chunked": "Most of the time, / we solve new problems / by copying what neighbors or competitors / already do.",
+          "zh": "绝大多数时候，我们解决新问题的办法，就是照着同行或邻居现成的做法抄作业。",
+          "audio_en": [
+            4.488,
+            10.32
+          ],
+          "audio_zh": [
+            5.52,
+            10.752
+          ],
+          "audio_bi": [
+            10.008,
+            21.072
+          ]
+        },
+        {
+          "en": "Thinkers call this reasoning by analogy: we take an existing template and tweak it by ten percent.",
+          "en_chunked": "Thinkers call this / reasoning by analogy: / we take an existing template / and tweak it by ten percent.",
+          "zh": "思想家把这叫做“类比思维”：拿过一套现成的模板，在上面修修补补改良一成。",
+          "audio_en": [
+            10.32,
+            16.2
+          ],
+          "audio_zh": [
+            10.752,
+            15.984
+          ],
+          "audio_bi": [
+            21.072,
+            32.184
+          ]
+        },
+        {
+          "en": "Copying saves mental energy on ordinary days, yet it traps us inside old assumptions when markets shift.",
+          "en_chunked": "Copying saves mental energy / on ordinary days, / yet it traps us / inside old assumptions / when markets shift.",
+          "zh": "平时照搬确实省脑子，可一旦时代变天，它就会把我们死死困在陈旧的假设里。",
+          "audio_en": [
+            16.2,
+            22.656
+          ],
+          "audio_zh": [
+            15.984,
+            21.12
+          ],
+          "audio_bi": [
+            32.184,
+            43.776
+          ]
+        },
+        {
+          "en": "For decades, aerospace experts insisted that space rockets had to cost tens of millions of dollars.",
+          "en_chunked": "For decades, / aerospace experts insisted / that space rockets had to cost / tens of millions of dollars.",
+          "zh": "几十年来，航天专家们一直笃定地认为，造一枚运载火箭注定要花上数千万美元。",
+          "audio_en": [
+            22.656,
+            28.944
+          ],
+          "audio_zh": [
+            21.12,
+            26.496
+          ],
+          "audio_bi": [
+            43.776,
+            55.44
+          ]
+        },
+        {
+          "en": "Because every past supplier charged that steep price, everyone treated it like a law of nature.",
+          "en_chunked": "Because every past supplier / charged that steep price, / everyone treated it / like a law of nature.",
+          "zh": "只因过去的供应商全都开出这个天价，所有人便把它当成了不可违背的自然铁律。",
+          "audio_en": [
+            28.944,
+            34.632
+          ],
+          "audio_zh": [
+            26.496,
+            31.824
+          ],
+          "audio_bi": [
+            55.44,
+            66.456
+          ]
+        },
+        {
+          "en": "When everyone copies the same old recipe, nobody asks why the dish costs so much in the first place.",
+          "en_chunked": "When everyone copies / the same old recipe, / nobody asks / why the dish costs so much / in the first place.",
+          "zh": "当所有人都照抄同一张老菜谱时，就没人追问一句：这道菜当初凭什么卖这么贵？",
+          "audio_en": [
+            34.632,
+            40.848
+          ],
+          "audio_zh": [
+            31.824,
+            37.176
+          ],
+          "audio_bi": [
+            66.456,
+            78.024
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-2",
+      "part_code": "PART 02",
+      "label": "核心模型 · 把昂贵难题拆回大宗原材料",
+      "focus": "练数字冲击感：just two percent 轻快干脆，ninety-eight percent 与 outdated habit 拉开鲜明对比。",
+      "sentences": [
+        {
+          "en": "Physics offers a sharper tool called first-principles thinking, first described by Aristotle.",
+          "en_chunked": "Physics offers a sharper tool / called first-principles thinking, / first described by Aristotle.",
+          "zh": "物理学提供了一件更锋利的武器——最早由亚里士多德提出的“第一性原理”。",
+          "audio_en": [
+            40.848,
+            46.776
+          ],
+          "audio_zh": [
+            37.176,
+            41.856
+          ],
+          "audio_bi": [
+            78.024,
+            88.632
+          ]
+        },
+        {
+          "en": "Instead of borrowing someone else's conclusion, you boil a problem down to basic truths and build up from scratch.",
+          "en_chunked": "Instead of borrowing / someone else's conclusion, / you boil a problem down / to basic truths / and build up from scratch.",
+          "zh": "它要求你抛开别人的现成结论，把问题一直熬煮、浓缩到无可辩驳的基本事实，再从零往上推演。",
+          "audio_en": [
+            46.776,
+            53.136
+          ],
+          "audio_zh": [
+            41.856,
+            48.552
+          ],
+          "audio_bi": [
+            88.632,
+            101.688
+          ]
+        },
+        {
+          "en": "Rather than asking what a finished rocket sells for, engineers ask a simpler question: What is it actually made of?",
+          "en_chunked": "Rather than asking / what a finished rocket sells for, / engineers ask a simpler question: / What is it actually made of?",
+          "zh": "工程师不再打听一枚成品火箭卖多少钱，而是改问一个极朴素的问题：它到底是由什么造出来的？",
+          "audio_en": [
+            53.136,
+            59.976
+          ],
+          "audio_zh": [
+            48.552,
+            54.408
+          ],
+          "audio_bi": [
+            101.688,
+            114.384
+          ]
+        },
+        {
+          "en": "Once you price aluminum, carbon fiber, copper, and fuel on open markets, raw materials cost just two percent of the sticker price.",
+          "en_chunked": "Once you price aluminum, / carbon fiber, copper, and fuel / on open markets, / raw materials cost / just two percent of the sticker price.",
+          "zh": "一旦去大宗商品市场上查一查铝材、碳纤维、铜和燃料的单价，你会发现原材料只占火箭标价的区区百分之二。",
+          "audio_en": [
+            59.976,
+            68.784
+          ],
+          "audio_zh": [
+            54.408,
+            62.088
+          ],
+          "audio_bi": [
+            114.384,
+            130.872
+          ]
+        },
+        {
+          "en": "The other ninety-eight percent was never a law of physics; it was merely layers of outdated habit and middleman markup.",
+          "en_chunked": "The other ninety-eight percent / was never a law of physics; / it was merely layers of outdated habit / and middleman markup.",
+          "zh": "剩下的百分之九十八根本不是什么物理极限，纯粹是层层叠叠的陈旧惯性与中间商加价。",
+          "audio_en": [
+            68.784,
+            76.008
+          ],
+          "audio_zh": [
+            62.088,
+            68.064
+          ],
+          "audio_bi": [
+            130.872,
+            144.072
+          ]
+        },
+        {
+          "en": "Separating hard physical limits from soft human convention reveals massive room for invention.",
+          "en_chunked": "Separating hard physical limits / from soft human convention / reveals massive room / for invention.",
+          "zh": "只要把刚性的物理极限与柔性的行业惯例剥离开，巨大的创新空间就会豁然显现。",
+          "audio_en": [
+            76.008,
+            81.648
+          ],
+          "audio_zh": [
+            68.064,
+            73.68
+          ],
+          "audio_bi": [
+            144.072,
+            155.328
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-3",
+      "part_code": "PART 03",
+      "label": "实战迁移 · 用一张白纸切开职场陈规",
+      "focus": "练果断利落的收尾：stripping away 读出干脆感，末句 yesterday 与 tomorrow 押韵对仗，铿锵收官。",
+      "sentences": [
+        {
+          "en": "You do not need to build space rockets to use this mental scalpel in your daily work.",
+          "en_chunked": "You do not need / to build space rockets / to use this mental scalpel / in your daily work.",
+          "zh": "在日常工作里，你完全不必去造火箭，也能用好这把锋利的思维手术刀。",
+          "audio_en": [
+            81.648,
+            86.304
+          ],
+          "audio_zh": [
+            73.68,
+            78.384
+          ],
+          "audio_bi": [
+            155.328,
+            164.688
+          ]
+        },
+        {
+          "en": "Next time someone shrugs and says, \"That is just how our industry works,\" pull out a blank sheet of paper.",
+          "en_chunked": "Next time someone shrugs and says, / \"That is just how our industry works,\" / pull out a blank sheet of paper.",
+          "zh": "下次再有人耸耸肩说“咱们这行历来就是这么干的”，不妨直接抽出一张白纸。",
+          "audio_en": [
+            86.304,
+            92.28
+          ],
+          "audio_zh": [
+            78.384,
+            83.184
+          ],
+          "audio_bi": [
+            164.688,
+            175.464
+          ]
+        },
+        {
+          "en": "Write down the exact outcome your customer needs, stripping away every legacy step and department title.",
+          "en_chunked": "Write down the exact outcome / your customer needs, / stripping away every legacy step / and department title.",
+          "zh": "只写下客户真正需要的最终结果，把沿袭多年的繁琐步骤和部门头衔统统剥掉。",
+          "audio_en": [
+            92.28,
+            98.712
+          ],
+          "audio_zh": [
+            83.184,
+            88.776
+          ],
+          "audio_bi": [
+            175.464,
+            187.488
+          ]
+        },
+        {
+          "en": "Then ask what remains strictly impossible under real constraints of time, math, and budget.",
+          "en_chunked": "Then ask / what remains strictly impossible / under real constraints / of time, math, and budget.",
+          "zh": "接着追问：在时间、数学计算和预算的真实硬约束下，到底有哪些事是真的绝对做不到的？",
+          "audio_en": [
+            98.712,
+            104.712
+          ],
+          "audio_zh": [
+            88.776,
+            94.944
+          ],
+          "audio_bi": [
+            187.488,
+            199.656
+          ]
+        },
+        {
+          "en": "Often, half of your mandatory process turns out to be habits inherited from ten years ago.",
+          "en_chunked": "Often, / half of your mandatory process / turns out to be habits / inherited from ten years ago.",
+          "zh": "很多时候你会发现，所谓“雷打不动”的流程里，有一半不过是十年前传下来的老习惯。",
+          "audio_en": [
+            104.712,
+            110.328
+          ],
+          "audio_zh": [
+            94.944,
+            100.176
+          ],
+          "audio_bi": [
+            199.656,
+            210.504
+          ]
+        },
+        {
+          "en": "Conventions tell you what people did yesterday; first principles show you what is possible tomorrow.",
+          "en_chunked": "Conventions tell you / what people did yesterday; / first principles show you / what is possible tomorrow.",
+          "zh": "行业惯例只告诉你昨天人们做过什么，而第一性原理会向你揭示明天什么是可能的。",
+          "audio_en": [
+            110.328,
+            115.92
+          ],
+          "audio_zh": [
+            100.176,
+            105.48
+          ],
+          "audio_bi": [
+            210.504,
+            221.4
+          ]
+        }
+      ]
+    }
+  ],
+  "expressions": [
+    {
+      "intent": "破题与反差",
+      "en": "tweak it by ten percent",
+      "zh": "在原有基础上微调改良一成",
+      "usage": "对比渐进改良（tweak）与彻底重塑（reinvent）时的地道商务动词，画面感十足。",
+      "example_en": "Instead of redesigning the slide deck, let's just tweak the opening by ten percent.",
+      "example_zh": "不用重做整套演示文稿，我们把开场微调一成就好。",
+      "audio_bi_en": [
+        223.272,
+        225.144
+      ],
+      "audio_bi_example_en": [
+        227.592,
+        232.656
+      ],
+      "audio_bi": [
+        223.272,
+        232.656
+      ]
+    },
+    {
+      "intent": "破题与反差",
+      "en": "in the first place",
+      "zh": "当初，起初，从根源上说",
+      "usage": "放在疑问句或陈述句末，用于拉回原点、追问事情最初的起因或合理性。",
+      "example_en": "Before speeding up this meeting, ask why we scheduled it in the first place.",
+      "example_zh": "在讨论怎么加快会议节奏之前，先问问我们当初为什么要开这个会。",
+      "audio_bi_en": [
+        232.656,
+        234.528
+      ],
+      "audio_bi_example_en": [
+        236.808,
+        241.32
+      ],
+      "audio_bi": [
+        232.656,
+        241.32
+      ]
+    },
+    {
+      "intent": "框架与推进",
+      "en": "boil a problem down to ...",
+      "zh": "把复杂问题浓缩、抽丝剥茧归结为……",
+      "usage": "源自熬煮蒸发水分只留精华的隐喻，是在会议总结或汇报核心逻辑时的满分表达。",
+      "example_en": "Great teachers can boil a hundred-page chapter down to three clear ideas.",
+      "example_zh": "好老师能把上百页的章节，浓缩提炼成三个清晰的核心观点。",
+      "audio_bi_en": [
+        241.32,
+        243.192
+      ],
+      "audio_bi_example_en": [
+        246.024,
+        250.728
+      ],
+      "audio_bi": [
+        241.32,
+        250.728
+      ]
+    },
+    {
+      "intent": "框架与推进",
+      "en": "build up from scratch",
+      "zh": "从零开始搭建，白手起家重构",
+      "usage": "from scratch 意为“从零起点、不靠现成半成品”，常与 build / design / learn 搭配。",
+      "example_en": "Rewriting legacy code from scratch is tempting, but rarely wise.",
+      "example_zh": "推倒老代码从零重写很诱人，但往往并不明智。",
+      "audio_bi_en": [
+        250.728,
+        252.6
+      ],
+      "audio_bi_example_en": [
+        255.12,
+        259.656
+      ],
+      "audio_bi": [
+        250.728,
+        259.656
+      ]
+    },
+    {
+      "intent": "行动与收尾",
+      "en": "turns out to be ...",
+      "zh": "结果却发现不过是……，原来竟然是……",
+      "usage": "揭示真相与预期反差的万用自然口语结构，比 proves to be 更松弛地道。",
+      "example_en": "What looked like a technical bug turned out to be a simple miscommunication.",
+      "example_zh": "原本以为是复杂的技术漏洞，查下来发现只是简单的沟通误会。",
+      "audio_bi_en": [
+        259.656,
+        261.528
+      ],
+      "audio_bi_example_en": [
+        264.216,
+        268.44
+      ],
+      "audio_bi": [
+        259.656,
+        268.44
+      ]
+    }
+  ],
+  "glossary": {
+    "analogy": {
+      "word": "analogy",
+      "ipa": "/əˈnælədʒi/",
+      "pos": "n.",
+      "level": "CET-4 进阶",
+      "zh_context": "类比，比照现成先例",
+      "zh_general": "类比；比喻；相似处",
+      "chunk": "reasoning by analogy（类比推理思维）"
+    },
+    "template": {
+      "word": "template",
+      "ipa": "/ˈtemplət/",
+      "pos": "n.",
+      "level": "商务高频",
+      "zh_context": "现成模板，套路范本",
+      "zh_general": "模板；样板；范例",
+      "chunk": "an existing template（一套现成的模板）"
+    },
+    "tweak": {
+      "word": "tweak",
+      "ipa": "/twiːk/",
+      "pos": "v. / n.",
+      "level": "口语高频",
+      "zh_context": "小幅微调，修补改良",
+      "zh_general": "微调；稍作修改；拧",
+      "chunk": "tweak it by ten percent（微调改良百分之十）"
+    },
+    "assumptions": {
+      "word": "assumption",
+      "ipa": "/əˈsʌmpʃn/",
+      "pos": "n.",
+      "level": "CET-4 核心",
+      "zh_context": "固有假设，未经检验的前提",
+      "zh_general": "假定；假设；承担",
+      "chunk": "traps us inside old assumptions（把我们困在旧假设里）"
+    },
+    "aerospace": {
+      "word": "aerospace",
+      "ipa": "/ˈeroʊspeɪs/",
+      "pos": "n. / adj.",
+      "level": "CET-4 进阶",
+      "zh_context": "航空航天工业的",
+      "zh_general": "航空航天；航天工业",
+      "chunk": "aerospace experts（航空航天专家）"
+    },
+    "steep": {
+      "word": "steep",
+      "ipa": "/stiːp/",
+      "pos": "adj.",
+      "level": "CET-4 核心",
+      "zh_context": "（价格）高昂的，离谱的",
+      "zh_general": "陡峭的；昂贵的；急剧的",
+      "chunk": "charged that steep price（索要那样高昂的价格）"
+    },
+    "scratch": {
+      "word": "scratch",
+      "ipa": "/skrætʃ/",
+      "pos": "n. / v.",
+      "level": "CET-4 核心",
+      "zh_context": "零起点（from scratch 从头再来）",
+      "zh_general": "抓痕；起跑线；抓挠",
+      "chunk": "build up from scratch（从零开始往上搭建）"
+    },
+    "aluminum": {
+      "word": "aluminum",
+      "ipa": "/əˈluːmɪnəm/",
+      "pos": "n.",
+      "level": "CET-4 核心",
+      "zh_context": "铝，铝材",
+      "zh_general": "铝；铝金属",
+      "chunk": "price aluminum and copper（核算铝材和铜的价格）"
+    },
+    "sticker": {
+      "word": "sticker",
+      "ipa": "/ˈstɪkər/",
+      "pos": "n.",
+      "level": "生活高频",
+      "zh_context": "价签标价（sticker price 成品挂牌价）",
+      "zh_general": "贴纸；价签；标签",
+      "chunk": "two percent of the sticker price（成品挂牌价的百分之二）"
+    },
+    "outdated": {
+      "word": "outdated",
+      "ipa": "/ˌaʊtˈdeɪtɪd/",
+      "pos": "adj.",
+      "level": "CET-4 核心",
+      "zh_context": "过时的，陈旧落伍的",
+      "zh_general": "过时的；陈旧的；淘汰的",
+      "chunk": "layers of outdated habit（层层叠叠的陈旧惯性）"
+    },
+    "markup": {
+      "word": "markup",
+      "ipa": "/ˈmɑːrkʌp/",
+      "pos": "n.",
+      "level": "商务高频",
+      "zh_context": "加价幅度，中间商溢价",
+      "zh_general": "加价；毛利空间；标记",
+      "chunk": "middleman markup（中间商层层加价）"
+    },
+    "convention": {
+      "word": "convention",
+      "ipa": "/kənˈvenʃn/",
+      "pos": "n.",
+      "level": "CET-4 核心",
+      "zh_context": "行业惯例，传统成规",
+      "zh_general": "惯例；习俗；大型会议",
+      "chunk": "soft human convention（人为的行业惯例）"
+    },
+    "massive": {
+      "word": "massive",
+      "ipa": "/ˈmæsɪv/",
+      "pos": "adj.",
+      "level": "CET-4 核心",
+      "zh_context": "巨大的，超乎想象的",
+      "zh_general": "巨大的；大而重的；大规模的",
+      "chunk": "massive room for invention（巨大的创新空间）"
+    },
+    "scalpel": {
+      "word": "scalpel",
+      "ipa": "/ˈskælpəl/",
+      "pos": "n.",
+      "level": "思辨高频",
+      "zh_context": "解剖手术刀（比喻犀利的剖析工具）",
+      "zh_general": "外科手术刀；解剖刀",
+      "chunk": "this mental scalpel（这把思维手术刀）"
+    },
+    "shrugs": {
+      "word": "shrug",
+      "ipa": "/ʃrʌɡ/",
+      "pos": "v. / n.",
+      "level": "CET-4 核心",
+      "zh_context": "耸肩（表示无奈或习以为常）",
+      "zh_general": "耸肩；对……不予理会",
+      "chunk": "someone shrugs and says（有人耸耸肩说）"
+    },
+    "stripping": {
+      "word": "strip",
+      "ipa": "/strɪp/",
+      "pos": "v.",
+      "level": "CET-4 核心",
+      "zh_context": "剥离，彻底剔除（strip away）",
+      "zh_general": "剥去；除去；剥夺",
+      "chunk": "stripping away every legacy step（剥掉每一个历史遗留步骤）"
+    },
+    "legacy": {
+      "word": "legacy",
+      "ipa": "/ˈleɡəsi/",
+      "pos": "adj. / n.",
+      "level": "商务高频",
+      "zh_context": "历史遗留的，老旧沿袭的",
+      "zh_general": "遗产；遗留系统；沿袭已久的",
+      "chunk": "every legacy step（每一个沿袭已久的旧步骤）"
+    },
+    "constraints": {
+      "word": "constraint",
+      "ipa": "/kənˈstreɪnt/",
+      "pos": "n.",
+      "level": "CET-4 进阶",
+      "zh_context": "硬性约束条件，限制边界",
+      "zh_general": "限制；约束；克制",
+      "chunk": "under real constraints（在真实硬约束之下）"
+    },
+    "mandatory": {
+      "word": "mandatory",
+      "ipa": "/ˈmændətɔːri/",
+      "pos": "adj.",
+      "level": "CET-4 进阶",
+      "zh_context": "强制性的，被当成必走的",
+      "zh_general": "强制的；法定的；必须履行的",
+      "chunk": "mandatory process（所谓的必走流程）"
+    },
+    "inherited": {
+      "word": "inherit",
+      "ipa": "/ɪnˈherɪt/",
+      "pos": "v.",
+      "level": "CET-4 核心",
+      "zh_context": "沿袭下来，承袭自过去",
+      "zh_general": "继承；遗传；接手",
+      "chunk": "habits inherited from ten years ago（十年前沿袭下来的老习惯）"
+    },
+    "conventions": {
+      "word": "convention",
+      "ipa": "/kənˈvenʃn/",
+      "pos": "n.",
+      "level": "CET-4 核心",
+      "zh_context": "旧成规，行业老规矩",
+      "zh_general": "惯例；习俗；公约",
+      "chunk": "conventions tell you...（行业惯例只告诉你……）"
+    }
+  },
+  "zh_voice": "zh-CN-YunyangNeural",
+  "zh_rate": "1.3x"
+}

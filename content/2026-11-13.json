@@ -1,0 +1,690 @@
+{
+  "date": "2026-11-13",
+  "issue_number": 12,
+  "category": "奇妙心理",
+  "mood_tag": "🌱 摆脱拖延",
+  "tags": [
+    "帕金森定律",
+    "时间盒",
+    "克服拖延",
+    "精力管理"
+  ],
+  "title_en": "Parkinson's Law: Why Work Expands to Fill Every Extra Hour",
+  "title_zh": "帕金森定律：为什么给一周时间做的事，最后还是拖到周五晚上？",
+  "hook_zh": "为什么给你整整一周写份报告，最后还是拖到周五深夜才赶完？消耗你精力的往往不是任务本身，而是宽松截止期喂出来的完美主义内耗。",
+  "source_inspiration": "Cyril Northcote Parkinson · The Economist (1955)",
+  "cefr_level": "CET-4 进阶 · 18 句精编",
+  "word_count_en": 295,
+  "char_count_zh": 607,
+  "target_wpm_en": 135,
+  "target_cpm_zh": 230,
+  "mental_model": {
+    "slug": "timeboxing-constraint",
+    "domain": "效率与心理学",
+    "name": "帕金森定律与时间盒约束 (Parkinson's Law & Timeboxing)",
+    "formula": "宽松期限内耗 → 任务自动膨胀机制 → 主动设时间盒破局",
+    "summary_zh": "工作会自动膨胀，直到占满你分配给它的全部时间。与其追问一件事要耗多久，不如提前用紧凑的“时间盒（Timeboxing）”锁死边界，用适度紧迫感过滤掉假完美主义。",
+    "nodes": [
+      {
+        "step": "01 · 拖延怪圈",
+        "part_ref": "Part 01",
+        "cue_zh": "给一周写两页报告：前四天挑字体开二十个网页，周五晚靠恐慌九十分钟写完",
+        "cue_en": "full week for a report → pick fonts & open 20 tabs → finish in 90 panic minutes",
+        "connector_zh": "周一上午……到了周三……直到周五晚上……可如果当初……",
+        "connector_en": "On Monday morning ... By Wednesday afternoon ... Finally, on Friday ... Yet if ..."
+      },
+      {
+        "step": "02 · 膨胀机制",
+        "part_ref": "Part 02",
+        "cue_zh": "帕金森定律：充裕时间不会换来高质量，反而放大细枝末节、滋生犹豫内耗",
+        "cue_en": "work expands to fill time → extra hours invite complexity & self-doubt",
+        "connector_zh": "额外的时间很少换来……相反，它招来……当截止日很远时……",
+        "connector_en": "Extra hours rarely buy ...; instead, they invite ... When a deadline sits far away ..."
+      },
+      {
+        "step": "03 · 时间盒法",
+        "part_ref": "Part 03",
+        "cue_zh": "别问要花多久，先定配得上多久：设45分钟倒计时先出粗糙初稿，到点收工",
+        "cue_en": "decide upfront what it deserves → 45-min timer for ugly draft → rescue focus",
+        "connector_zh": "与其追问……不如提前决定……清晰的边界迫使你……",
+        "connector_en": "Instead of asking ... decide upfront ... Tight deadlines do not ...; they rescue ..."
+      }
+    ]
+  },
+  "capsules": [
+    {
+      "id": "part-1",
+      "part_code": "PART 01",
+      "label": "日常切面 · 越宽裕越心累的一周",
+      "focus": "练时间推进与反转：On Monday → By Wednesday → Finally, on Friday 层层蓄力，读到 ninety focused minutes 时节奏加快。",
+      "sentences": [
+        {
+          "en": "Give yourself a full week to write a simple two-page report, and something predictable happens.",
+          "en_chunked": "Give yourself a full week / to write a simple two-page report, / and something predictable happens.",
+          "zh": "给自己留足整整一周，去写一份简单的两页纸报告，接下来发生的事几乎毫无悬念。",
+          "audio_en": [
+            4.2,
+            9.792
+          ],
+          "audio_zh": [
+            4.752,
+            10.416
+          ],
+          "audio_bi": [
+            8.952,
+            20.208
+          ]
+        },
+        {
+          "en": "On Monday morning, you spend two hours picking the right font and tidying up old desktop folders.",
+          "en_chunked": "On Monday morning, / you spend two hours / picking the right font / and tidying up old desktop folders.",
+          "zh": "周一上午，你花两个钟头挑字体，顺手把桌面上积灰的旧文件夹整理了一遍。",
+          "audio_en": [
+            9.792,
+            15.912
+          ],
+          "audio_zh": [
+            10.416,
+            15.72
+          ],
+          "audio_bi": [
+            20.208,
+            31.632
+          ]
+        },
+        {
+          "en": "By Wednesday afternoon, you begin doubting your angle and opening twenty browser tabs for extra background research.",
+          "en_chunked": "By Wednesday afternoon, / you begin doubting your angle / and opening twenty browser tabs / for extra background research.",
+          "zh": "到了周三下午，你开始怀疑切入角度不对，一口气打开二十个浏览器标签页查背景资料。",
+          "audio_en": [
+            15.912,
+            22.536
+          ],
+          "audio_zh": [
+            15.72,
+            21.528
+          ],
+          "audio_bi": [
+            31.632,
+            44.064
+          ]
+        },
+        {
+          "en": "Finally, on Friday evening, sudden panic kicks in and you finish the actual writing in ninety focused minutes.",
+          "en_chunked": "Finally, on Friday evening, / sudden panic kicks in / and you finish the actual writing / in ninety focused minutes.",
+          "zh": "直到周五晚上，火烧眉毛的恐慌突然袭来，你全神贯注，九十分钟就把正文写完了。",
+          "audio_en": [
+            22.536,
+            29.544
+          ],
+          "audio_zh": [
+            21.528,
+            27.0
+          ],
+          "audio_bi": [
+            44.064,
+            56.544
+          ]
+        },
+        {
+          "en": "Most people blame this exhausting loop on laziness or weak personal discipline.",
+          "en_chunked": "Most people blame / this exhausting loop / on laziness or weak personal discipline.",
+          "zh": "大多数人会把这个折磨人的怪圈，归咎于自己太懒或者自律性太差。",
+          "audio_en": [
+            29.544,
+            34.44
+          ],
+          "audio_zh": [
+            27.0,
+            31.584
+          ],
+          "audio_bi": [
+            56.544,
+            66.024
+          ]
+        },
+        {
+          "en": "Yet if your boss had asked for that same report by Monday at noon, you would have delivered solid work without the stress.",
+          "en_chunked": "Yet if your boss had asked / for that same report by Monday at noon, / you would have delivered solid work / without the stress.",
+          "zh": "可要是老板当初要求周一中午就交同一份报告，你早就干脆利落地交出扎实成果，还少受整周的煎熬。",
+          "audio_en": [
+            34.44,
+            41.04
+          ],
+          "audio_zh": [
+            31.584,
+            38.76
+          ],
+          "audio_bi": [
+            66.024,
+            79.8
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-2",
+      "part_code": "PART 02",
+      "label": "核心模型 · 时间越多，小事越重",
+      "focus": "练因果剖析语调：Work naturally expands 平稳破题，rarely buy 与 instead, they invite 形成清晰对比。",
+      "sentences": [
+        {
+          "en": "In 1955, British writer Cyril Northcote Parkinson captured this human quirk in one famous rule: Parkinson's Law.",
+          "en_chunked": "In 1955, / British writer Cyril Northcote Parkinson / captured this human quirk / in one famous rule: Parkinson's Law.",
+          "zh": "1955年，英国学者帕金森用一条著名的法则精准捕捉了人性的这个小怪癖——帕金森定律。",
+          "audio_en": [
+            41.04,
+            49.224
+          ],
+          "audio_zh": [
+            38.76,
+            44.856
+          ],
+          "audio_bi": [
+            79.8,
+            94.08
+          ]
+        },
+        {
+          "en": "Work naturally expands to fill whatever time we set aside to finish it.",
+          "en_chunked": "Work naturally expands / to fill whatever time / we set aside to finish it.",
+          "zh": "工作会自动膨胀，直到填满我们为完成它而预留的全部时间。",
+          "audio_en": [
+            49.224,
+            53.496
+          ],
+          "audio_zh": [
+            44.856,
+            49.368
+          ],
+          "audio_bi": [
+            94.08,
+            102.864
+          ]
+        },
+        {
+          "en": "Extra hours rarely buy better thinking; instead, they invite needless complexity, hesitation, and quiet self-doubt.",
+          "en_chunked": "Extra hours rarely buy better thinking; / instead, they invite needless complexity, / hesitation, and quiet self-doubt.",
+          "zh": "多出来的时间很少能换来更深刻的思考；相反，它会招来没必要的复杂化、犹疑和隐秘的自我怀疑。",
+          "audio_en": [
+            53.496,
+            61.44
+          ],
+          "audio_zh": [
+            49.368,
+            56.16
+          ],
+          "audio_bi": [
+            102.864,
+            117.6
+          ]
+        },
+        {
+          "en": "When a deadline sits far away on the calendar, our minds blow tiny details up into giant obstacles.",
+          "en_chunked": "When a deadline sits far away / on the calendar, / our minds blow tiny details up / into giant obstacles.",
+          "zh": "当截止日期在日历上显得遥遥无期，我们的大脑就会把细枝末节吹成巨大的拦路虎。",
+          "audio_en": [
+            61.44,
+            68.064
+          ],
+          "audio_zh": [
+            56.16,
+            62.016
+          ],
+          "audio_bi": [
+            117.6,
+            130.08
+          ]
+        },
+        {
+          "en": "We polish opening sentences we will later delete, and we debate rare problems that will never actually occur.",
+          "en_chunked": "We polish opening sentences / we will later delete, / and we debate rare problems / that will never actually occur.",
+          "zh": "我们反复打磨迟早要删掉的开头句，为根本不会发生的极端情况纠结半天。",
+          "audio_en": [
+            68.064,
+            74.64
+          ],
+          "audio_zh": [
+            62.016,
+            67.344
+          ],
+          "audio_bi": [
+            130.08,
+            141.984
+          ]
+        },
+        {
+          "en": "Too much room turns a light two-hour task into a heavy mental burden that follows you all week.",
+          "en_chunked": "Too much room turns / a light two-hour task / into a heavy mental burden / that follows you all week.",
+          "zh": "过于宽裕的余地，硬是把两小时就能搞定的轻活，熬成了缠绕你整整一周的心理包袱。",
+          "audio_en": [
+            74.64,
+            80.232
+          ],
+          "audio_zh": [
+            67.344,
+            73.104
+          ],
+          "audio_bi": [
+            141.984,
+            153.336
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-3",
+      "part_code": "PART 03",
+      "label": "行动破局 · 用“时间盒”锁死内耗边界",
+      "focus": "练行动指令感：decide upfront、Set a strict... 读得果断干脆，最后一句 rescue your focus 重音饱满。",
+      "sentences": [
+        {
+          "en": "The sharpest cure for this quiet trap is a habit called timeboxing.",
+          "en_chunked": "The sharpest cure / for this quiet trap / is a habit called timeboxing.",
+          "zh": "破解这一隐蔽陷阱最锋利的解药，是一个叫“时间盒”的习惯。",
+          "audio_en": [
+            80.232,
+            84.456
+          ],
+          "audio_zh": [
+            73.104,
+            77.232
+          ],
+          "audio_bi": [
+            153.336,
+            161.688
+          ]
+        },
+        {
+          "en": "Instead of asking how long a job might drag on, decide upfront how much time it honestly deserves.",
+          "en_chunked": "Instead of asking / how long a job might drag on, / decide upfront / how much time it honestly deserves.",
+          "zh": "别再问手头的活儿可能会拖多久，而要在动工前就拍板：这件事到底配得上我花多少时间？",
+          "audio_en": [
+            84.456,
+            90.672
+          ],
+          "audio_zh": [
+            77.232,
+            83.016
+          ],
+          "audio_bi": [
+            161.688,
+            173.688
+          ]
+        },
+        {
+          "en": "Set a strict forty-five-minute timer to produce an ugly first draft before fixing a single spelling mistake.",
+          "en_chunked": "Set a strict forty-five-minute timer / to produce an ugly first draft / before fixing a single spelling mistake.",
+          "zh": "定一个严格的四十五分钟倒计时，在修改任何一个拼写错误之前，先逼自己拿出一版粗糙的初稿。",
+          "audio_en": [
+            90.672,
+            97.392
+          ],
+          "audio_zh": [
+            83.016,
+            89.496
+          ],
+          "audio_bi": [
+            173.688,
+            186.888
+          ]
+        },
+        {
+          "en": "A clear boundary forces your attention to skip surface decoration and grab the core message right away.",
+          "en_chunked": "A clear boundary / forces your attention / to skip surface decoration / and grab the core message right away.",
+          "zh": "清晰的时间边界会倒逼你的注意力跳过表面修饰，第一时间抓住最核心的表达。",
+          "audio_en": [
+            97.392,
+            103.224
+          ],
+          "audio_zh": [
+            89.496,
+            94.8
+          ],
+          "audio_bi": [
+            186.888,
+            198.024
+          ]
+        },
+        {
+          "en": "When the timer rings, ship what works and reclaim the rest of your afternoon without guilt.",
+          "en_chunked": "When the timer rings, / ship what works / and reclaim the rest of your afternoon / without guilt.",
+          "zh": "倒计时一响，把能用的成果果断发出去，坦坦荡荡地收回你剩下的整个下午。",
+          "audio_en": [
+            103.224,
+            108.336
+          ],
+          "audio_zh": [
+            94.8,
+            99.984
+          ],
+          "audio_bi": [
+            198.024,
+            208.32
+          ]
+        },
+        {
+          "en": "Tight deadlines do not rush good work; they rescue your focus from fake perfection.",
+          "en_chunked": "Tight deadlines / do not rush good work; / they rescue your focus / from fake perfection.",
+          "zh": "紧凑的期限并不会催糙好作品，它只是把你的专注力从虚假的完美主义里救出来。",
+          "audio_en": [
+            108.336,
+            113.448
+          ],
+          "audio_zh": [
+            99.984,
+            105.168
+          ],
+          "audio_bi": [
+            208.32,
+            218.616
+          ]
+        }
+      ]
+    }
+  ],
+  "expressions": [
+    {
+      "intent": "破题与反差",
+      "en": "panic kicks in",
+      "zh": "恐慌感突然袭来、开始发威",
+      "usage": "非常鲜活的动词短语，kick in 可用来形容情绪、药效、咖啡因或新规开始生效。",
+      "example_en": "Once the deadline panic kicks in, distractions suddenly disappear.",
+      "example_zh": "一旦截止日前的恐慌感袭来，所有分心杂念瞬间都消失了。",
+      "audio_bi_en": [
+        220.488,
+        222.36
+      ],
+      "audio_bi_example_en": [
+        224.664,
+        229.128
+      ],
+      "audio_bi": [
+        220.488,
+        229.128
+      ]
+    },
+    {
+      "intent": "破题与反差",
+      "en": "blame X on Y",
+      "zh": "把 X 归咎于 Y",
+      "usage": "剖析问题根源时的常用搭配，常用来先点出大众的错误归因，再引出真正原因。",
+      "example_en": "Don't blame slow progress on bad tools when the goal itself is unclear.",
+      "example_zh": "目标本身没想清楚时，别把进度慢怪在工具不好用上。",
+      "audio_bi_en": [
+        229.128,
+        231.0
+      ],
+      "audio_bi_example_en": [
+        232.872,
+        237.24
+      ],
+      "audio_bi": [
+        229.128,
+        237.24
+      ]
+    },
+    {
+      "intent": "转折与反驳",
+      "en": "rarely buy ...; instead, they invite ...",
+      "zh": "很少能换来……相反，只会招来……",
+      "usage": "极具说服力的商业与效率思辨句式，用 buy 表示“换取回报”，用 invite 表示“招致麻烦”。",
+      "example_en": "Longer meetings rarely buy alignment; instead, they invite fatigue.",
+      "example_zh": "把会开得更长很少能换来共识；相反，只会招来疲惫。",
+      "audio_bi_en": [
+        237.24,
+        240.6
+      ],
+      "audio_bi_example_en": [
+        243.216,
+        247.944
+      ],
+      "audio_bi": [
+        237.24,
+        247.944
+      ]
+    },
+    {
+      "intent": "框架与推进",
+      "en": "Instead of asking ..., decide upfront ...",
+      "zh": "与其被动追问……不如事先拍板……",
+      "usage": "在项目启动或任务拆解时夺回主动权的推进句式，upfront 传递出专业干练的节奏。",
+      "example_en": "Instead of asking how many slides we can make, decide upfront the one takeaway.",
+      "example_zh": "与其问能做多少页PPT，不如事先拍板最核心的那句结论。",
+      "audio_bi_en": [
+        247.944,
+        250.8
+      ],
+      "audio_bi_example_en": [
+        253.128,
+        258.024
+      ],
+      "audio_bi": [
+        247.944,
+        258.024
+      ]
+    },
+    {
+      "intent": "行动与收尾",
+      "en": "rescue your focus from fake perfection",
+      "zh": "把专注力从“假完美主义”里解救出来",
+      "usage": "适合用来提醒团队或自己“先完成再完美”的收尾金句，画面感极强。",
+      "example_en": "Setting a thirty-minute limit helps rescue your focus from fake perfection.",
+      "example_zh": "设定三十分钟时限，能帮你把专注力从假完美主义里解救出来。",
+      "audio_bi_en": [
+        258.024,
+        260.592
+      ],
+      "audio_bi_example_en": [
+        263.328,
+        267.72
+      ],
+      "audio_bi": [
+        258.024,
+        267.72
+      ]
+    }
+  ],
+  "glossary": {
+    "predictable": {
+      "word": "predictable",
+      "ipa": "/prɪˈdɪktəbl/",
+      "pos": "adj.",
+      "level": "CET-4 核心",
+      "zh_context": "意料之中的，毫无悬念的",
+      "zh_general": "可预测的；意料之中的",
+      "chunk": "something predictable happens（毫无悬念的事发生了）"
+    },
+    "tidying": {
+      "word": "tidy",
+      "ipa": "/ˈtaɪdi/",
+      "pos": "v. / adj.",
+      "level": "CET-4 核心",
+      "zh_context": "整理，收拾",
+      "zh_general": "整理；整洁的",
+      "chunk": "tidy up old folders（整理旧文件夹）"
+    },
+    "angle": {
+      "word": "angle",
+      "ipa": "/ˈæŋɡl/",
+      "pos": "n.",
+      "level": "CET-4 核心",
+      "zh_context": "切入角度，视角",
+      "zh_general": "角度；视角；立场",
+      "chunk": "doubt your angle（怀疑自己的切入角度）"
+    },
+    "panic": {
+      "word": "panic",
+      "ipa": "/ˈpænɪk/",
+      "pos": "n. / v.",
+      "level": "CET-4 核心",
+      "zh_context": "恐慌，火烧眉毛的急迫",
+      "zh_general": "恐慌；惊慌失措",
+      "chunk": "sudden panic kicks in（恐慌突然袭来）"
+    },
+    "exhausting": {
+      "word": "exhausting",
+      "ipa": "/ɪɡˈzɔːstɪŋ/",
+      "pos": "adj.",
+      "level": "CET-4 核心",
+      "zh_context": "折磨人的，令人精疲力竭的",
+      "zh_general": "使人筋疲力尽的",
+      "chunk": "this exhausting loop（这个消耗精力的死循环）"
+    },
+    "discipline": {
+      "word": "discipline",
+      "ipa": "/ˈdɪsəplɪn/",
+      "pos": "n.",
+      "level": "CET-4 核心",
+      "zh_context": "自律，自制力",
+      "zh_general": "纪律；自制力；学科",
+      "chunk": "weak personal discipline（薄弱的个人自律）"
+    },
+    "solid": {
+      "word": "solid",
+      "ipa": "/ˈsɑːlɪd/",
+      "pos": "adj.",
+      "level": "CET-4 核心",
+      "zh_context": "扎实的，过硬的",
+      "zh_general": "固体的；稳固的；扎实的",
+      "chunk": "deliver solid work（交付扎实的成果）"
+    },
+    "quirk": {
+      "word": "quirk",
+      "ipa": "/kwɜːrk/",
+      "pos": "n.",
+      "level": "CET-6 / 进阶",
+      "zh_context": "小怪癖，奇特现象",
+      "zh_general": "怪癖；巧合；奇事",
+      "chunk": "capture this human quirk（捕捉人性的这个小怪癖）"
+    },
+    "needless": {
+      "word": "needless",
+      "ipa": "/ˈniːdləs/",
+      "pos": "adj.",
+      "level": "CET-4 核心",
+      "zh_context": "不必要的，多余的",
+      "zh_general": "不需要的；多余的",
+      "chunk": "invite needless complexity（招来不必要的复杂化）"
+    },
+    "complexity": {
+      "word": "complexity",
+      "ipa": "/kəmˈpleksəti/",
+      "pos": "n.",
+      "level": "CET-4 进阶",
+      "zh_context": "复杂化，繁琐",
+      "zh_general": "复杂性；错综复杂的事物",
+      "chunk": "needless complexity（毫无必要的繁琐）"
+    },
+    "hesitation": {
+      "word": "hesitation",
+      "ipa": "/ˌhezɪˈteɪʃn/",
+      "pos": "n.",
+      "level": "CET-4 核心",
+      "zh_context": "犹豫，迟疑",
+      "zh_general": "犹豫；踌躇",
+      "chunk": "without hesitation（毫不犹豫）"
+    },
+    "obstacles": {
+      "word": "obstacle",
+      "ipa": "/ˈɑːbstəkl/",
+      "pos": "n.",
+      "level": "CET-4 核心",
+      "zh_context": "障碍，拦路虎",
+      "zh_general": "障碍；阻碍",
+      "chunk": "blow details up into giant obstacles（把细节放大成巨型障碍）"
+    },
+    "polish": {
+      "word": "polish",
+      "ipa": "/ˈpɑːlɪʃ/",
+      "pos": "v. / n.",
+      "level": "CET-4 核心",
+      "zh_context": "反复打磨，润色",
+      "zh_general": "擦亮；润色；抛光",
+      "chunk": "polish opening sentences（反复润色开头句）"
+    },
+    "occur": {
+      "word": "occur",
+      "ipa": "/əˈkɜːr/",
+      "pos": "v.",
+      "level": "CET-4 核心",
+      "zh_context": "发生，出现",
+      "zh_general": "发生；出现；被想到",
+      "chunk": "problems that never occur（从未真正发生的问题）"
+    },
+    "burden": {
+      "word": "burden",
+      "ipa": "/ˈbɜːrdn/",
+      "pos": "n. / v.",
+      "level": "CET-4 核心",
+      "zh_context": "心理包袱，负担",
+      "zh_general": "负担；重担；使负重",
+      "chunk": "a heavy mental burden（沉重的心理负担）"
+    },
+    "upfront": {
+      "word": "upfront",
+      "ipa": "/ˌʌpˈfrʌnt/",
+      "pos": "adv. / adj.",
+      "level": "CET-4 进阶",
+      "zh_context": "事先，在开头就……",
+      "zh_general": "预先；坦率地；前期的",
+      "chunk": "decide upfront（事先拍板决定）"
+    },
+    "deserves": {
+      "word": "deserve",
+      "ipa": "/dɪˈzɜːrv/",
+      "pos": "v.",
+      "level": "CET-4 核心",
+      "zh_context": "值得，配得上",
+      "zh_general": "应得；值得",
+      "chunk": "how much time it deserves（它配得上花多少时间）"
+    },
+    "draft": {
+      "word": "draft",
+      "ipa": "/dræft/",
+      "pos": "n. / v.",
+      "level": "CET-4 核心",
+      "zh_context": "初稿，草稿",
+      "zh_general": "草稿；起草；征召",
+      "chunk": "produce an ugly first draft（先写出一版粗糙的初稿）"
+    },
+    "boundary": {
+      "word": "boundary",
+      "ipa": "/ˈbaʊndri/",
+      "pos": "n.",
+      "level": "CET-4 核心",
+      "zh_context": "边界，时限约束",
+      "zh_general": "边界；分界线；底线",
+      "chunk": "set a clear boundary（划定清晰的边界）"
+    },
+    "ship": {
+      "word": "ship",
+      "ipa": "/ʃɪp/",
+      "pos": "v. / n.",
+      "level": "CET-4 熟词僻义",
+      "zh_context": "交付，发布成果",
+      "zh_general": "船；运输；（职场）上线发布、交活",
+      "chunk": "ship what works（把能用的成果交付出去）"
+    },
+    "reclaim": {
+      "word": "reclaim",
+      "ipa": "/rɪˈkleɪm/",
+      "pos": "v.",
+      "level": "CET-4 进阶",
+      "zh_context": "夺回，重新拿回",
+      "zh_general": "收回；拿回；开垦",
+      "chunk": "reclaim the rest of your afternoon（拿回剩下的整个下午）"
+    },
+    "rescue": {
+      "word": "rescue",
+      "ipa": "/ˈreskjuː/",
+      "pos": "v. / n.",
+      "level": "CET-4 核心",
+      "zh_context": "解救，挽救",
+      "zh_general": "营救；救援",
+      "chunk": "rescue your focus（拯救你的专注力）"
+    }
+  },
+  "zh_voice": "zh-CN-YunyangNeural",
+  "zh_rate": "1.3x"
+}

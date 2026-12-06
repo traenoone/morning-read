@@ -1,0 +1,689 @@
+{
+  "date": "2026-11-09",
+  "issue_number": 8,
+  "category": "生活哲思",
+  "mood_tag": "☕️ 专注减法",
+  "tags": [
+    "双清单法则",
+    "巴菲特专注力",
+    "战略减法",
+    "精力管理"
+  ],
+  "title_en": "The Two-List Rule: Why Your Second-Best Goals Are Your Biggest Trap",
+  "title_zh": "双清单法则：真正拖垮你的，往往是“排第六名的好机会”",
+  "hook_zh": "为什么你每天忙到飞起，年底回头看却没做成一件大事？偷走你人生成就的从不是刷手机发呆，而是那些排在第六到第二十五名的“好机会”。",
+  "source_inspiration": "Warren Buffett · The 5/25 Focus Principle",
+  "cefr_level": "CET-4 进阶 · 19 句精编",
+  "word_count_en": 300,
+  "char_count_zh": 628,
+  "target_wpm_en": 135,
+  "target_cpm_zh": 230,
+  "mental_model": {
+    "slug": "two-list-elimination",
+    "domain": "专注与战略",
+    "name": "巴菲特 5/25 双清单剔除法 (5/25 Two-List Elimination)",
+    "formula": "勤奋无果之惑 → 25选5划清界限 → 拉黑第6至25名次优诱惑",
+    "summary_zh": "平庸与卓越的分水岭不在于“少玩手机”，而在于敢不敢把排在第 6 到第 25 名的“有价值次优目标”列入绝对禁入清单——因为次优的好事最能毫无负罪感地榨干核心主线的时间。",
+    "nodes": [
+      {
+        "step": "01 · 忙碌假象",
+        "part_ref": "Part 01",
+        "cue_zh": "日程排满却原地踏步：大家都以为敌人是懒惰，其实真正偷走突破的是“次优好点子”",
+        "cue_en": "full calendar, little progress → enemy isn't laziness → it's attractive second-best goals",
+        "connector_zh": "很多人日程表排得满满当当……我们总以为……但真相往往恰恰相反……",
+        "connector_en": "Many people pack their days ... We usually blame ... Yet the real thief is ..."
+      },
+      {
+        "step": "02 · 双清单反转",
+        "part_ref": "Part 02",
+        "cue_zh": "写下 25 个目标圈出前 5：剩下的 20 个不是“备选支线”，而是头号“绝对回避清单”",
+        "cue_en": "write 25 goals, circle top 5 → remaining 20 are not backup tasks → avoid-at-all-costs list",
+        "connector_zh": "在那个著名故事里……飞行员以为……巴菲特却立刻打断他……",
+        "connector_en": "In a famous story ... The pilot assumed ... Buffett stopped him right there ..."
+      },
+      {
+        "step": "03 · 减法勇气",
+        "part_ref": "Part 03",
+        "cue_zh": "烂主意谁都会拒绝，好主意才最致命：在头五件事做成前，对第六名狠心说不",
+        "cue_en": "bad ideas are easy to reject → #6 looks productive → true focus says no to good ideas",
+        "connector_zh": "原因很简单……每当一个诱人的新机会出现……拒绝垃圾干扰很容易，真正的专注始于……",
+        "connector_en": "The logic is simple ... Next time a shiny project knocks ... Saying no to distractions is easy ..."
+      }
+    ]
+  },
+  "capsules": [
+    {
+      "id": "part-1",
+      "part_code": "PART 01",
+      "label": "现象切入 · 满负荷运转却寸步难行",
+      "focus": "练反差节奏：busy from sunrise to midnight 连贯紧凑，读到 real thief 时突然放慢并压重音，点破迷思。",
+      "sentences": [
+        {
+          "en": "Many hard-working people stay busy from sunrise to midnight, yet finish the year with their biggest dream untouched.",
+          "en_chunked": "Many hard-working people / stay busy from sunrise to midnight, / yet finish the year / with their biggest dream untouched.",
+          "zh": "许多勤奋的人从早忙到半夜，可到了年底回头一看，最重要的那个梦想却依然原封未动。",
+          "audio_en": [
+            4.128,
+            10.848
+          ],
+          "audio_zh": [
+            4.56,
+            10.56
+          ],
+          "audio_bi": [
+            8.688,
+            21.408
+          ]
+        },
+        {
+          "en": "When that happens, we usually blame laziness or cheap phone distractions.",
+          "en_chunked": "When that happens, / we usually blame laziness / or cheap phone distractions.",
+          "zh": "每当这时候，我们总习惯怪自己不够勤快，或者刷了太多手机。",
+          "audio_en": [
+            10.848,
+            15.6
+          ],
+          "audio_zh": [
+            10.56,
+            14.856
+          ],
+          "audio_bi": [
+            21.408,
+            30.456
+          ]
+        },
+        {
+          "en": "Yet if you check your calendar, the real thief of your best work looks surprisingly respectable.",
+          "en_chunked": "Yet if you check your calendar, / the real thief of your best work / looks surprisingly respectable.",
+          "zh": "但如果你翻开日程表就会发现，真正偷走你代表作的“小偷”，长着一副体面又上进的模样。",
+          "audio_en": [
+            15.6,
+            20.76
+          ],
+          "audio_zh": [
+            14.856,
+            20.64
+          ],
+          "audio_bi": [
+            30.456,
+            41.4
+          ]
+        },
+        {
+          "en": "It wears the disguise of useful side projects, extra courses, and polite favors.",
+          "en_chunked": "It wears the disguise / of useful side projects, / extra courses, / and polite favors.",
+          "zh": "它常常伪装成有用的支线项目、额外的充电网课，还有不好意思推掉的顺手帮忙。",
+          "audio_en": [
+            20.76,
+            26.184
+          ],
+          "audio_zh": [
+            20.64,
+            26.112
+          ],
+          "audio_bi": [
+            41.4,
+            52.296
+          ]
+        },
+        {
+          "en": "Each of those tasks feels productive and worthwhile in the moment.",
+          "en_chunked": "Each of those tasks / feels productive and worthwhile / in the moment.",
+          "zh": "单看每一件事，当下做起来都让人觉得挺充实、挺有价值。",
+          "audio_en": [
+            26.184,
+            30.024
+          ],
+          "audio_zh": [
+            26.112,
+            30.216
+          ],
+          "audio_bi": [
+            52.296,
+            60.24
+          ]
+        },
+        {
+          "en": "Added together, however, twenty good-enough goals quietly starve your one great goal to death.",
+          "en_chunked": "Added together, however, / twenty good-enough goals / quietly starve your one great goal / to death.",
+          "zh": "可一旦攒在一起，二十个“还不错的目标”，就会悄无声息地把你唯一真正重要的主线活活饿死。",
+          "audio_en": [
+            30.024,
+            35.616
+          ],
+          "audio_zh": [
+            30.216,
+            36.408
+          ],
+          "audio_bi": [
+            60.24,
+            72.024
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-2",
+      "part_code": "PART 02",
+      "label": "经典模型 · 巴菲特与飞行员的两张纸",
+      "focus": "练故事转折张力：读到 Buffett stopped him cold 时干脆利落，No 后留半拍空白，把 avoid-at-all-costs 一字一顿读清楚。",
+      "sentences": [
+        {
+          "en": "A famous story linked to legendary investor Warren Buffett captures this focus trap cleanly.",
+          "en_chunked": "A famous story / linked to legendary investor Warren Buffett / captures this focus trap cleanly.",
+          "zh": "传奇投资大师巴菲特有一个广为流传的故事，把这个专注力陷阱讲得入木三分。",
+          "audio_en": [
+            35.616,
+            41.232
+          ],
+          "audio_zh": [
+            36.408,
+            41.808
+          ],
+          "audio_bi": [
+            72.024,
+            83.04
+          ]
+        },
+        {
+          "en": "He allegedly asked his personal pilot to write down twenty-five career goals on a single sheet, then circle only the top five.",
+          "en_chunked": "He allegedly asked his personal pilot / to write down twenty-five career goals / on a single sheet, / then circle only the top five.",
+          "zh": "据说他曾让自己的私人飞行员在一张纸上写下二十五个职业目标，然后只圈出最核心的前五个。",
+          "audio_en": [
+            41.232,
+            48.96
+          ],
+          "audio_zh": [
+            41.808,
+            48.144
+          ],
+          "audio_bi": [
+            83.04,
+            97.104
+          ]
+        },
+        {
+          "en": "Holding two clear lists now, the pilot promised to focus on the top five right away and chip away at the other twenty on free weekends.",
+          "en_chunked": "Holding two clear lists now, / the pilot promised to focus on the top five right away / and chip away at the other twenty / on free weekends.",
+          "zh": "飞行员看着分出来的两份清单，表示会立刻主攻前五项，同时利用空闲周末一点点推进另外二十项。",
+          "audio_en": [
+            48.96,
+            56.76
+          ],
+          "audio_zh": [
+            48.144,
+            55.032
+          ],
+          "audio_bi": [
+            97.104,
+            111.792
+          ]
+        },
+        {
+          "en": "Buffett shook his head and stopped him cold before he could finish.",
+          "en_chunked": "Buffett shook his head / and stopped him cold / before he could finish.",
+          "zh": "话还没说完，巴菲特就摇摇头当场打断了他。",
+          "audio_en": [
+            56.76,
+            60.48
+          ],
+          "audio_zh": [
+            55.032,
+            58.344
+          ],
+          "audio_bi": [
+            111.792,
+            118.824
+          ]
+        },
+        {
+          "en": "No, he said, you got the second list backward: those twenty remaining items are now your avoid-at-all-costs list.",
+          "en_chunked": "No, he said, / you got the second list backward: / those twenty remaining items / are now your avoid-at-all-costs list.",
+          "zh": "“不对，”他说，“第二张清单你完全搞反了——剩下的这二十件事，现在是你的‘不惜一切代价也要回避清单’。”",
+          "audio_en": [
+            60.48,
+            67.68
+          ],
+          "audio_zh": [
+            58.344,
+            65.064
+          ],
+          "audio_bi": [
+            118.824,
+            132.744
+          ]
+        },
+        {
+          "en": "You must give them zero time and zero attention until you have fully succeeded with your top five.",
+          "en_chunked": "You must give them zero time / and zero attention / until you have fully succeeded / with your top five.",
+          "zh": "在把前五件事彻底做成之前，你连一分钟时间、一秒钟注意力都不许分给它们。",
+          "audio_en": [
+            67.68,
+            73.368
+          ],
+          "audio_zh": [
+            65.064,
+            70.248
+          ],
+          "audio_bi": [
+            132.744,
+            143.616
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-3",
+      "part_code": "PART 03",
+      "label": "行动心法 · 为什么第六名比第二十五名更危险",
+      "focus": "练层层递进与收尾定力：number six is dangerous 重读，最后一句 easy 与 true focus 对比鲜明，沉稳收尾。",
+      "sentences": [
+        {
+          "en": "At first glance, why should anyone treat decent, meaningful goals like dangerous enemies?",
+          "en_chunked": "At first glance, / why should anyone treat / decent, meaningful goals / like dangerous enemies?",
+          "zh": "乍一听真让人不解：为什么要把那些明明体面又有意义的目标，当成危险的头号敌人来防？",
+          "audio_en": [
+            73.368,
+            79.32
+          ],
+          "audio_zh": [
+            70.248,
+            75.912
+          ],
+          "audio_bi": [
+            143.616,
+            155.232
+          ]
+        },
+        {
+          "en": "Because your attention is a fixed tank of water, not an endless river.",
+          "en_chunked": "Because your attention / is a fixed tank of water, / not an endless river.",
+          "zh": "因为一个人的注意力是一缸定量的水，而不是流不尽的长河。",
+          "audio_en": [
+            79.32,
+            83.448
+          ],
+          "audio_zh": [
+            75.912,
+            79.824
+          ],
+          "audio_bi": [
+            155.232,
+            163.272
+          ]
+        },
+        {
+          "en": "Because nobody ruins their life chasing goal number eighty; silly ideas are easy to spot and reject.",
+          "en_chunked": "Because nobody ruins their life / chasing goal number eighty; / silly ideas are easy / to spot and reject.",
+          "zh": "因为没人会为了排名第八十的荒唐念头毁掉主业——烂点子一眼就能看穿，拒绝起来毫不费力。",
+          "audio_en": [
+            83.448,
+            90.096
+          ],
+          "audio_zh": [
+            79.824,
+            86.232
+          ],
+          "audio_bi": [
+            163.272,
+            176.328
+          ]
+        },
+        {
+          "en": "Goal number six is dangerous precisely because it is smart, reasonable, and tempting.",
+          "en_chunked": "Goal number six is dangerous / precisely because it is smart, / reasonable, and tempting.",
+          "zh": "真正致命的恰恰是“排第六名的目标”，因为它聪明、合理，而且充满诱惑。",
+          "audio_en": [
+            90.096,
+            95.88
+          ],
+          "audio_zh": [
+            86.232,
+            91.56
+          ],
+          "audio_bi": [
+            176.328,
+            187.44
+          ]
+        },
+        {
+          "en": "It gives you the warm feeling of progress while pulling fuel away from what matters most.",
+          "en_chunked": "It gives you the warm feeling / of progress / while pulling fuel away / from what matters most.",
+          "zh": "它会给你一种“我每天都在进步”的温暖错觉，背地里却抽干了本该留给头等大事的燃料。",
+          "audio_en": [
+            95.88,
+            100.896
+          ],
+          "audio_zh": [
+            91.56,
+            97.176
+          ],
+          "audio_bi": [
+            187.44,
+            198.072
+          ]
+        },
+        {
+          "en": "This week, write down your own top three priorities and actively lock the runner-up ideas in a drawer.",
+          "en_chunked": "This week, / write down your own top three priorities / and actively lock the runner-up ideas / in a drawer.",
+          "zh": "这周不妨写下你最重要的三件事，然后主动把那些排在后面的“次优好点子”锁进抽屉。",
+          "audio_en": [
+            100.896,
+            107.328
+          ],
+          "audio_zh": [
+            97.176,
+            102.744
+          ],
+          "audio_bi": [
+            198.072,
+            210.072
+          ]
+        },
+        {
+          "en": "Saying no to noisy distractions is easy; true focus begins when you say no to good ideas.",
+          "en_chunked": "Saying no to noisy distractions / is easy; / true focus begins / when you say no to good ideas.",
+          "zh": "拒绝嘈杂的垃圾干扰很容易；当你有勇气对“好主意”说不时，真正的专注才刚刚开始。",
+          "audio_en": [
+            107.328,
+            113.328
+          ],
+          "audio_zh": [
+            102.744,
+            108.408
+          ],
+          "audio_bi": [
+            210.072,
+            221.736
+          ]
+        }
+      ]
+    }
+  ],
+  "expressions": [
+    {
+      "intent": "破题与反差",
+      "en": "wears the disguise of...",
+      "zh": "披着……的伪装，打着……的幌子",
+      "usage": "拆穿“假勤奋”“伪需求”或隐蔽风险时极具文学质感与说服力的动词搭配。",
+      "example_en": "Procrastination often wears the disguise of endless market research.",
+      "example_zh": "拖延症常常披着“做不完的市场调研”这层体面伪装。",
+      "audio_bi_en": [
+        223.608,
+        225.552
+      ],
+      "audio_bi_example_en": [
+        228.12,
+        232.488
+      ],
+      "audio_bi": [
+        223.608,
+        232.488
+      ]
+    },
+    {
+      "intent": "破题与反差",
+      "en": "quietly starve A to death",
+      "zh": "悄无声息地把 A 活活饿死（榨干资源）",
+      "usage": "比 take time away from 强十倍的动词隐喻，常用于讨论预算、注意力与核心业务被边缘支线吞噬。",
+      "example_en": "Ten tiny feature requests will quietly starve our core product upgrade to death.",
+      "example_zh": "十个零碎的小需求，会把我们的核心产品升级悄无声息地拖垮饿死。",
+      "audio_bi_en": [
+        232.488,
+        234.48
+      ],
+      "audio_bi_example_en": [
+        237.384,
+        242.328
+      ],
+      "audio_bi": [
+        232.488,
+        242.328
+      ]
+    },
+    {
+      "intent": "框架与推进",
+      "en": "chip away at...",
+      "zh": "一点点啃下，利用零碎功夫逐步推进",
+      "usage": "母语者高频实战短语，形容把大任务像凿石头一样每次敲掉一小块。",
+      "example_en": "Spend twenty minutes each morning chipping away at your hardest writing task.",
+      "example_zh": "每天早上花二十分钟，一点点啃下你最难的那项写作任务。",
+      "audio_bi_en": [
+        242.328,
+        244.2
+      ],
+      "audio_bi_example_en": [
+        247.104,
+        251.304
+      ],
+      "audio_bi": [
+        242.328,
+        251.304
+      ]
+    },
+    {
+      "intent": "转折与反驳",
+      "en": "is dangerous precisely because...",
+      "zh": "之所以危险，恰恰是因为……",
+      "usage": "指出反直觉盲点的高级句式，用 precisely 精准锁定“优点即陷阱”的悖论。",
+      "example_en": "Partial success is dangerous precisely because it makes a team stop questioning its strategy.",
+      "example_zh": "小成即安之所以危险，恰恰是因为它会让团队停止反思战略。",
+      "audio_bi_en": [
+        251.304,
+        254.112
+      ],
+      "audio_bi_example_en": [
+        256.2,
+        261.864
+      ],
+      "audio_bi": [
+        251.304,
+        261.864
+      ]
+    },
+    {
+      "intent": "行动与收尾",
+      "en": "true focus begins when you say no to good ideas",
+      "zh": "当你学会对“好主意”说不，真正的专注才刚开始",
+      "usage": "源自乔布斯与巴菲特极简战略哲学的收尾名句，适合产品排期会或个人年度规划复盘。",
+      "example_en": "Our roadmap is full—remember, true focus begins when we say no to good ideas.",
+      "example_zh": "排期已经满了——记住，敢对好点子说不，才是真正专注的开始。",
+      "audio_bi_en": [
+        261.864,
+        265.104
+      ],
+      "audio_bi_example_en": [
+        268.656,
+        274.392
+      ],
+      "audio_bi": [
+        261.864,
+        274.392
+      ]
+    }
+  ],
+  "glossary": {
+    "untouched": {
+      "word": "untouched",
+      "ipa": "/ʌnˈtʌtʃt/",
+      "pos": "adj.",
+      "level": "CET-4 核心",
+      "zh_context": "原封未动的，还没动工的",
+      "zh_general": "未触动过的；不受影响的",
+      "chunk": "their biggest dream untouched（最重要的梦想原封未动）"
+    },
+    "distractions": {
+      "word": "distraction",
+      "ipa": "/dɪˈstrækʃn/",
+      "pos": "n.",
+      "level": "CET-4 进阶",
+      "zh_context": "分心之事，干扰项",
+      "zh_general": "使人分心的事；消遣",
+      "chunk": "noisy distractions（嘈杂的干扰项）"
+    },
+    "respectable": {
+      "word": "respectable",
+      "ipa": "/rɪˈspektəbl/",
+      "pos": "adj.",
+      "level": "CET-4 核心",
+      "zh_context": "体面正经的，看似上进的",
+      "zh_general": "体面的；值得尊敬的；相当不错的",
+      "chunk": "looks surprisingly respectable（看起来出奇地体面上进）"
+    },
+    "disguise": {
+      "word": "disguise",
+      "ipa": "/dɪsˈɡaɪz/",
+      "pos": "n. / v.",
+      "level": "CET-4 核心",
+      "zh_context": "伪装，外衣",
+      "zh_general": "伪装；乔装；掩饰",
+      "chunk": "wears the disguise of...（披着……的伪装）"
+    },
+    "favors": {
+      "word": "favor",
+      "ipa": "/ˈfeɪvər/",
+      "pos": "n.",
+      "level": "CET-4 核心",
+      "zh_context": "顺手人情，帮忙的请求",
+      "zh_general": "帮忙；恩惠；偏爱",
+      "chunk": "polite favors（不好推辞的顺手帮忙）"
+    },
+    "productive": {
+      "word": "productive",
+      "ipa": "/prəˈdʌktɪv/",
+      "pos": "adj.",
+      "level": "CET-4 核心",
+      "zh_context": "充实高效的，有产出的",
+      "zh_general": "高产的；富有成效的",
+      "chunk": "feels productive in the moment（当下感觉挺充实高效）"
+    },
+    "starve": {
+      "word": "starve",
+      "ipa": "/stɑːrv/",
+      "pos": "v.",
+      "level": "CET-4 核心",
+      "zh_context": "使匮乏，抽干养分而饿死",
+      "zh_general": "挨饿；饿死；使急需",
+      "chunk": "starve your one great goal（把唯一的大目标活活饿死）"
+    },
+    "captures": {
+      "word": "capture",
+      "ipa": "/ˈkæptʃər/",
+      "pos": "v.",
+      "level": "CET-4 核心",
+      "zh_context": "精准道出，捕捉到",
+      "zh_general": "捕捉；准确表达；攻占",
+      "chunk": "captures this trap cleanly（干净利落地道出了这个陷阱）"
+    },
+    "allegedly": {
+      "word": "allegedly",
+      "ipa": "/əˈledʒɪdli/",
+      "pos": "adv.",
+      "level": "CET-4 进阶",
+      "zh_context": "据传，据说",
+      "zh_general": "据称；据说",
+      "chunk": "he allegedly asked...（据说他曾让……）"
+    },
+    "pilot": {
+      "word": "pilot",
+      "ipa": "/ˈpaɪlət/",
+      "pos": "n. / v.",
+      "level": "CET-4 核心",
+      "zh_context": "飞行员",
+      "zh_general": "飞行员；试点；试行",
+      "chunk": "his personal pilot（他的私人飞行员）"
+    },
+    "remaining": {
+      "word": "remaining",
+      "ipa": "/rɪˈmeɪnɪŋ/",
+      "pos": "adj.",
+      "level": "CET-4 核心",
+      "zh_context": "剩下的，其余的",
+      "zh_general": "剩余的；留下的",
+      "chunk": "twenty remaining items（剩下的二十个条目）"
+    },
+    "decent": {
+      "word": "decent",
+      "ipa": "/ˈdiːsnt/",
+      "pos": "adj.",
+      "level": "CET-4 核心",
+      "zh_context": "相当不错的，像样的",
+      "zh_general": "像样的；体面的；正派的",
+      "chunk": "treat decent goals like enemies（把还不错的目标当敌人防）"
+    },
+    "ruins": {
+      "word": "ruin",
+      "ipa": "/ˈruːɪn/",
+      "pos": "v. / n.",
+      "level": "CET-4 核心",
+      "zh_context": "毁掉，搞砸",
+      "zh_general": "毁灭；破坏；废墟",
+      "chunk": "nobody ruins their life（没人会毁掉自己的生活）"
+    },
+    "reject": {
+      "word": "reject",
+      "ipa": "/rɪˈdʒekt/",
+      "pos": "v.",
+      "level": "CET-4 核心",
+      "zh_context": "拒绝，否决掉",
+      "zh_general": "拒绝；排斥；驳回",
+      "chunk": "easy to spot and reject（很容易一眼识破并拒绝）"
+    },
+    "precisely": {
+      "word": "precisely",
+      "ipa": "/prɪˈsaɪsli/",
+      "pos": "adv.",
+      "level": "CET-4 核心",
+      "zh_context": "恰恰，正是",
+      "zh_general": "精确地；恰好；正是如此",
+      "chunk": "precisely because it is smart（恰恰因为它很聪明）"
+    },
+    "reasonable": {
+      "word": "reasonable",
+      "ipa": "/ˈriːznəbl/",
+      "pos": "adj.",
+      "level": "CET-4 核心",
+      "zh_context": "合情合理的",
+      "zh_general": "合理的；公道的；通情达理的",
+      "chunk": "smart, reasonable, and tempting（聪明、合理又诱人）"
+    },
+    "tempting": {
+      "word": "tempting",
+      "ipa": "/ˈtemptɪŋ/",
+      "pos": "adj.",
+      "level": "CET-4 进阶",
+      "zh_context": "诱人的，让人心动的",
+      "zh_general": "诱人的；吸引人的",
+      "chunk": "reasonable and tempting（合情合理又充满诱惑）"
+    },
+    "fuel": {
+      "word": "fuel",
+      "ipa": "/ˈfjuːəl/",
+      "pos": "n. / v.",
+      "level": "CET-4 核心",
+      "zh_context": "燃料（比喻核心精力与时间）",
+      "zh_general": "燃料；激发；加燃料",
+      "chunk": "pulling fuel away from...（抽走本该留给……的燃料）"
+    },
+    "priorities": {
+      "word": "priority",
+      "ipa": "/praɪˈɔːrəti/",
+      "pos": "n.",
+      "level": "CET-4 核心",
+      "zh_context": "优先要务，头等大事",
+      "zh_general": "优先事项；优先权",
+      "chunk": "top three priorities（最重要的三件要务）"
+    },
+    "runner-up": {
+      "word": "runner-up",
+      "ipa": "/ˌrʌnər ˈʌp/",
+      "pos": "n. / adj.",
+      "level": "核心复合词",
+      "zh_context": "屈居第二的，次优候选的",
+      "zh_general": "亚军；第二名",
+      "chunk": "lock the runner-up ideas in a drawer（把次优想法锁进抽屉）"
+    }
+  },
+  "zh_voice": "zh-CN-YunyangNeural",
+  "zh_rate": "1.3x"
+}

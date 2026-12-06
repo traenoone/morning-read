@@ -1,0 +1,681 @@
+{
+  "date": "2026-11-17",
+  "issue_number": 16,
+  "category": "沟通表达",
+  "mood_tag": "🎯 化解分歧",
+  "tags": [
+    "钢铁侠论证",
+    "高阶沟通",
+    "批判性思维",
+    "化解对立"
+  ],
+  "title_en": "Steelmanning: The Smartest Way to Disagree and Persuade",
+  "title_zh": "稻草人与钢铁侠：顶尖高手争论时，为什么先帮对方把话说圆满？",
+  "hook_zh": "为什么越是据理力争，对方反而越听不进去？真正的高手从不抓别人的语病，而是先帮对方把道理讲到无懈可击。",
+  "source_inspiration": "Daniel Dennett Intuition Pumps · Farnam Street Mental Models",
+  "cefr_level": "CET-4 进阶 · 18 句精编",
+  "word_count_en": 301,
+  "char_count_zh": 571,
+  "target_wpm_en": 135,
+  "target_cpm_zh": 230,
+  "mental_model": {
+    "slug": "steelman-argument",
+    "domain": "沟通与思辨",
+    "name": "钢铁侠论证法则 (Steelmanning Principle)",
+    "formula": "稻草人误区 → 补强对方论点 → 赢得认同点头 → 共同逼近真相",
+    "summary_zh": "面对观点冲突时，克制抓漏洞、立“稻草人”靶子的本能，主动帮对方补齐最合理、最有力的论据（造“钢铁侠”），在对方感到被深度理解后，再展开高质量探讨。",
+    "nodes": [
+      {
+        "step": "01 · 破题现象",
+        "part_ref": "Part 01",
+        "cue_zh": "争论本能是挑最弱漏洞打“稻草人”，赢了嘴仗却让对方更加固执",
+        "cue_en": "pick weakest line → build a strawman → cheap victory pushes others to dig in",
+        "connector_zh": "每当有人反对……我们的第一反应是……表面上看……但实际上……",
+        "connector_en": "When someone disagrees ... On the surface ... In reality ... Instead of ..."
+      },
+      {
+        "step": "02 · 核心模型",
+        "part_ref": "Part 02",
+        "cue_zh": "丹尼特“钢铁侠法则”：先帮对方构建最强、最公允的论点，再谈分歧",
+        "cue_en": "steelmanning → build strongest, fairest version → nod in agreement → expose blind spots",
+        "connector_zh": "与其攻击……不如……只有当他们点头认可……这一转变才能……",
+        "connector_en": "Rather than attacking ... Only after they nod ... This simple shift transforms ..."
+      },
+      {
+        "step": "03 · 实战迁移",
+        "part_ref": "Part 03",
+        "cue_zh": "暂停反驳六十秒，先复述对方方案的最大亮点，卸下防备才能真正说服",
+        "cue_en": "pause rebuttal → state strongest case fairly → earn the right to critique",
+        "connector_zh": "下次开会僵住时……先这样开口……一旦放下自尊防备……说到底……",
+        "connector_en": "Next time ... Start your reply with ... Once people stop ... After all ..."
+      }
+    ]
+  },
+  "capsules": [
+    {
+      "id": "part-1",
+      "part_code": "PART 01",
+      "label": "现象与钩子 · 赢了嘴仗却输了沟通的“稻草人”",
+      "focus": "练转折重音：strawman 与 silly cartoon 读出轻佻感，In reality 后语速放慢，强调 nobody ever changes their mind。",
+      "sentences": [
+        {
+          "en": "Watch almost any heated debate at work or online, and you will spot a familiar pattern.",
+          "en_chunked": "Watch almost any heated debate / at work or online, / and you will spot / a familiar pattern.",
+          "zh": "留心观察职场或网上的任何一场激烈争论，你都会发现一个熟悉的套路。",
+          "audio_en": [
+            3.768,
+            9.432
+          ],
+          "audio_zh": [
+            5.136,
+            9.648
+          ],
+          "audio_bi": [
+            8.904,
+            19.08
+          ]
+        },
+        {
+          "en": "When someone disagrees with us, our first instinct is to pick the weakest line in their argument and attack it.",
+          "en_chunked": "When someone disagrees with us, / our first instinct / is to pick the weakest line / in their argument / and attack it.",
+          "zh": "每当别人提出不同意见，我们的本能反应，就是揪住对方话里最薄弱的一句猛攻。",
+          "audio_en": [
+            9.432,
+            15.552
+          ],
+          "audio_zh": [
+            9.648,
+            14.76
+          ],
+          "audio_bi": [
+            19.08,
+            30.312
+          ]
+        },
+        {
+          "en": "Thinkers call this building a strawman: we twist the other person's view into a silly cartoon just so we can knock it down easily.",
+          "en_chunked": "Thinkers call this / building a strawman: / we twist the other person's view / into a silly cartoon / just so we can knock it down easily.",
+          "zh": "思想家把这叫做“树稻草人”：故意把对方的观点扭曲成荒唐的漫画，好让自己轻而易举地把它推倒。",
+          "audio_en": [
+            15.552,
+            23.064
+          ],
+          "audio_zh": [
+            14.76,
+            21.312
+          ],
+          "audio_bi": [
+            30.312,
+            44.376
+          ]
+        },
+        {
+          "en": "On the surface, scoring a quick point makes us feel smart in front of the room.",
+          "en_chunked": "On the surface, / scoring a quick point / makes us feel smart / in front of the room.",
+          "zh": "表面上看，在众人面前抓个把柄赢下一局，会让我们觉得自己很聪明。",
+          "audio_en": [
+            23.064,
+            27.72
+          ],
+          "audio_zh": [
+            21.312,
+            25.992
+          ],
+          "audio_bi": [
+            44.376,
+            53.712
+          ]
+        },
+        {
+          "en": "In reality, nobody ever changes their mind after feeling misunderstood and mocked.",
+          "en_chunked": "In reality, / nobody ever changes their mind / after feeling misunderstood and mocked.",
+          "zh": "但实际上，没有任何人会在觉得被曲解、被嘲弄之后，心甘情愿地改变想法。",
+          "audio_en": [
+            27.72,
+            32.568
+          ],
+          "audio_zh": [
+            25.992,
+            31.248
+          ],
+          "audio_bi": [
+            53.712,
+            63.816
+          ]
+        },
+        {
+          "en": "Instead of solving the problem, a cheap victory only pushes the other side to dig in deeper.",
+          "en_chunked": "Instead of solving the problem, / a cheap victory / only pushes the other side / to dig in deeper.",
+          "zh": "这种廉价的口头胜利非但解决不了问题，反而只会把对方逼得更加固执己见。",
+          "audio_en": [
+            32.568,
+            38.136
+          ],
+          "audio_zh": [
+            31.248,
+            36.48
+          ],
+          "audio_bi": [
+            63.816,
+            74.616
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-2",
+      "part_code": "PART 02",
+      "label": "核心模型 · 给对手的观点穿上“钢铁战衣”",
+      "focus": "练倒装与递进节奏：Only after they nod... do you share... 注意主句倒装的语气上扬与克制感。",
+      "sentences": [
+        {
+          "en": "Philosopher Daniel Dennett suggests doing the exact opposite, a practice known as steelmanning.",
+          "en_chunked": "Philosopher Daniel Dennett / suggests doing the exact opposite, / a practice known as steelmanning.",
+          "zh": "哲学家丹尼尔·丹尼特建议反其道而行之，这种方法被称为“塑钢铁侠”。",
+          "audio_en": [
+            38.136,
+            43.776
+          ],
+          "audio_zh": [
+            36.48,
+            41.256
+          ],
+          "audio_bi": [
+            74.616,
+            85.032
+          ]
+        },
+        {
+          "en": "Rather than attacking a fragile straw figure, you build the strongest, fairest version of your partner's idea.",
+          "en_chunked": "Rather than attacking / a fragile straw figure, / you build the strongest, fairest version / of your partner's idea.",
+          "zh": "与其去打不堪一击的稻草人，不如亲手帮对方把观点打磨成最强大、最公允的版本。",
+          "audio_en": [
+            43.776,
+            50.256
+          ],
+          "audio_zh": [
+            41.256,
+            47.016
+          ],
+          "audio_bi": [
+            85.032,
+            97.272
+          ]
+        },
+        {
+          "en": "You actively supply the best evidence and clearest logic they might have missed in the heat of the moment.",
+          "en_chunked": "You actively supply / the best evidence and clearest logic / they might have missed / in the heat of the moment.",
+          "zh": "对方急于表达时可能漏掉了最佳论据和严密逻辑，你主动替他补齐。",
+          "audio_en": [
+            50.256,
+            55.704
+          ],
+          "audio_zh": [
+            47.016,
+            51.864
+          ],
+          "audio_bi": [
+            97.272,
+            107.568
+          ]
+        },
+        {
+          "en": "Only after they nod and say, \"Yes, you explained my point better than I did,\" do you share where you still disagree.",
+          "en_chunked": "Only after they nod and say, / \"Yes, you explained my point / better than I did,\" / do you share / where you still disagree.",
+          "zh": "直到对方频频点头说“没错，你替我总结得比我自己说的还要好”，你再亮出依然存在的分歧。",
+          "audio_en": [
+            55.704,
+            63.144
+          ],
+          "audio_zh": [
+            51.864,
+            57.768
+          ],
+          "audio_bi": [
+            107.568,
+            120.912
+          ]
+        },
+        {
+          "en": "This simple shift transforms a tense battle of egos into a shared search for truth.",
+          "en_chunked": "This simple shift / transforms a tense battle of egos / into a shared search for truth.",
+          "zh": "这一简单的转变，能把剑拔弩张的意气之争，化作并肩寻找真相的合作。",
+          "audio_en": [
+            63.144,
+            68.28
+          ],
+          "audio_zh": [
+            57.768,
+            62.736
+          ],
+          "audio_bi": [
+            120.912,
+            131.016
+          ]
+        },
+        {
+          "en": "Even better, testing your own plan against their strongest case exposes blind spots you would otherwise miss.",
+          "en_chunked": "Even better, / testing your own plan / against their strongest case / exposes blind spots / you would otherwise miss.",
+          "zh": "更妙的是，拿你自己的方案去碰撞对方最硬核的理由，往往能照出你原本看不见的盲区。",
+          "audio_en": [
+            68.28,
+            75.024
+          ],
+          "audio_zh": [
+            62.736,
+            68.472
+          ],
+          "audio_bi": [
+            131.016,
+            143.496
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-3",
+      "part_code": "PART 03",
+      "label": "实战迁移 · 暂停反驳六十秒的破局术",
+      "focus": "练温和而坚定的沟通口吻：引号内的职场确认句读得真诚平缓，末句 only after proving 读出千钧重音。",
+      "sentences": [
+        {
+          "en": "Next time a meeting gets stuck between two camps, pause your rebuttal for sixty seconds.",
+          "en_chunked": "Next time a meeting gets stuck / between two camps, / pause your rebuttal / for sixty seconds.",
+          "zh": "下次开会两派僵持不下时，不妨先把冲到嘴边的反驳按住六十秒。",
+          "audio_en": [
+            75.024,
+            80.472
+          ],
+          "audio_zh": [
+            68.472,
+            73.224
+          ],
+          "audio_bi": [
+            143.496,
+            153.696
+          ]
+        },
+        {
+          "en": "Start your reply with a calm check: \"Let me make sure I see the strongest case for your approach.\"",
+          "en_chunked": "Start your reply / with a calm check: / \"Let me make sure / I see the strongest case / for your approach.\"",
+          "zh": "用一句平和的确认来开场：“让我确认一下，我是不是理解了你这套方案最有价值的地方。”",
+          "audio_en": [
+            80.472,
+            85.992
+          ],
+          "audio_zh": [
+            73.224,
+            78.48
+          ],
+          "audio_bi": [
+            153.696,
+            164.472
+          ]
+        },
+        {
+          "en": "State their core concern so fairly that they feel genuinely heard, not trapped.",
+          "en_chunked": "State their core concern / so fairly / that they feel genuinely heard, / not trapped.",
+          "zh": "公允地道出对方的核心顾虑，让他真切感受到自己被听懂了，而不是掉进了话术圈套。",
+          "audio_en": [
+            85.992,
+            91.248
+          ],
+          "audio_zh": [
+            78.48,
+            84.168
+          ],
+          "audio_bi": [
+            164.472,
+            175.416
+          ]
+        },
+        {
+          "en": "Once people stop defending their pride, their ears suddenly open to what you say next.",
+          "en_chunked": "Once people stop / defending their pride, / their ears suddenly open / to what you say next.",
+          "zh": "人一旦不必再死守面子，耳朵就会瞬间向你接下来的话敞开。",
+          "audio_en": [
+            91.248,
+            96.36
+          ],
+          "audio_zh": [
+            84.168,
+            88.296
+          ],
+          "audio_bi": [
+            175.416,
+            184.656
+          ]
+        },
+        {
+          "en": "You might either persuade a tough critic or realize they were right all along.",
+          "en_chunked": "You might either persuade / a tough critic / or realize / they were right all along.",
+          "zh": "到那时，你要么能真正说服挑剔的反对者，要么会惊喜地发现，原来对方一直是对的。",
+          "audio_en": [
+            96.36,
+            100.656
+          ],
+          "audio_zh": [
+            88.296,
+            93.888
+          ],
+          "audio_bi": [
+            184.656,
+            194.544
+          ]
+        },
+        {
+          "en": "After all, you earn the right to critique an idea only after proving you truly understand it.",
+          "en_chunked": "After all, / you earn the right / to critique an idea / only after proving / you truly understand it.",
+          "zh": "说到底，只有先证明你真正听懂了一个观点，你才赢得了批评它的资格。",
+          "audio_en": [
+            100.656,
+            106.32
+          ],
+          "audio_zh": [
+            93.888,
+            98.616
+          ],
+          "audio_bi": [
+            194.544,
+            204.936
+          ]
+        }
+      ]
+    }
+  ],
+  "expressions": [
+    {
+      "intent": "破题与反差",
+      "en": "knock it down easily",
+      "zh": "轻而易举地把它推倒、驳倒",
+      "usage": "形象描述辩论中故意把问题简单化以便攻击的行为，口语画面感极强。",
+      "example_en": "Don't oversimplify their proposal just so you can knock it down easily.",
+      "example_zh": "别为了轻易驳倒对方，就故意把人家的方案简单化。",
+      "audio_bi_en": [
+        206.808,
+        208.68
+      ],
+      "audio_bi_example_en": [
+        211.032,
+        215.184
+      ],
+      "audio_bi": [
+        206.808,
+        215.184
+      ]
+    },
+    {
+      "intent": "转折与反驳",
+      "en": "dig in deeper",
+      "zh": "更加固执己见，死守阵地不退让",
+      "usage": "源自战壕越挖越深的隐喻，形容人在遭受攻击时防御心加重、绝不妥协。",
+      "example_en": "Harsh criticism rarely changes minds; it only makes people dig in deeper.",
+      "example_zh": "尖刻的批评很少能改变想法，只会让人把立场守得更死。",
+      "audio_bi_en": [
+        215.184,
+        217.056
+      ],
+      "audio_bi_example_en": [
+        219.648,
+        224.424
+      ],
+      "audio_bi": [
+        215.184,
+        224.424
+      ]
+    },
+    {
+      "intent": "框架与推进",
+      "en": "transforms A into B",
+      "zh": "把 A 彻底转化为 B",
+      "usage": "总结方法论价值的核心动词结构，比 changes A to B 更有质感与说服力。",
+      "example_en": "Good questions transform a dull status meeting into a real brainstorming session.",
+      "example_zh": "好问题能把沉闷的进度汇报会，变成真正的头脑风暴。",
+      "audio_bi_en": [
+        224.424,
+        226.296
+      ],
+      "audio_bi_example_en": [
+        228.192,
+        232.968
+      ],
+      "audio_bi": [
+        224.424,
+        232.968
+      ]
+    },
+    {
+      "intent": "框架与推进",
+      "en": "see the strongest case for ...",
+      "zh": "看到支持某事最有力、最合理的理由",
+      "usage": "跨部门沟通破冰神句，先主动肯定对方方案的最大亮点，瞬间拉近心理距离。",
+      "example_en": "Before we vote, let's make sure we see the strongest case for delaying the launch.",
+      "example_zh": "在投票表决前，我们先确保听懂了推迟上线的最充分理由。",
+      "audio_bi_en": [
+        232.968,
+        235.2
+      ],
+      "audio_bi_example_en": [
+        238.056,
+        242.736
+      ],
+      "audio_bi": [
+        232.968,
+        242.736
+      ]
+    },
+    {
+      "intent": "行动与收尾",
+      "en": "earn the right to ...",
+      "zh": "赢得做某事的资格与底气",
+      "usage": "极具分量的收尾句式，强调权利与说服力必须靠前置行动去换取。",
+      "example_en": "Leaders earn the right to ask for extra effort by sharing the credit fairly.",
+      "example_zh": "管理者只有公允地分享功劳，才赢得了要求团队多付出的资格。",
+      "audio_bi_en": [
+        242.736,
+        244.608
+      ],
+      "audio_bi_example_en": [
+        246.72,
+        251.208
+      ],
+      "audio_bi": [
+        242.736,
+        251.208
+      ]
+    }
+  ],
+  "glossary": {
+    "heated": {
+      "word": "heated",
+      "ipa": "/ˈhiːtɪd/",
+      "pos": "adj.",
+      "level": "CET-4 核心",
+      "zh_context": "激烈的，白热化的",
+      "zh_general": "激烈的；加热的；激昂的",
+      "chunk": "heated debate（激烈的争论）"
+    },
+    "spot": {
+      "word": "spot",
+      "ipa": "/spɑːt/",
+      "pos": "v. / n.",
+      "level": "CET-4 核心",
+      "zh_context": "敏锐地发现，看出",
+      "zh_general": "发现；认出；地点；斑点",
+      "chunk": "spot a familiar pattern（发现一个熟悉的套路）"
+    },
+    "instinct": {
+      "word": "instinct",
+      "ipa": "/ˈɪnstɪŋkt/",
+      "pos": "n.",
+      "level": "CET-4 进阶",
+      "zh_context": "本能反应，直觉",
+      "zh_general": "本能；直觉；天性",
+      "chunk": "our first instinct（我们的第一本能）"
+    },
+    "strawman": {
+      "word": "strawman",
+      "ipa": "/ˈstrɔːmæn/",
+      "pos": "n.",
+      "level": "思辨高频",
+      "zh_context": "稻草人谬误（曲解对方后加以攻击）",
+      "zh_general": "稻草人；假想敌论点",
+      "chunk": "building a strawman（树稻草人靶子）"
+    },
+    "twist": {
+      "word": "twist",
+      "ipa": "/twɪst/",
+      "pos": "v. / n.",
+      "level": "CET-4 核心",
+      "zh_context": "歪曲，扭曲（原意）",
+      "zh_general": "扭曲；转动；曲折",
+      "chunk": "twist the other person's view（歪曲对方的观点）"
+    },
+    "mocked": {
+      "word": "mock",
+      "ipa": "/mɑːk/",
+      "pos": "v.",
+      "level": "CET-4 进阶",
+      "zh_context": "被嘲弄，被奚落",
+      "zh_general": "嘲笑；模仿；轻视",
+      "chunk": "feeling misunderstood and mocked（感到被曲解和嘲弄）"
+    },
+    "steelmanning": {
+      "word": "steelmanning",
+      "ipa": "/ˈstiːlmænɪŋ/",
+      "pos": "n.",
+      "level": "思辨高频",
+      "zh_context": "钢铁侠论证（先帮对手把论点补到最强）",
+      "zh_general": "强化对手论点法",
+      "chunk": "a practice known as steelmanning（被称为塑钢铁侠的做法）"
+    },
+    "fragile": {
+      "word": "fragile",
+      "ipa": "/ˈfrædʒəl/",
+      "pos": "adj.",
+      "level": "CET-4 进阶",
+      "zh_context": "脆弱的，不堪一击的",
+      "zh_general": "易碎的；脆弱的；虚弱的",
+      "chunk": "a fragile straw figure（不堪一击的稻草人）"
+    },
+    "fairest": {
+      "word": "fair",
+      "ipa": "/fer/",
+      "pos": "adj.",
+      "level": "CET-4 核心",
+      "zh_context": "最公允的，最不偏颇的",
+      "zh_general": "公平的；合理的；相当大的",
+      "chunk": "the strongest, fairest version（最有力、最公允的版本）"
+    },
+    "supply": {
+      "word": "supply",
+      "ipa": "/səˈplaɪ/",
+      "pos": "v. / n.",
+      "level": "CET-4 核心",
+      "zh_context": "补充，提供（论据）",
+      "zh_general": "提供；供应；补给品",
+      "chunk": "actively supply the best evidence（主动补齐最佳证据）"
+    },
+    "evidence": {
+      "word": "evidence",
+      "ipa": "/ˈevɪdəns/",
+      "pos": "n.",
+      "level": "CET-4 核心",
+      "zh_context": "论据，事实依据",
+      "zh_general": "证据；证明；迹象",
+      "chunk": "the best evidence（最有力的证据）"
+    },
+    "shift": {
+      "word": "shift",
+      "ipa": "/ʃɪft/",
+      "pos": "n. / v.",
+      "level": "CET-4 核心",
+      "zh_context": "转变，思路切换",
+      "zh_general": "转移；改变；轮班",
+      "chunk": "this simple shift（这一简单的转变）"
+    },
+    "tense": {
+      "word": "tense",
+      "ipa": "/tens/",
+      "pos": "adj.",
+      "level": "CET-4 核心",
+      "zh_context": "剑拔弩张的，紧张对立的",
+      "zh_general": "紧张的；绷紧的；时态",
+      "chunk": "a tense battle of egos（紧张的意气之争）"
+    },
+    "egos": {
+      "word": "ego",
+      "ipa": "/ˈiːɡoʊ/",
+      "pos": "n.",
+      "level": "CET-4 进阶",
+      "zh_context": "自尊心，好胜面子",
+      "zh_general": "自我；自尊；自负",
+      "chunk": "a tense battle of egos（面子与意气之争）"
+    },
+    "exposes": {
+      "word": "expose",
+      "ipa": "/ɪkˈspoʊz/",
+      "pos": "v.",
+      "level": "CET-4 核心",
+      "zh_context": "暴露，照出（盲区）",
+      "zh_general": "揭露；暴露；使接触",
+      "chunk": "exposes blind spots（照出认知盲区）"
+    },
+    "camps": {
+      "word": "camp",
+      "ipa": "/kæmp/",
+      "pos": "n.",
+      "level": "CET-4 核心",
+      "zh_context": "阵营，派别",
+      "zh_general": "阵营；营地；露营",
+      "chunk": "stuck between two camps（在两个阵营间僵持不下）"
+    },
+    "rebuttal": {
+      "word": "rebuttal",
+      "ipa": "/rɪˈbʌtl/",
+      "pos": "n.",
+      "level": "商务高频",
+      "zh_context": "反驳，回击",
+      "zh_general": "反驳；辩驳；反证",
+      "chunk": "pause your rebuttal（暂停你的反驳）"
+    },
+    "genuinely": {
+      "word": "genuinely",
+      "ipa": "/ˈdʒenjuɪnli/",
+      "pos": "adv.",
+      "level": "CET-4 进阶",
+      "zh_context": "真诚地，真切地",
+      "zh_general": "真正地；由衷地；诚实地",
+      "chunk": "feel genuinely heard（真切感到被倾听）"
+    },
+    "persuade": {
+      "word": "persuade",
+      "ipa": "/pərˈsweɪd/",
+      "pos": "v.",
+      "level": "CET-4 核心",
+      "zh_context": "说服，打动",
+      "zh_general": "说服；劝说；使信服",
+      "chunk": "persuade a tough critic（说服挑剔的反对者）"
+    },
+    "critic": {
+      "word": "critic",
+      "ipa": "/ˈkrɪtɪk/",
+      "pos": "n.",
+      "level": "CET-4 核心",
+      "zh_context": "反对者，批评者",
+      "zh_general": "批评家；评论员；挑剔的人",
+      "chunk": "a tough critic（严苛的反对者）"
+    },
+    "critique": {
+      "word": "critique",
+      "ipa": "/krɪˈtiːk/",
+      "pos": "v. / n.",
+      "level": "CET-4 进阶",
+      "zh_context": "评判，审视批评",
+      "zh_general": "评论；批评；深度剖析",
+      "chunk": "earn the right to critique（赢得批评的资格）"
+    }
+  },
+  "zh_voice": "zh-CN-YunyangNeural",
+  "zh_rate": "1.3x"
+}
