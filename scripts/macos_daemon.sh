@@ -8,8 +8,8 @@ set -euo pipefail
 #   bash scripts/macos_daemon.sh sync-now   # 立即执行一次云端新刊拉取 + Gist 词库同步 + Obsidian 重建
 #   bash scripts/macos_daemon.sh uninstall  # 停止并卸载后台守护服务
 
-SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-REPO_ROOT="$(cd "${SCRIPT_DIR}/.." && pwd)"
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)"
+REPO_ROOT="$(cd "${SCRIPT_DIR}/.." && pwd -P)"
 LOG_DIR="${REPO_ROOT}/data/logs"
 LAUNCH_DIR="${HOME}/Library/LaunchAgents"
 
