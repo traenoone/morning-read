@@ -259,17 +259,45 @@
   }
 
   function syncOverlayLock() {
+    const ws = $("word-sheet");
+    const wordSheetBlocking = Boolean(ws?.classList.contains("open") && !ws.classList.contains("anchored"));
     const anyOpen =
       $("archive-drawer")?.classList.contains("open") ||
       $("vocab-drawer")?.classList.contains("open") ||
       $("finisher-modal")?.classList.contains("open") ||
-      $("deck-modal")?.classList.contains("open");
-    if (anyOpen && !document.body.classList.contains("overlay-locked")) {
-      state.lockedScrollY = window.scrollY || 0;
+      $("deck-modal")?.classList.contains("open") ||
+      wordSheetBlocking;
+    const isLocked = document.body.classList.contains("overlay-locked");
+    if (anyOpen && !isLocked) {
+      state.lockedScrollY = window.scrollY || document.documentElement.scrollTop || 0;
+      document.documentElement.style.setProperty("--lock-scroll-y", `${state.lockedScrollY}px`);
+      document.documentElement.classList.add("overlay-locked");
       document.body.classList.add("overlay-locked");
-    } else if (!anyOpen && document.body.classList.contains("overlay-locked")) {
+    } else if (!anyOpen && isLocked) {
+      const restoreY = state.lockedScrollY || 0;
+      document.documentElement.classList.remove("overlay-locked");
       document.body.classList.remove("overlay-locked");
+      document.documentElement.style.removeProperty("--lock-scroll-y");
+      window.scrollTo(0, restoreY);
     }
+  }
+
+  function initOverlayScrollGuard() {
+    document.addEventListener(
+      "touchmove",
+      (e) => {
+        if (!document.body.classList.contains("overlay-locked")) return;
+        const scroller = e.target.closest(".sheet-scroll-list, .word-sheet, .finisher-paper-card, .deck-stage");
+        if (!scroller) {
+          e.preventDefault();
+          return;
+        }
+        if (scroller.classList.contains("sheet-scroll-list") && scroller.scrollHeight <= scroller.clientHeight + 1) {
+          e.preventDefault();
+        }
+      },
+      { passive: false }
+    );
   }
 
   function initViewportKeyboardGuard() {
@@ -2193,6 +2221,7 @@
     $("word-sheet-backdrop").classList.add("open");
     $("word-sheet").classList.add("open");
     $("word-sheet").setAttribute("aria-hidden", "false");
+    syncOverlayLock();
 
     if ($("chk-autoplay-word").checked) {
       pronounceText(info.word, "us");
@@ -2255,6 +2284,7 @@
       ws.setAttribute("aria-hidden", "true");
     }
     document.querySelectorAll(".word-token.active-word").forEach((el) => el.classList.remove("active-word"));
+    syncOverlayLock();
   }
 
   function initWordSheetSwipe() {
@@ -5001,38 +5031,59 @@
     }
 
     const curDate = state.currentIssue?.date || "";
-    container.innerHTML = state.tracks
-      .map((trk, tIdx) => {
-        const st = getTrackStats(trk);
+    const totalIssues = (state.manifest || []).length;
+    const enriched = state.tracks.map((trk, origIdx) => ({
+      trk,
+      origIdx,
+      st: getTrackStats(trk)
+    }));
+    const completedCount = enriched.filter((e) => e.st.isCompleted).length;
+    // Keep incomplete tracks first (preserving curated order), sink completed tracks softly below
+    const ordered = [...enriched].sort((a, b) => {
+      if (a.st.isCompleted !== b.st.isCompleted) return a.st.isCompleted ? 1 : -1;
+      return a.origIdx - b.origIdx;
+    });
+    const firstIncompleteId = ordered.find((e) => !e.st.isCompleted)?.trk.id || "";
+
+    const overviewHtml = `
+      <div class="tracks-overview-strip">
+        <span class="tracks-overview-kicker tabular">${state.tracks.length} 条专题路径${completedCount > 0 ? ` · 已通关 ${completedCount} 条` : ""} · 共 ${totalIssues} 期</span>
+        <span class="tracks-overview-note">选一条专题按课表连读，播完自动续播下一课</span>
+      </div>
+    `;
+
+    const cardsHtml = ordered
+      .map(({ trk, st }) => {
         const isActiveTrack = state.activeTrackId === trk.id;
         const hasCurrent = trk.items.some((it) => it.date === curDate);
         const isOpen =
           typeof state.expandedTrackIds[trk.id] === "boolean"
             ? state.expandedTrackIds[trk.id]
-            : isActiveTrack || (tIdx === 0 && !state.activeTrackId);
+            : !st.isCompleted && (isActiveTrack || (!state.activeTrackId && trk.id === firstIncompleteId));
 
         const ctaLabel = st.isCompleted
           ? "重温第 1 课"
           : st.doneCount > 0
             ? `继续第 ${st.nextIdx + 1} 课`
-            : "开始专题";
+            : "开启此专题";
 
         const lessonsHtml = trk.items
           .map((item, idx) => {
             const isCurr = curDate === item.date;
             const info = getIssueStatusInfo(item.date);
             const mainTitle = (item.title_zh || "").split("：")[0].split(":")[0].trim();
+            const modelName = cleanModelTitle(item.mental_model_name || "");
             const badge = info.isStamped
               ? `<span class="track-lesson-state is-done" aria-label="已完卷">✓</span>`
               : isCurr
-                ? `<span class="track-lesson-state is-curr">当前</span>`
+                ? `<span class="track-lesson-state is-curr" aria-label="当前阅读">●</span>`
                 : `<span class="track-lesson-state tabular">${String(idx + 1).padStart(2, "0")}</span>`;
             return `
               <button type="button" class="track-lesson-row ${isCurr ? "current" : ""} ${info.isStamped ? "is-done" : ""}" data-track-id="${escapeAttr(trk.id)}" data-track-lesson="${escapeAttr(item.date)}">
                 ${badge}
                 <span class="track-lesson-body">
                   <span class="track-lesson-title">${escapeHtml(mainTitle)}</span>
-                  <span class="track-lesson-model">${escapeHtml(cleanModelTitle(item.mental_model_name || ""))}</span>
+                  ${modelName ? `<span class="track-lesson-model">${escapeHtml(modelName)}</span>` : ""}
                 </span>
                 <span class="track-lesson-arrow" aria-hidden="true">›</span>
               </button>
@@ -5041,10 +5092,10 @@
           .join("");
 
         return `
-          <details class="track-card ${trk.featured ? "is-featured" : ""} ${isActiveTrack ? "is-active" : ""}" data-track-card="${escapeAttr(trk.id)}" ${isOpen ? "open" : ""} style="--track-accent:${escapeAttr(trk.accent || "#c04c36")}">
+          <details class="track-card ${trk.featured ? "is-featured" : ""} ${isActiveTrack ? "is-active" : ""} ${st.isCompleted ? "is-completed" : ""}" data-track-card="${escapeAttr(trk.id)}" ${isOpen ? "open" : ""} style="--track-accent:${escapeAttr(trk.accent || "#c04c36")}">
             <summary class="track-card-summary">
               <div class="track-card-top">
-                <span class="track-badge">${escapeHtml(trk.badge || "专题")}</span>
+                <span class="track-badge"><span class="track-badge-dot" aria-hidden="true"></span>${escapeHtml(trk.badge || "专题")}</span>
                 <span class="track-progress-text tabular">
                   ${st.isCompleted ? `<span class="track-complete-pill">已通关</span>` : `${st.doneCount} / ${st.total} 课`}
                 </span>
@@ -5053,7 +5104,10 @@
               <p class="track-card-sub">${escapeHtml(trk.subtitle || "")}</p>
               <div class="track-card-foot">
                 <div class="track-bar" aria-hidden="true"><span style="width:${st.pct}%"></span></div>
-                <span class="track-expand-hint">${hasCurrent ? "本篇在此专题" : "展开课表"} ▾</span>
+                <span class="track-expand-hint">
+                  <span>${hasCurrent ? "本篇在此" : "课表"}</span>
+                  <svg class="track-expand-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+                </span>
               </div>
             </summary>
             <div class="track-card-drawer">
@@ -5061,7 +5115,7 @@
                 <button type="button" class="track-start-btn" data-start-track="${escapeAttr(trk.id)}">
                   ${escapeHtml(ctaLabel)}
                 </button>
-                ${isActiveTrack ? `<span class="track-active-tag">连播中</span>` : ""}
+                ${isActiveTrack ? `<span class="track-active-tag">● 连播中</span>` : `<span class="track-count-note tabular">共 ${st.total} 篇</span>`}
               </div>
               <div class="track-lessons-list">${lessonsHtml}</div>
             </div>
@@ -5069,6 +5123,8 @@
         `;
       })
       .join("");
+
+    container.innerHTML = overviewHtml + cardsHtml;
 
     container.querySelectorAll(".track-card").forEach((det) => {
       det.addEventListener("toggle", () => {
@@ -5087,41 +5143,78 @@
     // 1. New-User 7-Day Starter Banner
     const starterEl = $("starter-welcome-banner");
     if (starterEl) {
-      const hasStarter = Boolean(getTrackById("starter-7"));
+      const starterTrack = getTrackById("starter-7");
       const shouldShowStarter =
-        hasStarter &&
+        Boolean(starterTrack) &&
         stampedCount === 0 &&
         !state.starterDismissed &&
         !state.activeTrackId &&
         totalIssues >= 5;
       starterEl.classList.toggle("hidden", !shouldShowStarter);
-      const txtEl = $("starter-banner-text");
-      if (txtEl && totalIssues > 0) {
-        txtEl.textContent = `首次加入，不知从 ${totalIssues} 期哪篇开始？试试严选 7 日思维破冰营。`;
+      if (starterTrack && shouldShowStarter) {
+        const metaEl = $("starter-banner-meta");
+        if (metaEl) {
+          metaEl.textContent = `${starterTrack.items.length} 天 · ${starterTrack.items.length} 个思维模型`;
+        }
+        const txtEl = $("starter-banner-text");
+        if (txtEl && totalIssues > 0) {
+          txtEl.textContent = `已从 ${totalIssues} 期中精选 ${starterTrack.items.length} 篇高密度入门课，覆盖行动、表达与决策，每篇只需 5 分钟。`;
+        }
+        const chipsEl = $("starter-banner-chips");
+        if (chipsEl) {
+          const previewItems = starterTrack.items.slice(0, 3);
+          const restCount = Math.max(0, starterTrack.items.length - previewItems.length);
+          chipsEl.innerHTML =
+            previewItems
+              .map((it, i) => {
+                const shortTitle = (it.title_zh || "").split("：")[0].split(":")[0].trim();
+                return `<span class="starter-preview-chip"><em class="tabular">D${i + 1}</em>${escapeHtml(shortTitle)}</span>`;
+              })
+              .join("") +
+            (restCount > 0 ? `<span class="starter-preview-chip is-more tabular">+${restCount} 课</span>` : "");
+        }
       }
     }
 
     // 2. Active Track Context Strip
     const activeBanner = $("active-track-banner");
     const activeCtx = getActiveTrackContext(curDate);
+    const activeStats = activeCtx ? getTrackStats(activeCtx.track) : null;
     if (activeBanner) {
-      if (activeCtx) {
+      if (activeCtx && activeStats) {
         activeBanner.classList.remove("hidden");
+        activeBanner.classList.toggle("is-completed", activeStats.isCompleted);
         activeBanner.style.setProperty("--track-accent", activeCtx.track.accent || "#c04c36");
         $("active-track-title").textContent = activeCtx.track.title;
-        $("active-track-step").textContent = `第 ${activeCtx.index + 1} / ${activeCtx.total} 课`;
+        $("active-track-step").textContent = activeStats.isCompleted
+          ? "已通关"
+          : `第 ${activeCtx.index + 1} / ${activeCtx.total} 课`;
         const nextBtn = $("btn-active-track-next");
         if (nextBtn) {
-          if (activeCtx.nextItem) {
+          if (activeStats.isCompleted) {
+            nextBtn.textContent = "换一条专题 ›";
+            nextBtn.dataset.jumpDate = "";
+            nextBtn.dataset.action = "pick-next-track";
+            nextBtn.classList.remove("hidden");
+          } else if (activeCtx.nextItem) {
             nextBtn.textContent = "下一课 ›";
             nextBtn.dataset.jumpDate = activeCtx.nextItem.date;
+            nextBtn.dataset.action = "jump";
+            nextBtn.classList.remove("hidden");
+          } else if (activeStats.nextItem && activeStats.nextItem.date !== curDate) {
+            nextBtn.textContent = `补第 ${activeStats.nextIdx + 1} 课 ›`;
+            nextBtn.dataset.jumpDate = activeStats.nextItem.date;
+            nextBtn.dataset.action = "jump";
             nextBtn.classList.remove("hidden");
           } else {
+            nextBtn.dataset.jumpDate = "";
+            nextBtn.dataset.action = "";
             nextBtn.classList.add("hidden");
           }
         }
       } else {
         activeBanner.classList.add("hidden");
+        activeBanner.classList.remove("is-completed");
       }
     }
 
@@ -5137,12 +5230,25 @@
     let recKicker = "顺藤摸瓜 · 同主题连读";
     let recCta = "翻开下一篇";
 
-    if (activeCtx && activeCtx.nextItem) {
+    if (activeCtx && activeStats && activeStats.isCompleted) {
+      const nextTrack = (state.tracks || []).find(
+        (t) => t.id !== activeCtx.track.id && !getTrackStats(t).isCompleted
+      );
+      if (nextTrack) {
+        const nextTrackSt = getTrackStats(nextTrack);
+        recItem = nextTrackSt.nextItem || nextTrack.items[0] || null;
+        recTrack = nextTrack;
+        recKicker = `「${activeCtx.track.title}」已通关 · 开启进阶专题`;
+        recCta = `开启「${nextTrack.badge || nextTrack.title}」`;
+      }
+    } else if (activeCtx && activeCtx.nextItem) {
       recItem = activeCtx.nextItem;
       recTrack = activeCtx.track;
       recKicker = `${activeCtx.track.badge || "专题"} · 下一课（第 ${activeCtx.index + 2} / ${activeCtx.total} 课）`;
       recCta = "继续专题下一课";
-    } else {
+    }
+
+    if (!recItem) {
       // Find matching category track and pick the next unread issue after current
       const catTrack = (state.tracks || []).find(
         (t) => t.category && t.category === state.currentIssue.category
@@ -6266,6 +6372,12 @@
       $("starter-welcome-banner")?.classList.add("hidden");
     });
 
+    $("btn-browse-starter-tracks")?.addEventListener("click", () => {
+      haptic("selection");
+      setArchiveView("tracks");
+      openSideSheet("archive-drawer");
+    });
+
     $("btn-active-track-open")?.addEventListener("click", () => {
       haptic("selection");
       if (state.activeTrackId) {
@@ -6277,7 +6389,13 @@
 
     $("btn-active-track-next")?.addEventListener("click", () => {
       haptic("selection");
-      const nextDate = $("btn-active-track-next")?.dataset.jumpDate;
+      const btn = $("btn-active-track-next");
+      if (btn?.dataset.action === "pick-next-track") {
+        setArchiveView("tracks");
+        openSideSheet("archive-drawer");
+        return;
+      }
+      const nextDate = btn?.dataset.jumpDate;
       if (nextDate) {
         loadIssueByDate(nextDate, { animateEnter: true }).catch(() => {
           showToast("加载文章失败，请检查网络连接");
@@ -6301,7 +6419,7 @@
       const card = $("next-read-card");
       const recDate = card?.dataset.recDate;
       const recTrackId = card?.dataset.recTrackId;
-      if (recTrackId && !state.activeTrackId) {
+      if (recTrackId && recTrackId !== state.activeTrackId) {
         setActiveTrack(recTrackId, { silent: true });
       }
       if (recDate) {
@@ -6314,6 +6432,7 @@
 
   async function bootstrap() {
     initViewportKeyboardGuard();
+    initOverlayScrollGuard();
     initTelegramMiniApp();
     initThemeAndPrefs();
     initWordSheetSwipe();

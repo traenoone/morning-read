@@ -144,17 +144,23 @@
   <div class="app-shell">
     <main class="editorial-main">
       <article id="issue-container" class="show-chunks show-highlights show-spotlight mode-bilingual">
-        <!-- New-User 7-Day Starter Pack Welcome Strip (Auto-hides after 1st checkin or dismiss) -->
-        <div id="starter-welcome-banner" class="starter-banner hidden" role="region" aria-label="新手 7 日起跑线">
-          <div class="starter-banner-copy">
-            <span class="starter-banner-badge">新手起跑线</span>
-            <p id="starter-banner-text" class="starter-banner-text">首次加入，不知从 36 期哪篇开始？试试严选 7 日思维破冰营。</p>
-          </div>
-          <div class="starter-banner-actions">
-            <button type="button" id="btn-start-onboarding-track" class="starter-banner-cta">开启 7 日营</button>
+        <!-- New-User 7-Day Starter Pack Welcome Card (Auto-hides after 1st checkin or dismiss) -->
+        <section id="starter-welcome-banner" class="starter-banner hidden" role="region" aria-label="新手 7 日起跑线">
+          <div class="starter-banner-top">
+            <div class="starter-banner-eyebrow">
+              <span class="starter-banner-badge">新手起跑线</span>
+              <span id="starter-banner-meta" class="starter-banner-meta tabular">7 天 · 7 个思维模型</span>
+            </div>
             <button type="button" id="btn-dismiss-starter" class="starter-banner-close" aria-label="关闭引导">✕</button>
           </div>
-        </div>
+          <h2 class="starter-banner-title">首次来到 Cadence？从 7 日思维破冰营开始</h2>
+          <p id="starter-banner-text" class="starter-banner-text">已从 36 期中精选 7 篇高密度入门课，覆盖行动、表达与决策，每篇只需 5 分钟。</p>
+          <div id="starter-banner-chips" class="starter-banner-chips" aria-label="破冰营精选课表预览"></div>
+          <div class="starter-banner-actions">
+            <button type="button" id="btn-start-onboarding-track" class="starter-banner-cta">开启 7 日破冰营</button>
+            <button type="button" id="btn-browse-starter-tracks" class="starter-banner-secondary">浏览全部专题 ›</button>
+          </div>
+        </section>
 
         <!-- Active Learning Track Context Strip -->
         <div id="active-track-banner" class="active-track-banner hidden" role="region" aria-label="当前学习专题">
