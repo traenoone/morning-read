@@ -144,6 +144,31 @@
   <div class="app-shell">
     <main class="editorial-main">
       <article id="issue-container" class="show-chunks show-highlights show-spotlight mode-bilingual">
+        <!-- New-User 7-Day Starter Pack Welcome Strip (Auto-hides after 1st checkin or dismiss) -->
+        <div id="starter-welcome-banner" class="starter-banner hidden" role="region" aria-label="新手 7 日起跑线">
+          <div class="starter-banner-copy">
+            <span class="starter-banner-badge">新手起跑线</span>
+            <p id="starter-banner-text" class="starter-banner-text">首次加入，不知从 36 期哪篇开始？试试严选 7 日思维破冰营。</p>
+          </div>
+          <div class="starter-banner-actions">
+            <button type="button" id="btn-start-onboarding-track" class="starter-banner-cta">开启 7 日营</button>
+            <button type="button" id="btn-dismiss-starter" class="starter-banner-close" aria-label="关闭引导">✕</button>
+          </div>
+        </div>
+
+        <!-- Active Learning Track Context Strip -->
+        <div id="active-track-banner" class="active-track-banner hidden" role="region" aria-label="当前学习专题">
+          <button type="button" id="btn-active-track-open" class="active-track-info" title="在目录中查看本专题课表">
+            <span class="active-track-dot" aria-hidden="true"></span>
+            <span id="active-track-title" class="active-track-title">专题路径</span>
+            <span id="active-track-step" class="active-track-step tabular">第 1 / 7 课</span>
+          </button>
+          <div class="active-track-actions">
+            <button type="button" id="btn-active-track-next" class="active-track-next-btn">下一课 ›</button>
+            <button type="button" id="btn-exit-track" class="active-track-exit-btn" title="退出专题连播" aria-label="退出专题连播">✕</button>
+          </div>
+        </div>
+
         <!-- Newspaper-Quiet Masthead -->
         <header class="article-header">
           <div class="article-kicker-row">
@@ -235,6 +260,22 @@
                   <button type="button" id="btn-open-finisher" class="btn-view-card">查看完卷日签</button>
                   <button type="button" id="btn-undo-checkin" class="btn-undo-link">撤销</button>
                 </div>
+              </div>
+            </section>
+
+            <!-- Next Recommended Historical Issue ("顺藤摸瓜 · 专题连读") -->
+            <section id="next-read-card" class="next-read-card hidden" aria-label="推荐连读">
+              <div class="next-read-head">
+                <span id="next-read-kicker" class="next-read-kicker">顺藤摸瓜 · 同主题连读</span>
+                <button type="button" id="btn-open-all-tracks" class="next-read-all-btn">全部专题路径 ›</button>
+              </div>
+              <div class="next-read-body">
+                <div class="next-read-meta">
+                  <h3 id="next-read-title" class="next-read-title"></h3>
+                  <p id="next-read-model" class="next-read-model"></p>
+                  <p id="next-read-hook" class="next-read-hook"></p>
+                </div>
+                <button type="button" id="btn-jump-next-read" class="next-read-cta">翻开下一篇</button>
               </div>
             </section>
           </div>
@@ -601,7 +642,11 @@
       </div>
       <button id="btn-close-archive" class="ws-close-btn" aria-label="关闭目录">✕</button>
     </div>
-    <div class="sheet-search-box">
+    <div class="archive-view-switch" role="tablist" aria-label="目录浏览方式">
+      <button type="button" class="archive-view-tab" data-archive-view="tracks" role="tab" aria-selected="false">专题路径</button>
+      <button type="button" class="archive-view-tab active" data-archive-view="date" role="tab" aria-selected="true">按日期</button>
+    </div>
+    <div id="archive-date-controls" class="sheet-search-box">
       <div class="search-input-wrap">
         <svg class="search-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <circle cx="11" cy="11" r="7.5" />
@@ -613,6 +658,7 @@
       <div id="archive-categories" class="filter-chips"></div>
       <div id="archive-tags" class="tag-index-strip"></div>
     </div>
+    <div id="archive-tracks-list" class="sheet-scroll-list hidden"></div>
     <div id="archive-list" class="sheet-scroll-list"></div>
   </aside>
 

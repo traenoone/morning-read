@@ -1,5 +1,5 @@
-const CACHE_NAME = "cadence-studio-v16";
-const APP_SHELL = ["./", "./index.html", "./styles.css", "./app.js", "./manifest.json", "./assets/bot-avatar.png"];
+const CACHE_NAME = "cadence-studio-v17";
+const APP_SHELL = ["./", "./index.html", "./styles.css", "./app.js", "./manifest.json", "./content/tracks.json", "./assets/bot-avatar.png"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(

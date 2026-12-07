@@ -175,6 +175,11 @@
     archiveCategoryFilter: "全部",
     archiveTagFilter: "",
     archiveOpenMonths: {},
+    tracks: [],
+    archiveView: localStorage.getItem("cadence_archive_view_v1") || "",
+    activeTrackId: localStorage.getItem("cadence_active_track_v1") || "",
+    starterDismissed: localStorage.getItem("cadence_starter_dismissed_v1") === "1",
+    expandedTrackIds: {},
     deckOpen: false,
     deckMood: "all",
     deckItems: [],
@@ -2557,12 +2562,14 @@
 
   async function stepIssueTrack(delta, { autoPlay = true } = {}) {
     if (_steppingIssue || !state.manifest || state.manifest.length <= 1) return;
-    const len = state.manifest.length;
     const curDate = state.currentIssue?.date;
-    let idx = state.manifest.findIndex((it) => it.date === curDate);
+    const activeCtx = getActiveTrackContext(curDate);
+    const playlist = activeCtx && activeCtx.items.length > 1 ? activeCtx.items : state.manifest;
+    const len = playlist.length;
+    let idx = playlist.findIndex((it) => it.date === curDate);
     if (idx < 0) idx = 0;
     const nextIdx = (idx + delta + len) % len;
-    const targetItem = state.manifest[nextIdx];
+    const targetItem = playlist[nextIdx];
     if (!targetItem) return;
 
     _steppingIssue = true;
@@ -2603,12 +2610,16 @@
       window.history.replaceState({}, "", url);
       renderIssue(issue);
       // Prefetch adjacent neighbor so rapid double/triple headphone taps stay instant
-      const neighbor = state.manifest[(nextIdx + delta + len) % len];
+      const neighbor = playlist[(nextIdx + delta + len) % len];
       if (neighbor) prefetchIssueJson(neighbor.date);
 
       const num = String(issue.issue_number || nextIdx + 1).padStart(2, "0");
       const mainTitle = (issue.title_zh || "").split("：")[0].split(":")[0].trim();
-      showToast(`${delta > 0 ? "⏭ 下一期" : "⏮ 上一期"}：第 ${num} 期 · ${mainTitle}`);
+      if (activeCtx && activeCtx.items.length > 1) {
+        showToast(`${delta > 0 ? "⏭ 专题下一课" : "⏮ 专题上一课"}：第 ${nextIdx + 1}/${len} 课 · ${mainTitle}`);
+      } else {
+        showToast(`${delta > 0 ? "⏭ 下一期" : "⏮ 上一期"}：第 ${num} 期 · ${mainTitle}`);
+      }
     } catch (err) {
       _preloadedAudioKey = "";
       console.warn("stepIssueTrack failed:", err);
@@ -4876,6 +4887,295 @@
     });
   }
 
+  // ── Learning Tracks & Historical Curriculum ─────────────────
+  function hydrateTracks(rawTracks) {
+    const manifestMap = new Map((state.manifest || []).map((m) => [m.date, m]));
+    const hydrated = (Array.isArray(rawTracks) ? rawTracks : []).map((trk) => {
+      const seen = new Set();
+      const items = [];
+      (trk.dates || []).forEach((dt) => {
+        const m = manifestMap.get(dt);
+        if (m && !seen.has(dt)) {
+          seen.add(dt);
+          items.push(m);
+        }
+      });
+      // Future-proof: automatically append newly published issues of the same category
+      if (trk.category) {
+        const extras = (state.manifest || [])
+          .filter((m) => m.category === trk.category && !seen.has(m.date))
+          .sort((a, b) => (a.date || "").localeCompare(b.date || ""));
+        extras.forEach((m) => {
+          seen.add(m.date);
+          items.push(m);
+        });
+      }
+      return {
+        ...trk,
+        items
+      };
+    });
+    state.tracks = hydrated.filter((t) => t.items.length > 0);
+  }
+
+  function getTrackById(trackId) {
+    if (!trackId) return null;
+    return (state.tracks || []).find((t) => t.id === trackId) || null;
+  }
+
+  function getTrackStats(track) {
+    const items = track?.items || [];
+    const doneCount = items.filter((it) => Boolean(state.checkins[it.date])).length;
+    const firstUnreadIdx = items.findIndex((it) => !state.checkins[it.date]);
+    const nextIdx = firstUnreadIdx >= 0 ? firstUnreadIdx : 0;
+    return {
+      total: items.length,
+      doneCount,
+      pct: items.length ? Math.round((doneCount / items.length) * 100) : 0,
+      isCompleted: items.length > 0 && doneCount >= items.length,
+      nextIdx,
+      nextItem: items[nextIdx] || null
+    };
+  }
+
+  function getActiveTrackContext(dateStr) {
+    const track = getTrackById(state.activeTrackId);
+    if (!track || !dateStr) return null;
+    const index = track.items.findIndex((it) => it.date === dateStr);
+    if (index < 0) return null;
+    const stats = getTrackStats(track);
+    return {
+      track,
+      items: track.items,
+      index,
+      prevItem: index > 0 ? track.items[index - 1] : null,
+      nextItem: index < track.items.length - 1 ? track.items[index + 1] : null,
+      ...stats
+    };
+  }
+
+  function setActiveTrack(trackId, { silent = false } = {}) {
+    state.activeTrackId = trackId || "";
+    try {
+      if (state.activeTrackId) {
+        localStorage.setItem("cadence_active_track_v1", state.activeTrackId);
+      } else {
+        localStorage.removeItem("cadence_active_track_v1");
+      }
+    } catch (_) {}
+    renderLearningJourneyUI();
+    renderArchiveTracks();
+    if (!silent && !state.activeTrackId) {
+      showToast("已切回全库按日期连播");
+    }
+  }
+
+  function setArchiveView(view) {
+    const nextView = view === "tracks" ? "tracks" : "date";
+    state.archiveView = nextView;
+    try {
+      localStorage.setItem("cadence_archive_view_v1", nextView);
+    } catch (_) {}
+    document.querySelectorAll("[data-archive-view]").forEach((btn) => {
+      const isAct = btn.dataset.archiveView === nextView;
+      btn.classList.toggle("active", isAct);
+      btn.setAttribute("aria-selected", isAct ? "true" : "false");
+    });
+    const isTracks = nextView === "tracks";
+    $("archive-date-controls")?.classList.toggle("hidden", isTracks);
+    $("archive-list")?.classList.toggle("hidden", isTracks);
+    $("archive-tracks-list")?.classList.toggle("hidden", !isTracks);
+    if (isTracks) {
+      renderArchiveTracks();
+    } else {
+      renderArchiveList();
+    }
+  }
+
+  function renderArchiveTracks() {
+    const container = $("archive-tracks-list");
+    if (!container) return;
+    if (!state.tracks || state.tracks.length === 0) {
+      container.innerHTML = `<p style="color:var(--ink-tertiary);font-size:13px;padding:12px 4px;">暂无专题路径配置。</p>`;
+      return;
+    }
+
+    const curDate = state.currentIssue?.date || "";
+    container.innerHTML = state.tracks
+      .map((trk, tIdx) => {
+        const st = getTrackStats(trk);
+        const isActiveTrack = state.activeTrackId === trk.id;
+        const hasCurrent = trk.items.some((it) => it.date === curDate);
+        const isOpen =
+          typeof state.expandedTrackIds[trk.id] === "boolean"
+            ? state.expandedTrackIds[trk.id]
+            : isActiveTrack || (tIdx === 0 && !state.activeTrackId);
+
+        const ctaLabel = st.isCompleted
+          ? "重温第 1 课"
+          : st.doneCount > 0
+            ? `继续第 ${st.nextIdx + 1} 课`
+            : "开始专题";
+
+        const lessonsHtml = trk.items
+          .map((item, idx) => {
+            const isCurr = curDate === item.date;
+            const info = getIssueStatusInfo(item.date);
+            const mainTitle = (item.title_zh || "").split("：")[0].split(":")[0].trim();
+            const badge = info.isStamped
+              ? `<span class="track-lesson-state is-done" aria-label="已完卷">✓</span>`
+              : isCurr
+                ? `<span class="track-lesson-state is-curr">当前</span>`
+                : `<span class="track-lesson-state tabular">${String(idx + 1).padStart(2, "0")}</span>`;
+            return `
+              <button type="button" class="track-lesson-row ${isCurr ? "current" : ""} ${info.isStamped ? "is-done" : ""}" data-track-id="${escapeAttr(trk.id)}" data-track-lesson="${escapeAttr(item.date)}">
+                ${badge}
+                <span class="track-lesson-body">
+                  <span class="track-lesson-title">${escapeHtml(mainTitle)}</span>
+                  <span class="track-lesson-model">${escapeHtml(cleanModelTitle(item.mental_model_name || ""))}</span>
+                </span>
+                <span class="track-lesson-arrow" aria-hidden="true">›</span>
+              </button>
+            `;
+          })
+          .join("");
+
+        return `
+          <details class="track-card ${trk.featured ? "is-featured" : ""} ${isActiveTrack ? "is-active" : ""}" data-track-card="${escapeAttr(trk.id)}" ${isOpen ? "open" : ""} style="--track-accent:${escapeAttr(trk.accent || "#c04c36")}">
+            <summary class="track-card-summary">
+              <div class="track-card-top">
+                <span class="track-badge">${escapeHtml(trk.badge || "专题")}</span>
+                <span class="track-progress-text tabular">
+                  ${st.isCompleted ? `<span class="track-complete-pill">已通关</span>` : `${st.doneCount} / ${st.total} 课`}
+                </span>
+              </div>
+              <div class="track-card-title">${escapeHtml(trk.title)}</div>
+              <p class="track-card-sub">${escapeHtml(trk.subtitle || "")}</p>
+              <div class="track-card-foot">
+                <div class="track-bar" aria-hidden="true"><span style="width:${st.pct}%"></span></div>
+                <span class="track-expand-hint">${hasCurrent ? "本篇在此专题" : "展开课表"} ▾</span>
+              </div>
+            </summary>
+            <div class="track-card-drawer">
+              <div class="track-card-cta-row">
+                <button type="button" class="track-start-btn" data-start-track="${escapeAttr(trk.id)}">
+                  ${escapeHtml(ctaLabel)}
+                </button>
+                ${isActiveTrack ? `<span class="track-active-tag">连播中</span>` : ""}
+              </div>
+              <div class="track-lessons-list">${lessonsHtml}</div>
+            </div>
+          </details>
+        `;
+      })
+      .join("");
+
+    container.querySelectorAll(".track-card").forEach((det) => {
+      det.addEventListener("toggle", () => {
+        if (det.dataset.trackCard) {
+          state.expandedTrackIds[det.dataset.trackCard] = det.open;
+        }
+      });
+    });
+  }
+
+  function renderLearningJourneyUI() {
+    const totalIssues = (state.manifest || []).length;
+    const stampedCount = Object.keys(state.checkins || {}).length;
+    const curDate = state.currentIssue?.date || "";
+
+    // 1. New-User 7-Day Starter Banner
+    const starterEl = $("starter-welcome-banner");
+    if (starterEl) {
+      const hasStarter = Boolean(getTrackById("starter-7"));
+      const shouldShowStarter =
+        hasStarter &&
+        stampedCount === 0 &&
+        !state.starterDismissed &&
+        !state.activeTrackId &&
+        totalIssues >= 5;
+      starterEl.classList.toggle("hidden", !shouldShowStarter);
+      const txtEl = $("starter-banner-text");
+      if (txtEl && totalIssues > 0) {
+        txtEl.textContent = `首次加入，不知从 ${totalIssues} 期哪篇开始？试试严选 7 日思维破冰营。`;
+      }
+    }
+
+    // 2. Active Track Context Strip
+    const activeBanner = $("active-track-banner");
+    const activeCtx = getActiveTrackContext(curDate);
+    if (activeBanner) {
+      if (activeCtx) {
+        activeBanner.classList.remove("hidden");
+        activeBanner.style.setProperty("--track-accent", activeCtx.track.accent || "#c04c36");
+        $("active-track-title").textContent = activeCtx.track.title;
+        $("active-track-step").textContent = `第 ${activeCtx.index + 1} / ${activeCtx.total} 课`;
+        const nextBtn = $("btn-active-track-next");
+        if (nextBtn) {
+          if (activeCtx.nextItem) {
+            nextBtn.textContent = "下一课 ›";
+            nextBtn.dataset.jumpDate = activeCtx.nextItem.date;
+            nextBtn.classList.remove("hidden");
+          } else {
+            nextBtn.classList.add("hidden");
+          }
+        }
+      } else {
+        activeBanner.classList.add("hidden");
+      }
+    }
+
+    // 3. End-of-Article "顺藤摸瓜 · 推荐连读" Card
+    const nextCard = $("next-read-card");
+    if (!nextCard || !state.currentIssue || !state.manifest || state.manifest.length <= 1) {
+      nextCard?.classList.add("hidden");
+      return;
+    }
+
+    let recItem = null;
+    let recTrack = null;
+    let recKicker = "顺藤摸瓜 · 同主题连读";
+    let recCta = "翻开下一篇";
+
+    if (activeCtx && activeCtx.nextItem) {
+      recItem = activeCtx.nextItem;
+      recTrack = activeCtx.track;
+      recKicker = `${activeCtx.track.badge || "专题"} · 下一课（第 ${activeCtx.index + 2} / ${activeCtx.total} 课）`;
+      recCta = "继续专题下一课";
+    } else {
+      // Find matching category track and pick the next unread issue after current
+      const catTrack = (state.tracks || []).find(
+        (t) => t.category && t.category === state.currentIssue.category
+      );
+      if (catTrack) {
+        const curIdx = catTrack.items.findIndex((it) => it.date === curDate);
+        const afterCur = curIdx >= 0
+          ? [...catTrack.items.slice(curIdx + 1), ...catTrack.items.slice(0, curIdx)]
+          : catTrack.items;
+        recItem = afterCur.find((it) => it.date !== curDate && !state.checkins[it.date]) || afterCur.find((it) => it.date !== curDate) || null;
+        recTrack = catTrack;
+        recKicker = `顺藤摸瓜 · ${catTrack.title}`;
+      }
+      if (!recItem) {
+        recItem = state.manifest.find((it) => it.date !== curDate && !state.checkins[it.date]) || state.manifest.find((it) => it.date !== curDate);
+      }
+    }
+
+    if (!recItem) {
+      nextCard.classList.add("hidden");
+      return;
+    }
+
+    nextCard.classList.remove("hidden");
+    nextCard.dataset.recDate = recItem.date;
+    nextCard.dataset.recTrackId = recTrack ? recTrack.id : "";
+    $("next-read-kicker").textContent = recKicker;
+    $("next-read-title").textContent = recItem.title_zh || "";
+    $("next-read-model").textContent = cleanModelTitle(recItem.mental_model_name || "");
+    $("next-read-hook").textContent = recItem.hook_zh || "";
+    $("btn-jump-next-read").textContent = recCta;
+  }
+
   // ── Archive & Side Sheets ───────────────────────────────────
   function renderArchiveCategories() {
     const cats = ["全部", ...new Set(state.manifest.map((m) => m.category).filter(Boolean))];
@@ -4919,6 +5219,10 @@
     const progPill = $("archive-progress-pill");
     if (progPill) {
       progPill.textContent = `${stampedIssues} / ${totalIssues} 完卷`;
+    }
+    renderLearningJourneyUI();
+    if (state.archiveView === "tracks") {
+      renderArchiveTracks();
     }
 
     const q = ($("archive-search").value || "").trim().toLowerCase();
@@ -5230,6 +5534,7 @@
         haptic("selection");
         state.archiveCategoryFilter = "全部";
         state.archiveTagFilter = jumpTagBtn.dataset.jumpTag;
+        setArchiveView("date");
         renderArchiveCategories();
         renderArchiveList();
         openSideSheet("archive-drawer");
@@ -5243,6 +5548,44 @@
         state.archiveTagFilter = state.archiveTagFilter === clickedTag ? "" : clickedTag;
         renderArchiveTags();
         renderArchiveList();
+        return;
+      }
+
+      const archiveViewBtn = e.target.closest("[data-archive-view]");
+      if (archiveViewBtn) {
+        haptic("selection");
+        setArchiveView(archiveViewBtn.dataset.archiveView);
+        return;
+      }
+
+      const startTrackBtn = e.target.closest("[data-start-track]");
+      if (startTrackBtn) {
+        haptic("selection");
+        const trk = getTrackById(startTrackBtn.dataset.startTrack);
+        if (trk) {
+          const st = getTrackStats(trk);
+          setActiveTrack(trk.id, { silent: true });
+          closeSideSheets();
+          if (st.nextItem) {
+            loadIssueByDate(st.nextItem.date, { animateEnter: true }).catch(() => {
+              showToast("加载文章失败，请检查网络连接");
+            });
+            showToast(`已进入专题「${trk.title}」· 第 ${st.nextIdx + 1}/${st.total} 课`);
+          }
+        }
+        return;
+      }
+
+      const trackLessonBtn = e.target.closest("[data-track-lesson]");
+      if (trackLessonBtn) {
+        haptic("selection");
+        const trkId = trackLessonBtn.dataset.trackId;
+        const targetDate = trackLessonBtn.dataset.trackLesson;
+        if (trkId) setActiveTrack(trkId, { silent: true });
+        closeSideSheets();
+        loadIssueByDate(targetDate, { animateEnter: true }).catch(() => {
+          showToast("加载文章失败，请检查网络连接");
+        });
         return;
       }
 
@@ -5895,6 +6238,80 @@
     state.syncPushTimer = setTimeout(pushCloudState, 850);
   }
 
+  function initLearningTrackEvents() {
+    $("btn-start-onboarding-track")?.addEventListener("click", () => {
+      haptic("selection");
+      const starter = getTrackById("starter-7") || state.tracks[0];
+      if (!starter) return;
+      state.starterDismissed = true;
+      try {
+        localStorage.setItem("cadence_starter_dismissed_v1", "1");
+      } catch (_) {}
+      const st = getTrackStats(starter);
+      setActiveTrack(starter.id, { silent: true });
+      if (st.nextItem) {
+        loadIssueByDate(st.nextItem.date, { animateEnter: true }).catch(() => {
+          showToast("加载文章失败，请检查网络连接");
+        });
+        showToast(`已开启「${starter.title}」· 第 ${st.nextIdx + 1}/${st.total} 课`);
+      }
+    });
+
+    $("btn-dismiss-starter")?.addEventListener("click", () => {
+      haptic("light");
+      state.starterDismissed = true;
+      try {
+        localStorage.setItem("cadence_starter_dismissed_v1", "1");
+      } catch (_) {}
+      $("starter-welcome-banner")?.classList.add("hidden");
+    });
+
+    $("btn-active-track-open")?.addEventListener("click", () => {
+      haptic("selection");
+      if (state.activeTrackId) {
+        state.expandedTrackIds[state.activeTrackId] = true;
+      }
+      setArchiveView("tracks");
+      openSideSheet("archive-drawer");
+    });
+
+    $("btn-active-track-next")?.addEventListener("click", () => {
+      haptic("selection");
+      const nextDate = $("btn-active-track-next")?.dataset.jumpDate;
+      if (nextDate) {
+        loadIssueByDate(nextDate, { animateEnter: true }).catch(() => {
+          showToast("加载文章失败，请检查网络连接");
+        });
+      }
+    });
+
+    $("btn-exit-track")?.addEventListener("click", () => {
+      haptic("light");
+      setActiveTrack("");
+    });
+
+    $("btn-open-all-tracks")?.addEventListener("click", () => {
+      haptic("selection");
+      setArchiveView("tracks");
+      openSideSheet("archive-drawer");
+    });
+
+    $("btn-jump-next-read")?.addEventListener("click", () => {
+      haptic("selection");
+      const card = $("next-read-card");
+      const recDate = card?.dataset.recDate;
+      const recTrackId = card?.dataset.recTrackId;
+      if (recTrackId && !state.activeTrackId) {
+        setActiveTrack(recTrackId, { silent: true });
+      }
+      if (recDate) {
+        loadIssueByDate(recDate, { animateEnter: true }).catch(() => {
+          showToast("加载文章失败，请检查网络连接");
+        });
+      }
+    });
+  }
+
   async function bootstrap() {
     initViewportKeyboardGuard();
     initTelegramMiniApp();
@@ -5904,6 +6321,7 @@
     initWpmEvents();
     initRetellStudioEvents();
     initDeckEvents();
+    initLearningTrackEvents();
     bindGlobalEvents();
     const pairedNow = checkUrlSyncPairing();
     updateSyncStatusUI();
@@ -5919,21 +6337,40 @@
     }
 
     try {
-      const [, idxResp] = await Promise.all([
+      const [, idxResp, tracksResp] = await Promise.all([
         pullTelegramCloudState(),
-        fetch("content/index.json", { cache: "no-cache" })
+        fetch("content/index.json", { cache: "no-cache" }),
+        fetch("content/tracks.json", { cache: "no-cache" }).catch(() => null)
       ]);
       const idxData = await idxResp.json();
       state.manifest = idxData.issues || [];
+      if (tracksResp && tracksResp.ok) {
+        try {
+          const tracksData = await tracksResp.json();
+          hydrateTracks(tracksData.tracks || []);
+        } catch (_) {}
+      }
       renderArchiveCategories();
+      const defaultArchiveView =
+        state.archiveView ||
+        (Object.keys(state.checkins || {}).length === 0 && state.tracks.length > 0 ? "tracks" : "date");
+      setArchiveView(defaultArchiveView);
       updateDeckMoodCounts();
 
       const params = new URLSearchParams(window.location.search);
       const tgStartParam = window.Telegram?.WebApp?.initDataUnsafe?.start_param || "";
       const tgDateMatch = tgStartParam.match(/\d{4}-\d{2}-\d{2}/);
       const shouldOpenDeck = params.get("deck") === "1" || tgStartParam === "deck";
+      const urlTrackId = params.get("track") || (tgStartParam.startsWith("track_") ? tgStartParam.slice(6) : "");
+      if (urlTrackId && getTrackById(urlTrackId)) {
+        setActiveTrack(urlTrackId, { silent: true });
+      }
       const urlDate = params.get("date") || (tgDateMatch && tgDateMatch[0]);
-      const targetDate = urlDate || (state.manifest[0] && state.manifest[0].date);
+      const trackStartDate =
+        !urlDate && urlTrackId && getTrackById(urlTrackId)
+          ? getTrackStats(getTrackById(urlTrackId)).nextItem?.date
+          : "";
+      const targetDate = urlDate || trackStartDate || (state.manifest[0] && state.manifest[0].date);
       if (targetDate) {
         await loadIssueByDate(targetDate);
       }

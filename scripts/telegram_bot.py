@@ -668,6 +668,206 @@ def set_bot_avatar(token: str, avatar_path: Path | None = None) -> None:
     print(f"✅ 已将 @{me.get('username')} 的线上头像更新为 {target.relative_to(ROOT) if target.is_relative_to(ROOT) else target}", flush=True)
 
 
+def load_tracks_hydrated() -> list[dict]:
+    tracks_path = CONTENT_DIR / "tracks.json"
+    idx_path = CONTENT_DIR / "index.json"
+    if not tracks_path.exists() or not idx_path.exists():
+        return []
+    try:
+        raw_tracks = json.loads(tracks_path.read_text(encoding="utf-8")).get("tracks", [])
+        issues = json.loads(idx_path.read_text(encoding="utf-8")).get("issues", [])
+    except Exception:
+        return []
+    manifest_map = {it.get("date"): it for it in issues if it.get("date")}
+    hydrated: list[dict] = []
+    for trk in raw_tracks:
+        seen: set[str] = set()
+        items: list[dict] = []
+        for dt in trk.get("dates") or []:
+            if dt in manifest_map and dt not in seen:
+                seen.add(dt)
+                items.append(manifest_map[dt])
+        cat = trk.get("category")
+        if cat:
+            extras = sorted(
+                (it for it in issues if it.get("category") == cat and it.get("date") not in seen),
+                key=lambda x: x.get("date", ""),
+            )
+            for it in extras:
+                seen.add(it["date"])
+                items.append(it)
+        if items:
+            hydrated.append({**trk, "items": items})
+    return hydrated
+
+
+def get_subscriber_track_state(cid: str) -> tuple[str, dict[str, int]]:
+    store = load_subscribers(sync_remote=False)
+    rec = (store.get("subscribers") or {}).get(str(cid)) or {}
+    active_track = str(rec.get("active_track") or "")
+    raw_cursors = rec.get("track_cursors") or {}
+    cursors = {str(k): int(v) for k, v in raw_cursors.items() if isinstance(v, (int, float))}
+    return active_track, cursors
+
+
+def update_subscriber_track_state(cid: str, track_id: str, cursor_idx: int | None = None) -> None:
+    cid_str = str(cid).strip()
+    store = load_subscribers(sync_remote=False)
+    subs = store.setdefault("subscribers", {})
+    rec = subs.get(cid_str)
+    if not rec:
+        rec = {
+            "chat_id": cid_str,
+            "first_name": "",
+            "username": "",
+            "role": "owner" if _is_owner(cid_str) else "subscriber",
+            "active": True,
+            "subscribed_at": datetime.now().isoformat(timespec="seconds"),
+        }
+        subs[cid_str] = rec
+    rec["active_track"] = track_id
+    cursors = rec.setdefault("track_cursors", {})
+    if cursor_idx is not None:
+        cursors[track_id] = max(0, int(cursor_idx))
+    rec["updated_at"] = datetime.now().isoformat(timespec="seconds")
+    save_subscribers(store, sync_remote=True)
+
+
+def send_tracks_menu(token: str, cid: str, web_url: str) -> None:
+    tracks = load_tracks_hydrated()
+    if not tracks:
+        tg_api(token, "sendMessage", {"chat_id": cid, "text": "📚 暂未配置专题路径。"})
+        return
+    active_track, cursors = get_subscriber_track_state(cid)
+    lines = [
+        "🧭 <b>Cadence · 体系化专题学习路径</b>",
+        "不想翻日期目录？选一条专题路径，按推荐顺序逐课领取历史精读（卡片 + 双语音频）：",
+        "",
+    ]
+    kb: list[list[dict]] = []
+    for trk in tracks:
+        tid = trk["id"]
+        total = len(trk["items"])
+        done = min(cursors.get(tid, 0), total)
+        mark = "⭐️ " if trk.get("featured") else ("▶️ " if tid == active_track else "📘 ")
+        prog = "已通关 ✅" if done >= total else f"{done}/{total} 课"
+        lines.append(f"{mark}<b>{html.escape(trk['title'])}</b>（{prog}）")
+        kb.append([{"text": f"{mark}{trk['title']} · {prog}", "callback_data": f"track_pick:{tid}"}])
+    tg_api(
+        token,
+        "sendMessage",
+        {
+            "chat_id": cid,
+            "parse_mode": "HTML",
+            "text": "\n".join(lines),
+            "reply_markup": {"inline_keyboard": kb},
+        },
+    )
+
+
+def send_track_detail(token: str, cid: str, track_id: str, web_url: str) -> None:
+    tracks = load_tracks_hydrated()
+    trk = next((t for t in tracks if t["id"] == track_id), None)
+    if not trk:
+        tg_api(token, "sendMessage", {"chat_id": cid, "text": "未找到该专题路径，请发 /tracks 重新选择。"})
+        return
+    _, cursors = get_subscriber_track_state(cid)
+    total = len(trk["items"])
+    cursor = min(cursors.get(track_id, 0), total)
+    next_idx = cursor if cursor < total else 0
+    update_subscriber_track_state(cid, track_id)
+
+    lines = [
+        f"🎯 <b>{html.escape(trk['title'])}</b>",
+        f"<i>{html.escape(trk.get('subtitle', ''))}</i>",
+        "",
+        "<b>课表顺序：</b>",
+    ]
+    for i, it in enumerate(trk["items"]):
+        main_title = (it.get("title_zh") or "").split("：")[0].split(":")[0].strip()
+        if i < cursor:
+            icon = "✅"
+        elif i == next_idx:
+            icon = "👉"
+        else:
+            icon = f"{i + 1}."
+        lines.append(f"{icon} 第 {i + 1} 课 · {html.escape(main_title)}")
+
+    cta_text = (
+        f"🎧 重温第 1/{total} 课"
+        if cursor >= total
+        else f"🎧 领取第 {next_idx + 1}/{total} 课（卡片+音频）"
+    )
+    kb: list[list[dict]] = [[{"text": cta_text, "callback_data": f"track_send:{track_id}:{next_idx}"}]]
+    if web_url.startswith("https://"):
+        sep = "&" if "?" in web_url else "?"
+        kb.append(
+            [
+                {
+                    "text": "📖 在晨读小程序开启本专题连播",
+                    "web_app": {"url": f"{web_url}{sep}track={urllib.parse.quote(track_id)}"},
+                }
+            ]
+        )
+    kb.append([{"text": "⬅️ 返回全部专题", "callback_data": "track_menu"}])
+    tg_api(
+        token,
+        "sendMessage",
+        {
+            "chat_id": cid,
+            "parse_mode": "HTML",
+            "text": "\n".join(lines),
+            "reply_markup": {"inline_keyboard": kb},
+        },
+    )
+
+
+def send_track_lesson(token: str, cid: str, track_id: str, idx: int, web_url: str) -> None:
+    tracks = load_tracks_hydrated()
+    trk = next((t for t in tracks if t["id"] == track_id), None)
+    if not trk or idx < 0 or idx >= len(trk["items"]):
+        tg_api(token, "sendMessage", {"chat_id": cid, "text": "该课程不存在，请发 /tracks 查看最新课表。"})
+        return
+    item = trk["items"][idx]
+    total = len(trk["items"])
+    push_issue(token, cid, item["date"], web_url)
+    next_cursor = max(idx + 1, get_subscriber_track_state(cid)[1].get(track_id, 0))
+    update_subscriber_track_state(cid, track_id, cursor_idx=next_cursor)
+
+    if idx + 1 < total:
+        next_item = trk["items"][idx + 1]
+        next_title = (next_item.get("title_zh") or "").split("：")[0].split(":")[0].strip()
+        kb = [
+            [
+                {
+                    "text": f"⏭ 领取下一课（第 {idx + 2}/{total} 课 · {next_title[:12]}）",
+                    "callback_data": f"track_send:{track_id}:{idx + 1}",
+                }
+            ],
+            [{"text": "🧭 查看全部专题", "callback_data": "track_menu"}],
+        ]
+        msg_text = (
+            f"📍 <b>{html.escape(trk['title'])}</b> · 已送达第 <b>{idx + 1}/{total}</b> 课\n"
+            f"读完随时点击下方按钮，按顺序领取下一课。"
+        )
+    else:
+        kb = [[{"text": "🧭 选择下一个专题", "callback_data": "track_menu"}]]
+        msg_text = (
+            f"🎉 <b>恭喜通关「{html.escape(trk['title'])}」全部 {total} 课！</b>\n"
+            f"可以点击下方按钮开启下一条思维模型专题。"
+        )
+    tg_api(
+        token,
+        "sendMessage",
+        {
+            "chat_id": cid,
+            "parse_mode": "HTML",
+            "text": msg_text,
+            "reply_markup": {"inline_keyboard": kb},
+        },
+    )
+
+
 def configure_bot_profile(token: str, web_url: str) -> None:
     me = tg_api(token, "getMe")
     tg_api(
@@ -676,6 +876,7 @@ def configure_bot_profile(token: str, web_url: str) -> None:
         {
             "commands": [
                 {"command": "today", "description": "获取最新一期双语精读海报与伴听音频"},
+                {"command": "tracks", "description": "选择体系化专题路径（含新手 7 日起跑线）"},
                 {"command": "history", "description": "浏览往期归档并点选重温"},
                 {"command": "subscribe", "description": "订阅每日 07:00 自动早读推送"},
                 {"command": "unsubscribe", "description": "取消每日自动推送（可随时重新订阅）"},
@@ -1096,6 +1297,15 @@ def cmd_serve(token: str, allowed_chat_id: str | None, web_url: str) -> None:
                     if data.startswith("issue:"):
                         d_target = data.split(":", 1)[1]
                         push_issue(token, cid, d_target, web_url)
+                    elif data == "track_menu":
+                        send_tracks_menu(token, cid, web_url)
+                    elif data.startswith("track_pick:"):
+                        tid = data.split(":", 1)[1]
+                        send_track_detail(token, cid, tid, web_url)
+                    elif data.startswith("track_send:"):
+                        parts = data.split(":")
+                        if len(parts) == 3 and parts[2].isdigit():
+                            send_track_lesson(token, cid, parts[1], int(parts[2]), web_url)
                     continue
 
                 msg = u.get("message")
@@ -1271,6 +1481,7 @@ def cmd_serve(token: str, allowed_chat_id: str | None, web_url: str) -> None:
                                 f"✅ 已为你开启<b>每日 07:00 自动早读推送</b>（随时可发 /unsubscribe 取消）。\n\n"
                                 "每天 12 分钟 1:1 双语刻意练习：\n"
                                 "• /today — 获取最新一期双语精读卡片 + 锁屏伴听音频\n"
+                                "• /tracks — 选择体系化专题路径（新手推荐 7 日起跑线）\n"
                                 "• /history — 查看历史归档列表并点选重温\n"
                                 "• /subscribe / /unsubscribe — 开启或关闭每日自动推送\n"
                                 f"{extra_owner_help}"
@@ -1399,6 +1610,7 @@ def cmd_serve(token: str, allowed_chat_id: str | None, web_url: str) -> None:
                                 f"🧭 <b>Cadence · 晨读 Studio 使用指南</b>（Chat ID: <code>{cid}</code>）\n\n"
                                 "• 点击左下角蓝色 <b>「晨读」</b> 按钮或卡片内按钮，打开早读小程序（点词发音、内置复述录音、语块遮罩自测）\n"
                                 "• /today — 重新推送最新一期早读卡片 + 音频\n"
+                                "• /tracks — 选择体系化专题路径并逐课领取历史精读\n"
                                 "• /history — 浏览最近归档列表\n"
                                 "• /subscribe / /unsubscribe — 开启或退订每日 07:00 自动推送\n"
                                 f"{owner_lines}"
@@ -1455,6 +1667,8 @@ def cmd_serve(token: str, allowed_chat_id: str | None, web_url: str) -> None:
                     tg_api(token, "sendMessage", build_mobile_sync_payload(cid, web_url))
                 elif text.startswith("/today"):
                     push_issue(token, cid, None, web_url)
+                elif text.startswith("/tracks"):
+                    send_tracks_menu(token, cid, web_url)
                 elif text.startswith("/history"):
                     idx = json.loads((CONTENT_DIR / "index.json").read_text(encoding="utf-8"))
                     issues = idx.get("issues", [])[:10]
