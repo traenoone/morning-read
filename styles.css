@@ -698,7 +698,7 @@ body.chrome-hidden .nav-bar {
   will-change: transform, opacity;
 }
 
-body.chrome-hidden .sticky-toolbar-wrap {
+body.toolbar-hidden .sticky-toolbar-wrap {
   transform: translate3d(0, -135%, 0);
   opacity: 0;
   pointer-events: none;
@@ -4908,7 +4908,7 @@ body.chrome-hidden .sticky-toolbar-wrap {
 .back-to-top-btn {
   position: fixed;
   right: 16px;
-  bottom: calc(68px + env(safe-area-inset-bottom, 0px));
+  bottom: calc(156px + env(safe-area-inset-bottom, 0px));
   z-index: 44;
   width: 38px;
   height: 38px;
@@ -4926,7 +4926,11 @@ body.chrome-hidden .sticky-toolbar-wrap {
   opacity: 0;
   pointer-events: none;
   transform: translate3d(0, 12px, 0) scale(0.88);
-  transition: opacity 0.22s ease, transform 0.26s var(--spring), color 0.16s ease;
+  transition: opacity 0.22s ease, transform 0.26s var(--spring), bottom 0.26s var(--spring), color 0.16s ease;
+}
+
+body.dock-tucked .back-to-top-btn {
+  bottom: calc(68px + env(safe-area-inset-bottom, 0px));
 }
 
 .back-to-top-btn.is-visible {
@@ -4944,7 +4948,8 @@ body.chrome-hidden .sticky-toolbar-wrap {
 }
 
 @media (min-width: 768px) {
-  .back-to-top-btn {
+  .back-to-top-btn,
+  body.dock-tucked .back-to-top-btn {
     right: 26px;
     bottom: calc(26px + env(safe-area-inset-bottom, 0px));
   }

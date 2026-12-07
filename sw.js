@@ -1,4 +1,4 @@
-const CACHE_NAME = "cadence-studio-v15";
+const CACHE_NAME = "cadence-studio-v16";
 const APP_SHELL = ["./", "./index.html", "./styles.css", "./app.js", "./manifest.json", "./assets/bot-avatar.png"];
 
 self.addEventListener("install", (event) => {
@@ -85,14 +85,27 @@ async function serveAudioWithRangeSupport(request) {
   });
 }
 
+const MAX_CACHED_AUDIO = 12;
 const warmingUrls = new Set();
+
+async function trimAudioCache(cache) {
+  try {
+    const keys = await cache.keys();
+    const audioKeys = keys.filter((req) => new URL(req.url).pathname.endsWith(".mp3"));
+    if (audioKeys.length > MAX_CACHED_AUDIO) {
+      const overflow = audioKeys.length - MAX_CACHED_AUDIO;
+      await Promise.all(audioKeys.slice(0, overflow).map((req) => cache.delete(req)));
+    }
+  } catch (_) {}
+}
+
 function eventWaitWarmup(cache, cleanUrl) {
   if (warmingUrls.has(cleanUrl)) return;
   warmingUrls.add(cleanUrl);
   fetch(cleanUrl)
     .then((resp) => {
       if (resp.ok && resp.status === 200) {
-        return cache.put(cleanUrl, resp.clone());
+        return cache.put(cleanUrl, resp.clone()).then(() => trimAudioCache(cache));
       }
     })
     .catch(() => {})

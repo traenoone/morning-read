@@ -37,7 +37,7 @@ jobs:
       - name: Install Fonts, Gemini SDK, Pillow & Neural TTS
         run: |
           sudo apt-get update && sudo apt-get install -y --no-install-recommends fonts-noto-cjk fonts-dejavu-core
-          pip install -U "google-genai>=3.5.0" edge-tts pillow
+          pip install -U google-genai edge-tts pillow
 
       - name: Generate Today's Issue & Build Audio + Obsidian Graph
         env:

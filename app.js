@@ -370,6 +370,7 @@
     if (state.dockTucked === next) return;
     state.dockTucked = next;
     wrap.classList.toggle("is-tucked", next);
+    document.body.classList.toggle("dock-tucked", next);
     updateMiniDockReadout();
   }
 
@@ -445,20 +446,26 @@
         recordArticleScrollProgress(pct);
       }
 
-      // Smart Headroom (hide topbar & filter bar on scroll-down; reveal on gentle scroll-up)
+      // Smart Headroom (hide topbar & sticky filter bar on scroll-down; reveal on gentle scroll-up)
       // + Subtle Back-to-Top pill (only visible when scrolling up deep in article)
       const backTopBtn = $("btn-back-to-top");
+      const stickyWrap = document.querySelector(".sticky-toolbar-wrap");
       const aaOpen = $("aa-popover") && !$("aa-popover").classList.contains("hidden");
+      const audioEl = $("main-audio");
       if (!state.deckOpen && !document.body.classList.contains("overlay-locked")) {
         if (curY < 76) {
-          document.body.classList.remove("chrome-hidden");
+          document.body.classList.remove("chrome-hidden", "toolbar-hidden");
           backTopBtn?.classList.remove("is-visible");
         } else if (!aaOpen && !state.speedPopoverOpen) {
           if (dy > 14 && curY > 110) {
             document.body.classList.add("chrome-hidden");
+            // Only hide the sticky filter bar once it has actually reached sticky top
+            if (stickyWrap && stickyWrap.getBoundingClientRect().top <= 84) {
+              document.body.classList.add("toolbar-hidden");
+            }
             backTopBtn?.classList.remove("is-visible");
           } else if (dy < -12) {
-            document.body.classList.remove("chrome-hidden");
+            document.body.classList.remove("chrome-hidden", "toolbar-hidden");
             if (curY > 460) {
               backTopBtn?.classList.add("is-visible");
             }
@@ -470,14 +477,13 @@
       const autoDockOn = !$("chk-auto-dock") || $("chk-auto-dock").checked;
       if (!state.deckOpen && !document.body.classList.contains("overlay-locked")) {
         if (curY < 56) {
-          const audioEl = $("main-audio");
           if (state.dockTucked && Date.now() > state.dockManualPinUntil && (!audioEl || audioEl.paused)) {
             setDockTucked(false);
           }
         } else if (autoDockOn && !state.speedPopoverOpen && Date.now() > state.dockManualPinUntil) {
           if (dy > 16 && curY > 104) {
             setDockTucked(true);
-          } else if (dy < -20 && state.shadowIdx < 0) {
+          } else if (dy < -20 && state.shadowIdx < 0 && (!audioEl || audioEl.paused)) {
             setDockTucked(false);
           }
         }
@@ -490,7 +496,7 @@
     window.addEventListener("scroll", updateScrollProgress, { passive: true });
     $("btn-back-to-top")?.addEventListener("click", () => {
       haptic("selection");
-      document.body.classList.remove("chrome-hidden");
+      document.body.classList.remove("chrome-hidden", "toolbar-hidden");
       $("btn-back-to-top")?.classList.remove("is-visible");
       window.scrollTo({ top: 0, behavior: "smooth" });
     });
@@ -2547,6 +2553,7 @@
 
   let _pendingAutoPlayAfterRender = false;
   let _steppingIssue = false;
+  let _preloadedAudioKey = "";
 
   async function stepIssueTrack(delta, { autoPlay = true } = {}) {
     if (_steppingIssue || !state.manifest || state.manifest.length <= 1) return;
@@ -2559,6 +2566,35 @@
     if (!targetItem) return;
 
     _steppingIssue = true;
+    const trackKey = state.currentTrack || "bilingual";
+    const audioEl = $("main-audio");
+
+    // Synchronously switch & play audio inside the user/MediaSession/ended gesture
+    // so iOS Safari never drops the background Audio Session while awaiting JSON.
+    if (audioEl) {
+      if (_pendingTrackSeekHandler) {
+        audioEl.removeEventListener("loadedmetadata", _pendingTrackSeekHandler);
+        _pendingTrackSeekHandler = null;
+      }
+      clearMainAudioStallTimer();
+      _mainAudioRecoverCount = 0;
+      state.lastAudioLoggedSec = 0;
+      clearLiveSyncHighlight();
+      audioEl.src = `audio/${targetItem.date}-${trackKey}.mp3`;
+      audioEl.load();
+      applyPitchPreservation(audioEl);
+      audioEl.playbackRate = state.playbackSpeed;
+      updateSeekVisualPct(0);
+      if ($("audio-current")) $("audio-current").textContent = "00:00";
+      _preloadedAudioKey = `${targetItem.date}:${trackKey}`;
+      syncMediaSessionMetadata(targetItem);
+      updateDockEpisodeBar(targetItem);
+      if (autoPlay) {
+        stopAllSecondaryAudio(false);
+        audioEl.play().catch(() => {});
+      }
+    }
+
     try {
       const issue = await fetchIssueJson(targetItem.date);
       _pendingAutoPlayAfterRender = Boolean(autoPlay);
@@ -2574,6 +2610,7 @@
       const mainTitle = (issue.title_zh || "").split("：")[0].split(":")[0].trim();
       showToast(`${delta > 0 ? "⏭ 下一期" : "⏮ 上一期"}：第 ${num} 期 · ${mainTitle}`);
     } catch (err) {
+      _preloadedAudioKey = "";
       console.warn("stepIssueTrack failed:", err);
       showToast("切期失败，请检查网络连接");
     } finally {
@@ -2780,7 +2817,13 @@
     const renderedDate = issue.date;
     setTimeout(() => {
       if (!state.currentIssue || state.currentIssue.date !== renderedDate) return;
-      loadAudioTrack(state.currentTrack, shouldAutoPlay);
+      const expectedKey = `${renderedDate}:${state.currentTrack}`;
+      if (_preloadedAudioKey === expectedKey) {
+        _preloadedAudioKey = "";
+        updateMiniDockReadout();
+      } else {
+        loadAudioTrack(state.currentTrack, shouldAutoPlay);
+      }
       syncMediaSessionMetadata(issue);
       refreshRetellTakeUI();
       hydrateShadowTakeBadges(renderedDate, globalSentNum);
@@ -3385,6 +3428,7 @@
   }
 
   function loadAudioTrack(trackKey, autoPlay = false, preserveSentence = false) {
+    _preloadedAudioKey = "";
     const audioEl = $("main-audio");
     const prevTrack = state.currentTrack;
     const prevSec = audioEl ? audioEl.currentTime : 0;
@@ -3722,18 +3766,10 @@
           syncMediaSessionPosition(audioEl);
         }
       });
-      safeSetHandler("seekbackward", (details) => {
-        const offset = (details && details.seekOffset) || 10;
-        audioEl.currentTime = Math.max(0, audioEl.currentTime - offset);
-        syncMediaSessionPosition(audioEl);
-      });
-      safeSetHandler("seekforward", (details) => {
-        const offset = (details && details.seekOffset) || 10;
-        if (audioEl.duration) {
-          audioEl.currentTime = Math.min(audioEl.duration, audioEl.currentTime + offset);
-          syncMediaSessionPosition(audioEl);
-        }
-      });
+      // Keep seekbackward/seekforward unregistered so iOS lock screen & AirPods
+      // prioritize previoustrack / nexttrack (Prev / Next Issue) instead of ±10s skip.
+      safeSetHandler("seekbackward", null);
+      safeSetHandler("seekforward", null);
     }
 
     // Desktop keyboard shortcuts: Shift + Left/Right to switch previous/next issue
