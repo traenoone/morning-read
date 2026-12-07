@@ -2,6 +2,10 @@
 data/
 recordings/
 obsidian/_recordings
+obsidian/.obsidian/
+obsidian/00-选题收件箱.md
+obsidian/04-个人成长与词库/
+obsidian/05-*/
 __pycache__/
 *.pyc
 .DS_Store
