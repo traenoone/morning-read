@@ -4414,11 +4414,17 @@
       resetGlareAndParallax();
     });
 
+    // Prevent native HTML5 drag-and-drop from hijacking card swipes on text/SVG
+    cardEl.addEventListener("dragstart", (ev) => ev.preventDefault());
+
     // Touch & Pointer Swipe + Crisp Tap Disambiguation
+    let startedOnControl = false;
+
     cardEl.addEventListener("pointerdown", (ev) => {
       if (state.deckAnimating || cardEl.dataset.depth !== "0") return;
       if (ev.button && ev.button !== 0) return;
-      if (ev.target.closest("button, a, [data-preview-date]")) return;
+      const targetEl = ev.target instanceof Element ? ev.target : ev.target?.parentElement;
+      startedOnControl = Boolean(targetEl?.closest("button, a, [data-preview-date]"));
 
       activePtr = true;
       isDragging = false;
@@ -4438,7 +4444,9 @@
       grabLeverage = relY > 0.58 ? -0.68 : 1;
 
       cardEl.classList.remove("tilting");
-      cardEl.classList.add("tap-armed");
+      if (!startedOnControl) {
+        cardEl.classList.add("tap-armed");
+      }
     });
 
     cardEl.addEventListener("pointermove", (ev) => {
@@ -4511,6 +4519,7 @@
       cardEl.classList.remove("tap-armed", "dragging");
       nextCard?.classList.remove("dragging");
       if (isDragging) {
+        state.deckSuppressClickUntil = performance.now() + 450;
         try {
           cardEl.releasePointerCapture(pointerId);
         } catch (_) {}
@@ -4531,11 +4540,15 @@
         return;
       }
 
-      // 1. Clean Tap anywhere on card body -> Unfold & enter reading!
-      if (!isDragging && dist <= TAP_MAX_DIST && elapsed <= TAP_MAX_MS && !ev?.target?.closest("button, a, [data-preview-date]")) {
+      // 1. Clean Tap anywhere on card body (outside preview/control) -> Unfold & enter reading!
+      const upTarget = ev?.target instanceof Element ? ev.target : ev?.target?.parentElement;
+      const endedOnControl = startedOnControl || Boolean(upTarget?.closest("button, a, [data-preview-date]"));
+      if (!isDragging && dist <= TAP_MAX_DIST && elapsed <= TAP_MAX_MS) {
         cardEl.style.transform = "";
         resetGlareAndParallax();
-        unfoldAndOpenActiveDeckIssue();
+        if (!endedOnControl) {
+          unfoldAndOpenActiveDeckIssue();
+        }
         return;
       }
 
@@ -4892,6 +4905,11 @@
     });
 
     $("deck-stack")?.addEventListener("click", (ev) => {
+      if (performance.now() < (state.deckSuppressClickUntil || 0)) {
+        ev.preventDefault();
+        ev.stopPropagation();
+        return;
+      }
       const emptyBtn = ev.target.closest("[data-empty-action]");
       if (emptyBtn) {
         const act = emptyBtn.dataset.emptyAction;

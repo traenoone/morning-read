@@ -4056,7 +4056,10 @@ body.toolbar-hidden .sticky-toolbar-wrap {
   min-height: 360px;
   margin: 2px 0 20px;
   perspective: 1280px;
+  touch-action: none;
   user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
 }
 
 .deck-stack {
@@ -4064,6 +4067,7 @@ body.toolbar-hidden .sticky-toolbar-wrap {
   width: 100%;
   height: 100%;
   transform-style: preserve-3d;
+  touch-action: none;
 }
 
 .deck-card {
@@ -4083,6 +4087,10 @@ body.toolbar-hidden .sticky-toolbar-wrap {
   color: var(--dc-ink, #f6f1e7);
   overflow: hidden;
   touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-user-drag: none;
   contain: layout paint style;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
@@ -4091,6 +4099,24 @@ body.toolbar-hidden .sticky-toolbar-wrap {
   transition:
     transform 0.38s cubic-bezier(0.2, 0.92, 0.22, 1),
     opacity 0.24s ease;
+}
+
+/* Ensure text layers never hijack touch/mouse swipe gestures on iOS/WebKit or desktop */
+.deck-card * {
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-user-drag: none;
+}
+
+.deck-card .dc-top,
+.deck-card .dc-hero-row,
+.deck-card .dc-steps-list,
+.deck-card .dc-step-txt,
+.deck-card .dc-meta-right,
+.deck-card .dc-progress-rail,
+.deck-card .dc-quote-en > * {
+  pointer-events: none;
 }
 
 .deck-card:not([data-depth="0"]) {
