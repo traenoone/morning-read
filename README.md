@@ -30,25 +30,41 @@
 
 ## 核心目录与脚本说明
 
-* `index.html` / `styles.css` / `app.js` / `sw.js` / `manifest.json`：iOS 27 液态玻璃 + 极简报刊纸感离线优先 PWA 前端，完整支持 **手机 / 平板 / 桌面 PC 三端自适应排版**（3D 随心翻牌 + 卡面金句原声试听与双语浮现、单句跟读录音与「原声→我」A/B 语速对比、阅读下滑智能收起迷你播放坞防遮挡、切轨自动续播当前句、章节一键伴听、完卷朱砂印日签海报、iOS 206 Range 地铁离线缓存）。
-* `content/`：标准化三幕式双语 JSON 语料库（已内置 **35 期** 精选经典思维模型期刊，涵盖商业洞察、科技人文、生活哲思、奇妙心理、沟通表达五大主题，含逐词校准统计与毫秒级中英/双语单句音频时间轴 `audio_en` / `audio_zh` / `audio_bi`）、`index.json` 索引与 `topics_config.json` 题材池配置。
-* `assets/`：自动渲染的高清 3:2 暗黑科技 HUD 每日封面卡（`assets/cards/{date}-cover.png`）、播客级圆形音频封面（`assets/cards/{date}-thumb.jpg`）与机器人头像（`assets/bot-avatar.png`）。
-* `audio/`：`edge-tts` 并发合成的 `1:1` 逐句交替双语导读（`-bilingual.mp3`）、纯英（`-en.mp3`）、纯中（`-zh.mp3`）神经网络音频。
-* `obsidian/`：自动构建的 **Obsidian 四维双链知识图谱**（`00-晨读总览看板`、`01-每日精读` 含 HUD 海报/三轨音频/复述录音嵌入、`02-思维模型库`、`03-高分表达语块库`、`04-个人成长与词库`），保留 `<!-- USER_NOTES_START -->` 手写与语音复盘区。
-* `scripts/`：
-  * `generate_issue.py`：基于 `google-genai >= 3.5.0` (`gemini-4-hydrogen`, `client.interactions.create`) 自动创作新一期双语精读稿，内置意群/词数/结构自动质检与多轮自修复（支持 `--validate-only` 全量校验）。
-  * `build_day.py`：精确重算中英字词统计、并发合成 3 轨神经网络 MP3 并写入毫秒级单句时间轴，一键构建 Markdown 归档、Obsidian 图谱与 HUD 海报。
-  * `render_card.py`：VisionOS / Linear 暗黑科技风 HUD 海报与音频封面渲染器（本地缺 Pillow 时自动通过 `uv run --with pillow` 执行）。
-  * `telegram_bot.py`：零依赖 Telegram 机器人脚本：
-    * `python3 scripts/telegram_bot.py push [--date YYYY-MM-DD]`：推送当日科技风封面卡 + 悬念钩子 + 10 秒开口挑战 + 双语音频
-    * `python3 scripts/telegram_bot.py serve`：启动交互监听（支持 `/today`、`/history`、`/stats` 成绩单、`/sync` 手机一键绑定云同步、发单词秒查音标、发语音自动双链嵌入 Obsidian 并生成 Gemini 流利度/路标词点评）
-    * `python3 scripts/telegram_bot.py setup`：更新 Bot 菜单按钮与指令列表
-  * `sync_cloud.py`：`init` / `pull` / `pair --telegram` 私密 GitHub Gist 多端生词、SRS 复习进度与测速记录同步。
-  * `clone_zh_batch.py` / `setup_voice_env.sh`：基于持久环境 `~/.local/share/cadence/f5venv`（Apple Silicon MPS F5-TTS + 播客男中音电容麦 DSP 母带链）合成 9 秒样本专属男中音音频。
-  * `macos_daemon.sh`：基于 macOS `LaunchAgents` 的后台静默守护器（`install` / `status` / `sync-now` / `uninstall`），实现 24h Telegram 语音监听，并在每日 `07:10` 自动拉取云端新刊、检测并升级为专属男中音母带回传 GitHub Pages，同时同步词库进本地 Obsidian。
-  * `connect_obsidian_vault.sh`：动态路径一键挂载进本地 Obsidian 库。
-* `.github/workflows/daily_morning_read.yml`：北京时间每日 `07:00` 自动创作、质检、构建、等待 GitHub Pages CDN 生效后推送到手机 Telegram（杜绝早读点击 404）。
+## 目录结构
 
+| 路径 | 职责说明 |
+| :--- | :--- |
+| `index.html` / `styles.css` / `app.js`<br>`sw.js` / `manifest.json` | **Web 早读端 (PWA)**：支持手机、平板、桌面自适应排版与离线缓存（iOS 206 Range）。包含 3D 翻牌与金句试听、单句跟读录音及 A/B 对比、下滑收起播放坞、切轨续播、章节伴听、日签海报。 |
+| `content/` | **双语语料库**：内置 35 期三幕式 JSON 期刊（覆盖商业、科技、哲思、心理、沟通 5 类主题，含字词统计与 `audio_en` / `audio_zh` / `audio_bi` 单句毫秒级时间轴），以及 `index.json` 索引、`topics_config.json` 题材配置。 |
+| `audio/` | **三轨音频**：由 `edge-tts` 生成的逐句双语（`-bilingual.mp3`）、纯英（`-en.mp3`）、纯中（`-zh.mp3`）音频。 |
+| `assets/` | **图片素材**：每日 3:2 封面卡（`cards/{date}-cover.png`）、圆形音频封面（`cards/{date}-thumb.jpg`）与 Bot 头像（`bot-avatar.png`）。 |
+| `obsidian/` | **Obsidian 知识库**：自动生成双链目录（`00-晨读总览看板`、`01-每日精读`、`02-思维模型库`、`03-高分表达语块库`、`04-个人成长与词库`）；保留 `<!-- USER_NOTES_START -->` 手写与语音复盘区，重新构建时不覆盖。 |
+| `.github/workflows/`<br>`daily_morning_read.yml` | **云端定时流水线**：北京时间每日 `07:00` 自动撰稿、校验并构建，等待 GitHub Pages 部署生效后再推送至 Telegram，避免点击出现 404。 |
+
+## 核心脚本 (`scripts/`)
+
+### 1. 内容生成与构建
+
+| 脚本 | 用途 |
+| :--- | :--- |
+| `generate_issue.py` | 调用 Gemini（`google-genai >= 3.5.0`, `gemini-4-hydrogen`, `client.interactions.create`）生成新一期双语稿，内置意群、词数与结构校验及自修复；支持 `--validate-only` 仅做全量质检。 |
+| `build_day.py` | 校准中英字词统计，合成 3 轨 MP3 并写入单句时间轴，同步生成 Markdown 归档、Obsidian 笔记与每日封面。 |
+| `render_card.py` | 渲染每日封面卡与音频封面（本地未安装 Pillow 时自动通过 `uv run --with pillow` 运行）。 |
+
+### 2. Telegram 交互与云同步
+
+| 脚本 | 用途 |
+| :--- | :--- |
+| `telegram_bot.py` | Telegram 机器人入口：<br>• `push [--date YYYY-MM-DD]`：推送当日封面卡、导读钩子、10 秒开口挑战与双语音频<br>• `serve`：启动交互监听（支持 `/today` `/history` `/stats` `/sync`；发单词查音标，发语音自动归档进 Obsidian 并生成 Gemini 流利度点评）<br>• `setup`：更新 Bot 菜单按钮与指令列表 |
+| `sync_cloud.py` | 基于私密 GitHub Gist 同步多端生词、SRS 复习进度与阅读测速（支持 `init` / `pull` / `pair --telegram`）。 |
+
+### 3. 本地音色克隆与后台守护（macOS）
+
+| 脚本 | 用途 |
+| :--- | :--- |
+| `clone_zh_batch.py`<br>`setup_voice_env.sh` | 基于本地持久环境 `~/.local/share/cadence/f5venv`（Apple Silicon MPS + F5-TTS + DSP 母带链），使用 9 秒样本合成专属男中音音频。 |
+| `macos_daemon.sh` | `LaunchAgents` 后台守护脚本（`install` / `status` / `sync-now` / `uninstall`）：24 小时监听 Telegram 语音；每日 `07:10` 自动拉取新刊、替换为本地男中音后回传 GitHub Pages，并同步词库至本地 Obsidian。 |
+| `connect_obsidian_vault.sh` | 将 `./obsidian` 一键软链接挂载到本地 Obsidian 库。 |
 ---
 
 ## 常用运维命令速查
