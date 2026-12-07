@@ -1,0 +1,690 @@
+{
+  "date": "2026-12-07",
+  "issue_number": 36,
+  "category": "沟通表达",
+  "mood_tag": "🎵 破除表达盲区",
+  "tags": [
+    "知识的诅咒",
+    "换位表达",
+    "沟通破冰",
+    "斯坦福实验"
+  ],
+  "title_en": "The Curse of Knowledge: Why Your Clear Idea Sounds Like Random Taps",
+  "title_zh": "知识的诅咒：为什么你觉得讲得很清楚，别人却一头雾水？",
+  "hook_zh": "脑海里明明循环着完整的旋律，敲在桌上对方却只听见杂乱的噪音？当你越懂一件事，就越难想象“不懂”是什么滋味——破除沟通错频，从放下专业傲慢开始。",
+  "source_inspiration": "Chip & Dan Heath · Made to Stick & Elizabeth Newton's 1990 Stanford Experiment",
+  "cefr_level": "CET-4 进阶 · 18 句精编",
+  "word_count_en": 274,
+  "char_count_zh": 526,
+  "target_wpm_en": 135,
+  "target_cpm_zh": 230,
+  "mental_model": {
+    "slug": "curse-of-knowledge",
+    "domain": "换位沟通",
+    "name": "知识的诅咒破除模型 (Curse of Knowledge Filter)",
+    "formula": "敲桌实验 → 脑内交响乐错觉 → 锚点翻译三步法",
+    "summary_zh": "一旦我们掌握了某项知识，就几乎无法还原“完全不懂”时的视角。开口解释前，先用对方熟悉的生活画面搭一座桥，把行话换成具体动作，沟通才不会变成对牛弹琴。",
+    "nodes": [
+      {
+        "step": "01 · 敲桌实验",
+        "part_ref": "Part 01",
+        "cue_zh": "敲歌的人以为一半人能猜中，实际猜中率只有 2.5%",
+        "cue_en": "tappers predict 50% success → listeners guess only 2.5% right",
+        "connector_zh": "1990年斯坦福做过一个实验……敲击者自信地以为……可结果却令人意外……",
+        "connector_en": "In 1990, a Stanford student ran ... Tappers felt sure ... Yet the actual result ..."
+      },
+      {
+        "step": "02 · 认知盲区",
+        "part_ref": "Part 02",
+        "cue_zh": "专家脑海里播着完整旋律，听众耳中只听见零散的敲击声",
+        "cue_en": "tappers hear the full song inside → listeners hear only isolated taps",
+        "connector_zh": "这种反差源于……一旦你懂了某件事……于是你顺手省去了……",
+        "connector_en": "This gap comes from ... Once you know something well ... So you skip ..."
+      },
+      {
+        "step": "03 · 破咒三招",
+        "part_ref": "Part 03",
+        "cue_zh": "先抛熟悉类比搭桥，用具体动词代替行话，找外行试讲校准",
+        "cue_en": "bridge with a familiar anchor → swap jargon for concrete verbs → test outside your bubble",
+        "connector_zh": "想打破这个诅咒……先借一个对方懂的画面……说到底，好表达不在于……",
+        "connector_en": "To break this curse ... Start by borrowing ... After all, great communication is ..."
+      }
+    ]
+  },
+  "capsules": [
+    {
+      "id": "part-1",
+      "part_code": "PART 01",
+      "label": "经典实验 · 为什么没人听懂你的节拍",
+      "focus": "练故事反差感：前半段平稳铺陈实验设定，读到 fifty percent 与 two and a half percent 时拉大停顿与重音反差。",
+      "sentences": [
+        {
+          "en": "In 1990, a Stanford graduate student ran a simple game with tappers and listeners.",
+          "en_chunked": "In 1990, / a Stanford graduate student / ran a simple game / with tappers and listeners.",
+          "zh": "1990年，一位斯坦福研究生设计了一个关于“敲击者”与“聆听者”的小游戏。",
+          "audio_en": [
+            4.296,
+            10.032
+          ],
+          "audio_zh": [
+            5.16,
+            10.752
+          ],
+          "audio_bi": [
+            9.456,
+            20.784
+          ]
+        },
+        {
+          "en": "Each tapper picked a famous song, like Happy Birthday, and tapped its rhythm on a table.",
+          "en_chunked": "Each tapper picked a famous song, / like Happy Birthday, / and tapped its rhythm / on a table.",
+          "zh": "每位敲击者选一首家喻户晓的歌，比如《生日快乐》，然后用手指在桌上敲出节奏。",
+          "audio_en": [
+            10.032,
+            15.36
+          ],
+          "audio_zh": [
+            10.752,
+            17.352
+          ],
+          "audio_bi": [
+            20.784,
+            32.712
+          ]
+        },
+        {
+          "en": "The listener simply had to guess the title of the song from those taps.",
+          "en_chunked": "The listener simply had to guess / the title of the song / from those taps.",
+          "zh": "聆听者的任务很简单：光凭这些敲击声，猜出歌名。",
+          "audio_en": [
+            15.36,
+            19.2
+          ],
+          "audio_zh": [
+            17.352,
+            21.504
+          ],
+          "audio_bi": [
+            32.712,
+            40.704
+          ]
+        },
+        {
+          "en": "Before the test began, the tappers predicted that listeners would guess right fifty percent of the time.",
+          "en_chunked": "Before the test began, / the tappers predicted / that listeners would guess right / fifty percent of the time.",
+          "zh": "测试开始前，敲击者们自信地预测，听众至少有一半的概率能猜对。",
+          "audio_en": [
+            19.2,
+            24.816
+          ],
+          "audio_zh": [
+            21.504,
+            26.928
+          ],
+          "audio_bi": [
+            40.704,
+            51.744
+          ]
+        },
+        {
+          "en": "Yet out of 120 songs tapped, listeners guessed only three correctly, or just two and a half percent.",
+          "en_chunked": "Yet out of 120 songs tapped, / listeners guessed only three correctly, / or just two and a half percent.",
+          "zh": "然而在敲完的120首歌里，听众只猜中了3首，正确率仅有百分之二点五。",
+          "audio_en": [
+            24.816,
+            31.824
+          ],
+          "audio_zh": [
+            26.928,
+            32.688
+          ],
+          "audio_bi": [
+            51.744,
+            64.512
+          ]
+        },
+        {
+          "en": "The tappers were shocked, wondering how anyone could miss such an obvious tune.",
+          "en_chunked": "The tappers were shocked, / wondering how anyone could miss / such an obvious tune.",
+          "zh": "敲击者们目瞪口呆，完全想不通这么明显的旋律怎么会有人听不出来。",
+          "audio_en": [
+            31.824,
+            36.264
+          ],
+          "audio_zh": [
+            32.688,
+            37.92
+          ],
+          "audio_bi": [
+            64.512,
+            74.184
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-2",
+      "part_code": "PART 02",
+      "label": "底层真相 · 脑内交响乐与桌上的杂音",
+      "focus": "练比喻画面感：在 full song 与 random knocks 上放慢语速，突出“脑内听全曲、耳边听碎响”的强烈对照。",
+      "sentences": [
+        {
+          "en": "This surprising gap has a famous name in psychology: the Curse of Knowledge.",
+          "en_chunked": "This surprising gap / has a famous name in psychology: / the Curse of Knowledge.",
+          "zh": "这种令人意外的认知落差，在心理学上有个著名的名字：知识的诅咒。",
+          "audio_en": [
+            36.264,
+            41.28
+          ],
+          "audio_zh": [
+            37.92,
+            43.248
+          ],
+          "audio_bi": [
+            74.184,
+            84.528
+          ]
+        },
+        {
+          "en": "When the tappers struck the desk, they heard the full song playing vividly inside their heads.",
+          "en_chunked": "When the tappers struck the desk, / they heard the full song / playing vividly inside their heads.",
+          "zh": "当敲击者敲打桌面时，他们脑海里正清晰地回响着整首曲子的完整旋律。",
+          "audio_en": [
+            41.28,
+            46.488
+          ],
+          "audio_zh": [
+            43.248,
+            49.104
+          ],
+          "audio_bi": [
+            84.528,
+            95.592
+          ]
+        },
+        {
+          "en": "The listeners, however, could only hear dry, random knocks without a single note of music.",
+          "en_chunked": "The listeners, however, / could only hear dry, random knocks / without a single note of music.",
+          "zh": "可对面的聆听者，耳中只听见干巴巴、毫无头绪的敲桌声，半个音符也没有。",
+          "audio_en": [
+            46.488,
+            52.272
+          ],
+          "audio_zh": [
+            49.104,
+            55.2
+          ],
+          "audio_bi": [
+            95.592,
+            107.472
+          ]
+        },
+        {
+          "en": "Once you know something deeply, your brain forgets what it felt like not to know it.",
+          "en_chunked": "Once you know something deeply, / your brain forgets / what it felt like not to know it.",
+          "zh": "一旦你对某件事了如指掌，大脑就会自动忘掉“当初一无所知”是什么感受。",
+          "audio_en": [
+            52.272,
+            56.76
+          ],
+          "audio_zh": [
+            55.2,
+            61.032
+          ],
+          "audio_bi": [
+            107.472,
+            117.792
+          ]
+        },
+        {
+          "en": "In daily work, experts fall into this exact trap whenever they share a complex plan.",
+          "en_chunked": "In daily work, / experts fall into this exact trap / whenever they share a complex plan.",
+          "zh": "在日常工作中，每当专业人士分享复杂方案时，就会一脚踩进同样的陷阱。",
+          "audio_en": [
+            56.76,
+            61.968
+          ],
+          "audio_zh": [
+            61.032,
+            66.912
+          ],
+          "audio_bi": [
+            117.792,
+            128.88
+          ]
+        },
+        {
+          "en": "They skip vital context and toss out insider terms, taking shared background for granted.",
+          "en_chunked": "They skip vital context / and toss out insider terms, / taking shared background for granted.",
+          "zh": "他们随手省去关键背景、抛出一堆行话，理所当然地以为大家都懂前情提要。",
+          "audio_en": [
+            61.968,
+            67.8
+          ],
+          "audio_zh": [
+            66.912,
+            73.008
+          ],
+          "audio_bi": [
+            128.88,
+            140.808
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-3",
+      "part_code": "PART 03",
+      "label": "开口破咒 · 替听众把旋律接回来",
+      "focus": "练行动号召感：读到 bridge the gap 与 meet your audience where they are 时语气沉稳真诚，收尾自然上扬。",
+      "sentences": [
+        {
+          "en": "You cannot unlearn your expertise, but you can deliberately bridge the gap for your listener.",
+          "en_chunked": "You cannot unlearn your expertise, / but you can deliberately bridge the gap / for your listener.",
+          "zh": "你没法强迫自己忘掉专业知识，但你可以有意识地为听众搭起一座理解的桥。",
+          "audio_en": [
+            67.8,
+            72.792
+          ],
+          "audio_zh": [
+            73.008,
+            79.104
+          ],
+          "audio_bi": [
+            140.808,
+            151.896
+          ]
+        },
+        {
+          "en": "Before introducing a fresh concept, anchor it to one familiar picture from everyday life.",
+          "en_chunked": "Before introducing a fresh concept, / anchor it to one familiar picture / from everyday life.",
+          "zh": "在抛出一个新概念之前，先把它挂靠在对方熟悉的日常生活画面上。",
+          "audio_en": [
+            72.792,
+            78.336
+          ],
+          "audio_zh": [
+            79.104,
+            84.48
+          ],
+          "audio_bi": [
+            151.896,
+            162.816
+          ]
+        },
+        {
+          "en": "Then replace abstract labels with concrete verbs that show what actually happens step by step.",
+          "en_chunked": "Then replace abstract labels / with concrete verbs / that show what actually happens step by step.",
+          "zh": "接着，把抽象的术语换成具体的动词，一步步讲清事情究竟是怎么发生的。",
+          "audio_en": [
+            78.336,
+            84.168
+          ],
+          "audio_zh": [
+            84.48,
+            90.288
+          ],
+          "audio_bi": [
+            162.816,
+            174.456
+          ]
+        },
+        {
+          "en": "When you finish drafting a key pitch, test it on one friend outside your field.",
+          "en_chunked": "When you finish drafting a key pitch, / test it on one friend / outside your field.",
+          "zh": "写完一份重要讲稿后，找一位跨行业的朋友试讲一遍。",
+          "audio_en": [
+            84.168,
+            89.016
+          ],
+          "audio_zh": [
+            90.288,
+            94.464
+          ],
+          "audio_bi": [
+            174.456,
+            183.48
+          ]
+        },
+        {
+          "en": "Whenever they frown or pause, you have just spotted a silent tap that needs a melody.",
+          "en_chunked": "Whenever they frown or pause, / you have just spotted a silent tap / that needs a melody.",
+          "zh": "只要他们皱起眉头或停顿片刻，你就精准找到了那段缺少旋律的干巴敲击。",
+          "audio_en": [
+            89.016,
+            93.936
+          ],
+          "audio_zh": [
+            94.464,
+            100.248
+          ],
+          "audio_bi": [
+            183.48,
+            194.184
+          ]
+        },
+        {
+          "en": "After all, great communication is not about sounding smart; it is about meeting your audience where they are.",
+          "en_chunked": "After all, / great communication is not about sounding smart; / it is about meeting your audience / where they are.",
+          "zh": "说到底，高明的沟通从不是为了显得自己多聪明，而是走到听众所在的位置去对话。",
+          "audio_en": [
+            93.936,
+            100.392
+          ],
+          "audio_zh": [
+            100.248,
+            106.776
+          ],
+          "audio_bi": [
+            194.184,
+            207.168
+          ]
+        }
+      ]
+    }
+  ],
+  "expressions": [
+    {
+      "intent": "破题与反差",
+      "en": "take ... for granted",
+      "zh": "把……视为理所当然",
+      "usage": "指出说话者默认听众已具备背景知识、或忽略了习以为常的前提条件。",
+      "example_en": "Never take your audience's background knowledge for granted during a product demo.",
+      "example_zh": "做产品演示时，千万别理所当然地以为听众都懂背后的业务背景。",
+      "audio_bi_en": [
+        208.416,
+        210.288
+      ],
+      "audio_bi_example_en": [
+        211.848,
+        216.24
+      ],
+      "audio_bi": [
+        208.416,
+        216.24
+      ]
+    },
+    {
+      "intent": "拆解与归因",
+      "en": "Once you know ..., your brain forgets ...",
+      "zh": "一旦你懂了……，大脑就会忘掉……",
+      "usage": "用来解释“知识的诅咒”或专家盲区，句式自然流畅，极具说服力。",
+      "example_en": "Once you master a tool, your brain forgets how confusing the first day felt.",
+      "example_zh": "一旦你熟练掌握了某个工具，大脑就会忘掉第一天上手时有多迷茫。",
+      "audio_bi_en": [
+        216.24,
+        218.952
+      ],
+      "audio_bi_example_en": [
+        221.184,
+        225.84
+      ],
+      "audio_bi": [
+        216.24,
+        225.84
+      ]
+    },
+    {
+      "intent": "框架与推进",
+      "en": "bridge the gap for ...",
+      "zh": "为……搭起理解的桥梁，弥合落差",
+      "usage": "表达在跨部门协作、科普或客户沟通中主动降低理解门槛。",
+      "example_en": "A clear visual example can quickly bridge the gap for non-technical teammates.",
+      "example_zh": "一个直观的图示案例，能迅速帮非技术同事跨越理解鸿沟。",
+      "audio_bi_en": [
+        225.84,
+        227.712
+      ],
+      "audio_bi_example_en": [
+        230.208,
+        235.008
+      ],
+      "audio_bi": [
+        225.84,
+        235.008
+      ]
+    },
+    {
+      "intent": "框架与推进",
+      "en": "anchor A to B",
+      "zh": "把陌生概念 A 挂靠在熟悉事物 B 上",
+      "usage": "讲解新产品、新技术或抽象理论时，引出类比与参照物的黄金动词。",
+      "example_en": "Try to anchor the new pricing model to a gym membership everyone understands.",
+      "example_zh": "试着把这套新定价模式，类比成人人都懂的健身房会员卡。",
+      "audio_bi_en": [
+        235.008,
+        236.88
+      ],
+      "audio_bi_example_en": [
+        239.592,
+        244.176
+      ],
+      "audio_bi": [
+        235.008,
+        244.176
+      ]
+    },
+    {
+      "intent": "行动与收尾",
+      "en": "meet your audience where they are",
+      "zh": "走到听众所在的位置去对话（因材施教、同频沟通）",
+      "usage": "极具温度与格局的沟通金句，适合作为汇报、演讲或写作复盘的升华收尾。",
+      "example_en": "Good teachers always meet their students where they are before raising the bar.",
+      "example_zh": "好老师总是先走到学生当前的认知水平，再一步步提高要求。",
+      "audio_bi_en": [
+        244.176,
+        246.12
+      ],
+      "audio_bi_example_en": [
+        250.272,
+        254.568
+      ],
+      "audio_bi": [
+        244.176,
+        254.568
+      ]
+    }
+  ],
+  "glossary": {
+    "rhythm": {
+      "word": "rhythm",
+      "ipa": "/ˈrɪðəm/",
+      "pos": "n.",
+      "level": "CET-4 核心",
+      "zh_context": "节奏，节拍",
+      "zh_general": "节奏；韵律；规律",
+      "chunk": "tapped its rhythm on a table（在桌上敲出它的节奏）"
+    },
+    "predicted": {
+      "word": "predict",
+      "ipa": "/prɪˈdɪkt/",
+      "pos": "v.",
+      "level": "CET-4 核心",
+      "zh_context": "预测，预估",
+      "zh_general": "预言；预测；预报",
+      "chunk": "predicted that listeners would guess right（预测听众能猜对）"
+    },
+    "obvious": {
+      "word": "obvious",
+      "ipa": "/ˈɑːbviəs/",
+      "pos": "adj.",
+      "level": "CET-4 核心",
+      "zh_context": "显而易见的，一听就懂的",
+      "zh_general": "明显的；显然的",
+      "chunk": "such an obvious tune（这么明显的旋律）"
+    },
+    "tune": {
+      "word": "tune",
+      "ipa": "/tuːn/",
+      "pos": "n.",
+      "level": "CET-4 核心",
+      "zh_context": "曲调，旋律",
+      "zh_general": "曲调；调音；和谐",
+      "chunk": "miss such an obvious tune（听不出这么明显的旋律）"
+    },
+    "gap": {
+      "word": "gap",
+      "ipa": "/ɡæp/",
+      "pos": "n.",
+      "level": "CET-4 核心",
+      "zh_context": "认知落差，鸿沟",
+      "zh_general": "缺口；差距；间隔",
+      "chunk": "bridge the gap（弥合落差）"
+    },
+    "curse": {
+      "word": "curse",
+      "ipa": "/kɜːrs/",
+      "pos": "n.",
+      "level": "CET-4 进阶",
+      "zh_context": "诅咒，难以摆脱的盲区",
+      "zh_general": "诅咒；祸根；咒骂",
+      "chunk": "the Curse of Knowledge（知识的诅咒）"
+    },
+    "struck": {
+      "word": "strike",
+      "ipa": "/straɪk/",
+      "pos": "v.",
+      "level": "CET-4 核心",
+      "zh_context": "敲击，叩响（strike 过去式）",
+      "zh_general": "打击；敲击；罢工；突然想到",
+      "chunk": "struck the desk（敲打桌面）"
+    },
+    "vividly": {
+      "word": "vividly",
+      "ipa": "/ˈvɪvɪdli/",
+      "pos": "adv.",
+      "level": "CET-4 核心",
+      "zh_context": "清晰生动地，历历在目地",
+      "zh_general": "生动地；鲜明地",
+      "chunk": "playing vividly inside their heads（在脑海里清晰回响）"
+    },
+    "random": {
+      "word": "random",
+      "ipa": "/ˈrændəm/",
+      "pos": "adj.",
+      "level": "CET-4 核心",
+      "zh_context": "杂乱无章的，毫无头绪的",
+      "zh_general": "随机的；任意的",
+      "chunk": "dry, random knocks（干巴巴、杂乱的敲击声）"
+    },
+    "vital": {
+      "word": "vital",
+      "ipa": "/ˈvaɪtl/",
+      "pos": "adj.",
+      "level": "CET-4 核心",
+      "zh_context": "至关重要的，不可或缺的",
+      "zh_general": "至关重要的；生死攸关的",
+      "chunk": "skip vital context（省去关键背景）"
+    },
+    "context": {
+      "word": "context",
+      "ipa": "/ˈkɑːntekst/",
+      "pos": "n.",
+      "level": "CET-4 核心",
+      "zh_context": "背景信息，前情提要",
+      "zh_general": "上下文；语境；背景",
+      "chunk": "skip vital context（跳过关键背景）"
+    },
+    "insider": {
+      "word": "insider",
+      "ipa": "/ɪnˈsaɪdər/",
+      "pos": "n. / adj.",
+      "level": "CET-4 进阶",
+      "zh_context": "圈内的，行内的",
+      "zh_general": "局内人；内部人士；圈内的",
+      "chunk": "toss out insider terms（抛出一堆行话）"
+    },
+    "granted": {
+      "word": "grant",
+      "ipa": "/ɡrænt/",
+      "pos": "v.",
+      "level": "CET-4 核心",
+      "zh_context": "视为理所当然（take ... for granted）",
+      "zh_general": "授予；同意；认为当然",
+      "chunk": "taking shared background for granted（把共同背景视为理所当然）"
+    },
+    "unlearn": {
+      "word": "unlearn",
+      "ipa": "/ˌʌnˈlɜːrn/",
+      "pos": "v.",
+      "level": "CET-4 进阶",
+      "zh_context": "忘掉已学知识，清空既有认知",
+      "zh_general": "忘掉；抛弃（已学的习惯或知识）",
+      "chunk": "unlearn your expertise（忘掉你的专业知识）"
+    },
+    "expertise": {
+      "word": "expertise",
+      "ipa": "/ˌekspɜːrˈtiːz/",
+      "pos": "n.",
+      "level": "CET-4 职场高频",
+      "zh_context": "专业专长，专业知识",
+      "zh_general": "专业技能；专门知识",
+      "chunk": "unlearn your expertise（清空你的专业视角）"
+    },
+    "deliberately": {
+      "word": "deliberately",
+      "ipa": "/dɪˈlɪbərətli/",
+      "pos": "adv.",
+      "level": "CET-4 核心",
+      "zh_context": "有意识地，刻意地",
+      "zh_general": "故意地；审慎地；从容地",
+      "chunk": "deliberately bridge the gap（有意识地弥合鸿沟）"
+    },
+    "anchor": {
+      "word": "anchor",
+      "ipa": "/ˈæŋkər/",
+      "pos": "v.",
+      "level": "CET-4 活用",
+      "zh_context": "挂靠，锚定（借熟悉事物定位）",
+      "zh_general": "锚；抛锚；固定；主持人",
+      "chunk": "anchor it to one familiar picture（把它挂靠在熟悉画面上）"
+    },
+    "abstract": {
+      "word": "abstract",
+      "ipa": "/ˈæbstrækt/",
+      "pos": "adj.",
+      "level": "CET-4 核心",
+      "zh_context": "抽象的，空泛的",
+      "zh_general": "抽象的；摘要",
+      "chunk": "replace abstract labels（替换抽象标签）"
+    },
+    "concrete": {
+      "word": "concrete",
+      "ipa": "/ˈkɑːŋkriːt/",
+      "pos": "adj.",
+      "level": "CET-4 核心",
+      "zh_context": "具体的，有画面感的",
+      "zh_general": "具体的；实在的；混凝土",
+      "chunk": "with concrete verbs（用具体的动词）"
+    },
+    "pitch": {
+      "word": "pitch",
+      "ipa": "/pɪtʃ/",
+      "pos": "n.",
+      "level": "CET-4 职场高频",
+      "zh_context": "推介讲稿，核心汇报",
+      "zh_general": "推销说辞；音高；球场",
+      "chunk": "drafting a key pitch（起草一份核心讲稿）"
+    },
+    "frown": {
+      "word": "frown",
+      "ipa": "/fraʊn/",
+      "pos": "v.",
+      "level": "CET-4 核心",
+      "zh_context": "皱眉，露出困惑神色",
+      "zh_general": "皱眉；蹙额",
+      "chunk": "whenever they frown or pause（每当他们皱眉或停顿）"
+    },
+    "melody": {
+      "word": "melody",
+      "ipa": "/ˈmelədi/",
+      "pos": "n.",
+      "level": "CET-4 核心",
+      "zh_context": "旋律，悦耳的曲调",
+      "zh_general": "旋律；歌曲；美妙的音乐",
+      "chunk": "a silent tap that needs a melody（需要配上旋律的干巴敲击）"
+    }
+  },
+  "zh_voice": "PPT 9秒醇厚男中音精修版",
+  "zh_rate": "1.3x"
+}

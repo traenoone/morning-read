@@ -1,6 +1,55 @@
 {
-  "updated_at": "2026-12-06",
+  "updated_at": "2026-12-07",
   "issues": [
+    {
+      "date": "2026-12-07",
+      "issue_number": 36,
+      "category": "沟通表达",
+      "mood_tag": "🎵 破除表达盲区",
+      "tags": [
+        "知识的诅咒",
+        "换位表达",
+        "沟通破冰",
+        "斯坦福实验"
+      ],
+      "title_zh": "知识的诅咒：为什么你觉得讲得很清楚，别人却一头雾水？",
+      "title_en": "The Curse of Knowledge: Why Your Clear Idea Sounds Like Random Taps",
+      "hook_zh": "脑海里明明循环着完整的旋律，敲在桌上对方却只听见杂乱的噪音？当你越懂一件事，就越难想象“不懂”是什么滋味——破除沟通错频，从放下专业傲慢开始。",
+      "mental_model_slug": "curse-of-knowledge",
+      "mental_model_name": "知识的诅咒破除模型 (Curse of Knowledge Filter)",
+      "mental_model_formula": "敲桌实验 → 脑内交响乐错觉 → 锚点翻译三步法",
+      "steps": [
+        {
+          "step": "敲桌实验",
+          "cue_zh": "敲歌的人以为一半人能猜中，实际猜中率只有 2.5%"
+        },
+        {
+          "step": "认知盲区",
+          "cue_zh": "专家脑海里播着完整旋律，听众耳中只听见零散的敲击声"
+        },
+        {
+          "step": "破咒三招",
+          "cue_zh": "先抛熟悉类比搭桥，用具体动词代替行话，找外行试讲校准"
+        }
+      ],
+      "word_count_en": 274,
+      "char_count_zh": 526,
+      "cover": "assets/cards/2026-12-07-cover.png",
+      "preview_sent": {
+        "en": "After all, great communication is not about sounding smart; it is about meeting your audience where they are.",
+        "zh": "说到底，高明的沟通从不是为了显得自己多聪明，而是走到听众所在的位置去对话。",
+        "audio_en": [
+          93.936,
+          100.392
+        ]
+      },
+      "audio": {
+        "bilingual": "audio/2026-12-07-bilingual.mp3",
+        "en": "audio/2026-12-07-en.mp3",
+        "zh": "audio/2026-12-07-zh.mp3"
+      },
+      "archive_md": "archive/2026-12-07.md"
+    },
     {
       "date": "2026-12-06",
       "issue_number": 35,
