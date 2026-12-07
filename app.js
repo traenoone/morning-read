@@ -445,6 +445,27 @@
         recordArticleScrollProgress(pct);
       }
 
+      // Smart Headroom (hide topbar & filter bar on scroll-down; reveal on gentle scroll-up)
+      // + Subtle Back-to-Top pill (only visible when scrolling up deep in article)
+      const backTopBtn = $("btn-back-to-top");
+      const aaOpen = $("aa-popover") && !$("aa-popover").classList.contains("hidden");
+      if (!state.deckOpen && !document.body.classList.contains("overlay-locked")) {
+        if (curY < 76) {
+          document.body.classList.remove("chrome-hidden");
+          backTopBtn?.classList.remove("is-visible");
+        } else if (!aaOpen && !state.speedPopoverOpen) {
+          if (dy > 14 && curY > 110) {
+            document.body.classList.add("chrome-hidden");
+            backTopBtn?.classList.remove("is-visible");
+          } else if (dy < -12) {
+            document.body.classList.remove("chrome-hidden");
+            if (curY > 460) {
+              backTopBtn?.classList.add("is-visible");
+            }
+          }
+        }
+      }
+
       // Smart Auto-Tuck Audio Dock while scrolling down to read
       const autoDockOn = !$("chk-auto-dock") || $("chk-auto-dock").checked;
       if (!state.deckOpen && !document.body.classList.contains("overlay-locked")) {
@@ -467,6 +488,12 @@
       scrollProgressRaf = requestAnimationFrame(runScrollProgress);
     };
     window.addEventListener("scroll", updateScrollProgress, { passive: true });
+    $("btn-back-to-top")?.addEventListener("click", () => {
+      haptic("selection");
+      document.body.classList.remove("chrome-hidden");
+      $("btn-back-to-top")?.classList.remove("is-visible");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
     runScrollProgress();
   }
 
@@ -2479,19 +2506,79 @@
   function syncMediaSessionMetadata(issue) {
     if (!("mediaSession" in navigator) || typeof MediaMetadata === "undefined" || !issue) return;
     try {
+      const trackLabels = { bilingual: "双语伴听", en: "纯英伴听", zh: "纯中伴听" };
+      const tLabel = trackLabels[state.currentTrack] || "伴听";
+      const mainTitle = (issue.title_zh || "").split("：")[0].split(":")[0].trim() || issue.title_zh;
       navigator.mediaSession.metadata = new MediaMetadata({
-        title: issue.title_zh,
-        artist: `Cadence · 第 ${String(issue.issue_number || 1).padStart(2, "0")} 期`,
-        album: issue.category || "晨读",
+        title: mainTitle,
+        artist: `Cadence · 第 ${String(issue.issue_number || 1).padStart(2, "0")} 期 · ${tLabel}`,
+        album: issue.category || "晨读 Studio",
         artwork: [
           {
-            src: `assets/cards/${issue.date}-thumb.jpg`,
+            src: new URL(`assets/cards/${issue.date}-thumb.jpg`, window.location.href).href,
             sizes: "320x320",
             type: "image/jpeg"
           }
         ]
       });
     } catch (_) {}
+  }
+
+  function syncMediaSessionPosition(audioEl) {
+    if (!("mediaSession" in navigator) || !audioEl) return;
+    try {
+      if (typeof navigator.mediaSession.setPositionState === "function" && isFinite(audioEl.duration) && audioEl.duration > 0) {
+        navigator.mediaSession.setPositionState({
+          duration: audioEl.duration,
+          playbackRate: audioEl.playbackRate || state.playbackSpeed || 1.0,
+          position: Math.max(0, Math.min(audioEl.currentTime || 0, audioEl.duration))
+        });
+      }
+    } catch (_) {}
+  }
+
+  function updateDockEpisodeBar(issue) {
+    const titleEl = $("dock-episode-title");
+    if (!titleEl || !issue) return;
+    const num = String(issue.issue_number || 1).padStart(2, "0");
+    const mainTitle = (issue.title_zh || "").split("：")[0].split(":")[0].trim();
+    titleEl.textContent = `第 ${num} 期 · ${mainTitle}`;
+  }
+
+  let _pendingAutoPlayAfterRender = false;
+  let _steppingIssue = false;
+
+  async function stepIssueTrack(delta, { autoPlay = true } = {}) {
+    if (_steppingIssue || !state.manifest || state.manifest.length <= 1) return;
+    const len = state.manifest.length;
+    const curDate = state.currentIssue?.date;
+    let idx = state.manifest.findIndex((it) => it.date === curDate);
+    if (idx < 0) idx = 0;
+    const nextIdx = (idx + delta + len) % len;
+    const targetItem = state.manifest[nextIdx];
+    if (!targetItem) return;
+
+    _steppingIssue = true;
+    try {
+      const issue = await fetchIssueJson(targetItem.date);
+      _pendingAutoPlayAfterRender = Boolean(autoPlay);
+      const url = new URL(window.location.href);
+      url.searchParams.set("date", targetItem.date);
+      window.history.replaceState({}, "", url);
+      renderIssue(issue);
+      // Prefetch adjacent neighbor so rapid double/triple headphone taps stay instant
+      const neighbor = state.manifest[(nextIdx + delta + len) % len];
+      if (neighbor) prefetchIssueJson(neighbor.date);
+
+      const num = String(issue.issue_number || nextIdx + 1).padStart(2, "0");
+      const mainTitle = (issue.title_zh || "").split("：")[0].split(":")[0].trim();
+      showToast(`${delta > 0 ? "⏭ 下一期" : "⏮ 上一期"}：第 ${num} 期 · ${mainTitle}`);
+    } catch (err) {
+      console.warn("stepIssueTrack failed:", err);
+      showToast("切期失败，请检查网络连接");
+    } finally {
+      _steppingIssue = false;
+    }
   }
 
   // ── Clean Human Text Helpers (De-AI Formatting) ─────────────
@@ -2683,20 +2770,24 @@
 
     setReadingMode(state.readingMode);
     applyAidClasses();
+    updateDockEpisodeBar(issue);
     armIssueDwellTracker();
+
+    const shouldAutoPlay = _pendingAutoPlayAfterRender;
+    _pendingAutoPlayAfterRender = false;
 
     // Defer secondary non-critical hydration to the next frame so article switches stay 120fps
     const renderedDate = issue.date;
     setTimeout(() => {
       if (!state.currentIssue || state.currentIssue.date !== renderedDate) return;
-      loadAudioTrack(state.currentTrack, false);
+      loadAudioTrack(state.currentTrack, shouldAutoPlay);
       syncMediaSessionMetadata(issue);
       refreshRetellTakeUI();
       hydrateShadowTakeBadges(renderedDate, globalSentNum);
       updateDashboardUI();
       renderWpmPanel();
       renderArchiveList();
-    }, 45);
+    }, shouldAutoPlay ? 16 : 45);
   }
 
   // ── Inline Sentence Shadowing Studio (单句跟读录音对比) ───────
@@ -3486,6 +3577,13 @@
       syncPlayIcons(true);
       syncLiveLyricHighlight(audioEl.currentTime);
       schedulePlayAutoTuck(1800);
+      if ("mediaSession" in navigator) {
+        try {
+          navigator.mediaSession.playbackState = "playing";
+        } catch (_) {}
+      }
+      if (state.currentIssue) syncMediaSessionMetadata(state.currentIssue);
+      syncMediaSessionPosition(audioEl);
     });
     const scheduleStallRecovery = () => {
       clearMainAudioStallTimer();
@@ -3523,9 +3621,16 @@
       clearPlayAutoTuck();
       syncPlayIcons(false);
       clearLiveSyncHighlight();
+      if ("mediaSession" in navigator) {
+        try {
+          navigator.mediaSession.playbackState = "paused";
+        } catch (_) {}
+      }
+      syncMediaSessionPosition(audioEl);
     });
     audioEl.addEventListener("loadedmetadata", () => {
       $("audio-duration").textContent = formatSec(audioEl.duration);
+      syncMediaSessionPosition(audioEl);
     });
     audioEl.addEventListener("timeupdate", () => {
       $("audio-current").textContent = formatSec(audioEl.currentTime);
@@ -3551,6 +3656,22 @@
       clearLiveSyncHighlight();
       updateSeekVisualPct(100);
       bumpTelemetry("read", 100);
+      // Seamless background playlist continuation: auto-advance to next issue
+      if (state.manifest && state.manifest.length > 1) {
+        stepIssueTrack(1, { autoPlay: true });
+      }
+    });
+
+    $("btn-audio-prev-issue")?.addEventListener("click", () => {
+      haptic("selection");
+      const wasPlaying = !audioEl.paused;
+      stepIssueTrack(-1, { autoPlay: wasPlaying || true });
+    });
+
+    $("btn-audio-next-issue")?.addEventListener("click", () => {
+      haptic("selection");
+      const wasPlaying = !audioEl.paused;
+      stepIssueTrack(1, { autoPlay: wasPlaying || true });
     });
 
     $("audio-seek").addEventListener("input", (e) => {
@@ -3558,6 +3679,7 @@
       updateSeekVisualPct(pct);
       if (audioEl.duration) {
         audioEl.currentTime = (pct / 100) * audioEl.duration;
+        syncMediaSessionPosition(audioEl);
       }
     });
 
@@ -3565,26 +3687,67 @@
       tab.addEventListener("click", () => {
         haptic("selection");
         loadAudioTrack(tab.dataset.track, true, true);
+        if (state.currentIssue) syncMediaSessionMetadata(state.currentIssue);
       });
     });
 
     if ("mediaSession" in navigator) {
-      try {
-        navigator.mediaSession.setActionHandler("play", () => {
-          stopAllSecondaryAudio(false);
-          audioEl.play().catch(() => {});
-        });
-        navigator.mediaSession.setActionHandler("pause", () => audioEl.pause());
-        navigator.mediaSession.setActionHandler("seekbackward", () => {
-          audioEl.currentTime = Math.max(0, audioEl.currentTime - 10);
-        });
-        navigator.mediaSession.setActionHandler("seekforward", () => {
-          if (audioEl.duration) {
-            audioEl.currentTime = Math.min(audioEl.duration, audioEl.currentTime + 10);
-          }
-        });
-      } catch (_) {}
+      const safeSetHandler = (action, fn) => {
+        try {
+          navigator.mediaSession.setActionHandler(action, fn);
+        } catch (_) {}
+      };
+      safeSetHandler("play", () => {
+        stopAllSecondaryAudio(false);
+        audioEl.play().catch(() => {});
+      });
+      safeSetHandler("pause", () => audioEl.pause());
+      safeSetHandler("stop", () => {
+        audioEl.pause();
+        try {
+          audioEl.currentTime = 0;
+        } catch (_) {}
+      });
+      // AirPods / Bluetooth headphone triple-tap & lock-screen Previous
+      safeSetHandler("previoustrack", () => {
+        stepIssueTrack(-1, { autoPlay: true });
+      });
+      // AirPods / Bluetooth headphone double-tap & lock-screen Next
+      safeSetHandler("nexttrack", () => {
+        stepIssueTrack(1, { autoPlay: true });
+      });
+      safeSetHandler("seekto", (details) => {
+        if (details && typeof details.seekTime === "number" && isFinite(details.seekTime)) {
+          audioEl.currentTime = Math.max(0, Math.min(audioEl.duration || details.seekTime, details.seekTime));
+          syncMediaSessionPosition(audioEl);
+        }
+      });
+      safeSetHandler("seekbackward", (details) => {
+        const offset = (details && details.seekOffset) || 10;
+        audioEl.currentTime = Math.max(0, audioEl.currentTime - offset);
+        syncMediaSessionPosition(audioEl);
+      });
+      safeSetHandler("seekforward", (details) => {
+        const offset = (details && details.seekOffset) || 10;
+        if (audioEl.duration) {
+          audioEl.currentTime = Math.min(audioEl.duration, audioEl.currentTime + offset);
+          syncMediaSessionPosition(audioEl);
+        }
+      });
     }
+
+    // Desktop keyboard shortcuts: Shift + Left/Right to switch previous/next issue
+    document.addEventListener("keydown", (ev) => {
+      if (!ev.shiftKey || ev.metaKey || ev.ctrlKey || ev.altKey) return;
+      if (ev.target && /^(INPUT|TEXTAREA|SELECT)$/.test(ev.target.tagName)) return;
+      if (ev.key === "ArrowLeft") {
+        ev.preventDefault();
+        stepIssueTrack(-1, { autoPlay: !audioEl.paused });
+      } else if (ev.key === "ArrowRight") {
+        ev.preventDefault();
+        stepIssueTrack(1, { autoPlay: !audioEl.paused });
+      }
+    });
   }
 
   // ── Interactive Magazine Poker Swipe Deck ("随心翻牌") ──────
