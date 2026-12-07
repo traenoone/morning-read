@@ -424,7 +424,9 @@
       }
     });
 
-    const updateScrollProgress = () => {
+    let scrollProgressRaf = 0;
+    const runScrollProgress = () => {
+      scrollProgressRaf = 0;
       const docEl = document.documentElement;
       const curY = window.scrollY || 0;
       const dy = curY - state.lastScrollY;
@@ -447,7 +449,8 @@
       const autoDockOn = !$("chk-auto-dock") || $("chk-auto-dock").checked;
       if (!state.deckOpen && !document.body.classList.contains("overlay-locked")) {
         if (curY < 56) {
-          if (state.dockTucked && Date.now() > state.dockManualPinUntil) {
+          const audioEl = $("main-audio");
+          if (state.dockTucked && Date.now() > state.dockManualPinUntil && (!audioEl || audioEl.paused)) {
             setDockTucked(false);
           }
         } else if (autoDockOn && !state.speedPopoverOpen && Date.now() > state.dockManualPinUntil) {
@@ -459,8 +462,12 @@
         }
       }
     };
+    const updateScrollProgress = () => {
+      if (scrollProgressRaf) return;
+      scrollProgressRaf = requestAnimationFrame(runScrollProgress);
+    };
     window.addEventListener("scroll", updateScrollProgress, { passive: true });
-    updateScrollProgress();
+    runScrollProgress();
   }
 
   function updateDesktopTocSpy() {
@@ -1882,9 +1889,16 @@
     $("issue-container").classList.remove("has-speaking-row");
   }
 
+  let _liveSyncedRowEl = null;
+
   function clearLiveSyncHighlight() {
     state.liveSyncedIdx = -1;
-    document.querySelectorAll(".sentence-row.is-live-synced").forEach((el) => el.classList.remove("is-live-synced"));
+    if (_liveSyncedRowEl) {
+      _liveSyncedRowEl.classList.remove("is-live-synced");
+      _liveSyncedRowEl = null;
+    } else {
+      document.querySelectorAll(".sentence-row.is-live-synced").forEach((el) => el.classList.remove("is-live-synced"));
+    }
     $("issue-container").classList.remove("has-live-sync");
   }
 
@@ -1916,7 +1930,10 @@
     }
 
     if (hitIdx === state.liveSyncedIdx) return;
-    document.querySelectorAll(".sentence-row.is-live-synced").forEach((el) => el.classList.remove("is-live-synced"));
+    if (_liveSyncedRowEl) {
+      _liveSyncedRowEl.classList.remove("is-live-synced");
+      _liveSyncedRowEl = null;
+    }
     state.liveSyncedIdx = hitIdx;
 
     if (hitIdx < 0) {
@@ -1928,6 +1945,7 @@
     const rowEl = document.querySelector(`.sentence-row[data-flat-idx="${hitIdx}"]`);
     if (rowEl) {
       rowEl.classList.add("is-live-synced");
+      _liveSyncedRowEl = rowEl;
       if (state.readingMode !== "retell" && Date.now() - state.lastManualScrollTs > 2800) {
         const rect = rowEl.getBoundingClientRect();
         const vh = window.innerHeight || document.documentElement.clientHeight;
@@ -2665,14 +2683,20 @@
 
     setReadingMode(state.readingMode);
     applyAidClasses();
-    loadAudioTrack(state.currentTrack, false);
-    syncMediaSessionMetadata(issue);
-    refreshRetellTakeUI();
-    hydrateShadowTakeBadges(issue.date, globalSentNum);
-    updateDashboardUI();
-    renderWpmPanel();
-    renderArchiveList();
     armIssueDwellTracker();
+
+    // Defer secondary non-critical hydration to the next frame so article switches stay 120fps
+    const renderedDate = issue.date;
+    setTimeout(() => {
+      if (!state.currentIssue || state.currentIssue.date !== renderedDate) return;
+      loadAudioTrack(state.currentTrack, false);
+      syncMediaSessionMetadata(issue);
+      refreshRetellTakeUI();
+      hydrateShadowTakeBadges(renderedDate, globalSentNum);
+      updateDashboardUI();
+      renderWpmPanel();
+      renderArchiveList();
+    }, 45);
   }
 
   // ── Inline Sentence Shadowing Studio (单句跟读录音对比) ───────
@@ -3427,11 +3451,41 @@
       if (!audioEl.paused) syncLiveLyricHighlight(audioEl.currentTime);
     });
 
+    let _playAutoTuckTimer = null;
+    const clearPlayAutoTuck = () => {
+      if (_playAutoTuckTimer) {
+        clearTimeout(_playAutoTuckTimer);
+        _playAutoTuckTimer = null;
+      }
+    };
+    const schedulePlayAutoTuck = (delayMs = 1800) => {
+      clearPlayAutoTuck();
+      const autoDockOn = !$("chk-auto-dock") || $("chk-auto-dock").checked;
+      if (!autoDockOn || state.dockTucked || state.speedPopoverOpen) return;
+      _playAutoTuckTimer = setTimeout(() => {
+        _playAutoTuckTimer = null;
+        const stillAuto = !$("chk-auto-dock") || $("chk-auto-dock").checked;
+        if (!stillAuto || audioEl.paused || state.speedPopoverOpen || state.deckOpen) return;
+        if (Date.now() < state.dockManualPinUntil) return;
+        setDockTucked(true);
+      }, delayMs);
+    };
+
+    // Any direct interaction with the expanded dock defers auto-tuck smoothly
+    if (dockCard) {
+      dockCard.addEventListener("pointerdown", () => {
+        if (!audioEl.paused && !state.dockTucked) {
+          schedulePlayAutoTuck(2800);
+        }
+      }, { passive: true });
+    }
+
     audioEl.addEventListener("play", () => {
       applyPitchPreservation(audioEl);
       audioEl.playbackRate = state.playbackSpeed;
       syncPlayIcons(true);
       syncLiveLyricHighlight(audioEl.currentTime);
+      schedulePlayAutoTuck(1800);
     });
     const scheduleStallRecovery = () => {
       clearMainAudioStallTimer();
@@ -3466,6 +3520,7 @@
     });
     audioEl.addEventListener("pause", () => {
       clearMainAudioStallTimer();
+      clearPlayAutoTuck();
       syncPlayIcons(false);
       clearLiveSyncHighlight();
     });
@@ -3981,6 +4036,14 @@
       const stInfo = getIssueStatusInfo(activeItem.date);
       openLabelEl.textContent = stInfo.isStamped ? "重温这篇" : stInfo.isReading ? "继续精读" : "翻开这篇";
     }
+    // Prefetch active & next card JSON in background so tapping "翻开这篇" opens with 0ms network wait
+    if (activeItem) {
+      prefetchIssueJson(activeItem.date);
+    }
+    if (total > 1) {
+      const nextItem = state.deckItems[(state.deckCursor + 1) % total];
+      if (nextItem) prefetchIssueJson(nextItem.date);
+    }
   }
 
   function renderDeckStack(animateDeal = false) {
@@ -4442,17 +4505,21 @@
     setTimeout(() => {
       stackEl?.classList.remove("shuffling");
       if (chosen) state.deckCursor = chosen.idx;
-      renderDeckStack(true);
-      const topCard = stackEl?.querySelector('.deck-card[data-depth="0"]');
-      topCard?.classList.add("just-drawn");
-      state.deckAnimating = false;
-      const titleShort = chosen ? splitDeckHeadline(chosen.it.title_zh).main : "";
-      showToast(titleShort ? `🎲 抽中《${titleShort}》` : "已为你随机抽出一张");
-    }, 220);
+      requestAnimationFrame(() => {
+        renderDeckStack(true);
+        const topCard = stackEl?.querySelector('.deck-card[data-depth="0"]');
+        topCard?.classList.add("just-drawn");
+        state.deckAnimating = false;
+        const titleShort = chosen ? splitDeckHeadline(chosen.it.title_zh).main : "";
+        showToast(titleShort ? `🎲 抽中《${titleShort}》` : "已为你随机抽出一张");
+      });
+    }, 185);
   }
 
   async function unfoldAndOpenActiveDeckIssue() {
     if (state.deckAnimating || state.deckItems.length === 0) return;
+    const item = state.deckItems[state.deckCursor];
+    if (item) prefetchIssueJson(item.date);
     const frontCard = $("deck-stack")?.querySelector('.deck-card[data-depth="0"]');
     haptic("success");
     state.deckAnimating = true;
@@ -4462,7 +4529,7 @@
     setTimeout(async () => {
       await openActiveDeckIssue();
       state.deckAnimating = false;
-    }, 185);
+    }, 145);
   }
 
   async function openActiveDeckIssue() {
@@ -4474,9 +4541,10 @@
     const stInfo = getIssueStatusInfo(item.date);
     const isSameIssue = Boolean(state.currentIssue && state.currentIssue.date === item.date);
 
+    let prefetchedIssue = null;
     if (!isSameIssue) {
       try {
-        await loadIssueByDate(item.date, { animateEnter: true, deferScrollReset: true });
+        prefetchedIssue = await fetchIssueJson(item.date);
       } catch (err) {
         console.warn("Failed to load issue from deck:", err);
         const frontCard = $("deck-stack")?.querySelector('.deck-card[data-depth="0"]');
@@ -4490,25 +4558,37 @@
       }
     }
 
+    // Close the deck overlay first so GPU finishes fade-out cleanly before heavy article DOM swap
     closeDeckModal();
     window.scrollTo(0, 0);
 
-    if (isSameIssue) {
+    requestAnimationFrame(() => {
+      if (!isSameIssue && prefetchedIssue) {
+        const url = new URL(window.location.href);
+        url.searchParams.set("date", item.date);
+        window.history.replaceState({}, "", url);
+        renderIssue(prefetchedIssue);
+      }
+
       const container = $("issue-container");
       if (container) {
         container.classList.remove("issue-entering");
-        void container.offsetWidth;
-        container.classList.add("issue-entering");
-        setTimeout(() => container.classList.remove("issue-entering"), 440);
+        requestAnimationFrame(() => {
+          container.classList.add("issue-entering");
+          setTimeout(() => container.classList.remove("issue-entering"), 380);
+        });
       }
-      showToast(`正在精读《${shortTitle}》`);
-    } else if (stInfo.isStamped) {
-      showToast(`重温《${shortTitle}》`);
-    } else if (stInfo.isReading) {
-      showToast(`继续精读《${shortTitle}》`);
-    } else {
-      showToast(`已翻开《${shortTitle}》`);
-    }
+
+      if (isSameIssue) {
+        showToast(`正在精读《${shortTitle}》`);
+      } else if (stInfo.isStamped) {
+        showToast(`重温《${shortTitle}》`);
+      } else if (stInfo.isReading) {
+        showToast(`继续精读《${shortTitle}》`);
+      } else {
+        showToast(`已翻开《${shortTitle}》`);
+      }
+    });
   }
 
   function openDeckModal(preferFresh = true) {
@@ -4767,10 +4847,39 @@
     syncOverlayLock();
   }
 
+  const issueJsonCache = new Map();
+  const issueJsonPending = new Map();
+
+  async function fetchIssueJson(dateStr, { forceFresh = false } = {}) {
+    if (!forceFresh && issueJsonCache.has(dateStr)) {
+      return issueJsonCache.get(dateStr);
+    }
+    if (!forceFresh && issueJsonPending.has(dateStr)) {
+      return issueJsonPending.get(dateStr);
+    }
+    const p = fetch(`content/${encodeURIComponent(dateStr)}.json`, forceFresh ? { cache: "no-cache" } : undefined)
+      .then((resp) => {
+        if (!resp.ok) throw new Error(`未找到 ${dateStr} 的内容`);
+        return resp.json();
+      })
+      .then((issue) => {
+        issueJsonCache.set(dateStr, issue);
+        return issue;
+      })
+      .finally(() => {
+        issueJsonPending.delete(dateStr);
+      });
+    issueJsonPending.set(dateStr, p);
+    return p;
+  }
+
+  function prefetchIssueJson(dateStr) {
+    if (!dateStr || issueJsonCache.has(dateStr) || issueJsonPending.has(dateStr)) return;
+    fetchIssueJson(dateStr).catch(() => {});
+  }
+
   async function loadIssueByDate(dateStr, opts = {}) {
-    const resp = await fetch(`content/${encodeURIComponent(dateStr)}.json`, { cache: "no-cache" });
-    if (!resp.ok) throw new Error(`未找到 ${dateStr} 的内容`);
-    const issue = await resp.json();
+    const issue = await fetchIssueJson(dateStr, { forceFresh: Boolean(opts.forceFresh) });
     const url = new URL(window.location.href);
     url.searchParams.set("date", dateStr);
     window.history.replaceState({}, "", url);
@@ -4782,9 +4891,10 @@
       const container = $("issue-container");
       if (container) {
         container.classList.remove("issue-entering");
-        void container.offsetWidth;
-        container.classList.add("issue-entering");
-        setTimeout(() => container.classList.remove("issue-entering"), 440);
+        requestAnimationFrame(() => {
+          container.classList.add("issue-entering");
+          setTimeout(() => container.classList.remove("issue-entering"), 380);
+        });
       }
     }
   }

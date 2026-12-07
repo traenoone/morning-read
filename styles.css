@@ -1060,16 +1060,38 @@ button {
 
 .sentence-row.is-speaking,
 .sentence-row.is-live-synced {
-  background: var(--accent-soft);
+  border-radius: 14px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.82) 0%,
+    rgba(252, 248, 242, 0.72) 100%
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.94),
+    inset 0 0 0 1px rgba(194, 65, 12, 0.08),
+    0 8px 22px -12px rgba(24, 22, 18, 0.14);
 }
 
-.sentence-row.is-live-synced {
-  box-shadow: inset 3px 0 0 var(--accent);
+[data-theme="dark"] .sentence-row.is-speaking,
+[data-theme="dark"] .sentence-row.is-live-synced {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.085) 0%,
+    rgba(255, 255, 255, 0.045) 100%
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.15),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.07),
+    0 10px 26px -12px rgba(0, 0, 0, 0.55);
+}
+
+.sentence-row.is-live-synced .sentence-zh {
+  color: var(--ink);
 }
 
 .show-spotlight.has-speaking-row .sentence-row:not(.is-speaking),
 .show-spotlight.has-live-sync .sentence-row:not(.is-live-synced) {
-  opacity: 0.42;
+  opacity: 0.44;
 }
 
 .sentence-zh {
@@ -3800,13 +3822,12 @@ button {
   position: fixed;
   inset: 0;
   background:
-    radial-gradient(circle at 50% 38%, rgba(42, 68, 56, 0.28), rgba(10, 10, 9, 0.72) 72%);
-  backdrop-filter: saturate(145%) blur(18px);
-  -webkit-backdrop-filter: saturate(145%) blur(18px);
+    radial-gradient(circle at 50% 38%, rgba(34, 54, 46, 0.46), rgba(9, 10, 10, 0.86) 72%);
   opacity: 0;
   pointer-events: none;
   z-index: 90;
-  transition: opacity 0.26s ease;
+  will-change: opacity;
+  transition: opacity 0.22s ease;
 }
 
 .deck-backdrop.open {
@@ -3905,9 +3926,7 @@ button {
   height: 34px;
   border-radius: 50%;
   border: 1px solid rgba(255, 255, 255, 0.22);
-  background: rgba(255, 255, 255, 0.14);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: rgba(255, 255, 255, 0.16);
   color: #fff;
   font-size: 13px;
   cursor: pointer;
@@ -4017,23 +4036,29 @@ button {
   justify-content: space-between;
   gap: 8px;
   box-shadow:
-    0 26px 64px rgba(0, 0, 0, 0.42),
-    0 6px 16px rgba(0, 0, 0, 0.2),
+    0 18px 40px -10px rgba(0, 0, 0, 0.36),
     inset 0 1px 0 rgba(255, 255, 255, 0.22);
   border: 1px solid var(--dc-frame, rgba(255, 255, 255, 0.16));
   background: var(--dc-bg, #16382c);
   color: var(--dc-ink, #f6f1e7);
   overflow: hidden;
   touch-action: none;
-  contain: layout paint;
+  contain: layout paint style;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
   will-change: transform, opacity;
   transform-origin: 50% 62%;
   transition:
-    transform 0.42s cubic-bezier(0.2, 0.92, 0.22, 1),
-    opacity 0.28s ease,
-    box-shadow 0.28s ease;
+    transform 0.38s cubic-bezier(0.2, 0.92, 0.22, 1),
+    opacity 0.24s ease;
+}
+
+.deck-card:not([data-depth="0"]) {
+  box-shadow: 0 10px 24px -8px rgba(0, 0, 0, 0.26);
+}
+
+.deck-card:not([data-depth="0"]) .dc-glare {
+  display: none;
 }
 
 .deck-card::after {
