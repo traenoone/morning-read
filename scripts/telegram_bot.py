@@ -35,6 +35,8 @@ CARDS_DIR = ROOT / "assets" / "cards"
 RECORDINGS_DIR = ROOT / "recordings"
 OBSIDIAN_DIR = ROOT / "obsidian"
 DATA_DIR = ROOT / "data"
+SUBSCRIBERS_PATH = DATA_DIR / "subscribers.json"
+GIST_SUBSCRIBERS_FILENAME = "telegram_subscribers.json"
 ENV_PATH = ROOT / ".env"
 GH_BIN = "/opt/homebrew/bin/gh" if Path("/opt/homebrew/bin/gh").exists() else "gh"
 
@@ -220,36 +222,302 @@ def format_daily_card(issue: dict, web_url: str, has_cover: bool = True) -> tupl
     return "\n".join(text_parts), reply_markup
 
 
-def push_issue(token: str, chat_id: str, date_str: str | None, web_url: str) -> None:
+def _resolve_gist_token() -> str:
+    token = os.environ.get("GITHUB_GIST_TOKEN", "").strip()
+    if token:
+        return token
+    try:
+        res = subprocess.run([GH_BIN, "auth", "token"], capture_output=True, text=True, timeout=6)
+        if res.returncode == 0:
+            return res.stdout.strip()
+    except Exception:
+        pass
+    return ""
+
+
+def _pull_subscribers_from_gist() -> dict[str, dict] | None:
+    gist_id = os.environ.get("SYNC_GIST_ID", "").strip()
+    token = _resolve_gist_token()
+    if not gist_id or not token:
+        return None
+    try:
+        req = urllib.request.Request(
+            f"https://api.github.com/gists/{gist_id}",
+            headers={
+                "Authorization": f"Bearer {token}",
+                "Accept": "application/vnd.github+json",
+                "User-Agent": "cadence-morning-read",
+            },
+        )
+        with urllib.request.urlopen(req, timeout=12) as resp:
+            gist = json.loads(resp.read().decode("utf-8"))
+        fobj = (gist.get("files") or {}).get(GIST_SUBSCRIBERS_FILENAME)
+        if not fobj or not fobj.get("content"):
+            return None
+        parsed = json.loads(fobj["content"])
+        subs = parsed.get("subscribers") if isinstance(parsed, dict) else None
+        return subs if isinstance(subs, dict) else None
+    except Exception as exc:
+        print(f"[Subscribers] Gist pull skipped: {exc}", file=sys.stderr, flush=True)
+        return None
+
+
+def _push_subscribers_to_gist(store: dict) -> bool:
+    gist_id = os.environ.get("SYNC_GIST_ID", "").strip()
+    token = _resolve_gist_token()
+    if not gist_id or not token:
+        return False
+    try:
+        body = json.dumps(
+            {
+                "files": {
+                    GIST_SUBSCRIBERS_FILENAME: {
+                        "content": json.dumps(store, ensure_ascii=False, indent=2) + "\n"
+                    }
+                }
+            },
+            ensure_ascii=False,
+        ).encode("utf-8")
+        req = urllib.request.Request(
+            f"https://api.github.com/gists/{gist_id}",
+            data=body,
+            method="PATCH",
+            headers={
+                "Authorization": f"Bearer {token}",
+                "Accept": "application/vnd.github+json",
+                "Content-Type": "application/json",
+                "User-Agent": "cadence-morning-read",
+            },
+        )
+        with urllib.request.urlopen(req, timeout=15) as resp:
+            return 200 <= resp.status < 300
+    except Exception as exc:
+        print(f"[Subscribers] Gist push skipped: {exc}", file=sys.stderr, flush=True)
+        return False
+
+
+def load_subscribers(sync_remote: bool = False) -> dict:
+    local_subs: dict[str, dict] = {}
+    if SUBSCRIBERS_PATH.exists():
+        try:
+            raw = json.loads(SUBSCRIBERS_PATH.read_text(encoding="utf-8"))
+            if isinstance(raw, dict) and isinstance(raw.get("subscribers"), dict):
+                local_subs = raw["subscribers"]
+        except Exception:
+            local_subs = {}
+
+    if sync_remote:
+        remote_subs = _pull_subscribers_from_gist()
+        if remote_subs:
+            # Merge by updated_at (newest wins per chat_id)
+            merged = dict(local_subs)
+            for cid, r_rec in remote_subs.items():
+                l_rec = merged.get(cid)
+                if not l_rec or str(r_rec.get("updated_at", "")) >= str(l_rec.get("updated_at", "")):
+                    merged[str(cid)] = r_rec
+            local_subs = merged
+
+    return {"updated_at": datetime.now().isoformat(timespec="seconds"), "subscribers": local_subs}
+
+
+def save_subscribers(store: dict, sync_remote: bool = True) -> None:
+    DATA_DIR.mkdir(parents=True, exist_ok=True)
+    store["updated_at"] = datetime.now().isoformat(timespec="seconds")
+    SUBSCRIBERS_PATH.write_text(json.dumps(store, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    if sync_remote:
+        _push_subscribers_to_gist(store)
+
+
+def upsert_subscriber(
+    chat_id: str | int,
+    first_name: str = "",
+    username: str = "",
+    active: bool = True,
+    role: str = "subscriber",
+    status: str | None = None,
+    sync_remote: bool = True,
+) -> tuple[bool, dict]:
+    """Add or update a subscriber. Returns (is_newly_added, record)."""
+    cid = str(chat_id).strip()
+    store = load_subscribers(sync_remote=False)
+    subs = store["subscribers"]
+    now_iso = datetime.now().isoformat(timespec="seconds")
+    existed = cid in subs
+    rec = dict(subs.get(cid) or {})
+    rec["chat_id"] = cid
+    if first_name:
+        rec["first_name"] = first_name.strip()
+    elif "first_name" not in rec:
+        rec["first_name"] = ""
+    if username:
+        rec["username"] = username.strip().lstrip("@")
+    elif "username" not in rec:
+        rec["username"] = ""
+    rec["role"] = rec.get("role") if rec.get("role") == "owner" else role
+    rec["active"] = bool(active)
+    rec["status"] = status or ("active" if active else "unsubscribed")
+    rec.setdefault("subscribed_at", now_iso)
+    rec["updated_at"] = now_iso
+    subs[cid] = rec
+    save_subscribers(store, sync_remote=sync_remote)
+    return (not existed), rec
+
+
+def deactivate_subscriber(chat_id: str | int, reason: str = "unsubscribed", sync_remote: bool = True) -> bool:
+    cid = str(chat_id).strip()
+    store = load_subscribers(sync_remote=False)
+    subs = store["subscribers"]
+    now_iso = datetime.now().isoformat(timespec="seconds")
+    rec = dict(subs.get(cid) or {"chat_id": cid, "subscribed_at": now_iso})
+    was_active = bool(rec.get("active", True))
+    rec["active"] = False
+    rec["status"] = reason
+    rec["updated_at"] = now_iso
+    subs[cid] = rec
+    save_subscribers(store, sync_remote=sync_remote)
+    return was_active
+
+
+def remove_subscriber(chat_id: str | int, sync_remote: bool = True) -> bool:
+    cid = str(chat_id).strip()
+    store = load_subscribers(sync_remote=False)
+    subs = store["subscribers"]
+    if cid not in subs:
+        return False
+    del subs[cid]
+    save_subscribers(store, sync_remote=sync_remote)
+    return True
+
+
+def get_broadcast_chat_ids(owner_chat_id: str | None, sync_remote: bool = True) -> list[str]:
+    store = load_subscribers(sync_remote=sync_remote)
+    subs = store["subscribers"]
+    ordered: list[str] = []
+    seen: set[str] = set()
+
+    def _add(cid_val: str) -> None:
+        c = cid_val.strip()
+        if c and c not in seen:
+            seen.add(c)
+            ordered.append(c)
+
+    # 1. Owner is included by default unless explicitly deactivated in store
+    if owner_chat_id:
+        o_cid = str(owner_chat_id).strip()
+        o_rec = subs.get(o_cid)
+        if o_rec is None or o_rec.get("active", True):
+            _add(o_cid)
+
+    # 2. Optional comma-separated TELEGRAM_SUBSCRIBER_IDS env var (works cleanly in GitHub Actions Secrets)
+    extra_env = os.environ.get("TELEGRAM_SUBSCRIBER_IDS", "").strip()
+    if extra_env:
+        for raw in re.split(r"[\s,;]+", extra_env):
+            if raw:
+                rec = subs.get(raw)
+                if rec is None or rec.get("active", True):
+                    _add(raw)
+
+    # 3. Active subscribers from local / Gist store
+    for cid, rec in subs.items():
+        if rec.get("active", True):
+            _add(cid)
+
+    return ordered
+
+
+def format_subscribers_report(owner_chat_id: str | None) -> str:
+    store = load_subscribers(sync_remote=True)
+    subs = store["subscribers"]
+    active_ids = get_broadcast_chat_ids(owner_chat_id, sync_remote=False)
+
+    lines = [
+        f"👥 <b>Cadence 晨读 · 订阅者管理</b>",
+        f"当前每日推送人数：<b>{len(active_ids)}</b> 人\n",
+    ]
+    if not active_ids and not subs:
+        lines.append("暂无订阅者。")
+    else:
+        for idx, cid in enumerate(active_ids, 1):
+            rec = subs.get(cid) or {}
+            name = html.escape(rec.get("first_name") or ("管理员" if cid == str(owner_chat_id) else "未命名"))
+            uname = f" @{html.escape(rec['username'])}" if rec.get("username") else ""
+            tag = " 👑" if cid == str(owner_chat_id) else ""
+            lines.append(f"{idx}. <b>{name}</b>{uname}{tag} — <code>{cid}</code>")
+
+        inactive = [(cid, r) for cid, r in subs.items() if not r.get("active", True)]
+        if inactive:
+            lines.append(f"\n<i>已退订/停用（{len(inactive)}）：</i>")
+            for cid, r in inactive[:10]:
+                name = html.escape(r.get("first_name") or "用户")
+                st = html.escape(r.get("status") or "inactive")
+                lines.append(f"• {name} (<code>{cid}</code>) — {st}")
+
+    lines.append(
+        "\n🛠 <b>管理指令</b>：\n"
+        "• <code>/subscribers add &lt;chat_id&gt; [备注]</code>\n"
+        "• <code>/subscribers remove &lt;chat_id&gt;</code>\n"
+        "• <code>/broadcast &lt;公告内容&gt;</code>"
+    )
+    return "\n".join(lines)
+
+
+def push_issue(
+    token: str,
+    chat_id: str,
+    date_str: str | None,
+    web_url: str,
+    cached_photo_id: str | None = None,
+    cached_audio_id: str | None = None,
+) -> tuple[str | None, str | None]:
     issue = load_issue(date_str)
     d = issue["date"]
     cover_png, thumb_jpg = ensure_issue_art(d)
     caption_html, reply_markup = format_daily_card(issue, web_url, has_cover=(cover_png is not None))
+    out_photo_id = cached_photo_id
+    out_audio_id = cached_audio_id
 
     if cover_png is not None:
-        photo_fields: dict[str, str] = {
-            "chat_id": str(chat_id),
-            "caption": caption_html,
-            "parse_mode": "HTML",
-        }
-        if reply_markup:
-            photo_fields["reply_markup"] = json.dumps(reply_markup, ensure_ascii=False)
-        try:
-            tg_upload_multipart(
-                token,
-                "sendPhoto",
-                fields=photo_fields,
-                files={"photo": cover_png},
-            )
-        except Exception:
-            # Fallback if older client/API rejects expandable attribute
-            photo_fields["caption"] = caption_html.replace("<blockquote expandable>", "<blockquote>")
-            tg_upload_multipart(
-                token,
-                "sendPhoto",
-                fields=photo_fields,
-                files={"photo": cover_png},
-            )
+        if cached_photo_id:
+            payload_photo: dict = {
+                "chat_id": str(chat_id),
+                "photo": cached_photo_id,
+                "caption": caption_html,
+                "parse_mode": "HTML",
+            }
+            if reply_markup:
+                payload_photo["reply_markup"] = reply_markup
+            try:
+                tg_api(token, "sendPhoto", payload_photo)
+            except Exception:
+                payload_photo["caption"] = caption_html.replace("<blockquote expandable>", "<blockquote>")
+                tg_api(token, "sendPhoto", payload_photo)
+        else:
+            photo_fields: dict[str, str] = {
+                "chat_id": str(chat_id),
+                "caption": caption_html,
+                "parse_mode": "HTML",
+            }
+            if reply_markup:
+                photo_fields["reply_markup"] = json.dumps(reply_markup, ensure_ascii=False)
+            try:
+                res_photo = tg_upload_multipart(
+                    token,
+                    "sendPhoto",
+                    fields=photo_fields,
+                    files={"photo": cover_png},
+                )
+            except Exception:
+                # Fallback if older client/API rejects expandable attribute
+                photo_fields["caption"] = caption_html.replace("<blockquote expandable>", "<blockquote>")
+                res_photo = tg_upload_multipart(
+                    token,
+                    "sendPhoto",
+                    fields=photo_fields,
+                    files={"photo": cover_png},
+                )
+            photos = res_photo.get("photo") if isinstance(res_photo, dict) else None
+            if isinstance(photos, list) and photos:
+                out_photo_id = photos[-1].get("file_id")
         print(f"[Telegram] Sent editorial cover card ({d}) to chat {chat_id}", flush=True)
     else:
         payload: dict = {
@@ -268,21 +536,83 @@ def push_issue(token: str, chat_id: str, date_str: str | None, web_url: str) -> 
         main_title = issue["title_zh"].split("：")[0].split(":")[0].strip()
         issue_no = issue.get("issue_number", 1)
         cat = issue.get("category", "双语伴听")
-        audio_files: dict[str, Path] = {"audio": bi_mp3}
-        if thumb_jpg is not None:
-            audio_files["thumbnail"] = thumb_jpg
+        if cached_audio_id:
+            tg_api(
+                token,
+                "sendAudio",
+                {
+                    "chat_id": str(chat_id),
+                    "audio": cached_audio_id,
+                    "title": main_title,
+                    "performer": f"Cadence · Issue {issue_no:02d} · {cat}",
+                },
+            )
+            print(f"[Telegram] Sent cached bilingual audio to chat {chat_id}", flush=True)
+        else:
+            audio_files: dict[str, Path] = {"audio": bi_mp3}
+            if thumb_jpg is not None:
+                audio_files["thumbnail"] = thumb_jpg
 
-        tg_upload_multipart(
-            token,
-            "sendAudio",
-            fields={
-                "chat_id": str(chat_id),
-                "title": main_title,
-                "performer": f"Cadence · Issue {issue_no:02d} · {cat}",
-            },
-            files=audio_files,
-        )
-        print(f"[Telegram] Uploaded bilingual audio {bi_mp3.name} with custom cover", flush=True)
+            res_audio = tg_upload_multipart(
+                token,
+                "sendAudio",
+                fields={
+                    "chat_id": str(chat_id),
+                    "title": main_title,
+                    "performer": f"Cadence · Issue {issue_no:02d} · {cat}",
+                },
+                files=audio_files,
+            )
+            if isinstance(res_audio, dict) and isinstance(res_audio.get("audio"), dict):
+                out_audio_id = res_audio["audio"].get("file_id")
+            print(f"[Telegram] Uploaded bilingual audio {bi_mp3.name} with custom cover", flush=True)
+
+    return out_photo_id, out_audio_id
+
+
+def push_to_all_subscribers(
+    token: str,
+    owner_chat_id: str | None,
+    date_str: str | None,
+    web_url: str,
+    target_chat_id: str | None = None,
+) -> tuple[int, int]:
+    targets = [target_chat_id.strip()] if target_chat_id else get_broadcast_chat_ids(owner_chat_id, sync_remote=True)
+    if not targets:
+        print("❌ 没有可推送的订阅者，请先配置 TELEGRAM_CHAT_ID 或添加订阅者。", file=sys.stderr)
+        sys.exit(1)
+
+    photo_id: str | None = None
+    audio_id: str | None = None
+    ok_count = 0
+    fail_count = 0
+
+    for idx, cid in enumerate(targets):
+        try:
+            photo_id, audio_id = push_issue(
+                token,
+                cid,
+                date_str,
+                web_url,
+                cached_photo_id=photo_id,
+                cached_audio_id=audio_id,
+            )
+            ok_count += 1
+        except urllib.error.HTTPError as exc:
+            fail_count += 1
+            if exc.code == 403:
+                print(f"[Telegram] Chat {cid} blocked the bot (403); marking inactive.", file=sys.stderr, flush=True)
+                deactivate_subscriber(cid, reason="blocked", sync_remote=True)
+            else:
+                print(f"[Telegram] Failed pushing to {cid} (HTTP {exc.code}): {exc}", file=sys.stderr, flush=True)
+        except Exception as exc:
+            fail_count += 1
+            print(f"[Telegram] Failed pushing to {cid}: {exc}", file=sys.stderr, flush=True)
+        if idx + 1 < len(targets):
+            time.sleep(0.15)
+
+    print(f"📬 推送完成：成功 {ok_count}/{len(targets)}，失败 {fail_count}", flush=True)
+    return ok_count, fail_count
 
 
 def save_chat_id_if_empty(cid: str | int) -> bool:
@@ -347,11 +677,13 @@ def configure_bot_profile(token: str, web_url: str) -> None:
             "commands": [
                 {"command": "today", "description": "获取最新一期双语精读海报与伴听音频"},
                 {"command": "history", "description": "浏览往期归档并点选重温"},
+                {"command": "subscribe", "description": "订阅每日 07:00 自动早读推送"},
+                {"command": "unsubscribe", "description": "取消每日自动推送（可随时重新订阅）"},
                 {"command": "topic", "description": "预约下一期想读的选题或外刊链接"},
                 {"command": "source", "description": "查看当前信息源、题材池与选题队列"},
                 {"command": "stats", "description": "查看打卡天数、WPM 配速与词库成绩单"},
                 {"command": "sync", "description": "一键配对手机端私密 GitHub Gist 云同步"},
-                {"command": "help", "description": "使用指南：点词发音 · 60秒语音AI复盘"},
+                {"command": "help", "description": "使用指南：点词发音 · 订阅推送 · 语音复盘"},
             ]
         },
     )
@@ -740,8 +1072,15 @@ def build_mobile_sync_payload(cid: str, web_url: str) -> dict:
 
 def cmd_serve(token: str, allowed_chat_id: str | None, web_url: str) -> None:
     me = tg_api(token, "getMe")
-    print(f"🤖 @{me.get('username')} 正在监听消息 (Ctrl+C 退出)...", flush=True)
+    # Pull remote subscriber list once on startup so local cache is fresh
+    load_subscribers(sync_remote=True)
+    if allowed_chat_id:
+        upsert_subscriber(allowed_chat_id, role="owner", active=True, sync_remote=False)
+    print(f"🤖 @{me.get('username')} 正在监听消息（已开启多订阅者模式，Ctrl+C 退出）...", flush=True)
     offset = 0
+
+    def _is_owner(chat_id_str: str) -> bool:
+        return (not allowed_chat_id) or (chat_id_str == str(allowed_chat_id))
 
     while True:
         try:
@@ -752,8 +1091,6 @@ def cmd_serve(token: str, allowed_chat_id: str | None, web_url: str) -> None:
                 if "callback_query" in u:
                     cb = u["callback_query"]
                     cid = str(cb["message"]["chat"]["id"])
-                    if allowed_chat_id and cid != str(allowed_chat_id):
-                        continue
                     data = cb.get("data", "")
                     tg_api(token, "answerCallbackQuery", {"callback_query_id": cb["id"]})
                     if data.startswith("issue:"):
@@ -765,19 +1102,33 @@ def cmd_serve(token: str, allowed_chat_id: str | None, web_url: str) -> None:
                 if not msg:
                     continue
                 cid = str(msg["chat"]["id"])
+                chat_info = msg.get("chat", {})
+                first_name = (chat_info.get("first_name") or "").strip()
+                username = (chat_info.get("username") or "").strip()
+
                 if not allowed_chat_id:
                     allowed_chat_id = cid
                     if save_chat_id_if_empty(cid):
-                        chat_info = msg.get("chat", {})
                         print(
-                            f"✨ 已自动绑定 TELEGRAM_CHAT_ID={cid} ({chat_info.get('first_name', '')} @{chat_info.get('username', '-')})",
+                            f"✨ 已自动绑定管理员 TELEGRAM_CHAT_ID={cid} ({first_name} @{username or '-'})",
                             flush=True,
                         )
-                elif cid != str(allowed_chat_id):
-                    continue
+                    upsert_subscriber(cid, first_name=first_name, username=username, active=True, role="owner")
 
-                # Voice note archiving + AI Fluency Coach + Obsidian bi-directional embed
+                is_owner = _is_owner(cid)
+
+                # Voice note archiving + AI Fluency Coach + Obsidian bi-directional embed (Owner only)
                 if "voice" in msg:
+                    if not is_owner:
+                        tg_api(
+                            token,
+                            "sendMessage",
+                            {
+                                "chat_id": cid,
+                                "text": "🎙 语音复述请直接在左下角「晨读」小程序内录制回听，Chat 语音归档至 Obsidian 目前仅对管理员开放。",
+                            },
+                        )
+                        continue
                     voice = msg["voice"]
                     file_info = tg_api(token, "getFile", {"file_id": voice["file_id"]})
                     remote_path = file_info["file_path"]
@@ -874,6 +1225,41 @@ def cmd_serve(token: str, allowed_chat_id: str | None, web_url: str) -> None:
                     continue
 
                 if text.startswith("/start"):
+                    is_new, _ = upsert_subscriber(
+                        cid,
+                        first_name=first_name,
+                        username=username,
+                        active=True,
+                        role="owner" if is_owner else "subscriber",
+                    )
+                    if is_new and allowed_chat_id and cid != str(allowed_chat_id):
+                        uname_str = f" (@{username})" if username else ""
+                        try:
+                            tg_api(
+                                token,
+                                "sendMessage",
+                                {
+                                    "chat_id": str(allowed_chat_id),
+                                    "parse_mode": "HTML",
+                                    "text": (
+                                        f"🆕 <b>新订阅者加入晨读推送</b>\n"
+                                        f"用户：{html.escape(first_name or '未命名')}{html.escape(uname_str)}\n"
+                                        f"Chat ID：<code>{cid}</code>\n"
+                                        f"如需管理请发 /subscribers"
+                                    ),
+                                },
+                            )
+                        except Exception:
+                            pass
+
+                    extra_owner_help = (
+                        "• /stats — 查看打卡天数、WPM 配速与词库成绩单\n"
+                        "• /sync — 一键绑定手机端私密 GitHub Gist 云同步\n"
+                        "• /subscribers — 查看与管理订阅者列表\n"
+                        "• 直接按住麦克风发送<b>语音消息</b> — 自动嵌入 Obsidian 并生成 AI 复述点评\n"
+                        if is_owner
+                        else ""
+                    )
                     tg_api(
                         token,
                         "sendMessage",
@@ -881,20 +1267,128 @@ def cmd_serve(token: str, allowed_chat_id: str | None, web_url: str) -> None:
                             "chat_id": cid,
                             "parse_mode": "HTML",
                             "text": (
-                                f"👋 欢迎来到 <b>Cadence · 晨读 Studio</b>！（已绑定 Chat ID: <code>{cid}</code>）\n\n"
+                                f"👋 欢迎来到 <b>Cadence · 晨读 Studio</b>！\n"
+                                f"✅ 已为你开启<b>每日 07:00 自动早读推送</b>（随时可发 /unsubscribe 取消）。\n\n"
                                 "每天 12 分钟 1:1 双语刻意练习：\n"
                                 "• /today — 获取最新一期双语精读卡片 + 锁屏伴听音频\n"
                                 "• /history — 查看历史归档列表并点选重温\n"
-                                "• /stats — 查看打卡天数、WPM 配速与词库成绩单\n"
-                                "• /sync — 一键绑定手机端私密 GitHub Gist 云同步\n"
-                                "• 直接发送<b>单个英文词</b>（如 <code>reversible</code>）— 即刻返回音标、释义与发音\n"
-                                "• 直接按住麦克风发送<b>语音消息</b> — 自动嵌入 Obsidian 并生成 AI 复述点评\n\n"
+                                "• /subscribe / /unsubscribe — 开启或关闭每日自动推送\n"
+                                f"{extra_owner_help}"
+                                "• 直接发送<b>单个英文词</b>（如 <code>reversible</code>）— 即刻返回音标、释义与发音\n\n"
                                 "👇 正在为你推送今日精读卡片与音频…"
                             ),
                         },
                     )
                     push_issue(token, cid, None, web_url)
+                elif re.match(r"^/subscribers(@\S+)?(\s|$)", text):
+                    if not is_owner:
+                        tg_api(token, "sendMessage", {"chat_id": cid, "text": "🔒 /subscribers 仅限管理员使用。"})
+                        continue
+                    arg_str = re.sub(r"^/subscribers(@\S+)?", "", text).strip()
+                    parts = arg_str.split(None, 2) if arg_str else []
+                    if not parts or parts[0] == "list":
+                        reply_txt = format_subscribers_report(allowed_chat_id)
+                    elif parts[0] == "add" and len(parts) >= 2:
+                        target_id = parts[1].strip()
+                        note_name = parts[2].strip() if len(parts) >= 3 else ""
+                        if not re.match(r"^-?\d+$", target_id):
+                            reply_txt = "❌ Chat ID 必须为数字，例如：<code>/subscribers add 123456789 好友名</code>"
+                        else:
+                            upsert_subscriber(target_id, first_name=note_name, active=True, role="subscriber")
+                            reply_txt = f"✅ 已添加订阅者 <code>{target_id}</code>{(' (' + html.escape(note_name) + ')') if note_name else ''}。"
+                    elif parts[0] in ("remove", "rm", "del") and len(parts) >= 2:
+                        target_id = parts[1].strip()
+                        if target_id == str(allowed_chat_id):
+                            reply_txt = "⚠️ 不能直接删除管理员自身；如需暂停推送请发 /unsubscribe。"
+                        elif remove_subscriber(target_id):
+                            reply_txt = f"🗑 已移除订阅者 <code>{html.escape(target_id)}</code>。"
+                        else:
+                            reply_txt = f"ℹ️ 订阅列表里未找到 <code>{html.escape(target_id)}</code>。"
+                    else:
+                        reply_txt = (
+                            "用法：\n"
+                            "• <code>/subscribers</code> — 查看订阅名单\n"
+                            "• <code>/subscribers add &lt;chat_id&gt; [备注]</code>\n"
+                            "• <code>/subscribers remove &lt;chat_id&gt;</code>"
+                        )
+                    tg_api(token, "sendMessage", {"chat_id": cid, "parse_mode": "HTML", "text": reply_txt})
+                elif re.match(r"^/subscribe(@\S+)?(\s|$)", text):
+                    is_new, _ = upsert_subscriber(
+                        cid,
+                        first_name=first_name,
+                        username=username,
+                        active=True,
+                        role="owner" if is_owner else "subscriber",
+                    )
+                    if is_new and allowed_chat_id and cid != str(allowed_chat_id):
+                        uname_str = f" (@{username})" if username else ""
+                        try:
+                            tg_api(
+                                token,
+                                "sendMessage",
+                                {
+                                    "chat_id": str(allowed_chat_id),
+                                    "parse_mode": "HTML",
+                                    "text": f"🆕 新订阅者：{html.escape(first_name or '未命名')}{html.escape(uname_str)} (<code>{cid}</code>)",
+                                },
+                            )
+                        except Exception:
+                            pass
+                    tg_api(
+                        token,
+                        "sendMessage",
+                        {
+                            "chat_id": cid,
+                            "parse_mode": "HTML",
+                            "text": "✅ <b>已开启每日 07:00 晨读推送！</b>\n每天早上准时为你送达双语精读封面卡与伴听音频。发送 /today 可立刻获取最新一期，发送 /unsubscribe 可随时退订。",
+                        },
+                    )
+                elif re.match(r"^/unsubscribe(@\S+)?(\s|$)", text):
+                    deactivate_subscriber(cid, reason="unsubscribed")
+                    tg_api(
+                        token,
+                        "sendMessage",
+                        {
+                            "chat_id": cid,
+                            "parse_mode": "HTML",
+                            "text": "🔕 <b>已取消每日自动推送。</b>\n你依然可以随时点击左下角「晨读」小程序或发 /today 自助阅读；想恢复推送时发送 /subscribe 即可。",
+                        },
+                    )
+                elif re.match(r"^/broadcast(@\S+)?(\s|$)", text):
+                    if not is_owner:
+                        tg_api(token, "sendMessage", {"chat_id": cid, "text": "🔒 /broadcast 仅限管理员使用。"})
+                        continue
+                    b_msg = re.sub(r"^/broadcast(@\S+)?", "", text).strip()
+                    if not b_msg:
+                        tg_api(
+                            token,
+                            "sendMessage",
+                            {"chat_id": cid, "parse_mode": "HTML", "text": "用法：<code>/broadcast 你好，今天的新刊已更新！</code>"},
+                        )
+                        continue
+                    targets = get_broadcast_chat_ids(allowed_chat_id, sync_remote=True)
+                    sent_ok = 0
+                    for t_cid in targets:
+                        try:
+                            tg_api(token, "sendMessage", {"chat_id": t_cid, "text": b_msg})
+                            sent_ok += 1
+                        except urllib.error.HTTPError as exc:
+                            if exc.code == 403:
+                                deactivate_subscriber(t_cid, reason="blocked")
+                        except Exception:
+                            pass
+                        time.sleep(0.08)
+                    tg_api(token, "sendMessage", {"chat_id": cid, "text": f"📣 广播已送达 {sent_ok}/{len(targets)} 位活跃订阅者。"})
                 elif text.startswith("/help"):
+                    owner_lines = (
+                        "• /stats — 查看训练成绩单与最新配速\n"
+                        "• /sync — 发送手机端一键绑定 Gist 云同步按钮\n"
+                        "• /subscribers — 查看与管理订阅者\n"
+                        "• /broadcast &lt;文本&gt; — 给全部订阅者发公告\n"
+                        "• 发送<b>语音消息</b> — 自动归档至 Obsidian 并生成流利度诊断\n"
+                        if is_owner
+                        else ""
+                    )
                     tg_api(
                         token,
                         "sendMessage",
@@ -906,14 +1400,16 @@ def cmd_serve(token: str, allowed_chat_id: str | None, web_url: str) -> None:
                                 "• 点击左下角蓝色 <b>「晨读」</b> 按钮或卡片内按钮，打开早读小程序（点词发音、内置复述录音、语块遮罩自测）\n"
                                 "• /today — 重新推送最新一期早读卡片 + 音频\n"
                                 "• /history — 浏览最近归档列表\n"
-                                "• /stats — 查看训练成绩单与最新配速\n"
-                                "• /sync — 发送手机端一键绑定 Gist 云同步按钮\n"
-                                "• 发送<b>单个英文词</b>（如 <code>reversible</code>）— 聊天窗极速查词\n"
-                                "• 发送<b>语音消息</b> — 自动归档至 Obsidian 并生成流利度诊断"
+                                "• /subscribe / /unsubscribe — 开启或退订每日 07:00 自动推送\n"
+                                f"{owner_lines}"
+                                "• 发送<b>单个英文词</b>（如 <code>reversible</code>）— 聊天窗极速查词"
                             ),
                         },
                     )
                 elif text.startswith("/source"):
+                    if not is_owner:
+                        tg_api(token, "sendMessage", {"chat_id": cid, "text": "🔒 /source 仅限管理员使用。"})
+                        continue
                     tg_api(
                         token,
                         "sendMessage",
@@ -925,6 +1421,9 @@ def cmd_serve(token: str, allowed_chat_id: str | None, web_url: str) -> None:
                         },
                     )
                 elif text.startswith("/topic"):
+                    if not is_owner:
+                        tg_api(token, "sendMessage", {"chat_id": cid, "text": "🔒 /topic 仅限管理员使用。"})
+                        continue
                     arg_val = re.sub(r"^/topic(@\S+)?", "", text).strip()
                     tg_api(
                         token,
@@ -937,6 +1436,9 @@ def cmd_serve(token: str, allowed_chat_id: str | None, web_url: str) -> None:
                         },
                     )
                 elif text.startswith("/stats"):
+                    if not is_owner:
+                        tg_api(token, "sendMessage", {"chat_id": cid, "text": "🔒 /stats 为管理员个人知识库成绩单，你的学习进度请直接在「晨读」小程序内查看。"})
+                        continue
                     tg_api(
                         token,
                         "sendMessage",
@@ -947,6 +1449,9 @@ def cmd_serve(token: str, allowed_chat_id: str | None, web_url: str) -> None:
                         },
                     )
                 elif text.startswith("/sync"):
+                    if not is_owner:
+                        tg_api(token, "sendMessage", {"chat_id": cid, "text": "🔒 /sync 仅限管理员绑定个人私密 Gist。"})
+                        continue
                     tg_api(token, "sendMessage", build_mobile_sync_payload(cid, web_url))
                 elif text.startswith("/today"):
                     push_issue(token, cid, None, web_url)
@@ -998,14 +1503,52 @@ def main() -> None:
     p_avatar = sub.add_parser("avatar", help="Upload and replace bot profile photo via setMyProfilePhoto")
     p_avatar.add_argument("--file", help="Custom avatar image path (defaults to assets/bot-avatar.png)")
     sub.add_parser("whoami", help="Verify bot token and print your TELEGRAM_CHAT_ID")
-    p_push = sub.add_parser("push", help="Push daily reading card + MP3 audio")
+    p_push = sub.add_parser("push", help="Push daily reading card + MP3 audio to all active subscribers")
     p_push.add_argument("--date", help="Issue date YYYY-MM-DD (defaults to latest)")
+    p_push.add_argument("--chat-id", help="Optional single chat_id to push to instead of all subscribers")
+    p_subs = sub.add_parser("subscribers", help="Manage daily push subscribers (list/add/remove)")
+    p_subs.add_argument("action", nargs="?", default="list", choices=["list", "add", "remove"])
+    p_subs.add_argument("target_chat_id", nargs="?", help="Telegram chat_id for add/remove")
+    p_subs.add_argument("name", nargs="?", default="", help="Optional display name for add")
     sub.add_parser("serve", help="Run interactive bot listener")
 
     args = parser.parse_args()
     token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
     chat_id = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
     web_url = os.environ.get("WEB_APP_URL", "").strip()
+
+    if args.cmd == "subscribers":
+        if args.action == "list":
+            store = load_subscribers(sync_remote=True)
+            subs = store["subscribers"]
+            active_ids = get_broadcast_chat_ids(chat_id or None, sync_remote=False)
+            print(f"👥 当前活跃推送订阅者 ({len(active_ids)}):")
+            for cid in active_ids:
+                rec = subs.get(cid) or {}
+                label = rec.get("first_name") or ("管理员" if cid == chat_id else "未命名")
+                uname = f" @{rec['username']}" if rec.get("username") else ""
+                tag = " [owner]" if cid == chat_id else ""
+                print(f"  • {cid}  {label}{uname}{tag}")
+            inactive = [(c, r) for c, r in subs.items() if not r.get("active", True)]
+            if inactive:
+                print(f"\n🔕 已退订/停用 ({len(inactive)}):")
+                for c, r in inactive:
+                    print(f"  • {c}  {r.get('first_name') or '用户'} ({r.get('status') or 'inactive'})")
+        elif args.action == "add":
+            if not args.target_chat_id:
+                print("❌ 请提供 chat_id，例如: python3 scripts/telegram_bot.py subscribers add 123456789 好友名", file=sys.stderr)
+                sys.exit(1)
+            upsert_subscriber(args.target_chat_id, first_name=args.name, active=True, role="subscriber")
+            print(f"✅ 已添加订阅者 {args.target_chat_id}" + (f" ({args.name})" if args.name else ""))
+        elif args.action == "remove":
+            if not args.target_chat_id:
+                print("❌ 请提供 chat_id，例如: python3 scripts/telegram_bot.py subscribers remove 123456789", file=sys.stderr)
+                sys.exit(1)
+            if remove_subscriber(args.target_chat_id):
+                print(f"🗑 已移除订阅者 {args.target_chat_id}")
+            else:
+                print(f"ℹ️ 未找到订阅者 {args.target_chat_id}")
+        return
 
     if not token:
         print(
@@ -1021,10 +1564,7 @@ def main() -> None:
     elif args.cmd == "whoami":
         cmd_whoami(token)
     elif args.cmd == "push":
-        if not chat_id:
-            print("❌ 未配置 TELEGRAM_CHAT_ID！请先给 Bot 发条消息并运行: python3 scripts/telegram_bot.py whoami", file=sys.stderr)
-            sys.exit(1)
-        push_issue(token, chat_id, args.date, web_url)
+        push_to_all_subscribers(token, chat_id or None, args.date, web_url, target_chat_id=args.chat_id)
     elif args.cmd == "serve":
         cmd_serve(token, chat_id or None, web_url)
 

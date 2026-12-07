@@ -1,4 +1,4 @@
-const CACHE_NAME = "cadence-studio-v12";
+const CACHE_NAME = "cadence-studio-v13";
 const APP_SHELL = ["./", "./index.html", "./styles.css", "./app.js", "./manifest.json", "./assets/bot-avatar.png"];
 
 self.addEventListener("install", (event) => {
@@ -20,15 +20,29 @@ self.addEventListener("activate", (event) => {
   );
 });
 
+// Keep an in-flight network media session consistent (never switch mid-stream
+// from CDN 206 with ETag to a synthetic cache 206 without ETag, which stalls iOS/WebKit at ~8s)
+const networkStreamUntil = new Map();
+
 async function serveAudioWithRangeSupport(request) {
   const cleanUrl = request.url.split("?")[0];
+  const now = Date.now();
+  const pinnedUntil = networkStreamUntil.get(cleanUrl) || 0;
   const cache = await caches.open(CACHE_NAME);
   const cached = await cache.match(cleanUrl);
 
-  if (!cached) {
-    // Let browser stream/range natively first, and warm full file in background for offline use
-    eventWaitWarmup(cache, cleanUrl);
-    return fetch(request);
+  // If this URL is currently streaming from network (or not cached yet), stay on network consistently
+  if (!cached || (now < pinnedUntil && request.headers.has("range"))) {
+    networkStreamUntil.set(cleanUrl, now + 45000);
+    if (!cached) {
+      eventWaitWarmup(cache, cleanUrl);
+    }
+    try {
+      return await fetch(request);
+    } catch (err) {
+      if (!cached) throw err;
+      // Offline fallback to cached copy below
+    }
   }
 
   const rangeHeader = request.headers.get("range");
@@ -42,19 +56,32 @@ async function serveAudioWithRangeSupport(request) {
   if (!match) {
     return cached;
   }
-  const start = Math.min(Number(match[1]), Math.max(0, total - 1));
+  const start = Number(match[1]);
+  if (!Number.isFinite(start) || start >= total) {
+    return new Response(null, {
+      status: 416,
+      statusText: "Range Not Satisfiable",
+      headers: { "Content-Range": `bytes */${total}` }
+    });
+  }
   const end = match[2] ? Math.min(Number(match[2]), total - 1) : total - 1;
   const chunk = buf.slice(start, end + 1);
+
+  const headers = {
+    "Content-Type": cached.headers.get("content-type") || "audio/mpeg",
+    "Accept-Ranges": "bytes",
+    "Content-Range": `bytes ${start}-${end}/${total}`,
+    "Content-Length": String(chunk.byteLength)
+  };
+  const etag = cached.headers.get("etag");
+  const lastMod = cached.headers.get("last-modified");
+  if (etag) headers["ETag"] = etag;
+  if (lastMod) headers["Last-Modified"] = lastMod;
 
   return new Response(chunk, {
     status: 206,
     statusText: "Partial Content",
-    headers: {
-      "Content-Type": "audio/mpeg",
-      "Accept-Ranges": "bytes",
-      "Content-Range": `bytes ${start}-${end}/${total}`,
-      "Content-Length": String(chunk.byteLength)
-    }
+    headers
   });
 }
 

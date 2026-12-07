@@ -4776,35 +4776,131 @@ button {
 /* ══════════════════════════════════════════════════════════════
    SMART AUTO-TUCK AUDIO DOCK (Zero Reading Obstruction)
    ══════════════════════════════════════════════════════════════ */
+.dock-grabber {
+  display: block;
+  width: 34px;
+  height: 4px;
+  margin: -2px auto 6px;
+  padding: 0;
+  border: none;
+  border-radius: 999px;
+  background: var(--hairline-strong);
+  opacity: 0.65;
+  cursor: pointer;
+  transition: opacity 0.16s ease, transform 0.16s var(--spring), background 0.16s ease;
+}
+
+.dock-grabber:hover {
+  opacity: 1;
+  background: var(--ink-tertiary);
+}
+
+.dock-grabber:active {
+  transform: scaleX(0.86);
+}
+
+@media (min-width: 768px) {
+  .dock-grabber {
+    display: none;
+  }
+}
+
 .dock-right-cluster {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 6px;
   flex-shrink: 0;
 }
 
 .dock-tuck-btn {
-  width: 32px;
-  height: 32px;
+  width: 38px;
+  height: 38px;
   border-radius: 50%;
-  border: none;
-  background: transparent;
-  color: var(--ink-tertiary);
+  border: 1px solid var(--hairline);
+  background: var(--lg-well-bg);
+  color: var(--ink-secondary);
   cursor: pointer;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  transition: background 0.16s ease, color 0.16s ease, transform 0.16s var(--spring);
+  transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease, transform 0.16s var(--spring), box-shadow 0.16s ease;
 }
 
 .dock-tuck-btn:hover {
-  background: var(--lg-well-bg);
+  background: var(--lg-active-pill);
+  border-color: var(--hairline-strong);
   color: var(--ink);
+  box-shadow: var(--shadow-subtle);
+}
+
+.dock-tuck-btn:hover svg {
+  transform: translateY(1.2px);
+}
+
+.dock-tuck-btn svg {
+  transition: transform 0.16s var(--spring);
 }
 
 .dock-tuck-btn:active {
-  transform: scale(0.9);
+  transform: scale(0.92);
+}
+
+@media (max-width: 520px) {
+  .audio-dock {
+    padding: 8px 12px 11px;
+    border-radius: 24px;
+  }
+
+  .dock-row {
+    gap: 4px;
+  }
+
+  .dock-tracks {
+    height: 34px;
+    padding: 2.5px;
+  }
+
+  .dock-track {
+    height: 29px;
+    padding: 0 7px;
+    font-size: 12px;
+  }
+
+  .dock-transport {
+    gap: 1px;
+  }
+
+  .dock-skip-btn {
+    width: 32px;
+    height: 32px;
+  }
+
+  .dock-skip-btn svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .dock-play-btn {
+    width: 42px;
+    height: 42px;
+  }
+
+  .dock-right-cluster {
+    gap: 4px;
+  }
+
+  .dock-speed-btn {
+    height: 34px;
+    min-width: 46px;
+    padding: 0 8px;
+    font-size: 12.5px;
+  }
+
+  .dock-tuck-btn {
+    width: 34px;
+    height: 34px;
+  }
 }
 
 .audio-dock {

@@ -3258,6 +3258,17 @@
     }
   }
 
+  let _pendingTrackSeekHandler = null;
+  let _mainAudioStallTimer = null;
+  let _mainAudioRecoverCount = 0;
+
+  function clearMainAudioStallTimer() {
+    if (_mainAudioStallTimer) {
+      clearTimeout(_mainAudioStallTimer);
+      _mainAudioStallTimer = null;
+    }
+  }
+
   function loadAudioTrack(trackKey, autoPlay = false, preserveSentence = false) {
     const audioEl = $("main-audio");
     const prevTrack = state.currentTrack;
@@ -3267,6 +3278,13 @@
     if (preserveSentence && prevTrack !== trackKey && prevSec > 2.5 && (!prevDur || prevSec < prevDur - 1.5)) {
       resumeSentIdx = findSentenceIdxForTime(prevTrack, prevSec);
     }
+
+    if (_pendingTrackSeekHandler && audioEl) {
+      audioEl.removeEventListener("loadedmetadata", _pendingTrackSeekHandler);
+      _pendingTrackSeekHandler = null;
+    }
+    clearMainAudioStallTimer();
+    _mainAudioRecoverCount = 0;
 
     state.currentTrack = trackKey;
     state.lastAudioLoggedSec = 0;
@@ -3278,11 +3296,13 @@
     const dateStr = state.currentIssue ? state.currentIssue.date : "";
     audioEl.pause();
     audioEl.src = `audio/${dateStr}-${trackKey}.mp3`;
+    audioEl.load();
     applyPitchPreservation(audioEl);
     audioEl.playbackRate = state.playbackSpeed;
     syncPlayIcons(false);
     updateSeekVisualPct(0);
     $("audio-current").textContent = "00:00";
+    updateMiniDockReadout();
 
     if (resumeSentIdx >= 0) {
       const flat = getFlatSentences();
@@ -3290,6 +3310,7 @@
       if (Array.isArray(targetRange) && targetRange.length === 2) {
         const trackNames = { bilingual: "双语", en: "纯英", zh: "纯中" };
         const seekOnReady = () => {
+          _pendingTrackSeekHandler = null;
           try {
             audioEl.currentTime = Math.max(0, targetRange[0]);
             if (audioEl.duration) {
@@ -3303,6 +3324,7 @@
           }
           showToast(`已切至${trackNames[trackKey] || trackKey} · 续播第 ${resumeSentIdx + 1} 句`);
         };
+        _pendingTrackSeekHandler = seekOnReady;
         audioEl.addEventListener("loadedmetadata", seekOnReady, { once: true });
         return;
       }
@@ -3339,10 +3361,12 @@
     $("btn-audio-play").addEventListener("click", toggleMainPlay);
     $("btn-mini-play")?.addEventListener("click", toggleMainPlay);
 
-    $("btn-dock-tuck")?.addEventListener("click", () => {
+    const tuckDockAction = () => {
       haptic("selection");
       setDockTucked(true, { manual: true });
-    });
+    };
+    $("btn-dock-tuck")?.addEventListener("click", tuckDockAction);
+    $("btn-dock-grabber")?.addEventListener("click", tuckDockAction);
 
     $("btn-mini-expand")?.addEventListener("click", () => {
       haptic("selection");
@@ -3409,7 +3433,39 @@
       syncPlayIcons(true);
       syncLiveLyricHighlight(audioEl.currentTime);
     });
+    const scheduleStallRecovery = () => {
+      clearMainAudioStallTimer();
+      if (audioEl.paused || audioEl.ended || _mainAudioRecoverCount >= 2) return;
+      const stuckAt = audioEl.currentTime;
+      _mainAudioStallTimer = setTimeout(() => {
+        _mainAudioStallTimer = null;
+        if (audioEl.paused || audioEl.ended) return;
+        if (Math.abs(audioEl.currentTime - stuckAt) >= 0.25) return;
+        _mainAudioRecoverCount += 1;
+        const baseUrl = audioEl.src.split("?")[0];
+        const resumeAt = Math.max(0, audioEl.currentTime);
+        audioEl.src = `${baseUrl}?r=${Date.now()}`;
+        audioEl.load();
+        const resume = () => {
+          try {
+            audioEl.currentTime = resumeAt;
+          } catch (_) {}
+          applyPitchPreservation(audioEl);
+          audioEl.playbackRate = state.playbackSpeed;
+          audioEl.play().catch(() => {});
+        };
+        audioEl.addEventListener("loadedmetadata", resume, { once: true });
+      }, 3600);
+    };
+
+    audioEl.addEventListener("waiting", scheduleStallRecovery);
+    audioEl.addEventListener("stalled", scheduleStallRecovery);
+    audioEl.addEventListener("playing", () => {
+      clearMainAudioStallTimer();
+      _mainAudioRecoverCount = 0;
+    });
     audioEl.addEventListener("pause", () => {
+      clearMainAudioStallTimer();
       syncPlayIcons(false);
       clearLiveSyncHighlight();
     });
