@@ -41,18 +41,10 @@ run_sync_now() {
     "${PYTHON_BIN}" "${REPO_ROOT}/scripts/sync_cloud.py" pull || echo "[Warn] Gist pull skipped"
   fi
 
-  # 3. Rebuild local Obsidian 4D Vault, link voice notes & auto-upgrade any cloud issue to cloned Baritone Studio voice
-  "${PYTHON_BIN}" "${REPO_ROOT}/scripts/build_day.py"
-
-  # 4. If a newly pulled cloud issue had its audio upgraded to local Baritone Studio voice, push upgraded MP3s & marks to GitHub Pages
-  if [ -n "$(git status --porcelain -- audio/ content/ archive/)" ]; then
-    echo "[$(date '+%Y-%m-%d %H:%M:%S')] Detected Baritone Studio audio upgrade; syncing to GitHub Pages..."
-    git add -- audio/ content/ archive/
-    if ! git diff --cached --quiet; then
-      git commit -m "chore(audio): auto-upgrade new issue to Chinese baritone studio voice" || true
-      git push origin main || echo "[Warn] git push of upgraded baritone audio skipped"
-    fi
-  fi
+  # 3. Rebuild local Obsidian 4D Vault & link voice notes only (never overwrite cloud MP3s or push binary commits)
+  # Note: Manual local Baritone voice mastering remains available on demand via:
+  #   python3 scripts/build_day.py --date YYYY-MM-DD --upgrade-voice
+  "${PYTHON_BIN}" "${REPO_ROOT}/scripts/build_day.py" --obsidian-only
 
   echo "[$(date '+%Y-%m-%d %H:%M:%S')] Cadence sync complete."
 }

@@ -2,10 +2,14 @@ name: Daily Morning Read & Telegram Push
 
 on:
   schedule:
-    # 每天北京时间早上 07:00 自动运行 (UTC 23:00)
+    # 每天北京时间早上 07:00 自动触发 (UTC 23:00)：周一至周五推新刊，周六日自动切换周末复盘特辑（5+2 零积压节奏）
     - cron: "0 23 * * *"
   workflow_dispatch:
     inputs:
+      mode:
+        description: "运行模式：auto（周一至周五新刊 / 周末复盘）、daily（强制推新刊）、weekly（强制推周末复盘）"
+        required: false
+        default: "auto"
       category:
         description: "可选指定题材分类（如：商业洞察 / 科技人文）"
         required: false
@@ -34,12 +38,32 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Determine 5+2 Schedule Mode
+        id: mode
+        run: |
+          DOW=$(TZ=Asia/Shanghai date +%u)
+          INPUT_MODE="${{ github.event.inputs.mode }}"
+          HAS_CUSTOM="${{ github.event.inputs.category }}${{ github.event.inputs.topic }}"
+          if [ "$INPUT_MODE" = "daily" ] || [ -n "$HAS_CUSTOM" ]; then
+            RUN_MODE="daily"
+          elif [ "$INPUT_MODE" = "weekly" ]; then
+            RUN_MODE="weekly"
+          elif [ "$DOW" -le 5 ]; then
+            RUN_MODE="daily"
+          else
+            RUN_MODE="weekly"
+          fi
+          echo "Beijing weekday=$DOW -> run_mode=$RUN_MODE"
+          echo "run_mode=$RUN_MODE" >> "$GITHUB_OUTPUT"
+
       - name: Install Fonts, Gemini SDK, Pillow & Neural TTS
+        if: steps.mode.outputs.run_mode == 'daily'
         run: |
           sudo apt-get update && sudo apt-get install -y --no-install-recommends fonts-noto-cjk fonts-dejavu-core
           pip install -U google-genai edge-tts pillow
 
       - name: Generate Today's Issue & Build Audio + Obsidian Graph
+        if: steps.mode.outputs.run_mode == 'daily'
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
@@ -60,6 +84,7 @@ jobs:
 
       - name: Commit & Push to GitHub Pages
         id: publish
+        if: steps.mode.outputs.run_mode == 'daily'
         run: |
           git config user.name "morning-read-bot"
           git config user.email "actions@github.com"
@@ -74,7 +99,7 @@ jobs:
           fi
 
       - name: Wait for GitHub Pages Live Deployment
-        if: steps.publish.outputs.pushed == 'true'
+        if: steps.mode.outputs.run_mode == 'daily' && steps.publish.outputs.pushed == 'true'
         env:
           WEB_APP_URL: ${{ vars.WEB_APP_URL || format('https://{0}.github.io/{1}/', github.repository_owner, github.event.repository.name) }}
         run: |
@@ -92,16 +117,46 @@ jobs:
           done
 
       - name: Push Daily Card & Audio to Telegram
+        if: steps.mode.outputs.run_mode == 'daily'
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           TELEGRAM_SUBSCRIBER_IDS: ${{ secrets.TELEGRAM_SUBSCRIBER_IDS }}
           SYNC_GIST_ID: ${{ secrets.SYNC_GIST_ID }}
-          GITHUB_GIST_TOKEN: ${{ secrets.GITHUB_GIST_TOKEN }}
+          SYNC_GIST_TOKEN: ${{ secrets.SYNC_GIST_TOKEN }}
           WEB_APP_URL: ${{ vars.WEB_APP_URL || format('https://{0}.github.io/{1}/', github.repository_owner, github.event.repository.name) }}
         run: |
           if [ -n "$TELEGRAM_BOT_TOKEN" ] && [ -n "$TELEGRAM_CHAT_ID" ]; then
             python3 scripts/telegram_bot.py push
           else
             echo "Telegram secrets not configured yet; skipping push."
+          fi
+
+      - name: Push Weekend Review Digest (Sat & Sun Zero-Backlog Mode)
+        if: steps.mode.outputs.run_mode == 'weekly'
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          TELEGRAM_SUBSCRIBER_IDS: ${{ secrets.TELEGRAM_SUBSCRIBER_IDS }}
+          SYNC_GIST_ID: ${{ secrets.SYNC_GIST_ID }}
+          SYNC_GIST_TOKEN: ${{ secrets.SYNC_GIST_TOKEN }}
+          WEB_APP_URL: ${{ vars.WEB_APP_URL || format('https://{0}.github.io/{1}/', github.repository_owner, github.event.repository.name) }}
+        run: |
+          if [ -n "$TELEGRAM_BOT_TOKEN" ] && [ -n "$TELEGRAM_CHAT_ID" ]; then
+            python3 scripts/telegram_bot.py push-weekly
+          else
+            echo "Telegram secrets not configured yet; skipping weekend review push."
+          fi
+
+      - name: Notify Admin on Workflow Failure
+        if: failure()
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          if [ -n "$TELEGRAM_BOT_TOKEN" ] && [ -n "$TELEGRAM_CHAT_ID" ]; then
+            curl -sS -X POST "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
+              -d "chat_id=${TELEGRAM_CHAT_ID}" \
+              --data-urlencode "text=⚠️ Cadence 晨读流水线异常（已阻断发布），请检查日志：${RUN_URL}" >/dev/null || true
           fi

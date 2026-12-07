@@ -1,4 +1,4 @@
-const CACHE_NAME = "cadence-studio-v19";
+const CACHE_NAME = "cadence-studio-v20";
 const APP_SHELL = ["./", "./index.html", "./styles.css", "./app.js", "./manifest.json", "./content/tracks.json", "./assets/bot-avatar.png"];
 
 self.addEventListener("install", (event) => {

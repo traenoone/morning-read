@@ -25,7 +25,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 import uuid
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -222,17 +222,69 @@ def format_daily_card(issue: dict, web_url: str, has_cover: bool = True) -> tupl
     return "\n".join(text_parts), reply_markup
 
 
+DANGEROUS_GH_SCOPES = frozenset(
+    {"repo", "public_repo", "workflow", "admin:org", "delete_repo", "user", "admin:public_key"}
+)
+GIST_ONLY_TOKEN_URL = (
+    "https://github.com/settings/tokens/new?scopes=gist&description=Cadence-Morning-Read-Gist-Sync"
+)
+
+
 def _resolve_gist_token() -> str:
-    token = os.environ.get("GITHUB_GIST_TOKEN", "").strip()
-    if token:
-        return token
+    """Only use an explicit dedicated SYNC_GIST_TOKEN (or legacy GITHUB_GIST_TOKEN); never fall back to `gh auth token`."""
+    return (os.environ.get("SYNC_GIST_TOKEN") or os.environ.get("GITHUB_GIST_TOKEN") or "").strip()
+
+
+def _inspect_github_token_scopes(token: str) -> tuple[bool, list[str]]:
+    """Return (is_valid, scopes_list) by checking GitHub rate_limit response headers."""
+    if not token:
+        return False, []
     try:
-        res = subprocess.run([GH_BIN, "auth", "token"], capture_output=True, text=True, timeout=6)
-        if res.returncode == 0:
-            return res.stdout.strip()
+        req = urllib.request.Request(
+            "https://api.github.com/rate_limit",
+            headers={
+                "Authorization": f"Bearer {token}",
+                "Accept": "application/vnd.github+json",
+                "User-Agent": "cadence-morning-read",
+            },
+        )
+        with urllib.request.urlopen(req, timeout=8) as resp:
+            raw_scopes = resp.headers.get("X-OAuth-Scopes") or ""
+            scopes = [s.strip() for s in raw_scopes.split(",") if s.strip()]
+            return True, scopes
+    except urllib.error.HTTPError as exc:
+        if exc.code in (401, 403):
+            return False, []
+        return True, []
     except Exception:
-        pass
-    return ""
+        return True, []
+
+
+def _pull_learning_state_from_gist() -> dict | None:
+    """Best-effort pull of morning-read-state.json from Private Gist for weekend review digest."""
+    gist_id = os.environ.get("SYNC_GIST_ID", "").strip()
+    token = _resolve_gist_token()
+    if not gist_id or not token:
+        return None
+    try:
+        req = urllib.request.Request(
+            f"https://api.github.com/gists/{gist_id}",
+            headers={
+                "Authorization": f"Bearer {token}",
+                "Accept": "application/vnd.github+json",
+                "User-Agent": "cadence-morning-read",
+            },
+        )
+        with urllib.request.urlopen(req, timeout=10) as resp:
+            gist = json.loads(resp.read().decode("utf-8"))
+        fobj = (gist.get("files") or {}).get("morning-read-state.json")
+        if not fobj or not fobj.get("content"):
+            return None
+        parsed = json.loads(fobj["content"])
+        return parsed if isinstance(parsed, dict) else None
+    except Exception as exc:
+        print(f"[WeeklyReview] Gist state pull skipped: {exc}", file=sys.stderr, flush=True)
+        return None
 
 
 def _pull_subscribers_from_gist() -> dict[str, dict] | None:
@@ -612,6 +664,194 @@ def push_to_all_subscribers(
             time.sleep(0.15)
 
     print(f"📬 推送完成：成功 {ok_count}/{len(targets)}，失败 {fail_count}", flush=True)
+    return ok_count, fail_count
+
+
+def format_weekly_review_card(
+    web_url: str,
+    is_owner: bool = False,
+    weekday_num: int | None = None,
+    cloud_state: dict | None = None,
+) -> tuple[str, dict | None]:
+    """Build Saturday/Sunday zero-backlog review digest from the latest 5 issues & optional Gist vocab/WPM."""
+    bj_now = datetime.now(timezone(timedelta(hours=8)))
+    dow = weekday_num if weekday_num is not None else bj_now.isoweekday()
+    today_iso = bj_now.strftime("%Y-%m-%d")
+    cutoff_iso = (bj_now - timedelta(days=7)).strftime("%Y-%m-%d")
+
+    idx_path = CONTENT_DIR / "index.json"
+    issues_meta = []
+    if idx_path.exists():
+        issues_meta = json.loads(idx_path.read_text(encoding="utf-8")).get("issues", [])
+    recent_issues = issues_meta[:5]
+
+    if dow == 7:
+        header = "🎙 <b>周日开口收官 · 60 秒串联复述挑战</b>"
+        sub_note = "周末停更不追新，用 5 分钟把本周读过的思想真正说出来。"
+    else:
+        header = "🌿 <b>周末轻复盘 · 本周核心表达与思维串联</b>"
+        sub_note = "周末停更不追新，给大脑留白消化，彻底告别未读负罪感。"
+
+    lines: list[str] = [header, f"<i>{sub_note}</i>", ""]
+
+    if recent_issues:
+        lines.append("<b>📚 本周精读回顾（最近 5 期）</b>")
+        for it in recent_issues:
+            title_zh = html.escape((it.get("title_zh") or "").split("：")[0].split(":")[0].strip())
+            mm_name = html.escape(it.get("mental_model_name") or "")
+            mm_suffix = f"（{mm_name}）" if mm_name else ""
+            lines.append(f"• <b>{title_zh}</b>{mm_suffix}")
+        lines.append("")
+
+    # Gather up to 5 high-leverage expressions/vocab items (owner's Gist saves first, then week's issue expressions)
+    review_items: list[tuple[str, str]] = []
+    seen_en: set[str] = set()
+    srs_due_count = 0
+    wpm_line = ""
+
+    if is_owner and isinstance(cloud_state, dict):
+        vocab_list = cloud_state.get("vocab") or []
+        if isinstance(vocab_list, list):
+            recent_saved = []
+            for v in vocab_list:
+                if not isinstance(v, dict) or not v.get("word"):
+                    continue
+                next_rev = str(v.get("nextReview") or "")
+                if next_rev and next_rev <= today_iso:
+                    srs_due_count += 1
+                saved_at = str(v.get("reviewedAt") or v.get("savedAt") or "")
+                if saved_at[:10] >= cutoff_iso or (next_rev and next_rev <= today_iso):
+                    recent_saved.append(v)
+            recent_saved.sort(key=lambda x: str(x.get("reviewedAt") or x.get("savedAt") or ""), reverse=True)
+            for v in recent_saved[:3]:
+                en_txt = str(v.get("word") or "").strip()
+                zh_txt = str(v.get("zh") or v.get("meaning") or "").strip()
+                if en_txt and en_txt.lower() not in seen_en:
+                    seen_en.add(en_txt.lower())
+                    review_items.append((en_txt, zh_txt or "个人收藏"))
+
+        wpm_hist = cloud_state.get("wpm_history") or []
+        if isinstance(wpm_hist, list) and len(wpm_hist) >= 2:
+            valid_wpm = [
+                int(h.get("wpm"))
+                for h in wpm_hist
+                if isinstance(h, dict) and str(h.get("wpm", "")).isdigit() and int(h.get("wpm")) > 0
+            ]
+            if len(valid_wpm) >= 2:
+                latest_wpm = valid_wpm[-1]
+                prev_avg = round(sum(valid_wpm[:-1]) / len(valid_wpm[:-1]))
+                delta = latest_wpm - prev_avg
+                sign = "+" if delta >= 0 else ""
+                wpm_line = f"📈 朗读配速：最新 <b>{latest_wpm} WPM</b>（较历史均值 {prev_avg} WPM，{sign}{delta}）"
+
+    for it in recent_issues:
+        if len(review_items) >= 5:
+            break
+        try:
+            full_issue = load_issue(it["date"])
+        except Exception:
+            continue
+        for exp in full_issue.get("expressions") or []:
+            en_txt = str(exp.get("en") or "").strip()
+            zh_txt = str(exp.get("zh") or "").strip()
+            if en_txt and en_txt.lower() not in seen_en:
+                seen_en.add(en_txt.lower())
+                review_items.append((en_txt, zh_txt))
+                break
+
+    if review_items:
+        lines.append("<b>🧩 本周精选可迁移句式 / 词块</b>")
+        for en_txt, zh_txt in review_items[:5]:
+            zh_part = f" — {html.escape(zh_txt)}" if zh_txt else ""
+            lines.append(f"• <code>{html.escape(en_txt)}</code>{zh_part}")
+        lines.append("")
+
+    if is_owner and (srs_due_count > 0 or wpm_line):
+        if srs_due_count > 0:
+            lines.append(f"🗂 待复习 SRS 卡片：<b>{srs_due_count}</b> 项")
+        if wpm_line:
+            lines.append(wpm_line)
+        lines.append("")
+
+    lines.append(
+        "🎯 <b>60 秒周末开口挑战</b>：\n"
+        "任选本周最触动你的 1 个观点，试着套用上方至少 1 个英文句式，"
+        "发一段 60 秒语音或默念复述，本周即算圆满收官，零未读负担！"
+    )
+
+    reply_markup = None
+    if web_url and web_url.startswith("https://"):
+        sep = "&" if "?" in web_url else "?"
+        vocab_link = f"{web_url}{sep}vocab=1"
+        deck_link = f"{web_url}{sep}deck=1"
+        reply_markup = {
+            "inline_keyboard": [
+                [
+                    {"text": "📒 打开生词与句式本", "web_app": {"url": vocab_link}},
+                    {"text": "🃏 随心抽一篇回顾", "web_app": {"url": deck_link}},
+                ]
+            ]
+        }
+
+    return "\n".join(lines), reply_markup
+
+
+def push_weekly_to_all_subscribers(
+    token: str,
+    owner_chat_id: str | None,
+    web_url: str,
+    target_chat_id: str | None = None,
+    dry_run: bool = False,
+) -> tuple[int, int]:
+    cloud_state = _pull_learning_state_from_gist()
+    if dry_run:
+        text_html, markup = format_weekly_review_card(web_url, is_owner=True, cloud_state=cloud_state)
+        print("=== [DRY-RUN] Weekend Review Digest ===")
+        print(text_html)
+        if markup:
+            print("\nInline Keyboard:", json.dumps(markup, ensure_ascii=False))
+        return 1, 0
+
+    targets = [target_chat_id.strip()] if target_chat_id else get_broadcast_chat_ids(owner_chat_id, sync_remote=True)
+    if not targets:
+        print("❌ 没有可推送的订阅者，请先配置 TELEGRAM_CHAT_ID 或添加订阅者。", file=sys.stderr)
+        sys.exit(1)
+
+    ok_count = 0
+    fail_count = 0
+    for idx, cid in enumerate(targets):
+        is_owner = bool(owner_chat_id and str(cid) == str(owner_chat_id).strip())
+        text_html, reply_markup = format_weekly_review_card(
+            web_url,
+            is_owner=is_owner,
+            cloud_state=cloud_state if is_owner else None,
+        )
+        payload: dict = {
+            "chat_id": str(cid),
+            "text": text_html,
+            "parse_mode": "HTML",
+            "disable_web_page_preview": True,
+        }
+        if reply_markup:
+            payload["reply_markup"] = reply_markup
+        try:
+            tg_api(token, "sendMessage", payload)
+            ok_count += 1
+            print(f"[Telegram] Sent weekend review digest to chat {cid}", flush=True)
+        except urllib.error.HTTPError as exc:
+            fail_count += 1
+            if exc.code == 403:
+                print(f"[Telegram] Chat {cid} blocked the bot (403); marking inactive.", file=sys.stderr, flush=True)
+                deactivate_subscriber(cid, reason="blocked", sync_remote=True)
+            else:
+                print(f"[Telegram] Failed weekend push to {cid} (HTTP {exc.code}): {exc}", file=sys.stderr, flush=True)
+        except Exception as exc:
+            fail_count += 1
+            print(f"[Telegram] Failed weekend push to {cid}: {exc}", file=sys.stderr, flush=True)
+        if idx + 1 < len(targets):
+            time.sleep(0.15)
+
+    print(f"🌿 周末复盘推送完成：成功 {ok_count}/{len(targets)}，失败 {fail_count}", flush=True)
     return ok_count, fail_count
 
 
@@ -1238,19 +1478,40 @@ def build_mobile_sync_payload(cid: str, web_url: str) -> dict:
             "text": "⚠️ 尚未配置 <code>SYNC_GIST_ID</code> 或 HTTPS <code>WEB_APP_URL</code>。请先在电脑运行 <code>python3 scripts/sync_cloud.py init</code>。",
         }
 
-    gh_tok = os.environ.get("GITHUB_GIST_TOKEN", "").strip()
-    if not gh_tok:
-        try:
-            proc = subprocess.run([GH_BIN, "auth", "token"], capture_output=True, text=True, check=True)
-            gh_tok = proc.stdout.strip()
-        except Exception:
-            gh_tok = ""
-
+    gh_tok = _resolve_gist_token()
     if not gh_tok:
         return {
             "chat_id": cid,
             "parse_mode": "HTML",
-            "text": "⚠️ 本机未检测到 GitHub 登录态（<code>gh auth token</code>）或 <code>GITHUB_GIST_TOKEN</code>，无法签发配对按钮。",
+            "disable_web_page_preview": True,
+            "text": (
+                "🔒 <b>安全拦截：未配置专用 <code>SYNC_GIST_TOKEN</code></b>\n\n"
+                "为防止高权限 GitHub 账号凭证泄露至手机端，已禁用 <code>gh auth token</code> 自动兜底。\n"
+                "请先创建一个<b>仅勾选 <code>gist</code> 权限</b>的专用 Token，写入 <code>.env</code> 的 <code>SYNC_GIST_TOKEN</code> 后重试：\n"
+                f"👉 <a href=\"{GIST_ONLY_TOKEN_URL}\">一键创建 Gist-only Token</a>"
+            ),
+        }
+
+    is_valid, scopes = _inspect_github_token_scopes(gh_tok)
+    if not is_valid:
+        return {
+            "chat_id": cid,
+            "parse_mode": "HTML",
+            "text": "⚠️ <code>SYNC_GIST_TOKEN</code> 无效或已过期，请更新后重试。",
+        }
+
+    excess_scopes = sorted(s for s in scopes if s in DANGEROUS_GH_SCOPES)
+    if excess_scopes:
+        return {
+            "chat_id": cid,
+            "parse_mode": "HTML",
+            "disable_web_page_preview": True,
+            "text": (
+                "🛑 <b>安全拦截：拒绝向手机端下发高权限 GitHub Token</b>\n\n"
+                f"检测到当前 <code>SYNC_GIST_TOKEN</code> 包含多余高危权限：<code>{html.escape(', '.join(excess_scopes))}</code>。\n"
+                "请更换为<b>仅勾选 <code>gist</code> 权限</b>的最小权限 Token 后再重新配对：\n"
+                f"👉 <a href=\"{GIST_ONLY_TOKEN_URL}\">一键创建 Gist-only Token</a>"
+            ),
         }
 
     pair_url = f"{web_url}#sync={urllib.parse.quote(f'{gist_id}:{gh_tok}', safe='')}"
@@ -1720,6 +1981,9 @@ def main() -> None:
     p_push = sub.add_parser("push", help="Push daily reading card + MP3 audio to all active subscribers")
     p_push.add_argument("--date", help="Issue date YYYY-MM-DD (defaults to latest)")
     p_push.add_argument("--chat-id", help="Optional single chat_id to push to instead of all subscribers")
+    p_weekly = sub.add_parser("push-weekly", help="Push weekend zero-backlog review digest to active subscribers")
+    p_weekly.add_argument("--chat-id", help="Optional single chat_id to push to instead of all subscribers")
+    p_weekly.add_argument("--dry-run", action="store_true", help="Render weekend digest to stdout without calling Telegram API")
     p_subs = sub.add_parser("subscribers", help="Manage daily push subscribers (list/add/remove)")
     p_subs.add_argument("action", nargs="?", default="list", choices=["list", "add", "remove"])
     p_subs.add_argument("target_chat_id", nargs="?", help="Telegram chat_id for add/remove")
@@ -1764,6 +2028,10 @@ def main() -> None:
                 print(f"ℹ️ 未找到订阅者 {args.target_chat_id}")
         return
 
+    if args.cmd == "push-weekly" and args.dry_run:
+        push_weekly_to_all_subscribers("", chat_id or None, web_url, target_chat_id=args.chat_id, dry_run=True)
+        return
+
     if not token:
         print(
             "❌ 未检测到 TELEGRAM_BOT_TOKEN！请复制 .env.example 为 .env 并填入你在 @BotFather 创建的 Token。",
@@ -1779,6 +2047,8 @@ def main() -> None:
         cmd_whoami(token)
     elif args.cmd == "push":
         push_to_all_subscribers(token, chat_id or None, args.date, web_url, target_chat_id=args.chat_id)
+    elif args.cmd == "push-weekly":
+        push_weekly_to_all_subscribers(token, chat_id or None, web_url, target_chat_id=args.chat_id, dry_run=False)
     elif args.cmd == "serve":
         cmd_serve(token, chat_id or None, web_url)
 

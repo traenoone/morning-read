@@ -96,7 +96,7 @@ def cmd_init() -> None:
 
 
 def fetch_gist_state(gist_id: str) -> dict:
-    token = os.environ.get("GITHUB_GIST_TOKEN", "").strip()
+    token = (os.environ.get("SYNC_GIST_TOKEN") or os.environ.get("GITHUB_GIST_TOKEN") or "").strip()
     if token:
         req = urllib.request.Request(
             f"https://api.github.com/gists/{gist_id}",

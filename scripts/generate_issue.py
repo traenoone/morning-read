@@ -9,6 +9,7 @@ and curated CET-4 glossary, then triggers `build_day.py` to build MP3 audio and 
 from __future__ import annotations
 
 import argparse
+import html
 import json
 import os
 import re
@@ -142,11 +143,11 @@ def normalize_and_validate_issue(issue: dict) -> list[str]:
     errors: list[str] = []
 
     hook = (issue.get("hook_zh") or "").strip()
-    if "?" in hook and "？" not in hook:
+    if "?" in hook and "？" not in hook and re.search(r"[\u4e00-\u9fff][^?]{2,}\?", hook):
         hook = hook.replace("?", "？", 1)
     issue["hook_zh"] = hook
-    if len(hook) < 25 or "？" not in hook:
-        errors.append("hook_zh 必须包含反问句号「？」且不少于 25 字")
+    if not (25 <= len(hook) <= 120):
+        errors.append(f"hook_zh 字数需在 25–120 字之间（当前为 {len(hook)} 字）")
 
     mm = issue.get("mental_model") or {}
     nodes = mm.get("nodes") or []
@@ -213,7 +214,7 @@ def normalize_and_validate_issue(issue: dict) -> list[str]:
 
 def validate_existing_issues() -> int:
     files = sorted(
-        p for p in CONTENT_DIR.glob("*.json") if p.name not in ("index.json", "topics_config.json")
+        p for p in CONTENT_DIR.glob("*.json") if re.match(r"^\d{4}-\d{2}-\d{2}\.json$", p.name)
     )
     bad = 0
     for jf in files:
@@ -310,28 +311,204 @@ def _assemble_issue_dict(raw_data: dict, date_str: str, issue_num: int, cat_name
     }
 
 
-def _fetch_live_rss_candidates(feed_urls: list[str], max_items: int = 6) -> list[str]:
-    """Fetch latest essay titles & snippets from curated RSS/Atom feeds as fresh external source material."""
-    items: list[str] = []
+EDITORIAL_STYLES: list[dict[str, str]] = [
+    {
+        "name": "商业与历史叙事特写",
+        "structure_guide": (
+            "PART 01 真实现场特写（具体人物、公司决策或历史事件的一个切片镜头） / "
+            "PART 02 底层机制拆解 / PART 03 现实决策迁移"
+        ),
+        "hook_guide": (
+            "用一句有画面感的真实处境或反差事实陈述开场（45–80 字），直接呈现细节与张力，"
+            "严格禁止以「为什么……」反问句开头。"
+        ),
+    },
+    {
+        "name": "反常识实验与数据切片",
+        "structure_guide": (
+            "PART 01 实验与反直觉结果（具体心理学/行为学实验或真实数据反差） / "
+            "PART 02 认知成因剖析 / PART 03 日常防偏校准"
+        ),
+        "hook_guide": (
+            "直接抛出一个实验情境或反常识数据对比陈述（45–80 字），用事实制造好奇心，"
+            "严格禁止以「为什么……」套路提问开头。"
+        ),
+    },
+    {
+        "name": "第一人称微观观察随笔",
+        "structure_guide": (
+            "PART 01 日常错觉（像 Derek Sivers / Paul Graham 那样平实刻画工作生活中的细微盲区） / "
+            "PART 02 视角翻转 / PART 03 极简行动准则"
+        ),
+        "hook_guide": (
+            "用平实犀利、像聪明朋友面对面聊天的一句话洞察点破盲区（45–80 字），克制冷静、拒绝说教与鸡汤腔。"
+        ),
+    },
+    {
+        "name": "锋利概念辨析",
+        "structure_guide": (
+            "PART 01 混淆代价（对比两个极易混淆的近义概念，如忙碌 vs 推进、地图 vs 现场） / "
+            "PART 02 核心分界线 / PART 03 一句话自检标尺"
+        ),
+        "hook_guide": (
+            "用干净利落的对比句或克制设问点出两个概念的本质分界（45–80 字），直击要害不绕弯。"
+        ),
+    },
+]
+
+
+def _clean_html_to_text(raw_html: str) -> str:
+    if not raw_html:
+        return ""
+    cleaned = re.sub(
+        r"<!--[\s\S]*?-->|<script[\s\S]*?</script>|<style[\s\S]*?</style>|<noscript[\s\S]*?</noscript>",
+        " ",
+        raw_html,
+        flags=re.IGNORECASE,
+    )
+    cleaned = re.sub(r"<[^>]+>", " ", cleaned)
+    cleaned = html.unescape(cleaned)
+    return re.sub(r"\s+", " ", cleaned).strip()
+
+
+def _fetch_article_body(url: str, max_chars: int = 2200, timeout: int = 7) -> str:
+    if not url or not url.startswith(("http://", "https://")):
+        return ""
+    try:
+        req = urllib.request.Request(
+            url,
+            headers={
+                "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) CadenceMorningRead/1.0",
+                "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            },
+        )
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            raw_html = resp.read(300_000).decode("utf-8", errors="ignore")
+        focused = raw_html
+        for tag in ("article", "main"):
+            m = re.search(rf"<{tag}\b[^>]*>([\s\S]*?)</{tag}>", raw_html, flags=re.IGNORECASE)
+            if m and len(m.group(1)) > 300:
+                focused = m.group(1)
+                break
+        return _clean_html_to_text(focused)[:max_chars]
+    except Exception:
+        return ""
+
+
+def _extract_entry_fields(node: ET.Element, is_atom: bool) -> dict[str, str]:
+    atom_ns = "{http://www.w3.org/2005/Atom}"
+    content_ns = "{http://purl.org/rss/1.0/modules/content/}"
+
+    title_el = node.find(f"{atom_ns}title") if is_atom else node.find("title")
+    title = _clean_html_to_text((title_el.text or "") if title_el is not None else "")
+
+    link = ""
+    if is_atom:
+        links = node.findall(f"{atom_ns}link")
+        for lk in links:
+            rel = (lk.attrib.get("rel") or "alternate").lower()
+            href = (lk.attrib.get("href") or "").strip()
+            if href and rel == "alternate":
+                link = href
+                break
+        if not link and links:
+            link = (links[0].attrib.get("href") or "").strip()
+    else:
+        link_el = node.find("link")
+        if link_el is not None:
+            link = (link_el.text or link_el.attrib.get("href") or "").strip()
+
+    body_candidates = [
+        node.find(f"{content_ns}encoded"),
+        node.find(f"{atom_ns}content"),
+        node.find("description"),
+        node.find(f"{atom_ns}summary"),
+    ]
+    excerpt = ""
+    for el in body_candidates:
+        if el is not None and (el.text or "").strip():
+            cleaned = _clean_html_to_text(el.text or "")
+            if len(cleaned) > len(excerpt):
+                excerpt = cleaned
+
+    return {"title": title, "url": link, "excerpt": excerpt}
+
+
+def _fetch_live_rss_candidates(feed_urls: list[str], max_items: int = 3) -> list[dict[str, str]]:
+    """Fetch latest essay titles, links, and substantive body excerpts from curated RSS/Atom feeds."""
+    per_feed_entries: list[list[dict[str, str]]] = []
     for url in feed_urls[:3]:
         try:
             req = urllib.request.Request(url, headers={"User-Agent": "CadenceMorningRead/1.0"})
             with urllib.request.urlopen(req, timeout=6) as resp:
-                raw_xml = resp.read()
+                raw_xml = resp.read(500_000)
             root = ET.fromstring(raw_xml)
-            # Support both RSS <item> and Atom <entry>
-            for node in list(root.findall(".//item"))[:3] + list(root.findall(".//{http://www.w3.org/2005/Atom}entry"))[:3]:
-                title_el = node.find("title")
-                if title_el is None:
-                    title_el = node.find("{http://www.w3.org/2005/Atom}title")
-                title = (title_el.text or "").strip() if title_el is not None else ""
-                if title and title not in items:
-                    items.append(title)
-                if len(items) >= max_items:
-                    return items
+            entries: list[dict[str, str]] = []
+            rss_nodes = list(root.findall(".//item"))[:3]
+            atom_nodes = list(root.findall(".//{http://www.w3.org/2005/Atom}entry"))[:3]
+            for node in rss_nodes:
+                rec = _extract_entry_fields(node, is_atom=False)
+                if rec["title"]:
+                    entries.append(rec)
+            for node in atom_nodes:
+                rec = _extract_entry_fields(node, is_atom=True)
+                if rec["title"]:
+                    entries.append(rec)
+            if entries:
+                per_feed_entries.append(entries)
         except Exception:
             continue
-    return items
+
+    # Round-robin pick 1 newest item per feed first for source diversity, then fill up to max_items
+    selected: list[dict[str, str]] = []
+    seen_titles: set[str] = set()
+    for depth in range(3):
+        for entries in per_feed_entries:
+            if depth < len(entries):
+                rec = entries[depth]
+                key = rec["title"].lower()
+                if key in seen_titles:
+                    continue
+                seen_titles.add(key)
+                excerpt = rec["excerpt"]
+                if len(excerpt) < 280 and rec["url"].startswith(("http://", "https://")):
+                    fetched = _fetch_article_body(rec["url"], max_chars=2000, timeout=6)
+                    if len(fetched) > len(excerpt):
+                        excerpt = fetched
+                selected.append(
+                    {
+                        "title": rec["title"],
+                        "url": rec["url"],
+                        "excerpt": excerpt[:1800],
+                    }
+                )
+                if len(selected) >= max_items:
+                    return selected
+    return selected
+
+
+def _read_local_inbox_snippet(max_chars: int = 1200) -> str:
+    """Optionally read user's personal Obsidian/data inbox fragments for grounded inspiration."""
+    candidates = [
+        ROOT / "obsidian" / "00-选题收件箱.md",
+        ROOT / "data" / "inbox_notes.md",
+    ]
+    for path in candidates:
+        if not path.exists():
+            continue
+        try:
+            raw = path.read_text(encoding="utf-8")
+            lines = [
+                ln.strip()
+                for ln in raw.splitlines()
+                if ln.strip() and not ln.strip().startswith(("<!--", "---", "#"))
+            ]
+            text = "\n".join(lines).strip()
+            if len(text) >= 20:
+                return text[:max_chars]
+        except Exception:
+            continue
+    return ""
 
 
 def _fetch_url_excerpt(text_or_url: str, max_chars: int = 2400) -> str:
@@ -339,16 +516,10 @@ def _fetch_url_excerpt(text_or_url: str, max_chars: int = 2400) -> str:
     if not m:
         return ""
     target_url = m.group(0).rstrip(".,;) ")
-    try:
-        req = urllib.request.Request(target_url, headers={"User-Agent": "Mozilla/5.0 CadenceMorningRead/1.0"})
-        with urllib.request.urlopen(req, timeout=10) as resp:
-            raw_html = resp.read().decode("utf-8", errors="ignore")
-        cleaned = re.sub(r"<script[\s\S]*?</script>|<style[\s\S]*?</style>", " ", raw_html, flags=re.IGNORECASE)
-        cleaned = re.sub(r"<[^>]+>", " ", cleaned)
-        cleaned = re.sub(r"\s+", " ", cleaned).strip()
-        return f"\n【用户指定参考原文摘录 ({target_url})】：\n{cleaned[:max_chars]}\n"
-    except Exception:
+    body = _fetch_article_body(target_url, max_chars=max_chars, timeout=10)
+    if not body:
         return ""
+    return f"\n【用户指定参考原文摘录 ({target_url})】：\n{body}\n"
 
 
 def generate_daily_issue(date_str: str, custom_category: str | None = None, custom_topic: str | None = None, force: bool = False) -> Path:
@@ -393,17 +564,27 @@ def generate_daily_issue(date_str: str, custom_category: str | None = None, cust
         if it.get("date") != date_str
     ]
 
+    style_obj = EDITORIAL_STYLES[issue_num % len(EDITORIAL_STYLES)]
     url_context = _fetch_url_excerpt(custom_topic) if custom_topic else ""
-    rss_candidates = [] if custom_topic else _fetch_live_rss_candidates(chosen_cat_obj.get("rss_feeds") or [])
+    rss_candidates = [] if custom_topic else _fetch_live_rss_candidates(chosen_cat_obj.get("rss_feeds") or [], max_items=3)
+    inbox_snippet = "" if custom_topic else _read_local_inbox_snippet(max_chars=1200)
+
+    rss_lines: list[str] = []
+    for idx, cand in enumerate(rss_candidates, 1):
+        excerpt_txt = cand.get("excerpt") or "（未抓到正文摘要，仅作选题线索）"
+        url_line = f"\n  链接：{cand['url']}" if cand.get("url") else ""
+        rss_lines.append(f"[候选 {idx}] 《{cand['title']}》{url_line}\n  原文核心摘录：{excerpt_txt}")
     rss_block = (
-        f"\n- 外部信息源最新文章参考（可从中挑选最有启发性的一篇进行思想提炼与四级重构，也可结合经典框架）：{' / '.join(rss_candidates)}"
-        if rss_candidates
+        "\n【外部真实信源原文摘录（请从中挑选最有事实密度的一篇作为素材底座）】\n" + "\n\n".join(rss_lines)
+        if rss_lines
         else ""
     )
+    inbox_block = f"\n【用户近期个人灵感碎片（可酌情结合）】\n{inbox_snippet}" if inbox_snippet else ""
+
     topic_hint = (
         f"指定具体选题：{custom_topic}{url_context}"
         if custom_topic
-        else f"领域方向：{chosen_cat_obj['description']}（思想源流：{', '.join(chosen_cat_obj['inspirations'])}）{rss_block}"
+        else f"领域方向：{chosen_cat_obj['description']}（思想源流：{', '.join(chosen_cat_obj['inspirations'])}）{rss_block}{inbox_block}"
     )
 
     prompt = f"""你是一位顶尖的双语演讲教练、思维模型研究者与《经济学人》/ Morgan Housel 风格的专栏主编。
@@ -412,18 +593,23 @@ def generate_daily_issue(date_str: str, custom_category: str | None = None, cust
 【本期参数】
 - 日期：{date_str}
 - 所属分类：{cat_name}
+- 本期轮换文体：{style_obj['name']}
 - {topic_hint}
 - 已讲过的话题（请绝对避免重复）：{'; '.join(avoid_models) if avoid_models else '无'}
 
+【真实信源与去 AI 味硬规矩】
+- 优先基于上方外部真实信源摘录或用户原文中的具体事实、案例、实验或细节进行 CET-4 降维改写与思想提炼（并在 `source_inspiration` 标注真实出处/作者与文章名），严禁脱离事实凭空编造空洞的 AI 鸡汤道理。
+- 若本期离线无外部摘录，也必须锚定该领域真实可查的历史案例、公司决策或经典心理学实验，绝不允许泛泛而谈的说教。
+
 【硬性内容与语言标准】
-1. 篇幅严格控制：全文分为 3 个递进章节（PART 01 现象钩子 / PART 02 核心框架 / PART 03 实战迁移），每章 5-7 句，合计 17-20 句，英文总词数必须在 330–375 词之间！
+1. 篇幅与文体结构：严格按本期文体推进（{style_obj['structure_guide']}），共 3 个递进章节（PART 01 / PART 02 / PART 03），每章 5-7 句，合计 17-20 句，英文总词数必须在 330–375 词之间！
 2. CET-4 极佳可读性：90% 采用高频地道短词与主动动词（像 Morgan Housel 和 Paul Graham 一样用简单词讲透深刻洞察），绝不堆砌生僻大词和超过 30 词的冗长从句。
 3. 意群断句（en_chunked）：在每句英文的自然换气/意群停顿处插入 ` / `（注意斜杠前后各留一个空格，且去掉斜杠后必须与 en 原句逐词完全一致）。
 4. 零翻译腔母语级中文（zh）：绝不允许生硬直译英文语序！中文必须改写为干脆利落、朗朗上口、适合直接开口演讲的短句节奏。
 5. 思维脚手架（mental_model）：提炼 3 个对应 PART 01-03 的逻辑推进节点（step 为 `01 · ...`, `02 · ...`, `03 · ...`），同时给出精炼中英锚点（cue_zh / cue_en）与衔接路标词（connector_zh / connector_en）。
 6. 5 组可迁移表达句式（expressions）：标注 intent（破题与反差 / 转折与反驳 / 框架与推进 / 行动与收尾），可直接套入职场汇报或日常深度讨论。
 7. 词汇速查表（glossary_items）：精选文中 22-28 个核心或亮点英文词，surface_key 填文中实际出现的词形（小写，如 `shifts`），word 填原形（如 `shift`），附标准美式音标 ipa（如 `/ʃɪft/`）及本句精准释义 zh_context。
-8. 强好奇心导读钩子（hook_zh）：写 45-70 字的反常识提问 + 认知悬念（必须以一个扎心的真实场景反问句开头，以中文问号 `？` 分隔后半句痛点揭示）。
+8. 导读钩子（hook_zh）：{style_obj['hook_guide']}（不再千篇一律用问号反问句，避免模板化疲劳）。
 """
 
     out_text, interaction_id = _call_gemini_structured(api_key, prompt, ISSUE_JSON_SCHEMA)
@@ -448,7 +634,11 @@ def generate_daily_issue(date_str: str, custom_category: str | None = None, cust
         errors = normalize_and_validate_issue(final_issue)
 
     if errors:
-        print(f"⚠️ Warning: Remaining minor quality notes after repair: {'; '.join(errors)}", file=sys.stderr)
+        print(
+            f"❌ Quality gate failed after {attempt} repair attempts, aborting publish: {'; '.join(errors)}",
+            file=sys.stderr,
+        )
+        sys.exit(1)
 
     out_file.write_text(json.dumps(final_issue, ensure_ascii=False, indent=2), encoding="utf-8")
     if queued_used and cfg.get("upcoming_queue"):

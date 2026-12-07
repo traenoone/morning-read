@@ -717,10 +717,12 @@ def build_all(
     force_audio: bool = False,
     force_cards: bool = False,
     audio_only: bool = False,
+    upgrade_voice: bool = False,
     upgrade_all_voices: bool = False,
+    obsidian_only: bool = False,
 ) -> None:
     json_files = sorted(
-        [p for p in CONTENT_DIR.glob("*.json") if p.name not in ("index.json", "topics_config.json")],
+        [p for p in CONTENT_DIR.glob("*.json") if re.match(r"^\d{4}-\d{2}-\d{2}\.json$", p.name)],
         key=lambda p: p.stem,
         reverse=True,
     )
@@ -746,7 +748,7 @@ def build_all(
         date_str = issue["date"]
         should_process = (target_date is None) or (target_date == date_str)
 
-        if should_process:
+        if should_process and not obsidian_only:
             if not audio_only:
                 md_file = export_markdown(issue)
                 print(f"[Archive]  Wrote {md_file.relative_to(ROOT)}")
@@ -755,14 +757,15 @@ def build_all(
                 thumb_jpg = ROOT / "assets" / "cards" / f"{date_str}-thumb.jpg"
                 if card_script.exists() and (force_cards or counts_changed or not cover_png.exists() or not thumb_jpg.exists()):
                     subprocess.run([sys.executable, str(card_script), "--date", date_str], check=False)
-            allow_upgrade = BooleanUpgrade = bool(
-                upgrade_all_voices or target_date is not None or date_str >= "2026-12-02"
-            )
+            allow_upgrade = bool(upgrade_all_voices or upgrade_voice)
             audio_info = generate_audio_for_issue(issue, jf, force=force_audio, allow_voice_upgrade=allow_upgrade)
             if audio_only:
                 return
             print(f"[Audio]    Ready for {date_str}")
         else:
+            if should_process and obsidian_only and not audio_only:
+                md_file = export_markdown(issue)
+                print(f"[Archive]  Wrote {md_file.relative_to(ROOT)}")
             audio_info = {
                 "bilingual": f"audio/{date_str}-bilingual.mp3" if (AUDIO_DIR / f"{date_str}-bilingual.mp3").exists() else None,
                 "en": f"audio/{date_str}-en.mp3" if (AUDIO_DIR / f"{date_str}-en.mp3").exists() else None,
@@ -835,6 +838,8 @@ if __name__ == "__main__":
     parser.add_argument("--force-audio", action="store_true", help="Regenerate MP3 audio even if it exists")
     parser.add_argument("--force-cards", action="store_true", help="Regenerate PNG/JPG HUD cards even if they exist")
     parser.add_argument("--audio-only", action="store_true", help="Internal flag: synthesize audio only")
+    parser.add_argument("--obsidian-only", action="store_true", help="Rebuild archive/Obsidian/index only without touching audio or cards")
+    parser.add_argument("--upgrade-voice", action="store_true", help="Explicitly upgrade target issue audio to local cloned Baritone voice")
     parser.add_argument("--upgrade-all-voices", action="store_true", help="Upgrade all historical issues to cloned voice")
     args = parser.parse_args()
     build_all(
@@ -842,5 +847,7 @@ if __name__ == "__main__":
         force_audio=args.force_audio,
         force_cards=args.force_cards,
         audio_only=args.audio_only,
+        upgrade_voice=args.upgrade_voice,
         upgrade_all_voices=args.upgrade_all_voices,
+        obsidian_only=args.obsidian_only,
     )

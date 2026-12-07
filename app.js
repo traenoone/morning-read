@@ -204,7 +204,12 @@
     toastTimer: null,
     syncPushTimer: null,
     gistId: localStorage.getItem("reading_gist_id") || "",
-    gistToken: localStorage.getItem("reading_gist_token") || ""
+    gistToken: localStorage.getItem("reading_gist_token") || "",
+    cloudRemoteUpdatedAt: localStorage.getItem("reading_gist_remote_ts") || "",
+    syncInFlight: false,
+    syncPendingPush: false,
+    lastVisibilityPullAt: 0,
+    syncScopeWarning: ""
   };
 
   const $ = (id) => document.getElementById(id);
@@ -5903,8 +5908,11 @@
     $("btn-clear-sync").addEventListener("click", () => {
       state.gistId = "";
       state.gistToken = "";
+      state.cloudRemoteUpdatedAt = "";
+      state.syncScopeWarning = "";
       localStorage.removeItem("reading_gist_id");
       localStorage.removeItem("reading_gist_token");
+      localStorage.removeItem("reading_gist_remote_ts");
       $("sync-form").classList.add("hidden");
       updateSyncStatusUI();
       showToast("已解绑云同步");
@@ -6218,12 +6226,28 @@
     } catch (_) {}
   }
 
+  function inspectResponseTokenScopes(resp) {
+    try {
+      const rawScopes = (resp && resp.headers && resp.headers.get("x-oauth-scopes")) || "";
+      const scopes = rawScopes
+        .split(",")
+        .map((s) => s.trim().toLowerCase())
+        .filter(Boolean);
+      const dangerous = ["repo", "public_repo", "workflow", "admin:org", "delete_repo"];
+      const hasExcess = scopes.some((s) => dangerous.includes(s));
+      state.syncScopeWarning = hasExcess
+        ? "⚠️ 当前 Token 含仓库高权限，建议更换为仅 gist 权限 Token"
+        : "";
+    } catch (_) {}
+  }
+
   function updateSyncStatusUI(customNote = "") {
     const el = $("sync-status-text");
     if (!el) return;
     if (state.gistId && state.gistToken) {
       const tgTag = state.tgCloudAvailable ? "Telegram账号 + " : "";
-      el.textContent = customNote || `已连接 (${tgTag}Gist ${state.gistId.slice(0, 8)}…) · 多端自动同步`;
+      const base = customNote || `已连接 (${tgTag}Gist ${state.gistId.slice(0, 8)}…) · 多端自动同步`;
+      el.textContent = state.syncScopeWarning ? `${base} · ${state.syncScopeWarning}` : base;
     } else if (state.tgCloudAvailable) {
       el.textContent = "已开启 Telegram 账号云同步 · 绑定 Gist 可互通电脑 Obsidian";
     } else {
@@ -6249,58 +6273,83 @@
     return false;
   }
 
+  function isRemoteNewer(remoteTs, localTs) {
+    if (!remoteTs) return false;
+    if (!localTs) return true;
+    const rMs = Date.parse(remoteTs);
+    const lMs = Date.parse(localTs);
+    if (Number.isFinite(rMs) && Number.isFinite(lMs)) {
+      return rMs > lMs;
+    }
+    return String(remoteTs) > String(localTs);
+  }
+
+  function mergeRemoteSnapshotIntoState(remote) {
+    if (!remote || typeof remote !== "object") return;
+
+    const vocabMap = new Map();
+    [...(remote.vocab || []), ...state.vocab].forEach((v) => {
+      if (!v || !v.word) return;
+      const prev = vocabMap.get(v.word);
+      if (!prev) {
+        vocabMap.set(v.word, v);
+      } else {
+        const prevTs = String(prev.reviewedAt || prev.savedAt || "");
+        const currTs = String(v.reviewedAt || v.savedAt || "");
+        if (currTs >= prevTs) vocabMap.set(v.word, { ...prev, ...v });
+      }
+    });
+    state.vocab = Array.from(vocabMap.values());
+
+    mergeCheckinsAndTombstones(remote.checkins || {}, remote.unchecked || {});
+
+    const wpmMap = new Map();
+    [...(remote.wpm_history || []), ...state.wpmHistory].forEach((h) => {
+      if (h && h.ts) wpmMap.set(h.ts, h);
+    });
+    state.wpmHistory = Array.from(wpmMap.values()).sort((a, b) => String(a.ts).localeCompare(String(b.ts)));
+
+    mergeTelemetryRecords(remote.telemetry || {});
+
+    if (remote.updated_at && isRemoteNewer(remote.updated_at, state.cloudRemoteUpdatedAt)) {
+      state.cloudRemoteUpdatedAt = String(remote.updated_at);
+      localStorage.setItem("reading_gist_remote_ts", state.cloudRemoteUpdatedAt);
+    }
+
+    localStorage.setItem("reading_vocab_v1", JSON.stringify(state.vocab));
+    localStorage.setItem("reading_checkins_v1", JSON.stringify(state.checkins));
+    localStorage.setItem("reading_unchecked_v1", JSON.stringify(state.unchecked));
+    localStorage.setItem("reading_wpm_history_v1", JSON.stringify(state.wpmHistory));
+    localStorage.setItem("reading_telemetry_v2", JSON.stringify(state.telemetry));
+
+    renderVocabList();
+    updatePatternSaveButtons();
+    updateDashboardUI();
+    renderWpmPanel();
+    renderArchiveList();
+    refreshOpenDeckIfActive();
+  }
+
   async function pullAndMergeCloudState(notify = false) {
     if (!state.gistId || !state.gistToken) return;
     try {
       const resp = await fetch(`https://api.github.com/gists/${encodeURIComponent(state.gistId)}`, {
+        cache: "no-store",
         headers: {
           Authorization: `Bearer ${state.gistToken}`,
           Accept: "application/vnd.github+json"
         }
       });
       if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+      inspectResponseTokenScopes(resp);
       const gist = await resp.json();
       const fileObj = gist.files && gist.files["morning-read-state.json"];
       if (!fileObj || !fileObj.content) return;
       const remote = JSON.parse(fileObj.content);
 
-      const vocabMap = new Map();
-      [...(remote.vocab || []), ...state.vocab].forEach((v) => {
-        if (!v || !v.word) return;
-        const prev = vocabMap.get(v.word);
-        if (!prev) {
-          vocabMap.set(v.word, v);
-        } else {
-          const prevTs = String(prev.reviewedAt || prev.savedAt || "");
-          const currTs = String(v.reviewedAt || v.savedAt || "");
-          if (currTs >= prevTs) vocabMap.set(v.word, { ...prev, ...v });
-        }
-      });
-      state.vocab = Array.from(vocabMap.values());
-
-      mergeCheckinsAndTombstones(remote.checkins || {}, remote.unchecked || {});
-
-      const wpmMap = new Map();
-      [...(remote.wpm_history || []), ...state.wpmHistory].forEach((h) => {
-        if (h && h.ts) wpmMap.set(h.ts, h);
-      });
-      state.wpmHistory = Array.from(wpmMap.values()).sort((a, b) => String(a.ts).localeCompare(String(b.ts)));
-
-      mergeTelemetryRecords(remote.telemetry || {});
-
-      localStorage.setItem("reading_vocab_v1", JSON.stringify(state.vocab));
-      localStorage.setItem("reading_checkins_v1", JSON.stringify(state.checkins));
-      localStorage.setItem("reading_unchecked_v1", JSON.stringify(state.unchecked));
-      localStorage.setItem("reading_wpm_history_v1", JSON.stringify(state.wpmHistory));
-      localStorage.setItem("reading_telemetry_v2", JSON.stringify(state.telemetry));
+      mergeRemoteSnapshotIntoState(remote);
       pushTelegramCloudState();
 
-      renderVocabList();
-      updatePatternSaveButtons();
-      updateDashboardUI();
-      renderWpmPanel();
-      renderArchiveList();
-      refreshOpenDeckIfActive();
       updateSyncStatusUI(
         `已同步 · ${new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}`
       );
@@ -6317,14 +6366,48 @@
   async function pushCloudState() {
     pushTelegramCloudState();
     if (!state.gistId || !state.gistToken) return;
+    if (state.syncInFlight) {
+      state.syncPendingPush = true;
+      return;
+    }
+    state.syncInFlight = true;
     try {
+      let mergedFromRemote = false;
+      try {
+        const getResp = await fetch(`https://api.github.com/gists/${encodeURIComponent(state.gistId)}`, {
+          cache: "no-store",
+          headers: {
+            Authorization: `Bearer ${state.gistToken}`,
+            Accept: "application/vnd.github+json"
+          }
+        });
+        if (getResp.ok) {
+          inspectResponseTokenScopes(getResp);
+          const gist = await getResp.json();
+          const fileObj = gist.files && gist.files["morning-read-state.json"];
+          if (fileObj && fileObj.content) {
+            const remote = JSON.parse(fileObj.content);
+            const remoteTs = String((remote && remote.updated_at) || "");
+            if (!state.cloudRemoteUpdatedAt || isRemoteNewer(remoteTs, state.cloudRemoteUpdatedAt)) {
+              mergeRemoteSnapshotIntoState(remote);
+              mergedFromRemote = true;
+            }
+          }
+        }
+      } catch (preErr) {
+        console.warn("Pre-push remote timestamp check skipped:", preErr);
+      }
+
+      const prevRemoteMs = Date.parse(state.cloudRemoteUpdatedAt) || 0;
+      const nextUpdatedAt = new Date(Math.max(Date.now(), prevRemoteMs + 1)).toISOString();
+
       const payload = {
         files: {
           "morning-read-state.json": {
             content: JSON.stringify(
               {
                 schema_version: 2,
-                updated_at: new Date().toISOString(),
+                updated_at: nextUpdatedAt,
                 vocab: state.vocab,
                 checkins: state.checkins,
                 unchecked: state.unchecked,
@@ -6347,12 +6430,19 @@
         body: JSON.stringify(payload)
       });
       if (resp.ok) {
-        updateSyncStatusUI(
-          `已保存 · ${new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}`
-        );
+        state.cloudRemoteUpdatedAt = nextUpdatedAt;
+        localStorage.setItem("reading_gist_remote_ts", nextUpdatedAt);
+        const tsLabel = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+        updateSyncStatusUI(mergedFromRemote ? `已合并远端并保存 · ${tsLabel}` : `已保存 · ${tsLabel}`);
       }
     } catch (err) {
       console.warn("Cloud push failed:", err);
+    } finally {
+      state.syncInFlight = false;
+      if (state.syncPendingPush) {
+        state.syncPendingPush = false;
+        scheduleCloudPush();
+      }
     }
   }
 
@@ -6498,6 +6588,7 @@
       const tgStartParam = window.Telegram?.WebApp?.initDataUnsafe?.start_param || "";
       const tgDateMatch = tgStartParam.match(/\d{4}-\d{2}-\d{2}/);
       const shouldOpenDeck = params.get("deck") === "1" || tgStartParam === "deck";
+      const shouldOpenVocab = params.get("vocab") === "1" || tgStartParam === "vocab";
       const urlTrackId = params.get("track") || (tgStartParam.startsWith("track_") ? tgStartParam.slice(6) : "");
       if (urlTrackId && getTrackById(urlTrackId)) {
         setActiveTrack(urlTrackId, { silent: true });
@@ -6519,6 +6610,26 @@
       }
       await pullAndMergeCloudState(pairedNow);
       if (pairedNow) await pushCloudState();
+      if (shouldOpenVocab) {
+        const cleanUrl = new URL(window.location.href);
+        cleanUrl.searchParams.delete("vocab");
+        window.history.replaceState({}, "", cleanUrl);
+        renderVocabList();
+        updateSyncStatusUI();
+        openSideSheet("vocab-drawer");
+      }
+      document.addEventListener("visibilitychange", () => {
+        if (
+          document.visibilityState === "visible" &&
+          state.gistId &&
+          state.gistToken &&
+          !state.syncInFlight &&
+          Date.now() - state.lastVisibilityPullAt > 60000
+        ) {
+          state.lastVisibilityPullAt = Date.now();
+          pullAndMergeCloudState(false);
+        }
+      });
     } catch (err) {
       $("issue-title-zh").textContent = "无法读取晨读内容";
       $("issue-title-en").textContent = "请通过本地或线上 HTTP 地址打开。";
