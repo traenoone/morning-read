@@ -88,13 +88,19 @@ jobs:
           git config user.name "morning-read-bot"
           git config user.email "actions@github.com"
           git add content/ archive/ obsidian/ audio/ assets/
+          if ! git diff --staged --quiet -- content/; then
+            echo "has_content_update=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_content_update=false" >> "$GITHUB_OUTPUT"
+          fi
           if ! git diff --staged --quiet; then
-            git commit -m "chore(daily): publish morning read $(TZ=Asia/Shanghai date +%Y-%m-%d)"
+            git commit -m "chore(daily): publish morning read $(TZ=Asia/Hong_Kong date +%Y-%m-%d)"
             git pull --rebase origin main
             git push
             echo "pushed=true" >> "$GITHUB_OUTPUT"
           else
             echo "pushed=false" >> "$GITHUB_OUTPUT"
+            echo "No changes detected; skipping commit and Telegram push."
           fi
 
       - name: Wait for GitHub Pages Live Deployment
@@ -116,7 +122,7 @@ jobs:
           done
 
       - name: Push Daily Card & Audio to Telegram
-        if: steps.mode.outputs.run_mode == 'daily'
+        if: steps.mode.outputs.run_mode == 'daily' && steps.publish.outputs.pushed == 'true' && steps.publish.outputs.has_content_update == 'true'
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
