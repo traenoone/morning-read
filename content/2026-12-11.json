@@ -1,0 +1,673 @@
+{
+  "date": "2026-12-11",
+  "issue_number": 40,
+  "category": "奇妙心理",
+  "mood_tag": "🛠️ 校准投入偏见",
+  "tags": [
+    "宜家效应",
+    "行为心理学",
+    "投入偏见",
+    "客观决策"
+  ],
+  "title_en": "The IKEA Effect: Why Your Clumsy Paper Frog Feels Worth Five Times More",
+  "title_zh": "宜家效应：花半小时亲手折出来的歪纸蛙，竞价时竟比大师作品还贵",
+  "hook_zh": "哈佛行为实验中，参与者花十分钟折出一只歪歪扭扭的纸青蛙，出价时竟然愿意给出和折纸大师同等的价钱——而旁观者只肯出五分之一。",
+  "source_inspiration": "Michael Norton, Daniel Mochon & Dan Ariely (2012) · The IKEA Effect, Harvard Business School",
+  "cefr_level": "CET-4 进阶 · 18 句精编",
+  "word_count_en": 252,
+  "char_count_zh": 537,
+  "target_wpm_en": 135,
+  "target_cpm_zh": 230,
+  "mental_model": {
+    "slug": "ikea-effect-effort-bias",
+    "domain": "认知校准",
+    "name": "宜家效应防偏模型 (The IKEA Effect Filter)",
+    "formula": "折纸竞价反差 → 汗水混淆价值 → 旁观者视角体检",
+    "summary_zh": "只要我们亲手投入了劳动与时间，大脑就会自动给作品贴上溢价标签，误把“我费了劲”当成“它很好”。做产品、写方案或做决策时，必须请没参与制作的人来当裁判。",
+    "nodes": [
+      {
+        "step": "01 · 折纸实验",
+        "part_ref": "Part 01",
+        "cue_zh": "自己折的歪纸蛙，作者出价竟比旁观者高五倍，甚至直逼专业作品",
+        "cue_en": "builders bid 5x higher than observers → price clumsy origami near experts",
+        "connector_zh": "哈佛商学院做过一项实验……让普通人亲手折纸蛙……结果竞价环节出现了惊人反差……",
+        "connector_en": "Harvard researchers ran a curious auction ... Builders folded paper frogs ... When bidding opened, a striking gap ..."
+      },
+      {
+        "step": "02 · 汗水溢价",
+        "part_ref": "Part 02",
+        "cue_zh": "大脑把付出的努力当成质量证据，且只有顺利完工时才会触发这种偏爱",
+        "cue_en": "effort feels like proof of quality → completed labor triggers emotional attachment",
+        "connector_zh": "心理学家把这叫做宜家效应……因为我们花在上面的每一分钟……大脑就会悄悄把……",
+        "connector_en": "Psychologists named this the IKEA Effect ... Every minute you invest ... Our brain quietly mistakes ..."
+      },
+      {
+        "step": "03 · 破偏体检",
+        "part_ref": "Part 03",
+        "cue_zh": "用“别人做的我还会买吗”自测，并引入未参与制作的外部评审",
+        "cue_en": "ask 'would I adopt this if someone else built it?' → invite outside reviewers",
+        "connector_zh": "想在工作里避开这个盲区……既可以用它提升用户参与感……也要在评审自己方案时……",
+        "connector_en": "To handle this bias wisely ... Use light co-creation to engage users ... Yet when judging your own draft ..."
+      }
+    ]
+  },
+  "capsules": [
+    {
+      "id": "part-1",
+      "part_code": "PART 01",
+      "label": "反常识实验 · 歪纸青蛙的五倍溢价",
+      "focus": "练数据对比感：读到 five times higher 与 expert artists 时重音落准，制造惊讶感。",
+      "sentences": [
+        {
+          "en": "In a lively Harvard study, ordinary students were asked to fold simple paper frogs and cranes.",
+          "en_chunked": "In a lively Harvard study, / ordinary students were asked / to fold simple paper frogs and cranes.",
+          "zh": "在哈佛一项生动有趣的实验中，普通学生被要求亲手折出纸青蛙和千纸鹤。",
+          "audio_en": [
+            4.888,
+            10.744
+          ],
+          "audio_zh": [
+            6.771,
+            12.309
+          ],
+          "audio_bi": [
+            11.489,
+            23.012
+          ]
+        },
+        {
+          "en": "Most results looked lopsided and clumsy compared with neat models made by skilled artists.",
+          "en_chunked": "Most results looked lopsided and clumsy / compared with neat models / made by skilled artists.",
+          "zh": "和专业折纸师工整的作品相比，大多数学生折出来的成品歪歪扭扭、略显笨拙。",
+          "audio_en": [
+            10.964,
+            16.222
+          ],
+          "audio_zh": [
+            12.528,
+            18.367
+          ],
+          "audio_bi": [
+            23.232,
+            34.458
+          ]
+        },
+        {
+          "en": "Next, researchers asked both the builders and outside observers to bid real money to buy each frog.",
+          "en_chunked": "Next, researchers asked / both the builders and outside observers / to bid real money / to buy each frog.",
+          "zh": "接着，研究人员请制作者和旁观者一起用真金白银竞价买下这些纸青蛙。",
+          "audio_en": [
+            16.442,
+            22.324
+          ],
+          "audio_zh": [
+            18.587,
+            23.913
+          ],
+          "audio_bi": [
+            34.678,
+            46.017
+          ]
+        },
+        {
+          "en": "Observers offered only a few cents for the messy student crafts.",
+          "en_chunked": "Observers offered only a few cents / for the messy student crafts.",
+          "zh": "旁观者只肯为这些粗糙的学生手工作品出几美分。",
+          "audio_en": [
+            22.544,
+            26.464
+          ],
+          "audio_zh": [
+            24.133,
+            27.599
+          ],
+          "audio_bi": [
+            46.237,
+            53.753
+          ]
+        },
+        {
+          "en": "Yet the builders bid nearly five times higher for their own crooked creations.",
+          "en_chunked": "Yet the builders bid / nearly five times higher / for their own crooked creations.",
+          "zh": "然而制作者为自己那只歪扭作品出的价，竟然比旁观者高出将近五倍。",
+          "audio_en": [
+            26.684,
+            30.828
+          ],
+          "audio_zh": [
+            27.819,
+            33.007
+          ],
+          "audio_bi": [
+            53.973,
+            63.435
+          ]
+        },
+        {
+          "en": "Even stranger, they rated their clumsy paper frogs almost as valuable as expert artwork.",
+          "en_chunked": "Even stranger, / they rated their clumsy paper frogs / almost as valuable / as expert artwork.",
+          "zh": "更离奇的是，他们给自己歪纸蛙的估价几乎直逼专业大师的艺术品。",
+          "audio_en": [
+            31.048,
+            36.501
+          ],
+          "audio_zh": [
+            33.227,
+            37.463
+          ],
+          "audio_bi": [
+            63.655,
+            73.474
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-2",
+      "part_code": "PART 02",
+      "label": "认知成因 · 大脑把汗水当成了质量证明",
+      "focus": "练解释流畅度：把 IKEA Effect、effort 与 competence 连贯自然地铺开。",
+      "sentences": [
+        {
+          "en": "Psychologists Dan Ariely and Michael Norton named this quirk the IKEA Effect.",
+          "en_chunked": "Psychologists Dan Ariely and Michael Norton / named this quirk / the IKEA Effect.",
+          "zh": "心理学家丹·艾瑞里和迈克尔·诺顿把这种心理怪癖命名为“宜家效应”。",
+          "audio_en": [
+            36.721,
+            41.137
+          ],
+          "audio_zh": [
+            37.683,
+            42.889
+          ],
+          "audio_bi": [
+            73.694,
+            83.446
+          ]
+        },
+        {
+          "en": "When you assemble a flat-pack shelf yourself, sweat quietly turns into affection.",
+          "en_chunked": "When you assemble a flat-pack shelf yourself, / sweat quietly turns / into affection.",
+          "zh": "当你亲手拧好一个平板包装的书架时，流下的汗水会悄悄转化为偏爱。",
+          "audio_en": [
+            41.357,
+            45.863
+          ],
+          "audio_zh": [
+            43.109,
+            47.939
+          ],
+          "audio_bi": [
+            83.666,
+            93.132
+          ]
+        },
+        {
+          "en": "Our brain loves feeling capable, so it treats personal effort as proof of high quality.",
+          "en_chunked": "Our brain loves feeling capable, / so it treats personal effort / as proof of high quality.",
+          "zh": "大脑天生渴望证明自己很有能力，于是顺手把个人付出当成了高品质的证据。",
+          "audio_en": [
+            46.083,
+            50.991
+          ],
+          "audio_zh": [
+            48.159,
+            53.279
+          ],
+          "audio_bi": [
+            93.352,
+            103.51
+          ]
+        },
+        {
+          "en": "Notice one fascinating twist: the spell vanishes if you are forced to take your work apart.",
+          "en_chunked": "Notice one fascinating twist: / the spell vanishes / if you are forced to take your work apart.",
+          "zh": "有个很有趣的转折：如果中途被迫把成品拆掉，这种心理魔力就会立刻消失。",
+          "audio_en": [
+            51.211,
+            56.189
+          ],
+          "audio_zh": [
+            53.499,
+            58.858
+          ],
+          "audio_bi": [
+            103.73,
+            114.197
+          ]
+        },
+        {
+          "en": "We fall in love only with completed effort, not with wasted struggle.",
+          "en_chunked": "We fall in love / only with completed effort, / not with wasted struggle.",
+          "zh": "我们爱上的只是“修成正果的努力”，而不是白费力气的折腾。",
+          "audio_en": [
+            56.409,
+            60.489
+          ],
+          "audio_zh": [
+            59.078,
+            63.102
+          ],
+          "audio_bi": [
+            114.417,
+            122.651
+          ]
+        },
+        {
+          "en": "In offices, this bias explains why managers fiercely defend weak plans they drafted over the weekend.",
+          "en_chunked": "In offices, / this bias explains / why managers fiercely defend weak plans / they drafted over the weekend.",
+          "zh": "在职场里，这种偏见正好解释了为什么管理者总爱死守自己周末熬夜写出的平庸方案。",
+          "audio_en": [
+            60.709,
+            66.637
+          ],
+          "audio_zh": [
+            63.322,
+            69.315
+          ],
+          "audio_bi": [
+            122.871,
+            134.921
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-3",
+      "part_code": "PART 03",
+      "label": "日常校准 · 借旁观者的眼睛做体检",
+      "focus": "练双向视角：前半段轻快讲善用共创，后半段沉稳讲防偏自检。",
+      "sentences": [
+        {
+          "en": "Like most mental quirks, the IKEA Effect can serve you or blind you.",
+          "en_chunked": "Like most mental quirks, / the IKEA Effect / can serve you or blind you.",
+          "zh": "就像大多数心理特性一样，宜家效应既能为你所用，也可能蒙蔽你的双眼。",
+          "audio_en": [
+            66.857,
+            70.968
+          ],
+          "audio_zh": [
+            69.535,
+            73.979
+          ],
+          "audio_bi": [
+            135.141,
+            143.827
+          ]
+        },
+        {
+          "en": "When you want teammates to back a new workflow, invite them to shape the final twenty percent.",
+          "en_chunked": "When you want teammates to back a new workflow, / invite them to shape / the final twenty percent.",
+          "zh": "如果你想让同事真正支持一套新流程，就邀请他们一起打磨最后百分之二十的细节。",
+          "audio_en": [
+            71.188,
+            75.999
+          ],
+          "audio_zh": [
+            74.199,
+            79.673
+          ],
+          "audio_bi": [
+            144.047,
+            154.463
+          ]
+        },
+        {
+          "en": "Small co-creation turns passive listeners into proud owners overnight.",
+          "en_chunked": "Small co-creation / turns passive listeners / into proud owners overnight.",
+          "zh": "一点点轻量共创，就能在一夜之间把被动听众变成自豪的主人翁。",
+          "audio_en": [
+            76.219,
+            80.402
+          ],
+          "audio_zh": [
+            79.893,
+            84.797
+          ],
+          "audio_bi": [
+            154.683,
+            163.899
+          ]
+        },
+        {
+          "en": "When evaluating your own project, however, step out of the builder's shoes.",
+          "en_chunked": "When evaluating your own project, however, / step out of / the builder's shoes.",
+          "zh": "但在评估自己的项目时，你必须主动跳出制作者的角色。",
+          "audio_en": [
+            80.622,
+            84.921
+          ],
+          "audio_zh": [
+            85.017,
+            88.479
+          ],
+          "audio_bi": [
+            164.119,
+            172.01
+          ]
+        },
+        {
+          "en": "Ask honestly: if a stranger handed me this exact draft today, would I still choose it?",
+          "en_chunked": "Ask honestly: / if a stranger handed me this exact draft today, / would I still choose it?",
+          "zh": "坦诚地问自己一句：如果今天是一个陌生人把这份一模一样的草稿递给我，我还会选它吗？",
+          "audio_en": [
+            85.141,
+            90.049
+          ],
+          "audio_zh": [
+            88.699,
+            94.118
+          ],
+          "audio_bi": [
+            172.23,
+            182.687
+          ]
+        },
+        {
+          "en": "Always invite fresh eyes before you ship, because markets pay for real value, never for your sweat.",
+          "en_chunked": "Always invite fresh eyes / before you ship, / because markets pay for real value, / never for your sweat.",
+          "zh": "发布前一定要请局外人把把关，因为市场只为真实价值买单，从不为你的苦劳买单。",
+          "audio_en": [
+            90.269,
+            95.927
+          ],
+          "audio_zh": [
+            94.338,
+            100.051
+          ],
+          "audio_bi": [
+            182.907,
+            194.408
+          ]
+        }
+      ]
+    }
+  ],
+  "expressions": [
+    {
+      "intent": "破题与反差",
+      "en": "compared with ...",
+      "zh": "与……相比",
+      "usage": "在实验描述或方案评审中清晰建立参照系，凸显落差。",
+      "example_en": "Compared with last quarter, our onboarding flow feels twice as smooth.",
+      "example_zh": "和上个季度相比，我们的新手引导流程顺滑了一倍。",
+      "audio_bi_en": [
+        195.709,
+        196.469
+      ],
+      "audio_bi_example_en": [
+        198.041,
+        202.118
+      ],
+      "audio_bi": [
+        195.709,
+        202.118
+      ]
+    },
+    {
+      "intent": "因果与机制",
+      "en": "treat A as proof of B",
+      "zh": "把 A 当作 B 的证据",
+      "usage": "点破大脑或职场中常见的归因错觉（如把加班当产出）。",
+      "example_en": "Do not treat busy calendars as proof of strategic impact.",
+      "example_zh": "别把排满的日程表当作战略影响力的证据。",
+      "audio_bi_en": [
+        202.338,
+        203.651
+      ],
+      "audio_bi_example_en": [
+        205.121,
+        208.434
+      ],
+      "audio_bi": [
+        202.338,
+        208.434
+      ]
+    },
+    {
+      "intent": "拆解与对比",
+      "en": "take ... apart",
+      "zh": "把……拆开，拆解",
+      "usage": "既可用于拆卸实物，也常用于拆解复杂方案或论点。",
+      "example_en": "Let us take the proposal apart and test each assumption one by one.",
+      "example_zh": "我们把这份方案拆开，逐一检验背后的每个假设。",
+      "audio_bi_en": [
+        208.654,
+        209.89
+      ],
+      "audio_bi_example_en": [
+        211.875,
+        215.587
+      ],
+      "audio_bi": [
+        208.654,
+        215.587
+      ]
+    },
+    {
+      "intent": "行动与收束",
+      "en": "step out of ... shoes",
+      "zh": "跳出……的视角/立场",
+      "usage": "提醒自己抽离主观情绪，以客观局外人视角审视问题。",
+      "example_en": "Step out of the designer's shoes and test the page like a first-time visitor.",
+      "example_zh": "跳出设计师的视角，像第一次来访的陌生用户一样测测这个页面。",
+      "audio_bi_en": [
+        215.807,
+        216.989
+      ],
+      "audio_bi_example_en": [
+        219.2,
+        223.005
+      ],
+      "audio_bi": [
+        215.807,
+        223.005
+      ]
+    },
+    {
+      "intent": "行动与收束",
+      "en": "invite fresh eyes",
+      "zh": "请局外人审视，引入新鲜视角",
+      "usage": "职场高频地道表达，指在定稿或上线前找未参与制作的人复核。",
+      "example_en": "Before sending a major client email, invite fresh eyes to catch blind spots.",
+      "example_zh": "发重要客户邮件前，找个局外人看一眼，能帮你捉出不少盲区。",
+      "audio_bi_en": [
+        223.225,
+        224.405
+      ],
+      "audio_bi_example_en": [
+        227.137,
+        231.539
+      ],
+      "audio_bi": [
+        223.225,
+        231.539
+      ]
+    }
+  ],
+  "glossary": {
+    "lopsided": {
+      "word": "lopsided",
+      "ipa": "/ˌlɑːpˈsaɪdɪd/",
+      "pos": "adj.",
+      "level": "CET-4 进阶",
+      "zh_context": "歪歪扭扭的，不对称的",
+      "zh_general": "倾斜的；不平衡的",
+      "chunk": "looked lopsided and clumsy（看起来歪歪扭扭、略显笨拙）"
+    },
+    "clumsy": {
+      "word": "clumsy",
+      "ipa": "/ˈklʌmzi/",
+      "pos": "adj.",
+      "level": "CET-4 核心",
+      "zh_context": "笨拙的，粗糙的",
+      "zh_general": "笨拙的；不得体的",
+      "chunk": "clumsy paper frogs（笨拙的纸青蛙）"
+    },
+    "observers": {
+      "word": "observer",
+      "ipa": "/əbˈzɜːrvər/",
+      "pos": "n.",
+      "level": "CET-4 核心",
+      "zh_context": "旁观者，局外人",
+      "zh_general": "观察者；旁观者",
+      "chunk": "outside observers（外部旁观者）"
+    },
+    "bid": {
+      "word": "bid",
+      "ipa": "/bɪd/",
+      "pos": "v.",
+      "level": "CET-4 核心",
+      "zh_context": "出价，竞拍",
+      "zh_general": "投标；出价；吩咐",
+      "chunk": "bid real money（用真金白银竞价）"
+    },
+    "crafts": {
+      "word": "craft",
+      "ipa": "/kræft/",
+      "pos": "n.",
+      "level": "CET-4 核心",
+      "zh_context": "手工作品，工艺品",
+      "zh_general": "手艺；工艺；飞行器",
+      "chunk": "messy student crafts（粗糙的学生手工作品）"
+    },
+    "crooked": {
+      "word": "crooked",
+      "ipa": "/ˈkrʊkɪd/",
+      "pos": "adj.",
+      "level": "CET-4 进阶",
+      "zh_context": "歪扭的，弯曲不齐的",
+      "zh_general": "弯曲的；歪斜的；不诚实的",
+      "chunk": "their own crooked creations（他们自己歪扭的作品）"
+    },
+    "quirk": {
+      "word": "quirk",
+      "ipa": "/kwɜːrk/",
+      "pos": "n.",
+      "level": "CET-4 进阶",
+      "zh_context": "怪癖，奇妙的心理特性",
+      "zh_general": "怪癖；奇事；巧合",
+      "chunk": "named this quirk the IKEA Effect（把这种心理怪癖命名为宜家效应）"
+    },
+    "assemble": {
+      "word": "assemble",
+      "ipa": "/əˈsembl/",
+      "pos": "v.",
+      "level": "CET-4 核心",
+      "zh_context": "组装，拼装",
+      "zh_general": "集合；装配；组装",
+      "chunk": "assemble a flat-pack shelf（亲手拼装平板包装书架）"
+    },
+    "affection": {
+      "word": "affection",
+      "ipa": "/əˈfekʃn/",
+      "pos": "n.",
+      "level": "CET-4 核心",
+      "zh_context": "偏爱，喜爱之情",
+      "zh_general": "喜爱；感情；慈爱",
+      "chunk": "sweat quietly turns into affection（汗水悄悄转化为偏爱）"
+    },
+    "capable": {
+      "word": "capable",
+      "ipa": "/ˈkeɪpəbl/",
+      "pos": "adj.",
+      "level": "CET-4 核心",
+      "zh_context": "有能力的，能干的",
+      "zh_general": "有能力的；胜任的",
+      "chunk": "loves feeling capable（渴望证明自己有能力）"
+    },
+    "proof": {
+      "word": "proof",
+      "ipa": "/pruːf/",
+      "pos": "n.",
+      "level": "CET-4 核心",
+      "zh_context": "证据，证明",
+      "zh_general": "证明；证据；校样",
+      "chunk": "as proof of high quality（当作高品质的证据）"
+    },
+    "twist": {
+      "word": "twist",
+      "ipa": "/twɪst/",
+      "pos": "n.",
+      "level": "CET-4 核心",
+      "zh_context": "意想不到的转折",
+      "zh_general": "扭转；转折；曲折",
+      "chunk": "one fascinating twist（一个有趣的转折）"
+    },
+    "vanishes": {
+      "word": "vanish",
+      "ipa": "/ˈvænɪʃ/",
+      "pos": "v.",
+      "level": "CET-4 核心",
+      "zh_context": "消失，消散",
+      "zh_general": "消失；绝迹",
+      "chunk": "the spell vanishes（魔力立刻消失）"
+    },
+    "struggle": {
+      "word": "struggle",
+      "ipa": "/ˈstrʌɡl/",
+      "pos": "n.",
+      "level": "CET-4 核心",
+      "zh_context": "折腾，挣扎付出",
+      "zh_general": "挣扎；奋斗；斗争",
+      "chunk": "wasted struggle（白费力气的折腾）"
+    },
+    "bias": {
+      "word": "bias",
+      "ipa": "/ˈbaɪəs/",
+      "pos": "n.",
+      "level": "CET-4 核心",
+      "zh_context": "认知偏见，偏差",
+      "zh_general": "偏见；偏向；斜纹",
+      "chunk": "this bias explains（这种偏见解释了）"
+    },
+    "fiercely": {
+      "word": "fiercely",
+      "ipa": "/ˈfɪrsli/",
+      "pos": "adv.",
+      "level": "CET-4 核心",
+      "zh_context": "极力地，寸步不让地",
+      "zh_general": "猛烈地；激烈地",
+      "chunk": "fiercely defend weak plans（死守平庸的方案）"
+    },
+    "drafted": {
+      "word": "draft",
+      "ipa": "/dræft/",
+      "pos": "v.",
+      "level": "CET-4 核心",
+      "zh_context": "起草，撰写初稿",
+      "zh_general": "起草；草图；征兵",
+      "chunk": "plans they drafted over the weekend（周末起草的方案）"
+    },
+    "passive": {
+      "word": "passive",
+      "ipa": "/ˈpæsɪv/",
+      "pos": "adj.",
+      "level": "CET-4 核心",
+      "zh_context": "被动的，消极旁观的",
+      "zh_general": "被动的；消极的",
+      "chunk": "turns passive listeners into proud owners（把被动听众变成自豪的主人翁）"
+    },
+    "evaluating": {
+      "word": "evaluate",
+      "ipa": "/ɪˈvæljueɪt/",
+      "pos": "v.",
+      "level": "CET-4 核心",
+      "zh_context": "评估，评判",
+      "zh_general": "评价；评估；估值",
+      "chunk": "evaluating your own project（评估你自己的项目）"
+    },
+    "ship": {
+      "word": "ship",
+      "ipa": "/ʃɪp/",
+      "pos": "v.",
+      "level": "职场高频",
+      "zh_context": "正式发布，交付上线",
+      "zh_general": "运送；上市；发布",
+      "chunk": "before you ship（在你正式发布前）"
+    }
+  },
+  "zh_voice": "zh-CN-YunxiNeural",
+  "zh_rate": "+18%",
+  "audio_profile": "studio-v2-40k"
+}

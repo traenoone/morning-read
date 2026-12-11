@@ -1,6 +1,202 @@
 {
-  "updated_at": "2026-12-07",
+  "updated_at": "2026-12-11",
   "issues": [
+    {
+      "date": "2026-12-11",
+      "issue_number": 40,
+      "category": "奇妙心理",
+      "mood_tag": "🛠️ 校准投入偏见",
+      "tags": [
+        "宜家效应",
+        "行为心理学",
+        "投入偏见",
+        "客观决策"
+      ],
+      "title_zh": "宜家效应：花半小时亲手折出来的歪纸蛙，竞价时竟比大师作品还贵",
+      "title_en": "The IKEA Effect: Why Your Clumsy Paper Frog Feels Worth Five Times More",
+      "hook_zh": "哈佛行为实验中，参与者花十分钟折出一只歪歪扭扭的纸青蛙，出价时竟然愿意给出和折纸大师同等的价钱——而旁观者只肯出五分之一。",
+      "mental_model_slug": "ikea-effect-effort-bias",
+      "mental_model_name": "宜家效应防偏模型 (The IKEA Effect Filter)",
+      "mental_model_formula": "折纸竞价反差 → 汗水混淆价值 → 旁观者视角体检",
+      "steps": [
+        {
+          "step": "折纸实验",
+          "cue_zh": "自己折的歪纸蛙，作者出价竟比旁观者高五倍，甚至直逼专业作品"
+        },
+        {
+          "step": "汗水溢价",
+          "cue_zh": "大脑把付出的努力当成质量证据，且只有顺利完工时才会触发这种偏爱"
+        },
+        {
+          "step": "破偏体检",
+          "cue_zh": "用“别人做的我还会买吗”自测，并引入未参与制作的外部评审"
+        }
+      ],
+      "word_count_en": 252,
+      "char_count_zh": 537,
+      "cover": "assets/cards/2026-12-11-cover.png",
+      "preview_sent": {
+        "en": "Always invite fresh eyes before you ship, because markets pay for real value, never for your sweat.",
+        "zh": "发布前一定要请局外人把把关，因为市场只为真实价值买单，从不为你的苦劳买单。",
+        "audio_en": [
+          90.269,
+          95.927
+        ]
+      },
+      "audio": {
+        "bilingual": "audio/2026-12-11-bilingual.mp3",
+        "en": "audio/2026-12-11-en.mp3",
+        "zh": "audio/2026-12-11-zh.mp3"
+      },
+      "archive_md": "archive/2026-12-11.md"
+    },
+    {
+      "date": "2026-12-10",
+      "issue_number": 39,
+      "category": "生活哲思",
+      "mood_tag": "✂️ 删繁就简",
+      "tags": [
+        "减法智慧",
+        "否定之道",
+        "个人效率",
+        "清醒生活"
+      ],
+      "title_zh": "减法智慧：停止做错的事，往往比拼命找对的方法更管用",
+      "title_en": "Via Negativa: Why Stopping Bad Habits Beats Chasing Magic Tricks",
+      "hook_zh": "每当精力枯竭，我们的第一反应总是往生活里硬塞新工具、新补剂和新计划；其实，把最耗电的三个习惯悄悄删掉，状态往往立刻回升。",
+      "mental_model_slug": "via-negativa-subtraction",
+      "mental_model_name": "否定之道减法模型 (Via Negativa)",
+      "mental_model_formula": "加法冲动 → 止损优先于寻宝 → 定期做一份“不再做清单”",
+      "steps": [
+        {
+          "step": "加法本能",
+          "cue_zh": "感到疲惫或低效时，人本能地想买新软件、报新课，结果负担更重"
+        },
+        {
+          "step": "否定之道",
+          "cue_zh": "米开朗基罗雕大卫靠的是凿去多余石料；排除错误比猜对奇迹更可靠"
+        },
+        {
+          "step": "止损清单",
+          "cue_zh": "每周写一条“不再做清单”，先砍掉一个耗能开关，再谈新增目标"
+        }
+      ],
+      "word_count_en": 256,
+      "char_count_zh": 518,
+      "cover": "assets/cards/2026-12-10-cover.png",
+      "preview_sent": {
+        "en": "Sometimes the fastest way forward is simply stopping what pulls you backward.",
+        "zh": "有时候，前进最快的方式，不过是立刻停下那些把你往后拉的事。",
+        "audio_en": [
+          92.736,
+          96.905
+        ]
+      },
+      "audio": {
+        "bilingual": "audio/2026-12-10-bilingual.mp3",
+        "en": "audio/2026-12-10-en.mp3",
+        "zh": "audio/2026-12-10-zh.mp3"
+      },
+      "archive_md": "archive/2026-12-10.md"
+    },
+    {
+      "date": "2026-12-09",
+      "issue_number": 38,
+      "category": "科技人文",
+      "mood_tag": "🧱 敬畏隐藏上下文",
+      "tags": [
+        "切斯特顿的栅栏",
+        "系统思维",
+        "旧规则重构",
+        "防错设计"
+      ],
+      "title_zh": "切斯特顿的栅栏：删掉一条旧规则前，先搞清它当年防的是什么",
+      "title_en": "Chesterton's Fence: Never Remove a Rule Until You Know Why It Stands",
+      "hook_zh": "空旷公路中间莫名横着一道旧栅栏，急性子的改革者二话不说就要拆掉——可如果你说不清它当年为什么建在这里，拆完往往会迎来最惨痛的系统事故。",
+      "mental_model_slug": "chestertons-fence-context",
+      "mental_model_name": "切斯特顿栅栏审慎模型 (Chesterton's Fence)",
+      "mental_model_formula": "看见碍眼旧规 → 追溯历史成因 → 确认失效再拆除",
+      "steps": [
+        {
+          "step": "盲拆代价",
+          "cue_zh": "工程师删掉三行“看似没用”的旧代码，结果凌晨触发全站宕机"
+        },
+        {
+          "step": "栅栏原则",
+          "cue_zh": "如果说不清一道栅栏为什么立在路上，就还没资格拆掉它"
+        },
+        {
+          "step": "审慎重构",
+          "cue_zh": "先查日志访老兵还原背景，确认原风险已消失后再动手简化"
+        }
+      ],
+      "word_count_en": 258,
+      "char_count_zh": 487,
+      "cover": "assets/cards/2026-12-09-cover.png",
+      "preview_sent": {
+        "en": "Real progress respects the context of the past so it can safely redesign the future.",
+        "zh": "真正的进步尊重历史的上下文，唯有如此，才能稳妥地重塑未来。",
+        "audio_en": [
+          86.405,
+          91.338
+        ]
+      },
+      "audio": {
+        "bilingual": "audio/2026-12-09-bilingual.mp3",
+        "en": "audio/2026-12-09-en.mp3",
+        "zh": "audio/2026-12-09-zh.mp3"
+      },
+      "archive_md": "archive/2026-12-09.md"
+    },
+    {
+      "date": "2026-12-08",
+      "issue_number": 37,
+      "category": "商业洞察",
+      "mood_tag": "🎯 看穿指标失真",
+      "tags": [
+        "古德哈特定律",
+        "KPI陷阱",
+        "商业激励",
+        "数据治理"
+      ],
+      "title_zh": "古德哈特定律：当考核指标变成唯一目标，团队就会开始刷数据",
+      "title_en": "Goodhart's Law: When a Metric Replaces the Mission",
+      "hook_zh": "一家客服中心规定每通电话必须在两分钟内结束，结果平均时长果然达标，但客户满意度却断崖式下跌——因为员工一到时间就直接挂断。",
+      "mental_model_slug": "goodharts-law-metric-gaming",
+      "mental_model_name": "古德哈特指标防偏模型 (Goodhart's Law Guardrail)",
+      "mental_model_formula": "单一指标异化 → 代理变量失真 → 平衡护栏校准",
+      "steps": [
+        {
+          "step": "现场异化",
+          "cue_zh": "客服中心把通话时长定为唯一 KPI，结果员工超时直接挂电话"
+        },
+        {
+          "step": "失真机理",
+          "cue_zh": "指标只是真实价值的代理，一旦绑定奖惩，人们就会优化数字而非结果"
+        },
+        {
+          "step": "护栏设计",
+          "cue_zh": "用“速度 + 质量”成对护栏互相制衡，并定期回到一线抽检真实体验"
+        }
+      ],
+      "word_count_en": 250,
+      "char_count_zh": 480,
+      "cover": "assets/cards/2026-12-08-cover.png",
+      "preview_sent": {
+        "en": "Treat metrics as a compass for learning, never as a scoreboard that blinds the mission.",
+        "zh": "把指标当作校准方向的指南针，而不是遮蔽初心的记分牌。",
+        "audio_en": [
+          86.212,
+          90.77
+        ]
+      },
+      "audio": {
+        "bilingual": "audio/2026-12-08-bilingual.mp3",
+        "en": "audio/2026-12-08-en.mp3",
+        "zh": "audio/2026-12-08-zh.mp3"
+      },
+      "archive_md": "archive/2026-12-08.md"
+    },
     {
       "date": "2026-12-07",
       "issue_number": 36,

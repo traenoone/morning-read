@@ -1,0 +1,682 @@
+{
+  "date": "2026-12-10",
+  "issue_number": 39,
+  "category": "生活哲思",
+  "mood_tag": "✂️ 删繁就简",
+  "tags": [
+    "减法智慧",
+    "否定之道",
+    "个人效率",
+    "清醒生活"
+  ],
+  "title_en": "Via Negativa: Why Stopping Bad Habits Beats Chasing Magic Tricks",
+  "title_zh": "减法智慧：停止做错的事，往往比拼命找对的方法更管用",
+  "hook_zh": "每当精力枯竭，我们的第一反应总是往生活里硬塞新工具、新补剂和新计划；其实，把最耗电的三个习惯悄悄删掉，状态往往立刻回升。",
+  "source_inspiration": "Nassim Nicholas Taleb · Antifragile & Charlie Munger's Inversion Principle",
+  "cefr_level": "CET-4 进阶 · 18 句精编",
+  "word_count_en": 256,
+  "char_count_zh": 518,
+  "target_wpm_en": 135,
+  "target_cpm_zh": 230,
+  "mental_model": {
+    "slug": "via-negativa-subtraction",
+    "domain": "极简决策",
+    "name": "否定之道减法模型 (Via Negativa)",
+    "formula": "加法冲动 → 止损优先于寻宝 → 定期做一份“不再做清单”",
+    "summary_zh": "我们很难准确知道什么一定让人成功或健康，但我们几乎一眼就能看出什么在持续拖垮自己。与其不断叠加复杂的新方案，不如先做减法，把明显的损耗源移除。",
+    "nodes": [
+      {
+        "step": "01 · 加法本能",
+        "part_ref": "Part 01",
+        "cue_zh": "感到疲惫或低效时，人本能地想买新软件、报新课，结果负担更重",
+        "cue_en": "feel tired or stuck → reflexively add apps and routines → heavier load",
+        "connector_zh": "我以前有个毛病……每次觉得状态不好……第一反应就是往日程里加……结果反而……",
+        "connector_en": "I used to have a reflex ... Whenever my energy dipped ... I kept piling on ... Yet all those additions ..."
+      },
+      {
+        "step": "02 · 否定之道",
+        "part_ref": "Part 02",
+        "cue_zh": "米开朗基罗雕大卫靠的是凿去多余石料；排除错误比猜对奇迹更可靠",
+        "cue_en": "sculptor chips away excess marble → removing harm is surer than adding magic",
+        "connector_zh": "塔勒布把这种智慧叫做……就像雕塑家不是把大理石粘上去……我们往往更清楚什么会……",
+        "connector_en": "Taleb calls this principle ... Just as a sculptor chips away ... We know far more clearly what ..."
+      },
+      {
+        "step": "03 · 止损清单",
+        "part_ref": "Part 03",
+        "cue_zh": "每周写一条“不再做清单”，先砍掉一个耗能开关，再谈新增目标",
+        "cue_en": "write a weekly stop-doing item → remove one energy drain before adding anything",
+        "connector_zh": "下一次想改变现状时……别急着写新的待办……先问自己一句……删掉噪音之后……",
+        "connector_en": "Next time you want a reset ... Resist adding another task ... Ask yourself instead ... Once the noise is gone ..."
+      }
+    ]
+  },
+  "capsules": [
+    {
+      "id": "part-1",
+      "part_code": "PART 01",
+      "label": "日常错觉 · 越想变好，为什么包袱越重",
+      "focus": "练随笔口吻：像朋友聊天一样自然松弛，读到 heavier 略带轻微自嘲的叹息感。",
+      "sentences": [
+        {
+          "en": "Whenever I felt drained at work, my first instinct was always to add something new.",
+          "en_chunked": "Whenever I felt drained at work, / my first instinct was always / to add something new.",
+          "zh": "以前每当工作累到电量告急，我的第一反应总是往生活里再添点新东西。",
+          "audio_en": [
+            4.493,
+            9.038
+          ],
+          "audio_zh": [
+            5.518,
+            10.655
+          ],
+          "audio_bi": [
+            9.841,
+            19.653
+          ]
+        },
+        {
+          "en": "I downloaded stricter planning apps, bought pricey vitamins, and subscribed to extra newsletters.",
+          "en_chunked": "I downloaded stricter planning apps, / bought pricey vitamins, / and subscribed to extra newsletters.",
+          "zh": "我下载更严苛的日程软件，买昂贵的保健品，还订阅了一堆新的资讯通讯。",
+          "audio_en": [
+            9.258,
+            15.027
+          ],
+          "audio_zh": [
+            10.875,
+            15.362
+          ],
+          "audio_bi": [
+            19.873,
+            30.259
+          ]
+        },
+        {
+          "en": "Adding feels active and hopeful, as if one fresh tool could rescue a messy week.",
+          "en_chunked": "Adding feels active and hopeful, / as if one fresh tool / could rescue a messy week.",
+          "zh": "做加法让人感觉积极又有盼头，仿佛只要多一个新工具，就能拯救混乱的一周。",
+          "audio_en": [
+            15.247,
+            19.83
+          ],
+          "audio_zh": [
+            15.582,
+            20.756
+          ],
+          "audio_bi": [
+            30.48,
+            40.366
+          ]
+        },
+        {
+          "en": "Yet each new promise quietly demanded more time, more attention, and more willpower.",
+          "en_chunked": "Yet each new promise / quietly demanded more time, / more attention, / and more willpower.",
+          "zh": "可每一个新立的承诺，都在暗中索要更多的时间、更多的注意力和更多的意志力。",
+          "audio_en": [
+            20.05,
+            24.747
+          ],
+          "audio_zh": [
+            20.976,
+            26.002
+          ],
+          "audio_bi": [
+            40.586,
+            50.438
+          ]
+        },
+        {
+          "en": "Within ten days, my desk looked busier, yet my actual focus felt thinner than before.",
+          "en_chunked": "Within ten days, / my desk looked busier, / yet my actual focus / felt thinner than before.",
+          "zh": "不出十天，我的桌面看起来更忙了，真正的专注力却比之前更稀薄。",
+          "audio_en": [
+            24.967,
+            30.049
+          ],
+          "audio_zh": [
+            26.221,
+            30.966
+          ],
+          "audio_bi": [
+            50.658,
+            60.615
+          ]
+        },
+        {
+          "en": "I was trying to cure overload by piling even more weight onto the same tired shoulders.",
+          "en_chunked": "I was trying to cure overload / by piling even more weight / onto the same tired shoulders.",
+          "zh": "我居然在试图通过往疲惫的肩头继续加码，来治好自己的超载。",
+          "audio_en": [
+            30.269,
+            35.054
+          ],
+          "audio_zh": [
+            31.186,
+            34.958
+          ],
+          "audio_bi": [
+            60.835,
+            69.522
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-2",
+      "part_code": "PART 02",
+      "label": "视角翻转 · 雕刻大卫靠的是凿掉多余石头",
+      "focus": "练哲理质感：重读 Via Negativa、chipping away 与 fragile，节奏从容舒展。",
+      "sentences": [
+        {
+          "en": "Thinker Nassim Taleb highlights an ancient remedy called Via Negativa, or improvement by subtraction.",
+          "en_chunked": "Thinker Nassim Taleb / highlights an ancient remedy / called Via Negativa, / or improvement by subtraction.",
+          "zh": "思想家纳西姆·塔勒布推崇一种古老的解法，叫做“否定之道”，也就是靠减法来精进。",
+          "audio_en": [
+            35.274,
+            41.364
+          ],
+          "audio_zh": [
+            35.178,
+            40.882
+          ],
+          "audio_bi": [
+            69.743,
+            81.665
+          ]
+        },
+        {
+          "en": "When asked how he carved the statue of David, Michelangelo spoke of chipping away everything else.",
+          "en_chunked": "When asked how he carved / the statue of David, / Michelangelo spoke of chipping away / everything else.",
+          "zh": "当被问及如何雕出大卫像时，米开朗基罗说，他只是把不属于大卫的石头统统凿掉。",
+          "audio_en": [
+            41.584,
+            46.962
+          ],
+          "audio_zh": [
+            41.102,
+            47.193
+          ],
+          "audio_bi": [
+            81.885,
+            93.485
+          ]
+        },
+        {
+          "en": "In health, business, and learning, we rarely know the exact magic formula for brilliance.",
+          "en_chunked": "In health, business, and learning, / we rarely know / the exact magic formula / for brilliance.",
+          "zh": "无论在健康、商业还是学习领域，我们都很少知道通往卓越的精确秘方。",
+          "audio_en": [
+            47.182,
+            52.84
+          ],
+          "audio_zh": [
+            47.413,
+            52.886
+          ],
+          "audio_bi": [
+            93.705,
+            104.966
+          ]
+        },
+        {
+          "en": "However, we know with near certainty which daily leaks are quietly draining us.",
+          "en_chunked": "However, / we know with near certainty / which daily leaks / are quietly draining us.",
+          "zh": "但我们几乎百分之百清楚，究竟是哪些日常漏洞在悄悄掏空我们。",
+          "audio_en": [
+            53.06,
+            57.429
+          ],
+          "audio_zh": [
+            53.106,
+            57.312
+          ],
+          "audio_bi": [
+            105.186,
+            113.891
+          ]
+        },
+        {
+          "en": "Cutting late-night scrolling helps your brain far more reliably than any exotic supplement.",
+          "en_chunked": "Cutting late-night scrolling / helps your brain far more reliably / than any exotic supplement.",
+          "zh": "戒掉深夜刷手机，对大脑的修复远比任何稀奇古怪的补剂来得可靠。",
+          "audio_en": [
+            57.649,
+            62.421
+          ],
+          "audio_zh": [
+            57.532,
+            62.305
+          ],
+          "audio_bi": [
+            114.111,
+            123.786
+          ]
+        },
+        {
+          "en": "Removing one clear harm costs zero money and carries almost no hidden side effects.",
+          "en_chunked": "Removing one clear harm / costs zero money / and carries almost no / hidden side effects.",
+          "zh": "移除一个显而易见的损耗，既不花一分钱，也几乎没有任何隐性副作用。",
+          "audio_en": [
+            62.641,
+            67.516
+          ],
+          "audio_zh": [
+            62.525,
+            66.837
+          ],
+          "audio_bi": [
+            124.006,
+            133.323
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-3",
+      "part_code": "PART 03",
+      "label": "极简准则 · 给自己列一张“不再做清单”",
+      "focus": "练笃定收尾：在 stop-doing list 与 room to breathe 处留出清晰气口。",
+      "sentences": [
+        {
+          "en": "Next Sunday evening, try writing a short stop-doing list before touching your to-do list.",
+          "en_chunked": "Next Sunday evening, / try writing a short stop-doing list / before touching your to-do list.",
+          "zh": "下周日晚上，在动笔写待办清单之前，先试着列一张简短的“不再做清单”。",
+          "audio_en": [
+            67.736,
+            72.424
+          ],
+          "audio_zh": [
+            67.057,
+            72.413
+          ],
+          "audio_bi": [
+            133.543,
+            143.717
+          ]
+        },
+        {
+          "en": "Pick one recurring meeting that produces no decisions, and politely ask to receive a summary instead.",
+          "en_chunked": "Pick one recurring meeting / that produces no decisions, / and politely ask to receive / a summary instead.",
+          "zh": "挑一个从不产出决策的例会，礼貌地改成只看会后纪要。",
+          "audio_en": [
+            72.644,
+            78.352
+          ],
+          "audio_zh": [
+            72.633,
+            76.453
+          ],
+          "audio_bi": [
+            143.937,
+            153.595
+          ]
+        },
+        {
+          "en": "Mute three noisy phone alerts that fracture your deepest morning hour.",
+          "en_chunked": "Mute three noisy phone alerts / that fracture your deepest / morning hour.",
+          "zh": "关掉三个总在早晨最专注时段打断你的吵闹手机提醒。",
+          "audio_en": [
+            78.572,
+            82.331
+          ],
+          "audio_zh": [
+            76.672,
+            80.452
+          ],
+          "audio_bi": [
+            153.815,
+            161.483
+          ]
+        },
+        {
+          "en": "Whenever a tempting new habit appears, ask what old friction you will delete to make space.",
+          "en_chunked": "Whenever a tempting new habit appears, / ask what old friction / you will delete to make space.",
+          "zh": "每当一个诱人的新习惯冒出来时，先问自己打算删掉哪项旧消耗来腾出空间。",
+          "audio_en": [
+            82.551,
+            87.407
+          ],
+          "audio_zh": [
+            80.672,
+            86.315
+          ],
+          "audio_bi": [
+            161.703,
+            172.332
+          ]
+        },
+        {
+          "en": "Clarity rarely arrives when you cram more in; it emerges when you clear the fog away.",
+          "en_chunked": "Clarity rarely arrives / when you cram more in; / it emerges when you clear / the fog away.",
+          "zh": "清醒感很少靠往里硬塞得来，它往往是在拨开迷雾之后自然浮现。",
+          "audio_en": [
+            87.627,
+            92.516
+          ],
+          "audio_zh": [
+            86.535,
+            90.886
+          ],
+          "audio_bi": [
+            172.552,
+            181.922
+          ]
+        },
+        {
+          "en": "Sometimes the fastest way forward is simply stopping what pulls you backward.",
+          "en_chunked": "Sometimes the fastest way forward / is simply stopping / what pulls you backward.",
+          "zh": "有时候，前进最快的方式，不过是立刻停下那些把你往后拉的事。",
+          "audio_en": [
+            92.736,
+            96.905
+          ],
+          "audio_zh": [
+            91.106,
+            95.457
+          ],
+          "audio_bi": [
+            182.142,
+            190.791
+          ]
+        }
+      ]
+    }
+  ],
+  "expressions": [
+    {
+      "intent": "破题与反差",
+      "en": "my first instinct was to ...",
+      "zh": "我的第一反应是……",
+      "usage": "自然引出面对问题时的惯性反应，为后文的反思与反转做铺垫。",
+      "example_en": "When the project slipped, my first instinct was to work longer hours instead of cutting scope.",
+      "example_zh": "项目延期时，我的第一反应是加班硬扛，而不是先砍掉多余需求。",
+      "audio_bi_en": [
+        192.09,
+        193.68
+      ],
+      "audio_bi_example_en": [
+        194.886,
+        199.922
+      ],
+      "audio_bi": [
+        192.09,
+        199.922
+      ]
+    },
+    {
+      "intent": "拆解与对比",
+      "en": "improvement by subtraction",
+      "zh": "通过做减法实现精进",
+      "usage": "精炼概括产品极简设计、组织降本增效或个人习惯优化的核心思路。",
+      "example_en": "Great editors practice improvement by subtraction, cutting every sentence that slows the story.",
+      "example_zh": "优秀的编辑深谙减法精进之道，会果断删掉每一句拖慢节奏的话。",
+      "audio_bi_en": [
+        200.142,
+        201.748
+      ],
+      "audio_bi_example_en": [
+        203.911,
+        209.224
+      ],
+      "audio_bi": [
+        200.142,
+        209.224
+      ]
+    },
+    {
+      "intent": "因果与机制",
+      "en": "know with near certainty",
+      "zh": "几乎百分之百确定",
+      "usage": "用于强调某些显而易见的负面规律或底线事实，增强论证可信度。",
+      "example_en": "We know with near certainty that skipping sleep ruins judgment the next morning.",
+      "example_zh": "我们几乎可以肯定，熬夜一定会毁掉第二天早上的判断力。",
+      "audio_bi_en": [
+        209.444,
+        210.602
+      ],
+      "audio_bi_example_en": [
+        212.052,
+        215.915
+      ],
+      "audio_bi": [
+        209.444,
+        215.915
+      ]
+    },
+    {
+      "intent": "行动与收束",
+      "en": "make space for ...",
+      "zh": "为……腾出空间",
+      "usage": "表达在时间管理、架构调整或人生选择中先舍后得的取舍智慧。",
+      "example_en": "Say no to low-impact chores to make space for deep creative work.",
+      "example_zh": "对低价值的琐事说不，才能为深度创造性工作腾出空间。",
+      "audio_bi_en": [
+        216.135,
+        217.047
+      ],
+      "audio_bi_example_en": [
+        218.755,
+        222.432
+      ],
+      "audio_bi": [
+        216.135,
+        222.432
+      ]
+    },
+    {
+      "intent": "行动与收束",
+      "en": "pull ... backward",
+      "zh": "把……往后拉，拖后腿",
+      "usage": "形象描述坏习惯、内耗关系或冗余流程对整体进展的拖拽作用。",
+      "example_en": "One unclear goal can quietly pull the whole team backward for months.",
+      "example_zh": "一个模糊的目标，可能会在不知不觉中拖整个团队好几个月的后腿。",
+      "audio_bi_en": [
+        222.652,
+        223.889
+      ],
+      "audio_bi_example_en": [
+        226.141,
+        229.967
+      ],
+      "audio_bi": [
+        222.652,
+        229.967
+      ]
+    }
+  ],
+  "glossary": {
+    "drained": {
+      "word": "drained",
+      "ipa": "/dreɪnd/",
+      "pos": "adj.",
+      "level": "CET-4 进阶",
+      "zh_context": "精力耗尽的，筋疲力尽的",
+      "zh_general": "排干的；精疲力竭的",
+      "chunk": "felt drained at work（工作累到电量告急）"
+    },
+    "instinct": {
+      "word": "instinct",
+      "ipa": "/ˈɪnstɪŋkt/",
+      "pos": "n.",
+      "level": "CET-4 核心",
+      "zh_context": "本能，第一反应",
+      "zh_general": "本能；直觉",
+      "chunk": "my first instinct（我的第一反应）"
+    },
+    "subscribed": {
+      "word": "subscribe",
+      "ipa": "/səbˈskraɪb/",
+      "pos": "v.",
+      "level": "CET-4 核心",
+      "zh_context": "订阅",
+      "zh_general": "订阅；同意；捐助",
+      "chunk": "subscribed to extra newsletters（订阅了更多资讯通讯）"
+    },
+    "willpower": {
+      "word": "willpower",
+      "ipa": "/ˈwɪlpaʊər/",
+      "pos": "n.",
+      "level": "CET-4 核心",
+      "zh_context": "意志力",
+      "zh_general": "意志力；毅力",
+      "chunk": "demanded more willpower（索要更多意志力）"
+    },
+    "overload": {
+      "word": "overload",
+      "ipa": "/ˌoʊvərˈloʊd/",
+      "pos": "n.",
+      "level": "CET-4 核心",
+      "zh_context": "超载，负荷过重",
+      "zh_general": "超载；过量",
+      "chunk": "cure overload（治好超载）"
+    },
+    "remedy": {
+      "word": "remedy",
+      "ipa": "/ˈremədi/",
+      "pos": "n.",
+      "level": "CET-4 核心",
+      "zh_context": "解法，良方",
+      "zh_general": "疗法；补救办法；药物",
+      "chunk": "an ancient remedy（一种古老的解法）"
+    },
+    "subtraction": {
+      "word": "subtraction",
+      "ipa": "/səbˈtrækʃn/",
+      "pos": "n.",
+      "level": "CET-4 进阶",
+      "zh_context": "减法",
+      "zh_general": "减法；扣除",
+      "chunk": "improvement by subtraction（靠减法精进）"
+    },
+    "carved": {
+      "word": "carve",
+      "ipa": "/kɑːrv/",
+      "pos": "v.",
+      "level": "CET-4 核心",
+      "zh_context": "雕刻",
+      "zh_general": "雕刻；切开；开创",
+      "chunk": "carved the statue of David（雕出大卫像）"
+    },
+    "statue": {
+      "word": "statue",
+      "ipa": "/ˈstætʃuː/",
+      "pos": "n.",
+      "level": "CET-4 核心",
+      "zh_context": "雕像",
+      "zh_general": "雕像；塑像",
+      "chunk": "the statue of David（大卫雕像）"
+    },
+    "brilliance": {
+      "word": "brilliance",
+      "ipa": "/ˈbrɪljəns/",
+      "pos": "n.",
+      "level": "CET-4 进阶",
+      "zh_context": "卓越，才华横溢",
+      "zh_general": "光辉；才华；杰出",
+      "chunk": "magic formula for brilliance（通往卓越的秘方）"
+    },
+    "certainty": {
+      "word": "certainty",
+      "ipa": "/ˈsɜːrtnti/",
+      "pos": "n.",
+      "level": "CET-4 核心",
+      "zh_context": "确定性，把握",
+      "zh_general": "必然；确信",
+      "chunk": "with near certainty（几乎百分之百确定地）"
+    },
+    "leaks": {
+      "word": "leak",
+      "ipa": "/liːk/",
+      "pos": "n.",
+      "level": "CET-4 核心",
+      "zh_context": "能量漏洞，暗中损耗",
+      "zh_general": "漏洞；泄漏",
+      "chunk": "daily leaks（日常的能量漏洞）"
+    },
+    "reliably": {
+      "word": "reliably",
+      "ipa": "/rɪˈlaɪəbli/",
+      "pos": "adv.",
+      "level": "CET-4 核心",
+      "zh_context": "可靠地，稳妥地",
+      "zh_general": "可靠地；可信赖地",
+      "chunk": "far more reliably（可靠得多）"
+    },
+    "exotic": {
+      "word": "exotic",
+      "ipa": "/ɪɡˈzɑːtɪk/",
+      "pos": "adj.",
+      "level": "CET-4 进阶",
+      "zh_context": "稀奇古怪的，外来的",
+      "zh_general": "异国情调的；奇异的",
+      "chunk": "exotic supplement（稀奇古怪的补剂）"
+    },
+    "supplement": {
+      "word": "supplement",
+      "ipa": "/ˈsʌplɪmənt/",
+      "pos": "n.",
+      "level": "CET-4 核心",
+      "zh_context": "营养补剂，补充品",
+      "zh_general": "补充物；增刊；营养品",
+      "chunk": "any exotic supplement（任何稀奇补剂）"
+    },
+    "recurring": {
+      "word": "recurring",
+      "ipa": "/rɪˈkɜːrɪŋ/",
+      "pos": "adj.",
+      "level": "职场高频",
+      "zh_context": "周期性的，例行的",
+      "zh_general": "循环发生的；反复出现的",
+      "chunk": "one recurring meeting（一个例会）"
+    },
+    "mute": {
+      "word": "mute",
+      "ipa": "/mjuːt/",
+      "pos": "v.",
+      "level": "CET-4 核心",
+      "zh_context": "静音，屏蔽通知",
+      "zh_general": "使静音；减弱；哑的",
+      "chunk": "mute three noisy phone alerts（关掉三个吵闹的手机提醒）"
+    },
+    "fracture": {
+      "word": "fracture",
+      "ipa": "/ˈfræktʃər/",
+      "pos": "v.",
+      "level": "CET-4 进阶",
+      "zh_context": "打碎，切碎（专注时间）",
+      "zh_general": "使破裂；骨折",
+      "chunk": "fracture your deepest morning hour（打碎你早晨最专注的一小时）"
+    },
+    "friction": {
+      "word": "friction",
+      "ipa": "/ˈfrɪkʃn/",
+      "pos": "n.",
+      "level": "CET-4 核心",
+      "zh_context": "内耗，阻力",
+      "zh_general": "摩擦；冲突；阻力",
+      "chunk": "what old friction you will delete（删掉哪项旧消耗）"
+    },
+    "cram": {
+      "word": "cram",
+      "ipa": "/kræm/",
+      "pos": "v.",
+      "level": "CET-4 进阶",
+      "zh_context": "硬塞，塞满",
+      "zh_general": "塞满；临时抱佛脚",
+      "chunk": "cram more in（往里硬塞更多东西）"
+    },
+    "emerges": {
+      "word": "emerge",
+      "ipa": "/ɪˈmɜːrdʒ/",
+      "pos": "v.",
+      "level": "CET-4 核心",
+      "zh_context": "浮现，显现",
+      "zh_general": "出现；浮现；摆脱",
+      "chunk": "it emerges when you clear the fog away（拨开迷雾后自然浮现）"
+    }
+  },
+  "zh_voice": "zh-CN-YunxiNeural",
+  "zh_rate": "+18%",
+  "audio_profile": "studio-v2-40k"
+}

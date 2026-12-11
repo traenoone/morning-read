@@ -1,0 +1,682 @@
+{
+  "date": "2026-12-08",
+  "issue_number": 37,
+  "category": "商业洞察",
+  "mood_tag": "🎯 看穿指标失真",
+  "tags": [
+    "古德哈特定律",
+    "KPI陷阱",
+    "商业激励",
+    "数据治理"
+  ],
+  "title_en": "Goodhart's Law: When a Metric Replaces the Mission",
+  "title_zh": "古德哈特定律：当考核指标变成唯一目标，团队就会开始刷数据",
+  "hook_zh": "一家客服中心规定每通电话必须在两分钟内结束，结果平均时长果然达标，但客户满意度却断崖式下跌——因为员工一到时间就直接挂断。",
+  "source_inspiration": "Charles Goodhart (1975) & Marilyn Strathern · Metric Fixation in Organizations",
+  "cefr_level": "CET-4 进阶 · 18 句精编",
+  "word_count_en": 250,
+  "char_count_zh": 480,
+  "target_wpm_en": 135,
+  "target_cpm_zh": 230,
+  "mental_model": {
+    "slug": "goodharts-law-metric-gaming",
+    "domain": "激励设计",
+    "name": "古德哈特指标防偏模型 (Goodhart's Law Guardrail)",
+    "formula": "单一指标异化 → 代理变量失真 → 平衡护栏校准",
+    "summary_zh": "当一项衡量标准变成考核目标时，它就不再是好标准。任何单一 KPI 都会被聪明人钻空子，必须用“效率 + 质量”成对指标互相牵制，才能守住真正的业务目标。",
+    "nodes": [
+      {
+        "step": "01 · 现场异化",
+        "part_ref": "Part 01",
+        "cue_zh": "客服中心把通话时长定为唯一 KPI，结果员工超时直接挂电话",
+        "cue_en": "tie pay to two-minute calls → agents hang up early → customers stay angry",
+        "connector_zh": "某家公司曾把……设为核心指标……表面上看数据漂亮……可背后却是……",
+        "connector_en": "A support center once tied ... On paper, the dashboard looked ... Behind the scenes, however ..."
+      },
+      {
+        "step": "02 · 失真机理",
+        "part_ref": "Part 02",
+        "cue_zh": "指标只是真实价值的代理，一旦绑定奖惩，人们就会优化数字而非结果",
+        "cue_en": "metrics are proxies, not the mission → pressure turns proxies into games",
+        "connector_zh": "经济学家古德哈特指出……当指标变成目标……人们自然会去优化……",
+        "connector_en": "Economist Charles Goodhart warned ... Once a measure becomes a target ... People naturally optimize ..."
+      },
+      {
+        "step": "03 · 护栏设计",
+        "part_ref": "Part 03",
+        "cue_zh": "用“速度 + 质量”成对护栏互相制衡，并定期回到一线抽检真实体验",
+        "cue_en": "pair speed with quality guardrails → sample real outcomes on the front line",
+        "connector_zh": "想避免数据自嗨……永远别只盯一个数字……把效率指标和质量护栏绑在一起……",
+        "connector_en": "To prevent metric gaming ... Never judge a team by one number ... Pair every speed target with ..."
+      }
+    ]
+  },
+  "capsules": [
+    {
+      "id": "part-1",
+      "part_code": "PART 01",
+      "label": "商业现场 · 满分报表下的隐形溃败",
+      "focus": "练叙事张力：前半段平稳交代考核规则，读到 hung up 与 called back twice 时语气干脆利落，突出荒诞反差。",
+      "sentences": [
+        {
+          "en": "A large support center once wanted to cut waiting lines for angry customers.",
+          "en_chunked": "A large support center / once wanted to cut waiting lines / for angry customers.",
+          "zh": "一家大型客服中心曾想缩短焦急客户的排队等待时间。",
+          "audio_en": [
+            3.069,
+            7.047
+          ],
+          "audio_zh": [
+            5.793,
+            9.728
+          ],
+          "audio_bi": [
+            8.692,
+            16.735
+          ]
+        },
+        {
+          "en": "Managers set one clear rule: keep every call under two minutes.",
+          "en_chunked": "Managers set one clear rule: / keep every call / under two minutes.",
+          "zh": "管理者定下了一条干脆利落的规矩：每通电话必须控制在两分钟以内。",
+          "audio_en": [
+            7.267,
+            11.047
+          ],
+          "audio_zh": [
+            9.948,
+            14.394
+          ],
+          "audio_bi": [
+            16.955,
+            25.311
+          ]
+        },
+        {
+          "en": "Within a month, the weekly dashboard turned bright green across the board.",
+          "en_chunked": "Within a month, / the weekly dashboard / turned bright green / across the board.",
+          "zh": "不到一个月，每周数据看板上的指标就全线飘绿。",
+          "audio_en": [
+            11.267,
+            15.416
+          ],
+          "audio_zh": [
+            14.614,
+            18.389
+          ],
+          "audio_bi": [
+            25.531,
+            33.585
+          ]
+        },
+        {
+          "en": "Average call length dropped by forty percent, and bonuses went out on time.",
+          "en_chunked": "Average call length dropped / by forty percent, / and bonuses went out on time.",
+          "zh": "平均通话时长直降四成，团队奖金也如期发放。",
+          "audio_en": [
+            15.636,
+            19.856
+          ],
+          "audio_zh": [
+            18.609,
+            22.389
+          ],
+          "audio_bi": [
+            33.805,
+            41.935
+          ]
+        },
+        {
+          "en": "Yet customer complaints suddenly doubled, leaving senior leaders completely puzzled.",
+          "en_chunked": "Yet customer complaints / suddenly doubled, / leaving senior leaders / completely puzzled.",
+          "zh": "然而客户投诉量却突然翻倍，让高层管理者一头雾水。",
+          "audio_en": [
+            20.076,
+            24.711
+          ],
+          "audio_zh": [
+            22.609,
+            26.673
+          ],
+          "audio_bi": [
+            42.155,
+            50.983
+          ]
+        },
+        {
+          "en": "When they listened to actual recordings, they found agents hanging up at one minute fifty.",
+          "en_chunked": "When they listened to actual recordings, / they found agents hanging up / at one minute fifty.",
+          "zh": "等他们抽查真实录音才发现，客服一到一分五十秒就直接挂断了电话。",
+          "audio_en": [
+            24.931,
+            29.552
+          ],
+          "audio_zh": [
+            26.893,
+            31.165
+          ],
+          "audio_bi": [
+            51.203,
+            60.226
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-2",
+      "part_code": "PART 02",
+      "label": "底层规律 · 为什么好指标一考就变形",
+      "focus": "练概念重音：重读 Goodhart's Law、measure、target 与 proxy，让因果逻辑清晰立住。",
+      "sentences": [
+        {
+          "en": "This classic failure illustrates Goodhart's Law: when a measure becomes a target, it ceases to be a good measure.",
+          "en_chunked": "This classic failure / illustrates Goodhart's Law: / when a measure becomes a target, / it ceases to be a good measure.",
+          "zh": "这个经典翻车案例正印证了古德哈特定律：当一项指标变成考核目标，它就不再是好指标。",
+          "audio_en": [
+            29.772,
+            36.04
+          ],
+          "audio_zh": [
+            31.385,
+            37.341
+          ],
+          "audio_bi": [
+            60.446,
+            72.801
+          ]
+        },
+        {
+          "en": "Every business metric is only a rough proxy for the real value you care about.",
+          "en_chunked": "Every business metric / is only a rough proxy / for the real value / you care about.",
+          "zh": "所有商业指标，本质上都只是你真正在乎的价值的一个粗略代理。",
+          "audio_en": [
+            36.26,
+            40.55
+          ],
+          "audio_zh": [
+            37.561,
+            41.518
+          ],
+          "audio_bi": [
+            73.021,
+            81.398
+          ]
+        },
+        {
+          "en": "Short calls usually suggest smooth service, so leaders mistake speed for satisfaction.",
+          "en_chunked": "Short calls usually suggest smooth service, / so leaders mistake speed / for satisfaction.",
+          "zh": "通话短通常意味着服务顺畅，于是管理者就把“快”等同于“满意”。",
+          "audio_en": [
+            40.77,
+            46.175
+          ],
+          "audio_zh": [
+            41.738,
+            45.845
+          ],
+          "audio_bi": [
+            81.618,
+            91.26
+          ]
+        },
+        {
+          "en": "The moment pay or promotion depends on that single number, human creativity shifts direction.",
+          "en_chunked": "The moment pay or promotion / depends on that single number, / human creativity / shifts direction.",
+          "zh": "一旦薪资或晋升只绑定这一个数字，人的聪明才智就会瞬间调转方向。",
+          "audio_en": [
+            46.395,
+            52.017
+          ],
+          "audio_zh": [
+            46.065,
+            51.283
+          ],
+          "audio_bi": [
+            91.48,
+            102.451
+          ]
+        },
+        {
+          "en": "Instead of solving tough problems, people quietly hunt for shortcuts that polish the chart.",
+          "en_chunked": "Instead of solving tough problems, / people quietly hunt for shortcuts / that polish the chart.",
+          "zh": "大家不再去啃难解决的真问题，而是悄悄寻找能让报表变好看的捷径。",
+          "audio_en": [
+            52.237,
+            57.392
+          ],
+          "audio_zh": [
+            51.503,
+            56.22
+          ],
+          "audio_bi": [
+            102.671,
+            112.672
+          ]
+        },
+        {
+          "en": "Programmers write bloated code when paid by lines, and teachers drill test tricks instead of curiosity.",
+          "en_chunked": "Programmers write bloated code / when paid by lines, / and teachers drill test tricks / instead of curiosity.",
+          "zh": "按代码行数发奖金会催生冗余代码，只盯考分则会让教学沦为应试刷题。",
+          "audio_en": [
+            57.612,
+            63.73
+          ],
+          "audio_zh": [
+            56.44,
+            61.84
+          ],
+          "audio_bi": [
+            112.892,
+            124.54
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-3",
+      "part_code": "PART 03",
+      "label": "防偏护栏 · 给每个 KPI 配一个对手",
+      "focus": "练行动落点：读到 pair every speed metric、counter-metric 与 compass 时语速略微放缓，沉稳有力。",
+      "sentences": [
+        {
+          "en": "You do not have to abandon data, but you should never let one metric rule alone.",
+          "en_chunked": "You do not have to abandon data, / but you should never let / one metric rule alone.",
+          "zh": "你不必放弃数据管理，但绝不能让任何单一指标独自发号施令。",
+          "audio_en": [
+            63.95,
+            68.296
+          ],
+          "audio_zh": [
+            62.06,
+            66.505
+          ],
+          "audio_bi": [
+            124.76,
+            133.681
+          ]
+        },
+        {
+          "en": "Smart teams pair every speed target with a counter-metric that guards real quality.",
+          "en_chunked": "Smart teams pair every speed target / with a counter-metric / that guards real quality.",
+          "zh": "聪明的团队会给每个效率目标配一个反向制衡指标，用来守住真实质量。",
+          "audio_en": [
+            68.516,
+            72.943
+          ],
+          "audio_zh": [
+            66.725,
+            71.64
+          ],
+          "audio_bi": [
+            133.901,
+            143.374
+          ]
+        },
+        {
+          "en": "If you track call length, track whether the customer calls back within seven days.",
+          "en_chunked": "If you track call length, / track whether the customer calls back / within seven days.",
+          "zh": "如果你考核通话时长，就同时追踪客户七天内是否再次打回来投诉。",
+          "audio_en": [
+            73.163,
+            77.339
+          ],
+          "audio_zh": [
+            71.86,
+            76.367
+          ],
+          "audio_bi": [
+            143.594,
+            152.406
+          ]
+        },
+        {
+          "en": "Also spend one hour each week reviewing raw user feedback with your own eyes.",
+          "en_chunked": "Also spend one hour each week / reviewing raw user feedback / with your own eyes.",
+          "zh": "此外，每周留出一小时，亲眼看看未经修饰的一线用户反馈。",
+          "audio_en": [
+            77.559,
+            81.797
+          ],
+          "audio_zh": [
+            76.587,
+            80.931
+          ],
+          "audio_bi": [
+            152.626,
+            161.338
+          ]
+        },
+        {
+          "en": "Numbers tell you where to look, yet real stories tell you what actually broke.",
+          "en_chunked": "Numbers tell you where to look, / yet real stories tell you / what actually broke.",
+          "zh": "数字告诉你该往哪儿看，但真实的故事才会告诉你究竟哪里出了问题。",
+          "audio_en": [
+            82.017,
+            85.992
+          ],
+          "audio_zh": [
+            81.151,
+            85.831
+          ],
+          "audio_bi": [
+            161.558,
+            170.343
+          ]
+        },
+        {
+          "en": "Treat metrics as a compass for learning, never as a scoreboard that blinds the mission.",
+          "en_chunked": "Treat metrics as a compass for learning, / never as a scoreboard / that blinds the mission.",
+          "zh": "把指标当作校准方向的指南针，而不是遮蔽初心的记分牌。",
+          "audio_en": [
+            86.212,
+            90.77
+          ],
+          "audio_zh": [
+            86.051,
+            89.94
+          ],
+          "audio_bi": [
+            170.563,
+            179.14
+          ]
+        }
+      ]
+    }
+  ],
+  "expressions": [
+    {
+      "intent": "破题与反差",
+      "en": "across the board",
+      "zh": "全面地，无一例外地",
+      "usage": "描述某种趋势、涨跌或指标达标在所有部门或项目上同时发生。",
+      "example_en": "Operating costs fell across the board after we simplified the workflow.",
+      "example_zh": "简化流程之后，各部门的运营成本全线下降。",
+      "audio_bi_en": [
+        180.444,
+        181.425
+      ],
+      "audio_bi_example_en": [
+        183.479,
+        187.323
+      ],
+      "audio_bi": [
+        180.444,
+        187.323
+      ]
+    },
+    {
+      "intent": "因果与机制",
+      "en": "cease to be ...",
+      "zh": "不再是……",
+      "usage": "正式而有力地指出某事物在条件改变后失去了原本的功能或意义。",
+      "example_en": "When a habit feels like punishment, it ceases to be sustainable.",
+      "example_zh": "当一个习惯让人感觉像受罚时，它就不再可持续了。",
+      "audio_bi_en": [
+        187.543,
+        188.257
+      ],
+      "audio_bi_example_en": [
+        189.132,
+        192.497
+      ],
+      "audio_bi": [
+        187.543,
+        192.497
+      ]
+    },
+    {
+      "intent": "拆解与对比",
+      "en": "mistake A for B",
+      "zh": "误把 A 当作 B",
+      "usage": "精准点破工作与思考中常见的概念混淆（如把忙碌当成果）。",
+      "example_en": "Early startups often mistake noisy traffic for genuine customer loyalty.",
+      "example_zh": "早期创业团队常常误把喧闹的流量当作真正的客户忠诚度。",
+      "audio_bi_en": [
+        192.717,
+        193.752
+      ],
+      "audio_bi_example_en": [
+        195.414,
+        199.756
+      ],
+      "audio_bi": [
+        192.717,
+        199.756
+      ]
+    },
+    {
+      "intent": "因果与机制",
+      "en": "hunt for shortcuts",
+      "zh": "寻找捷径，钻空子",
+      "usage": "形象描述在单一考核压力下人们为了省事而采取的投机行为。",
+      "example_en": "Under unrealistic deadlines, even honest teams start to hunt for shortcuts.",
+      "example_zh": "在不切实际的截止日期压力下，连老实团队也会开始找捷径。",
+      "audio_bi_en": [
+        199.976,
+        200.987
+      ],
+      "audio_bi_example_en": [
+        202.888,
+        207.404
+      ],
+      "audio_bi": [
+        199.976,
+        207.404
+      ]
+    },
+    {
+      "intent": "行动与收束",
+      "en": "pair A with B",
+      "zh": "将 A 与 B 成对搭配",
+      "usage": "提出制度设计、产品策略或学习组合中的平衡方案。",
+      "example_en": "Always pair ambitious growth goals with clear customer retention guardrails.",
+      "example_zh": "制定激进增长目标时，务必配上清晰的客户留存护栏。",
+      "audio_bi_en": [
+        207.624,
+        208.447
+      ],
+      "audio_bi_example_en": [
+        210.228,
+        214.564
+      ],
+      "audio_bi": [
+        207.624,
+        214.564
+      ]
+    }
+  ],
+  "glossary": {
+    "dashboard": {
+      "word": "dashboard",
+      "ipa": "/ˈdæʃbɔːrd/",
+      "pos": "n.",
+      "level": "职场高频",
+      "zh_context": "数据看板，仪表盘",
+      "zh_general": "仪表板；控制面板",
+      "chunk": "the weekly dashboard turned bright green（每周数据看板全线飘绿）"
+    },
+    "bonuses": {
+      "word": "bonus",
+      "ipa": "/ˈboʊnəs/",
+      "pos": "n.",
+      "level": "CET-4 核心",
+      "zh_context": "奖金，绩效红利",
+      "zh_general": "奖金；额外好处",
+      "chunk": "bonuses went out on time（奖金如期发放）"
+    },
+    "complaints": {
+      "word": "complaint",
+      "ipa": "/kəmˈpleɪnt/",
+      "pos": "n.",
+      "level": "CET-4 核心",
+      "zh_context": "投诉，抱怨",
+      "zh_general": "抱怨；投诉；控告",
+      "chunk": "customer complaints suddenly doubled（客户投诉突然翻倍）"
+    },
+    "puzzled": {
+      "word": "puzzled",
+      "ipa": "/ˈpʌzld/",
+      "pos": "adj.",
+      "level": "CET-4 核心",
+      "zh_context": "困惑的，一头雾水的",
+      "zh_general": "迷惑的；困惑的",
+      "chunk": "leaving senior leaders completely puzzled（让高层彻底一头雾水）"
+    },
+    "recordings": {
+      "word": "recording",
+      "ipa": "/rɪˈkɔːrdɪŋ/",
+      "pos": "n.",
+      "level": "CET-4 核心",
+      "zh_context": "通话录音",
+      "zh_general": "录音；录像；记录",
+      "chunk": "listened to actual recordings（抽查真实录音）"
+    },
+    "illustrates": {
+      "word": "illustrate",
+      "ipa": "/ˈɪləstreɪt/",
+      "pos": "v.",
+      "level": "CET-4 核心",
+      "zh_context": "印证，生动说明",
+      "zh_general": "说明；举例；加插图",
+      "chunk": "illustrates Goodhart's Law（印证了古德哈特定律）"
+    },
+    "measure": {
+      "word": "measure",
+      "ipa": "/ˈmeʒər/",
+      "pos": "n.",
+      "level": "CET-4 核心",
+      "zh_context": "衡量标准，指标",
+      "zh_general": "测量；措施；标准",
+      "chunk": "when a measure becomes a target（当指标变成目标）"
+    },
+    "ceases": {
+      "word": "cease",
+      "ipa": "/siːs/",
+      "pos": "v.",
+      "level": "CET-4 核心",
+      "zh_context": "停止，不再",
+      "zh_general": "停止；终止",
+      "chunk": "ceases to be a good measure（不再是一个好标准）"
+    },
+    "metric": {
+      "word": "metric",
+      "ipa": "/ˈmetrɪk/",
+      "pos": "n.",
+      "level": "职场高频",
+      "zh_context": "业务指标，量化标准",
+      "zh_general": "度量标准；公制的",
+      "chunk": "every business metric（每一项商业指标）"
+    },
+    "proxy": {
+      "word": "proxy",
+      "ipa": "/ˈprɑːksi/",
+      "pos": "n.",
+      "level": "CET-4 进阶",
+      "zh_context": "代理变量，替代指标",
+      "zh_general": "代理人；代理权；替代物",
+      "chunk": "only a rough proxy for the real value（只是真实价值的粗略代理）"
+    },
+    "satisfaction": {
+      "word": "satisfaction",
+      "ipa": "/ˌsætɪsˈfækʃn/",
+      "pos": "n.",
+      "level": "CET-4 核心",
+      "zh_context": "满意度",
+      "zh_general": "满意；满足；赔偿",
+      "chunk": "mistake speed for satisfaction（误把速度当满意）"
+    },
+    "promotion": {
+      "word": "promotion",
+      "ipa": "/prəˈmoʊʃn/",
+      "pos": "n.",
+      "level": "CET-4 核心",
+      "zh_context": "晋升，升职",
+      "zh_general": "晋升；促销；推广",
+      "chunk": "pay or promotion depends on that single number（薪资或晋升依赖单一数字）"
+    },
+    "shortcuts": {
+      "word": "shortcut",
+      "ipa": "/ˈʃɔːrtkʌt/",
+      "pos": "n.",
+      "level": "CET-4 核心",
+      "zh_context": "捷径，投机取巧的做法",
+      "zh_general": "捷径；快捷方式",
+      "chunk": "hunt for shortcuts（寻找捷径）"
+    },
+    "polish": {
+      "word": "polish",
+      "ipa": "/ˈpɑːlɪʃ/",
+      "pos": "v.",
+      "level": "CET-4 核心",
+      "zh_context": "美化，润色",
+      "zh_general": "擦亮；润色；磨光",
+      "chunk": "polish the chart（美化报表）"
+    },
+    "bloated": {
+      "word": "bloated",
+      "ipa": "/ˈbloʊtɪd/",
+      "pos": "adj.",
+      "level": "CET-4 进阶",
+      "zh_context": "臃肿的，冗余的",
+      "zh_general": "肿胀的；臃肿的",
+      "chunk": "write bloated code（写出冗余臃肿的代码）"
+    },
+    "curiosity": {
+      "word": "curiosity",
+      "ipa": "/ˌkjʊriˈɑːsəti/",
+      "pos": "n.",
+      "level": "CET-4 核心",
+      "zh_context": "好奇心，求知欲",
+      "zh_general": "好奇心；奇物",
+      "chunk": "drill test tricks instead of curiosity（刷应试技巧而非培养好奇心）"
+    },
+    "abandon": {
+      "word": "abandon",
+      "ipa": "/əˈbændən/",
+      "pos": "v.",
+      "level": "CET-4 核心",
+      "zh_context": "放弃，抛弃",
+      "zh_general": "放弃；遗弃；中止",
+      "chunk": "abandon data（放弃数据）"
+    },
+    "guards": {
+      "word": "guard",
+      "ipa": "/ɡɑːrd/",
+      "pos": "v.",
+      "level": "CET-4 核心",
+      "zh_context": "守护，把关",
+      "zh_general": "守卫；保护；警惕",
+      "chunk": "guards real quality（守住真实质量）"
+    },
+    "raw": {
+      "word": "raw",
+      "ipa": "/rɔː/",
+      "pos": "adj.",
+      "level": "CET-4 核心",
+      "zh_context": "未经加工的，原汁原味的",
+      "zh_general": "生的；未加工的；原始的",
+      "chunk": "reviewing raw user feedback（查看原始用户反馈）"
+    },
+    "compass": {
+      "word": "compass",
+      "ipa": "/ˈkʌmpəs/",
+      "pos": "n.",
+      "level": "CET-4 核心",
+      "zh_context": "指南针，方向标",
+      "zh_general": "罗盘；指南针；圆规",
+      "chunk": "a compass for learning（用于校准方向的指南针）"
+    },
+    "blinds": {
+      "word": "blind",
+      "ipa": "/blaɪnd/",
+      "pos": "v.",
+      "level": "CET-4 核心",
+      "zh_context": "蒙蔽，让人看不清",
+      "zh_general": "使失明；蒙蔽",
+      "chunk": "a scoreboard that blinds the mission（遮蔽初心的记分牌）"
+    }
+  },
+  "zh_voice": "zh-CN-YunxiNeural",
+  "zh_rate": "+18%",
+  "audio_profile": "studio-v2-40k"
+}
