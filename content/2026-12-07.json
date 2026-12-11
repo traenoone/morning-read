@@ -63,16 +63,16 @@
           "en_chunked": "In 1990, / a Stanford graduate student / ran a simple game / with tappers and listeners.",
           "zh": "1990年，一位斯坦福研究生设计了一个关于“敲击者”与“聆听者”的小游戏。",
           "audio_en": [
-            4.296,
-            10.032
+            4.094,
+            9.332
           ],
           "audio_zh": [
-            5.16,
-            10.752
+            5.146,
+            10.745
           ],
           "audio_bi": [
-            9.456,
-            20.784
+            9.07,
+            20.038
           ]
         },
         {
@@ -80,16 +80,16 @@
           "en_chunked": "Each tapper picked a famous song, / like Happy Birthday, / and tapped its rhythm / on a table.",
           "zh": "每位敲击者选一首家喻户晓的歌，比如《生日快乐》，然后用手指在桌上敲出节奏。",
           "audio_en": [
-            10.032,
-            15.36
+            9.552,
+            14.411
           ],
           "audio_zh": [
-            10.752,
-            17.352
+            10.966,
+            16.695
           ],
           "audio_bi": [
-            20.784,
-            32.712
+            20.258,
+            30.976
           ]
         },
         {
@@ -97,16 +97,16 @@
           "en_chunked": "The listener simply had to guess / the title of the song / from those taps.",
           "zh": "聆听者的任务很简单：光凭这些敲击声，猜出歌名。",
           "audio_en": [
-            15.36,
-            19.2
+            14.631,
+            17.988
           ],
           "audio_zh": [
-            17.352,
-            21.504
+            16.915,
+            20.541
           ],
           "audio_bi": [
-            32.712,
-            40.704
+            31.196,
+            38.308
           ]
         },
         {
@@ -114,16 +114,16 @@
           "en_chunked": "Before the test began, / the tappers predicted / that listeners would guess right / fifty percent of the time.",
           "zh": "测试开始前，敲击者们自信地预测，听众至少有一半的概率能猜对。",
           "audio_en": [
-            19.2,
-            24.816
+            18.208,
+            23.345
           ],
           "audio_zh": [
-            21.504,
-            26.928
+            20.761,
+            25.125
           ],
           "audio_bi": [
-            40.704,
-            51.744
+            38.528,
+            48.16
           ]
         },
         {
@@ -131,16 +131,16 @@
           "en_chunked": "Yet out of 120 songs tapped, / listeners guessed only three correctly, / or just two and a half percent.",
           "zh": "然而在敲完的120首歌里，听众只猜中了3首，正确率仅有百分之二点五。",
           "audio_en": [
-            24.816,
-            31.824
+            23.565,
+            30.072
           ],
           "audio_zh": [
-            26.928,
-            32.688
+            25.345,
+            30.663
           ],
           "audio_bi": [
-            51.744,
-            64.512
+            48.38,
+            60.335
           ]
         },
         {
@@ -148,16 +148,16 @@
           "en_chunked": "The tappers were shocked, / wondering how anyone could miss / such an obvious tune.",
           "zh": "敲击者们目瞪口呆，完全想不通这么明显的旋律怎么会有人听不出来。",
           "audio_en": [
-            31.824,
-            36.264
+            30.292,
+            34.255
           ],
           "audio_zh": [
-            32.688,
-            37.92
+            30.883,
+            35.719
           ],
           "audio_bi": [
-            64.512,
-            74.184
+            60.555,
+            69.483
           ]
         }
       ]
@@ -173,16 +173,16 @@
           "en_chunked": "This surprising gap / has a famous name in psychology: / the Curse of Knowledge.",
           "zh": "这种令人意外的认知落差，在心理学上有个著名的名字：知识的诅咒。",
           "audio_en": [
-            36.264,
-            41.28
+            34.475,
+            39.008
           ],
           "audio_zh": [
-            37.92,
-            43.248
+            35.939,
+            40.64
           ],
           "audio_bi": [
-            74.184,
-            84.528
+            69.703,
+            79.068
           ]
         },
         {
@@ -190,16 +190,16 @@
           "en_chunked": "When the tappers struck the desk, / they heard the full song / playing vividly inside their heads.",
           "zh": "当敲击者敲打桌面时，他们脑海里正清晰地回响着整首曲子的完整旋律。",
           "audio_en": [
-            41.28,
-            46.488
+            39.228,
+            43.945
           ],
           "audio_zh": [
-            43.248,
-            49.104
+            40.86,
+            46.388
           ],
           "audio_bi": [
-            84.528,
-            95.592
+            79.288,
+            89.663
           ]
         },
         {
@@ -207,16 +207,16 @@
           "en_chunked": "The listeners, however, / could only hear dry, random knocks / without a single note of music.",
           "zh": "可对面的聆听者，耳中只听见干巴巴、毫无头绪的敲桌声，半个音符也没有。",
           "audio_en": [
-            46.488,
-            52.272
+            44.165,
+            49.456
           ],
           "audio_zh": [
-            49.104,
-            55.2
+            46.608,
+            51.974
           ],
           "audio_bi": [
-            95.592,
-            107.472
+            89.883,
+            100.67
           ]
         },
         {
@@ -224,16 +224,16 @@
           "en_chunked": "Once you know something deeply, / your brain forgets / what it felt like not to know it.",
           "zh": "一旦你对某件事了如指掌，大脑就会自动忘掉“当初一无所知”是什么感受。",
           "audio_en": [
-            52.272,
-            56.76
+            49.676,
+            53.67
           ],
           "audio_zh": [
-            55.2,
-            61.032
+            52.194,
+            57.296
           ],
           "audio_bi": [
-            107.472,
-            117.792
+            100.89,
+            110.116
           ]
         },
         {
@@ -241,16 +241,16 @@
           "en_chunked": "In daily work, / experts fall into this exact trap / whenever they share a complex plan.",
           "zh": "在日常工作中，每当专业人士分享复杂方案时，就会一脚踩进同样的陷阱。",
           "audio_en": [
-            56.76,
-            61.968
+            53.89,
+            58.653
           ],
           "audio_zh": [
-            61.032,
-            66.912
+            57.516,
+            62.838
           ],
           "audio_bi": [
-            117.792,
-            128.88
+            110.336,
+            120.551
           ]
         },
         {
@@ -258,16 +258,16 @@
           "en_chunked": "They skip vital context / and toss out insider terms, / taking shared background for granted.",
           "zh": "他们随手省去关键背景、抛出一堆行话，理所当然地以为大家都懂前情提要。",
           "audio_en": [
-            61.968,
-            67.8
+            58.873,
+            64.221
           ],
           "audio_zh": [
-            66.912,
-            73.008
+            63.058,
+            68.713
           ],
           "audio_bi": [
-            128.88,
-            140.808
+            120.771,
+            131.904
           ]
         }
       ]
@@ -283,16 +283,16 @@
           "en_chunked": "You cannot unlearn your expertise, / but you can deliberately bridge the gap / for your listener.",
           "zh": "你没法强迫自己忘掉专业知识，但你可以有意识地为听众搭起一座理解的桥。",
           "audio_en": [
-            67.8,
-            72.792
+            64.441,
+            68.924
           ],
           "audio_zh": [
-            73.008,
-            79.104
+            68.933,
+            74.602
           ],
           "audio_bi": [
-            140.808,
-            151.896
+            132.124,
+            142.406
           ]
         },
         {
@@ -300,16 +300,16 @@
           "en_chunked": "Before introducing a fresh concept, / anchor it to one familiar picture / from everyday life.",
           "zh": "在抛出一个新概念之前，先把它挂靠在对方熟悉的日常生活画面上。",
           "audio_en": [
-            72.792,
-            78.336
+            69.144,
+            74.185
           ],
           "audio_zh": [
-            79.104,
-            84.48
+            74.822,
+            79.08
           ],
           "audio_bi": [
-            151.896,
-            162.816
+            142.626,
+            152.055
           ]
         },
         {
@@ -317,16 +317,16 @@
           "en_chunked": "Then replace abstract labels / with concrete verbs / that show what actually happens step by step.",
           "zh": "接着，把抽象的术语换成具体的动词，一步步讲清事情究竟是怎么发生的。",
           "audio_en": [
-            78.336,
-            84.168
+            74.405,
+            79.751
           ],
           "audio_zh": [
-            84.48,
-            90.288
+            79.3,
+            84.365
           ],
           "audio_bi": [
-            162.816,
-            174.456
+            152.275,
+            162.816
           ]
         },
         {
@@ -334,16 +334,16 @@
           "en_chunked": "When you finish drafting a key pitch, / test it on one friend / outside your field.",
           "zh": "写完一份重要讲稿后，找一位跨行业的朋友试讲一遍。",
           "audio_en": [
-            84.168,
-            89.016
+            79.971,
+            84.32
           ],
           "audio_zh": [
-            90.288,
-            94.464
+            84.585,
+            88.016
           ],
           "audio_bi": [
-            174.456,
-            183.48
+            163.036,
+            170.946
           ]
         },
         {
@@ -351,16 +351,16 @@
           "en_chunked": "Whenever they frown or pause, / you have just spotted a silent tap / that needs a melody.",
           "zh": "只要他们皱起眉头或停顿片刻，你就精准找到了那段缺少旋律的干巴敲击。",
           "audio_en": [
-            89.016,
-            93.936
+            84.54,
+            88.971
           ],
           "audio_zh": [
-            94.464,
-            100.248
+            88.236,
+            93.478
           ],
           "audio_bi": [
-            183.48,
-            194.184
+            171.166,
+            180.969
           ]
         },
         {
@@ -368,16 +368,16 @@
           "en_chunked": "After all, / great communication is not about sounding smart; / it is about meeting your audience / where they are.",
           "zh": "说到底，高明的沟通从不是为了显得自己多聪明，而是走到听众所在的位置去对话。",
           "audio_en": [
-            93.936,
-            100.392
+            89.191,
+            95.146
           ],
           "audio_zh": [
-            100.248,
-            106.776
+            93.698,
+            99.575
           ],
           "audio_bi": [
-            194.184,
-            207.168
+            181.189,
+            193.15
           ]
         }
       ]
@@ -392,16 +392,16 @@
       "example_en": "Never take your audience's background knowledge for granted during a product demo.",
       "example_zh": "做产品演示时，千万别理所当然地以为听众都懂背后的业务背景。",
       "audio_bi_en": [
-        208.416,
-        210.288
+        194.452,
+        195.732
       ],
       "audio_bi_example_en": [
-        211.848,
-        216.24
+        197.923,
+        201.849
       ],
       "audio_bi": [
-        208.416,
-        216.24
+        194.452,
+        201.849
       ]
     },
     {
@@ -412,16 +412,16 @@
       "example_en": "Once you master a tool, your brain forgets how confusing the first day felt.",
       "example_zh": "一旦你熟练掌握了某个工具，大脑就会忘掉第一天上手时有多迷茫。",
       "audio_bi_en": [
-        216.24,
-        218.952
+        202.069,
+        204.067
       ],
       "audio_bi_example_en": [
-        221.184,
-        225.84
+        206.243,
+        210.41
       ],
       "audio_bi": [
-        216.24,
-        225.84
+        202.069,
+        210.41
       ]
     },
     {
@@ -432,16 +432,16 @@
       "example_en": "A clear visual example can quickly bridge the gap for non-technical teammates.",
       "example_zh": "一个直观的图示案例，能迅速帮非技术同事跨越理解鸿沟。",
       "audio_bi_en": [
-        225.84,
-        227.712
+        210.63,
+        211.643
       ],
       "audio_bi_example_en": [
-        230.208,
-        235.008
+        214.948,
+        219.249
       ],
       "audio_bi": [
-        225.84,
-        235.008
+        210.63,
+        219.249
       ]
     },
     {
@@ -452,16 +452,16 @@
       "example_en": "Try to anchor the new pricing model to a gym membership everyone understands.",
       "example_zh": "试着把这套新定价模式，类比成人人都懂的健身房会员卡。",
       "audio_bi_en": [
-        235.008,
-        236.88
+        219.469,
+        220.328
       ],
       "audio_bi_example_en": [
-        239.592,
-        244.176
+        223.223,
+        227.317
       ],
       "audio_bi": [
-        235.008,
-        244.176
+        219.469,
+        227.317
       ]
     },
     {
@@ -472,16 +472,16 @@
       "example_en": "Good teachers always meet their students where they are before raising the bar.",
       "example_zh": "好老师总是先走到学生当前的认知水平，再一步步提高要求。",
       "audio_bi_en": [
-        244.176,
-        246.12
+        227.537,
+        228.993
       ],
       "audio_bi_example_en": [
-        250.272,
-        254.568
+        233.245,
+        237.044
       ],
       "audio_bi": [
-        244.176,
-        254.568
+        227.537,
+        237.044
       ]
     }
   ],
@@ -685,6 +685,7 @@
       "chunk": "a silent tap that needs a melody（需要配上旋律的干巴敲击）"
     }
   },
-  "zh_voice": "PPT 9秒醇厚男中音精修版",
-  "zh_rate": "1.3x"
+  "zh_voice": "zh-CN-YunxiNeural",
+  "zh_rate": "+18%",
+  "audio_profile": "studio-v2-40k"
 }

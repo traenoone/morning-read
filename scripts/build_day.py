@@ -28,8 +28,9 @@ OBSIDIAN_DIR = ROOT / "obsidian"
 AUDIO_DIR = ROOT / "audio"
 
 VOICE_EN = "en-US-AndrewNeural"
-VOICE_ZH = "zh-CN-YunyangNeural"
-VOICE_ZH_RATE = "+30%"  # 1.3x brisk Chinese baseline set as default 1.0x playback speed
+VOICE_ZH = "zh-CN-YunxiNeural"
+VOICE_ZH_RATE = "+18%"  # Brisk, natural studio Mandarin cadence (eliminates +30% rushed distortion)
+AUDIO_PROFILE_VERSION = "studio-v2-40k"
 
 NOTES_START = "<!-- USER_NOTES_START -->"
 NOTES_END = "<!-- USER_NOTES_END -->"
@@ -589,7 +590,106 @@ async def _synthesize_issue_tracks_with_marks(
         exp_en_clips = await asyncio.gather(*exp_en_tasks) if exp_en_tasks else []
         exp_ex_clips = await asyncio.gather(*exp_ex_tasks) if exp_ex_tasks else []
 
-    # 1. Pure English Track ({date}-en.mp3) + exact sentence [start, end] markers
+    # Studio Mastering + Sample-Accurate PCM Assembly + Slim 40kbps LAME q=0 MP3 Encoding
+    try:
+        sys.path.insert(0, str(ROOT / "scripts"))
+        import audio_master as am  # type: ignore
+        import numpy as np  # type: ignore
+
+        sr = am.SAMPLE_RATE
+        use_studio = True
+    except Exception:
+        use_studio = False
+
+    if use_studio:
+        def _master_clip(raw_mp3: bytes, lang: str) -> np.ndarray:
+            if not raw_mp3:
+                return np.zeros(0, dtype=np.float32)
+            pcm = am.decode_mp3_to_pcm(raw_mp3, sr=sr)
+            return am.master_studio_voice(pcm, sr=sr, lang=lang)
+
+        en_intro_p = _master_clip(en_intro_b, "en")
+        sent_en_p = [_master_clip(c, "en") for c in sent_en_clips]
+        exp_en_p = [_master_clip(c, "en") for c in exp_en_clips]
+        exp_ex_p = [_master_clip(c, "en") for c in exp_ex_clips]
+
+        zh_intro_p = _master_clip(zh_intro_b, "zh")
+        sent_zh_p = [_master_clip(c, "zh") for c in sent_zh_clips]
+        exp_intro_p = _master_clip(exp_intro_b, "zh") if exp_intro_b else np.zeros(0, dtype=np.float32)
+        exp_zh_p = [_master_clip(c, "zh") for c in exp_zh_clips]
+
+        gap_intro = am.silence_pcm(0.30, sr)
+        gap_sent = am.silence_pcm(0.22, sr)
+        gap_pair = am.silence_pcm(0.13, sr)
+
+        # 1. Pure English Track ({date}-en.mp3)
+        en_parts: list[np.ndarray] = [en_intro_p, gap_intro]
+        en_pos = len(en_intro_p) + len(gap_intro)
+        for s_obj, clip_p in zip(flat_sents, sent_en_p):
+            t0 = round(en_pos / sr, 3)
+            en_parts.append(clip_p)
+            en_pos += len(clip_p)
+            t1 = round(en_pos / sr, 3)
+            s_obj["audio_en"] = [t0, t1]
+            en_parts.append(gap_sent)
+            en_pos += len(gap_sent)
+        en_path.write_bytes(am.encode_studio_mp3(np.concatenate(en_parts), sr=sr))
+
+        # 2. Pure Chinese Track ({date}-zh.mp3)
+        zh_parts: list[np.ndarray] = [zh_intro_p, gap_intro]
+        zh_pos = len(zh_intro_p) + len(gap_intro)
+        for s_obj, clip_p in zip(flat_sents, sent_zh_p):
+            t0 = round(zh_pos / sr, 3)
+            zh_parts.append(clip_p)
+            zh_pos += len(clip_p)
+            t1 = round(zh_pos / sr, 3)
+            s_obj["audio_zh"] = [t0, t1]
+            zh_parts.append(gap_sent)
+            zh_pos += len(gap_sent)
+        zh_path.write_bytes(am.encode_studio_mp3(np.concatenate(zh_parts), sr=sr))
+
+        # 3. 1:1 Sentence-Interleaved Bilingual Track ({date}-bilingual.mp3)
+        bi_parts: list[np.ndarray] = [zh_intro_p, gap_pair, en_intro_p, gap_intro]
+        bi_pos = sum(len(x) for x in bi_parts)
+        for s_obj, clip_en, clip_zh in zip(flat_sents, sent_en_p, sent_zh_p):
+            t_start = round(bi_pos / sr, 3)
+            bi_parts.extend([clip_en, gap_pair, clip_zh])
+            bi_pos += len(clip_en) + len(gap_pair) + len(clip_zh)
+            t_end = round(bi_pos / sr, 3)
+            s_obj["audio_bi"] = [t_start, t_end]
+            bi_parts.append(gap_sent)
+            bi_pos += len(gap_sent)
+
+        if exps:
+            bi_parts.extend([exp_intro_p, gap_pair])
+            bi_pos += len(exp_intro_p) + len(gap_pair)
+            for e_obj, clip_en, clip_zh, clip_ex in zip(exps, exp_en_p, exp_zh_p, exp_ex_p):
+                e_en_start = round(bi_pos / sr, 3)
+                bi_parts.append(clip_en)
+                bi_pos += len(clip_en)
+                e_en_end = round(bi_pos / sr, 3)
+
+                bi_parts.extend([gap_pair, clip_zh, gap_pair])
+                bi_pos += len(gap_pair) + len(clip_zh) + len(gap_pair)
+
+                ex_start = round(bi_pos / sr, 3)
+                bi_parts.append(clip_ex)
+                bi_pos += len(clip_ex)
+                ex_end = round(bi_pos / sr, 3)
+
+                bi_parts.append(gap_sent)
+                bi_pos += len(gap_sent)
+
+                e_obj["audio_bi_en"] = [e_en_start, e_en_end]
+                e_obj["audio_bi_example_en"] = [ex_start, ex_end]
+                e_obj["audio_bi"] = [e_en_start, ex_end]
+
+        bi_path.write_bytes(am.encode_studio_mp3(np.concatenate(bi_parts), sr=sr))
+        issue["audio_profile"] = AUDIO_PROFILE_VERSION
+        issue["zh_rate"] = VOICE_ZH_RATE
+        return
+
+    # Fallback: raw CBR MP3 byte concatenation when studio DSP libraries are unavailable
     en_buf = bytearray(en_intro_b)
     for s_obj, clip in zip(flat_sents, sent_en_clips):
         t0 = round(len(en_buf) / CBR_BYTES_PER_SEC, 3)
@@ -598,7 +698,6 @@ async def _synthesize_issue_tracks_with_marks(
         s_obj["audio_en"] = [t0, t1]
     en_path.write_bytes(bytes(en_buf))
 
-    # 2. Pure Chinese Track ({date}-zh.mp3) + exact sentence [start, end] markers
     zh_buf = bytearray(zh_intro_b)
     for s_obj, clip in zip(flat_sents, sent_zh_clips):
         t0 = round(len(zh_buf) / CBR_BYTES_PER_SEC, 3)
@@ -607,7 +706,6 @@ async def _synthesize_issue_tracks_with_marks(
         s_obj["audio_zh"] = [t0, t1]
     zh_path.write_bytes(bytes(zh_buf))
 
-    # 3. 1:1 Sentence-Interleaved Bilingual Track ({date}-bilingual.mp3) + sentence, phrase & full example markers
     bi_buf = bytearray(zh_intro_b)
     bi_buf.extend(en_intro_b)
     for s_obj, clip_en, clip_zh in zip(flat_sents, sent_en_clips, sent_zh_clips):
@@ -648,10 +746,7 @@ def generate_audio_for_issue(issue: dict, jf_path: Path, force: bool = False, al
 
     clone_cfg = _resolve_local_clone_cfg()
     desired_zh_voice = clone_cfg.get("name", "Custom Voice Clone") if clone_cfg else None
-    needs_voice_upgrade = bool(
-        (allow_voice_upgrade and desired_zh_voice and issue.get("zh_voice") != desired_zh_voice)
-        or issue.get("zh_rate") != "1.3x"
-    )
+    needs_voice_upgrade = bool(allow_voice_upgrade and desired_zh_voice and issue.get("zh_voice") != desired_zh_voice)
 
     if not force and not needs_voice_upgrade and has_marks and en_path.exists() and zh_path.exists() and bi_path.exists():
         return {

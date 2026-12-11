@@ -63,16 +63,16 @@
           "en_chunked": "In the early nineteen seventies, / a science magazine published / an unusual study on movement.",
           "zh": "二十世纪七十年代初，一本科学杂志发表了一项关于动物移动效率的奇特研究。",
           "audio_en": [
-            4.248,
-            10.08
+            4.063,
+            9.403
           ],
           "audio_zh": [
-            5.328,
-            11.352
+            5.088,
+            10.565
           ],
           "audio_bi": [
-            9.576,
-            21.432
+            8.981,
+            19.929
           ]
         },
         {
@@ -80,16 +80,16 @@
           "en_chunked": "Researchers measured / how much body energy / dozens of species spent / to travel a single kilometer.",
           "zh": "研究人员测量了数十种动物每行进一公里所消耗的身体能量。",
           "audio_en": [
-            10.08,
-            16.368
+            9.623,
+            15.418
           ],
           "audio_zh": [
-            11.352,
-            16.008
+            10.785,
+            15.161
           ],
           "audio_bi": [
-            21.432,
-            32.376
+            20.149,
+            30.449
           ]
         },
         {
@@ -97,16 +97,16 @@
           "en_chunked": "The mountain eagle won / by a wide margin, / while a walking human / landed in a disappointing middle spot.",
           "zh": "高山雄鹰以巨大优势夺冠，而徒步前行的人类只排在令人失望的中游。",
           "audio_en": [
-            16.368,
-            22.416
+            15.638,
+            21.188
           ],
           "audio_zh": [
-            16.008,
-            21.672
+            15.381,
+            20.256
           ],
           "audio_bi": [
-            32.376,
-            44.088
+            30.669,
+            41.224
           ]
         },
         {
@@ -114,16 +114,16 @@
           "en_chunked": "Without tools, / the human body / looked fairly ordinary.",
           "zh": "不借助任何工具时，人类的身体机能看起来平平无奇。",
           "audio_en": [
-            22.416,
-            25.992
+            21.408,
+            24.532
           ],
           "audio_zh": [
-            21.672,
-            25.896
+            20.476,
+            24.432
           ],
           "audio_bi": [
-            44.088,
-            51.888
+            41.444,
+            48.654
           ]
         },
         {
@@ -131,16 +131,16 @@
           "en_chunked": "Then the scientists tested / one extra case: / a person riding a humble bicycle.",
           "zh": "随后，科学家加测了一个特别的样本：一个骑着普通自行车的人。",
           "audio_en": [
-            25.992,
-            31.008
+            24.752,
+            29.265
           ],
           "audio_zh": [
-            25.896,
-            31.248
+            24.652,
+            28.75
           ],
           "audio_bi": [
-            51.888,
-            62.256
+            48.874,
+            57.616
           ]
         },
         {
@@ -148,16 +148,16 @@
           "en_chunked": "The chart changed overnight, / as that rider blew past the eagle / and became the most efficient traveler / on the entire planet.",
           "zh": "整张榜单瞬间改写，这位骑行者一举甩开雄鹰，成了整个星球上效率最高的行者。",
           "audio_en": [
-            31.008,
-            38.52
+            29.485,
+            36.497
           ],
           "audio_zh": [
-            31.248,
-            37.92
+            28.97,
+            35.278
           ],
           "audio_bi": [
-            62.256,
-            76.44
+            57.836,
+            71.284
           ]
         }
       ]
@@ -173,16 +173,16 @@
           "en_chunked": "Young Steve Jobs read that chart / and never forgot its lesson.",
           "zh": "年轻时的乔布斯读到这张图表，从此对背后的启示念念不忘。",
           "audio_en": [
-            38.52,
-            42.288
+            36.717,
+            39.999
           ],
           "audio_zh": [
-            37.92,
-            42.672
+            35.498,
+            39.885
           ],
           "audio_bi": [
-            76.44,
-            84.96
+            71.504,
+            79.304
           ]
         },
         {
@@ -190,16 +190,16 @@
           "en_chunked": "To him, / it revealed the deepest purpose / of human invention.",
           "zh": "在他看来，这恰恰道破了人类发明工具的最深层使命。",
           "audio_en": [
-            42.288,
-            45.984
+            40.219,
+            43.432
           ],
           "audio_zh": [
-            42.672,
-            47.112
+            40.105,
+            43.747
           ],
           "audio_bi": [
-            84.96,
-            93.096
+            79.524,
+            86.51
           ]
         },
         {
@@ -207,16 +207,16 @@
           "en_chunked": "On the surface, / tools like computers and AI / merely save us time and sweat.",
           "zh": "表面上看，电脑和人工智能这类工具，只是帮我们省下时间和汗水。",
           "audio_en": [
-            45.984,
-            51.12
+            43.652,
+            48.296
           ],
           "audio_zh": [
-            47.112,
-            52.536
+            43.967,
+            48.631
           ],
           "audio_bi": [
-            93.096,
-            103.656
+            86.73,
+            96.167
           ]
         },
         {
@@ -224,16 +224,16 @@
           "en_chunked": "They help us write faster, / calculate numbers, / and organize messy files.",
           "zh": "它们帮我们更快地敲字、计算数据、整理杂乱的文档。",
           "audio_en": [
-            51.12,
-            56.04
+            48.516,
+            52.946
           ],
           "audio_zh": [
-            52.536,
-            56.856
+            48.851,
+            52.344
           ],
           "audio_bi": [
-            103.656,
-            112.896
+            96.387,
+            104.44
           ]
         },
         {
@@ -241,16 +241,16 @@
           "en_chunked": "At a deeper level, however, / a great tool is / a bicycle for the mind.",
           "zh": "但往深处看，真正伟大的工具，其实是“人类心智的脚踏车”。",
           "audio_en": [
-            56.04,
-            60.576
+            53.166,
+            57.211
           ],
           "audio_zh": [
-            56.856,
-            61.56
+            52.564,
+            56.611
           ],
           "audio_bi": [
-            112.896,
-            122.136
+            104.66,
+            112.881
           ]
         },
         {
@@ -258,16 +258,16 @@
           "en_chunked": "It takes our natural curiosity / and multiplies its reach / by ten or a hundred times.",
           "zh": "它接住我们与生俱来的好奇心，把探索的边界放大十倍甚至百倍。",
           "audio_en": [
-            60.576,
-            65.832
+            57.431,
+            62.188
           ],
           "audio_zh": [
-            61.56,
-            66.792
+            56.831,
+            61.144
           ],
           "audio_bi": [
-            122.136,
-            132.624
+            113.101,
+            122.302
           ]
         }
       ]
@@ -283,16 +283,16 @@
           "en_chunked": "Today, / as AI enters every office, / many people worry / that machines will make us lazy thinkers.",
           "zh": "今天，随着人工智能走进每间办公室，不少人担心机器会让我们变成懒于思考的人。",
           "audio_en": [
-            65.832,
-            72.192
+            62.408,
+            68.27
           ],
           "audio_zh": [
-            66.792,
-            73.584
+            61.364,
+            67.038
           ],
           "audio_bi": [
-            132.624,
-            145.776
+            122.522,
+            134.188
           ]
         },
         {
@@ -300,16 +300,16 @@
           "en_chunked": "That fear is understandable, / yet it misses / a crucial distinction.",
           "zh": "这种担忧不难理解，但它忽略了一个关键区别。",
           "audio_en": [
-            72.192,
-            76.104
+            68.49,
+            71.933
           ],
           "audio_zh": [
-            73.584,
-            77.328
+            67.258,
+            70.185
           ],
           "audio_bi": [
-            145.776,
-            153.432
+            134.408,
+            140.908
           ]
         },
         {
@@ -317,16 +317,16 @@
           "en_chunked": "If you use AI as a crutch / to skip thinking, / your judgment will indeed grow weak.",
           "zh": "如果你把人工智能当成逃避思考的拐杖，你的判断力确实会日渐退化。",
           "audio_en": [
-            76.104,
-            80.808
+            72.153,
+            76.365
           ],
           "audio_zh": [
-            77.328,
-            82.632
+            70.405,
+            75.442
           ],
           "audio_bi": [
-            153.432,
-            163.44
+            141.128,
+            150.507
           ]
         },
         {
@@ -334,16 +334,16 @@
           "en_chunked": "By contrast, / if you use it as a bicycle, / letting it handle routine drafts / while you challenge the core logic, / your mind grows sharper.",
           "zh": "相反，如果你把它当成脚踏车，让它接管机械的初稿，自己专注推敲核心逻辑，你的头脑反而会愈发敏锐。",
           "audio_en": [
-            80.808,
-            88.896
+            76.585,
+            84.166
           ],
           "audio_zh": [
-            82.632,
-            91.176
+            75.662,
+            83.004
           ],
           "audio_bi": [
-            163.44,
-            180.072
+            150.727,
+            165.78
           ]
         },
         {
@@ -351,16 +351,16 @@
           "en_chunked": "Ultimately, / when answers become cheap and instant, / the rarest skill is knowing / which question is worth asking.",
           "zh": "归根结底，当标准答案变得廉价且唾手可得，最稀缺的能力，是知道哪一个问题真正值得追问。",
           "audio_en": [
-            88.896,
-            95.4
+            84.386,
+            90.416
           ],
           "audio_zh": [
-            91.176,
-            98.736
+            83.224,
+            90.248
           ],
           "audio_bi": [
-            180.072,
-            194.136
+            166.0,
+            179.185
           ]
         }
       ]
@@ -375,16 +375,16 @@
       "example_en": "In user retention, simple products often win by a wide margin.",
       "example_zh": "在用户留存率上，简洁的产品往往会以巨大优势胜出。",
       "audio_bi_en": [
-        195.408,
-        197.28
+        180.492,
+        181.876
       ],
       "audio_bi": [
-        195.408,
-        204.096
+        180.492,
+        188.361
       ],
       "audio_bi_example_en": [
-        199.68,
-        204.096
+        184.428,
+        188.361
       ]
     },
     {
@@ -395,16 +395,16 @@
       "example_en": "On the surface, it is a design tweak. At a deeper level, however, it reshapes user habits.",
       "example_zh": "表面上看这只是个设计微调；但往深处看，它重塑了用户习惯。",
       "audio_bi_en": [
-        204.096,
-        207.408
+        188.581,
+        191.169
       ],
       "audio_bi": [
-        204.096,
-        215.904
+        188.581,
+        199.383
       ],
       "audio_bi_example_en": [
-        209.424,
-        215.904
+        193.409,
+        199.383
       ]
     },
     {
@@ -415,16 +415,16 @@
       "example_en": "Your concern is understandable, yet it misses a crucial distinction between speed and haste.",
       "example_zh": "你的顾虑不难理解，但忽略了“高效”与“仓促”之间的关键区别。",
       "audio_bi_en": [
-        215.904,
-        219.816
+        199.603,
+        203.046
       ],
       "audio_bi": [
-        215.904,
-        229.368
+        199.603,
+        211.557
       ],
       "audio_bi_example_en": [
-        223.536,
-        229.368
+        206.233,
+        211.557
       ]
     },
     {
@@ -435,16 +435,16 @@
       "example_en": "Passive reading fades fast. By contrast, if you retell aloud, ideas stick.",
       "example_zh": "被动默读忘得很快；相反，如果你开口复述，观点就会扎根。",
       "audio_bi_en": [
-        229.368,
-        231.648
+        211.777,
+        213.246
       ],
       "audio_bi": [
-        229.368,
-        238.776
+        211.777,
+        220.235
       ],
       "audio_bi_example_en": [
-        232.944,
-        238.776
+        214.911,
+        220.235
       ]
     },
     {
@@ -455,16 +455,16 @@
       "example_en": "Ultimately, when information becomes cheap, the rarest skill is clear focus.",
       "example_zh": "归根结底，当信息变得廉价，最稀缺的能力就是清晰的专注力。",
       "audio_bi_en": [
-        238.776,
-        242.928
+        220.455,
+        224.118
       ],
       "audio_bi": [
-        238.776,
-        252.072
+        220.455,
+        233.232
       ],
       "audio_bi_example_en": [
-        246.744,
-        252.072
+        228.415,
+        233.232
       ]
     }
   ],
@@ -686,6 +686,7 @@
       "chunk": "the rarest skill（最稀缺的能力）"
     }
   },
-  "zh_voice": "PPT 9秒醇厚男中音精修版",
-  "zh_rate": "1.3x"
+  "zh_voice": "zh-CN-YunxiNeural",
+  "zh_rate": "+18%",
+  "audio_profile": "studio-v2-40k"
 }

@@ -63,16 +63,16 @@
           "en_chunked": "In almost every office meeting, / you can spot / a familiar communication trap.",
           "zh": "在几乎每一场职场会议里，你都能撞见一个眼熟的沟通陷阱。",
           "audio_en": [
-            4.056,
-            8.664
+            3.86,
+            7.993
           ],
           "audio_zh": [
-            4.584,
-            9.096
+            4.604,
+            8.292
           ],
           "audio_bi": [
-            8.64,
-            17.76
+            8.294,
+            16.246
           ]
         },
         {
@@ -80,16 +80,16 @@
           "en_chunked": "When asked a simple question, / smart people often start / from the very beginning of the story.",
           "zh": "明明只被问了一个简单问题，聪明人却总爱从故事的最开头讲起。",
           "audio_en": [
-            8.664,
-            14.112
+            8.213,
+            13.189
           ],
           "audio_zh": [
-            9.096,
-            14.136
+            8.512,
+            12.633
           ],
           "audio_bi": [
-            17.76,
-            28.248
+            16.466,
+            25.692
           ]
         },
         {
@@ -97,16 +97,16 @@
           "en_chunked": "They explain how they collected the data, / what troubles they met last week, / and which options failed.",
           "zh": "他们先讲怎么收集数据、上周遇到了什么麻烦，又排除了哪些失败方案。",
           "audio_en": [
-            14.112,
-            19.92
+            13.409,
+            18.716
           ],
           "audio_zh": [
-            14.136,
-            20.016
+            12.853,
+            17.505
           ],
           "audio_bi": [
-            28.248,
-            39.936
+            25.912,
+            36.001
           ]
         },
         {
@@ -114,16 +114,16 @@
           "en_chunked": "They hope this careful build-up / will prove how hard they worked.",
           "zh": "他们希望靠这番周密的铺垫，证明自己考虑得有多周全。",
           "audio_en": [
-            19.92,
-            23.424
+            18.936,
+            21.926
           ],
           "audio_zh": [
-            20.016,
-            24.432
+            17.725,
+            21.188
           ],
           "audio_bi": [
-            39.936,
-            47.856
+            36.221,
+            42.805
           ]
         },
         {
@@ -131,16 +131,16 @@
           "en_chunked": "Yet before they finally reach the answer, / half the room / has already tuned out.",
           "zh": "可还没等他们绕到最终答案，屋里一半的人早已走神了。",
           "audio_en": [
-            23.424,
-            28.056
+            22.146,
+            26.275
           ],
           "audio_zh": [
-            24.432,
-            28.704
+            21.408,
+            24.896
           ],
           "audio_bi": [
-            47.856,
-            56.76
+            43.025,
+            50.771
           ]
         },
         {
@@ -148,16 +148,16 @@
           "en_chunked": "A brilliant idea / ends up buried / under five minutes of background noise.",
           "zh": "一个原本精彩的想法，就这样被活活埋在了五分钟的背景噪音底下。",
           "audio_en": [
-            28.056,
-            32.496
+            26.495,
+            30.449
           ],
           "audio_zh": [
-            28.704,
-            34.128
+            25.116,
+            29.495
           ],
           "audio_bi": [
-            56.76,
-            66.624
+            50.991,
+            59.454
           ]
         }
       ]
@@ -173,16 +173,16 @@
           "en_chunked": "The problem is rarely your logic; / it is the order / in which you deliver it.",
           "zh": "问题很少出在你的逻辑本身，而是出在你呈现逻辑的先后顺序。",
           "audio_en": [
-            32.496,
-            36.816
+            30.669,
+            34.494
           ],
           "audio_zh": [
-            34.128,
-            39.168
+            29.715,
+            34.266
           ],
           "audio_bi": [
-            66.624,
-            75.984
+            59.674,
+            68.181
           ]
         },
         {
@@ -190,16 +190,16 @@
           "en_chunked": "When we solve a problem, / we naturally move / from raw clues to a final conclusion.",
           "zh": "我们自己研究问题时，自然是从零碎线索一步步推导出最终结论。",
           "audio_en": [
-            36.816,
-            41.616
+            34.714,
+            39.06
           ],
           "audio_zh": [
-            39.168,
-            44.568
+            34.486,
+            38.921
           ],
           "audio_bi": [
-            75.984,
-            86.184
+            68.401,
+            77.31
           ]
         },
         {
@@ -207,16 +207,16 @@
           "en_chunked": "However, / busy listeners cannot hold ten loose facts / in their heads / while guessing where you are going.",
           "zh": "然而，忙碌的听众没法在脑子里悬着十条零碎信息，一边听还一边猜你想往哪儿引。",
           "audio_en": [
-            41.616,
-            47.424
+            39.28,
+            44.62
           ],
           "audio_zh": [
-            44.568,
-            51.312
+            39.141,
+            45.411
           ],
           "audio_bi": [
-            86.184,
-            98.736
+            77.53,
+            89.271
           ]
         },
         {
@@ -224,16 +224,16 @@
           "en_chunked": "To fix this, / military teams and top writers / rely on a simple rule: / Bottom Line Up Front.",
           "zh": "为了解决这个问题，特种团队和顶尖写作者都奉行一条铁律：结论先行。",
           "audio_en": [
-            47.424,
-            53.592
+            44.84,
+            50.512
           ],
           "audio_zh": [
-            51.312,
-            57.216
+            45.631,
+            51.006
           ],
           "audio_bi": [
-            98.736,
-            110.808
+            89.491,
+            100.669
           ]
         },
         {
@@ -241,16 +241,16 @@
           "en_chunked": "Think of your main conclusion / as the roof of a house, / and your reasons as the pillars.",
           "zh": "把你的核心结论想象成房子的屋顶，把支撑理由当成底下的柱子。",
           "audio_en": [
-            53.592,
-            58.296
+            50.732,
+            54.925
           ],
           "audio_zh": [
-            57.216,
-            62.472
+            51.226,
+            55.768
           ],
           "audio_bi": [
-            110.808,
-            120.768
+            100.889,
+            109.753
           ]
         },
         {
@@ -258,16 +258,16 @@
           "en_chunked": "Once listeners see the roof first, / every detail you add afterward / clicks neatly into place.",
           "zh": "一旦听众先看到了屋顶，你后面补充的每一个细节，都会严丝合缝地落回原位。",
           "audio_en": [
-            58.296,
-            64.08
+            55.145,
+            60.429
           ],
           "audio_zh": [
-            62.472,
-            68.736
+            55.988,
+            61.11
           ],
           "audio_bi": [
-            120.768,
-            132.816
+            109.973,
+            120.508
           ]
         }
       ]
@@ -283,16 +283,16 @@
           "en_chunked": "Next time you send a message / or speak up in a meeting, / flip your script upside down.",
           "zh": "下次发工作消息或在会上发言前，试着把你的腹稿彻底倒过来。",
           "audio_en": [
-            64.08,
-            68.976
+            60.649,
+            65.081
           ],
           "audio_zh": [
-            68.736,
-            73.632
+            61.33,
+            66.022
           ],
           "audio_bi": [
-            132.816,
-            142.608
+            120.728,
+            129.983
           ]
         },
         {
@@ -300,16 +300,16 @@
           "en_chunked": "Open your first sentence / with the clear takeaway: / My short answer is / we should launch in May.",
           "zh": "第一句话直接亮出明确结论：简单来说，我建议我们在五月上线。",
           "audio_en": [
-            68.976,
-            73.896
+            65.301,
+            69.759
           ],
           "audio_zh": [
-            73.632,
-            78.864
+            66.242,
+            71.108
           ],
           "audio_bi": [
-            142.608,
-            152.76
+            130.203,
+            139.657
           ]
         },
         {
@@ -317,16 +317,16 @@
           "en_chunked": "Then follow up / with two or three sharp reasons, / instead of a long diary of your week.",
           "zh": "接着再用两到三条精炼的理由托底，而不是念一本冗长的周记。",
           "audio_en": [
-            73.896,
-            79.584
+            69.979,
+            75.181
           ],
           "audio_zh": [
-            78.864,
-            83.76
+            71.328,
+            75.123
           ],
           "audio_bi": [
-            152.76,
-            163.344
+            139.877,
+            149.004
           ]
         },
         {
@@ -334,16 +334,16 @@
           "en_chunked": "If someone wants deeper numbers, / they will gladly ask for them.",
           "zh": "如果有人想了解更深的数据细节，他们自然会主动追问。",
           "audio_en": [
-            79.584,
-            83.16
+            75.401,
+            78.489
           ],
           "audio_zh": [
-            83.76,
-            88.176
+            75.343,
+            78.974
           ],
           "audio_bi": [
-            163.344,
-            171.336
+            149.224,
+            156.073
           ]
         },
         {
@@ -351,16 +351,16 @@
           "en_chunked": "Speaking this way / does not make you sound shallow; / it shows deep respect / for other people's time.",
           "zh": "这样说话非但不会显得肤浅，反而体现出你对他人时间的高度尊重。",
           "audio_en": [
-            83.16,
-            88.728
+            78.709,
+            83.803
           ],
           "audio_zh": [
-            88.176,
-            93.408
+            79.194,
+            84.012
           ],
           "audio_bi": [
-            171.336,
-            182.136
+            156.293,
+            166.335
           ]
         },
         {
@@ -368,16 +368,16 @@
           "en_chunked": "After all, / true clarity / is the fastest way / to earn trust.",
           "zh": "说到底，干净利落的清晰感，才是赢得信任最快的捷径。",
           "audio_en": [
-            88.728,
-            92.688
+            84.023,
+            87.491
           ],
           "audio_zh": [
-            93.408,
-            97.752
+            84.232,
+            88.224
           ],
           "audio_bi": [
-            182.136,
-            190.44
+            166.555,
+            174.145
           ]
         }
       ]
@@ -392,16 +392,16 @@
       "example_en": "Good priorities often end up buried under endless daily emails.",
       "example_zh": "重要的优先事项，常常被淹没在没完没了的日常邮件里。",
       "audio_bi_en": [
-        191.736,
-        193.608
+        175.453,
+        176.522
       ],
       "audio_bi_example_en": [
-        195.768,
-        199.8
+        178.706,
+        182.245
       ],
       "audio_bi": [
-        191.736,
-        199.8
+        175.453,
+        182.245
       ]
     },
     {
@@ -412,16 +412,16 @@
       "example_en": "The problem is rarely lack of effort; it is lack of a clear priority.",
       "example_zh": "问题很少是不够努力，而是缺少清晰的优先级。",
       "audio_bi_en": [
-        199.8,
-        202.632
+        182.465,
+        184.8
       ],
       "audio_bi_example_en": [
-        205.104,
-        209.592
+        187.314,
+        191.319
       ],
       "audio_bi": [
-        199.8,
-        209.592
+        182.465,
+        191.319
       ]
     },
     {
@@ -432,16 +432,16 @@
       "example_en": "Once you understand the core goal, all the rules click neatly into place.",
       "example_zh": "一旦你搞懂了核心目标，所有规则就都顺理成章地对上号了。",
       "audio_bi_en": [
-        209.592,
-        211.464
+        191.539,
+        192.924
       ],
       "audio_bi_example_en": [
-        213.96,
-        218.376
+        195.681,
+        199.583
       ],
       "audio_bi": [
-        209.592,
-        218.376
+        191.539,
+        199.583
       ]
     },
     {
@@ -452,16 +452,16 @@
       "example_en": "My short answer is yes, provided we simplify the first version.",
       "example_zh": "简单直接地说，可行，前提是我们先把第一版做轻。",
       "audio_bi_en": [
-        218.376,
-        220.368
+        199.803,
+        201.074
       ],
       "audio_bi_example_en": [
-        222.528,
-        226.872
+        203.301,
+        207.175
       ],
       "audio_bi": [
-        218.376,
-        226.872
+        199.803,
+        207.175
       ]
     },
     {
@@ -472,16 +472,16 @@
       "example_en": "To win busy readers, flip your script upside down and lead with value.",
       "example_zh": "想留住忙碌的读者，就把顺序倒过来，第一句先给价值。",
       "audio_bi_en": [
-        226.872,
-        228.912
+        207.395,
+        208.95
       ],
       "audio_bi_example_en": [
-        231.264,
-        235.872
+        211.401,
+        215.548
       ],
       "audio_bi": [
-        226.872,
-        235.872
+        207.395,
+        215.548
       ]
     }
   ],
@@ -685,6 +685,7 @@
       "chunk": "true clarity（真正的清晰感）"
     }
   },
-  "zh_voice": "PPT 9秒醇厚男中音精修版",
-  "zh_rate": "1.3x"
+  "zh_voice": "zh-CN-YunxiNeural",
+  "zh_rate": "+18%",
+  "audio_profile": "studio-v2-40k"
 }

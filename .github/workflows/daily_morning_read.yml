@@ -2,8 +2,8 @@ name: Daily Morning Read & Telegram Push
 
 on:
   schedule:
-    # 每天北京时间早上 07:00 自动触发 (UTC 23:00)：周一至周五推新刊，周六日自动切换周末复盘特辑（5+2 零积压节奏）
-    - cron: "0 23 * * *"
+    # 每天北京时间早上 06:43 自动触发 (UTC 22:43，避开整点队列拥堵)：周一至周五推新刊，周六日自动切换周末复盘特辑（5+2 零积压节奏）
+    - cron: "43 22 * * *"
   workflow_dispatch:
     inputs:
       mode:
@@ -56,30 +56,29 @@ jobs:
           echo "Beijing weekday=$DOW -> run_mode=$RUN_MODE"
           echo "run_mode=$RUN_MODE" >> "$GITHUB_OUTPUT"
 
-      - name: Install Fonts, Gemini SDK, Pillow & Neural TTS
+      - name: Install Fonts, FFmpeg, Gemini SDK, Pillow, Studio Audio & Neural TTS
         if: steps.mode.outputs.run_mode == 'daily'
         run: |
-          sudo apt-get update && sudo apt-get install -y --no-install-recommends fonts-noto-cjk fonts-dejavu-core
-          pip install -U google-genai edge-tts pillow
+          sudo apt-get update && sudo apt-get install -y --no-install-recommends fonts-noto-cjk fonts-dejavu-core ffmpeg
+          pip install -U google-genai edge-tts pillow numpy scipy lameenc
 
       - name: Generate Today's Issue & Build Audio + Obsidian Graph
         if: steps.mode.outputs.run_mode == 'daily'
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
-          if [ -n "$GEMINI_API_KEY" ]; then
-            ARGS=()
-            if [ -n "${{ github.event.inputs.category }}" ]; then
-              ARGS+=(--category "${{ github.event.inputs.category }}")
-            fi
-            if [ -n "${{ github.event.inputs.topic }}" ]; then
-              ARGS+=(--topic "${{ github.event.inputs.topic }}")
-            fi
-            python3 scripts/generate_issue.py "${ARGS[@]}"
-          else
-            echo "GEMINI_API_KEY secret not set yet; rebuilding existing issues."
-            python3 scripts/build_day.py
+          if [ -z "$GEMINI_API_KEY" ]; then
+            echo "::error::GEMINI_API_KEY secret is not configured in GitHub Actions Secrets! Cannot generate today's issue."
+            exit 1
           fi
+          ARGS=()
+          if [ -n "${{ github.event.inputs.category }}" ]; then
+            ARGS+=(--category "${{ github.event.inputs.category }}")
+          fi
+          if [ -n "${{ github.event.inputs.topic }}" ]; then
+            ARGS+=(--topic "${{ github.event.inputs.topic }}")
+          fi
+          python3 scripts/generate_issue.py "${ARGS[@]}"
           python3 scripts/generate_issue.py --validate-only
 
       - name: Commit & Push to GitHub Pages

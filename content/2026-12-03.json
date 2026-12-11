@@ -63,16 +63,16 @@
           "en_chunked": "We all know / that sudden flash of embarrassment / in public.",
           "zh": "我们都体会过那种在公共场合突然涌上心头的窘迫感。",
           "audio_en": [
-            4.056,
-            7.464
+            3.855,
+            6.766
           ],
           "audio_zh": [
-            4.776,
-            9.192
+            4.099,
+            8.608
           ],
           "audio_bi": [
-            8.832,
-            16.656
+            7.784,
+            15.334
           ]
         },
         {
@@ -80,16 +80,16 @@
           "en_chunked": "Maybe you spill a drop of coffee / on your white shirt / before an important lunch.",
           "zh": "也许是在重要午餐前，你不小心在白衬衫上溅了一滴咖啡。",
           "audio_en": [
-            7.464,
-            12.0
+            6.986,
+            11.021
           ],
           "audio_zh": [
-            9.192,
-            13.728
+            8.828,
+            12.956
           ],
           "audio_bi": [
-            16.656,
-            25.728
+            15.554,
+            23.847
           ]
         },
         {
@@ -97,16 +97,16 @@
           "en_chunked": "Or maybe you stumble over an English word / during a team call / and your face turns warm.",
           "zh": "又或者在团队电话会上，你读一个英文单词卡了壳，脸颊瞬间发烫。",
           "audio_en": [
-            12.0,
-            16.752
+            11.241,
+            15.532
           ],
           "audio_zh": [
-            13.728,
-            19.248
+            13.176,
+            18.003
           ],
           "audio_bi": [
-            25.728,
-            36.0
+            24.067,
+            33.315
           ]
         },
         {
@@ -114,16 +114,16 @@
           "en_chunked": "In that moment, / you feel certain / that every single person in the room / noticed your slip.",
           "zh": "在那一秒，你无比确信屋里的每一个人都注意到了你的小失误。",
           "audio_en": [
-            16.752,
-            21.672
+            15.752,
+            20.191
           ],
           "audio_zh": [
-            19.248,
-            24.192
+            18.223,
+            22.459
           ],
           "audio_bi": [
-            36.0,
-            45.864
+            33.535,
+            42.34
           ]
         },
         {
@@ -131,16 +131,16 @@
           "en_chunked": "It feels as if / a bright stage spotlight / is following every awkward move you make.",
           "zh": "就好像头顶有一束刺眼的舞台聚光灯，正死死追着你的每一个尴尬动作。",
           "audio_en": [
-            21.672,
-            26.496
+            20.41,
+            24.74
           ],
           "audio_zh": [
-            24.192,
-            30.144
+            22.679,
+            27.351
           ],
           "audio_bi": [
-            45.864,
-            56.64
+            42.56,
+            51.691
           ]
         },
         {
@@ -148,16 +148,16 @@
           "en_chunked": "Hours later, / you still replay the scene in bed, / wishing you could erase it.",
           "zh": "哪怕过了好几个小时，你躺在床上还在反复回放那一幕，恨不得把它一键抹掉。",
           "audio_en": [
-            26.496,
-            31.248
+            24.96,
+            29.206
           ],
           "audio_zh": [
-            30.144,
-            36.096
+            27.571,
+            32.89
           ],
           "audio_bi": [
-            56.64,
-            67.344
+            51.911,
+            61.606
           ]
         }
       ]
@@ -173,16 +173,16 @@
           "en_chunked": "To test whether this fear is real, / psychologists at Cornell University / ran a clever experiment.",
           "zh": "为了验证这种担忧到底是不是真的，康奈尔大学的心理学家做了一个巧妙的实验。",
           "audio_en": [
-            31.248,
-            37.32
+            29.426,
+            34.995
           ],
           "audio_zh": [
-            36.096,
-            42.6
+            33.11,
+            37.916
           ],
           "audio_bi": [
-            67.344,
-            79.92
+            61.826,
+            72.33
           ]
         },
         {
@@ -190,16 +190,16 @@
           "en_chunked": "They asked a student / to put on a loud, awkward T-shirt / with a giant retro portrait on the front.",
           "zh": "他们让一名学生穿上一件极其扎眼、印着巨大老派头像的尴尬 T 恤。",
           "audio_en": [
-            37.32,
-            43.44
+            35.215,
+            40.834
           ],
           "audio_zh": [
-            42.6,
-            48.12
+            38.136,
+            42.7
           ],
           "audio_bi": [
-            79.92,
-            91.56
+            72.55,
+            82.865
           ]
         },
         {
@@ -207,16 +207,16 @@
           "en_chunked": "The nervous student / walked into a room full of peers / and stayed for a few minutes.",
           "zh": "这名紧张的学生走进坐满同龄人的教室，在里面待了几分钟。",
           "audio_en": [
-            43.44,
-            48.024
+            41.054,
+            45.145
           ],
           "audio_zh": [
-            48.12,
-            53.016
+            42.92,
+            46.776
           ],
           "audio_bi": [
-            91.56,
-            101.04
+            83.085,
+            91.162
           ]
         },
         {
@@ -224,16 +224,16 @@
           "en_chunked": "Afterward, / he guessed that at least half the room / had stared at his funny shirt.",
           "zh": "出来之后，他猜测教室里至少有一半人盯着他那件滑稽的衣服看了。",
           "audio_en": [
-            48.024,
-            52.56
+            45.365,
+            49.415
           ],
           "audio_zh": [
-            53.016,
-            58.44
+            46.996,
+            51.639
           ],
           "audio_bi": [
-            101.04,
-            111.0
+            91.382,
+            100.204
           ]
         },
         {
@@ -241,16 +241,16 @@
           "en_chunked": "In truth, / fewer than a quarter of the students / could even recall / what was on his chest.",
           "zh": "但事实是，真正能回忆起他胸前印了什么的同学，连四分之一都不到。",
           "audio_en": [
-            52.56,
-            57.456
+            49.635,
+            54.05
           ],
           "audio_zh": [
-            58.44,
-            63.936
+            51.859,
+            56.422
           ],
           "audio_bi": [
-            111.0,
-            121.392
+            100.424,
+            109.532
           ]
         },
         {
@@ -258,16 +258,16 @@
           "en_chunked": "Simply put, / everyone else was too busy / worrying about their own hair, notes, and replies.",
           "zh": "说白了，其他所有人都在忙着操心自己的发型、笔记和下一句该怎么接话。",
           "audio_en": [
-            57.456,
-            63.816
+            54.27,
+            60.139
           ],
           "audio_zh": [
-            63.936,
-            69.936
+            56.642,
+            62.003
           ],
           "audio_bi": [
-            121.392,
-            133.752
+            109.752,
+            121.112
           ]
         }
       ]
@@ -283,16 +283,16 @@
           "en_chunked": "Far from being sad news, / this psychological truth / is actually a tremendous gift of freedom.",
           "zh": "这绝不是什么令人失落的坏消息；恰恰相反，它是心理学送给我们的一份巨大自由。",
           "audio_en": [
-            63.816,
-            69.6
+            60.359,
+            65.641
           ],
           "audio_zh": [
-            69.936,
-            76.392
+            62.223,
+            67.501
           ],
           "audio_bi": [
-            133.752,
-            145.992
+            121.332,
+            132.022
           ]
         },
         {
@@ -300,16 +300,16 @@
           "en_chunked": "Many people hold back / from speaking English or sharing fresh ideas / because they dread looking foolish.",
           "zh": "很多人不敢开口说英语，也不敢分享新点子，就是怕自己出丑显得很笨。",
           "audio_en": [
-            69.6,
-            75.6
+            65.861,
+            71.377
           ],
           "audio_zh": [
-            76.392,
-            82.176
+            67.721,
+            72.513
           ],
           "audio_bi": [
-            145.992,
-            157.776
+            132.242,
+            142.681
           ]
         },
         {
@@ -317,16 +317,16 @@
           "en_chunked": "Once you realize / nobody is keeping a strict score / of your tiny slips, / the pressure melts away.",
           "zh": "可一旦你意识到，根本没人拿小本子记你的微小口误，那种紧绷感就会瞬间融化。",
           "audio_en": [
-            75.6,
-            81.408
+            71.597,
+            76.977
           ],
           "audio_zh": [
-            82.176,
-            88.272
+            72.734,
+            79.148
           ],
           "audio_bi": [
-            157.776,
-            169.68
+            142.901,
+            154.825
           ]
         },
         {
@@ -334,16 +334,16 @@
           "en_chunked": "Next time you mispronounce a phrase, / just smile, correct it, / and keep your story moving.",
           "zh": "下次再读错哪个词组，微微笑一下，顺手纠正过来，继续往下讲你的故事就好。",
           "audio_en": [
-            81.408,
-            87.024
+            77.197,
+            82.341
           ],
           "audio_zh": [
-            88.272,
-            94.368
+            79.368,
+            84.718
           ],
           "audio_bi": [
-            169.68,
-            181.392
+            155.045,
+            165.669
           ]
         },
         {
@@ -351,16 +351,16 @@
           "en_chunked": "Five minutes after the conversation ends, / people will only remember your warmth, / not your grammar.",
           "zh": "对话结束五分钟后，大家只会记得你的真诚与温度，绝不会记得你的某处语法。",
           "audio_en": [
-            87.024,
-            93.12
+            82.561,
+            88.156
           ],
           "audio_zh": [
-            94.368,
-            100.608
+            84.938,
+            90.194
           ],
           "audio_bi": [
-            181.392,
-            193.728
+            165.889,
+            176.87
           ]
         },
         {
@@ -368,16 +368,16 @@
           "en_chunked": "Ultimately, / turning off the imaginary spotlight in your head / is the real secret / to effortless confidence.",
           "zh": "归根结底，关掉脑海里那束想象出来的聚光灯，才是松弛自信的真正秘密。",
           "audio_en": [
-            93.12,
-            99.264
+            88.376,
+            94.015
           ],
           "audio_zh": [
-            100.608,
-            106.488
+            90.414,
+            95.692
           ],
           "audio_bi": [
-            193.728,
-            205.752
+            177.09,
+            188.138
           ]
         }
       ]
@@ -392,16 +392,16 @@
       "example_en": "Even native hosts occasionally stumble over a word on live radio.",
       "example_zh": "哪怕是母语电台主持人，直播时偶尔也会嘴瓢卡壳。",
       "audio_bi_en": [
-        207.048,
-        208.92
+        189.446,
+        190.617
       ],
       "audio_bi_example_en": [
-        211.8,
-        216.264
+        193.226,
+        197.205
       ],
       "audio_bi": [
-        207.048,
-        216.264
+        189.446,
+        197.205
       ]
     },
     {
@@ -412,16 +412,16 @@
       "example_en": "We worried about that tiny typo, yet in truth, fewer than three readers noticed it.",
       "example_zh": "我们为那个小错字担心半天，其实注意到的读者连三个都不到。",
       "audio_bi_en": [
-        216.264,
-        219.552
+        197.425,
+        199.98
       ],
       "audio_bi_example_en": [
-        222.528,
-        228.048
+        203.389,
+        208.41
       ],
       "audio_bi": [
-        216.264,
-        228.048
+        197.425,
+        208.41
       ]
     },
     {
@@ -432,16 +432,16 @@
       "example_en": "Far from being a weakness, admitting what you don't know builds credibility.",
       "example_zh": "坦承自己不知道绝非软弱，恰恰相反，这能建立信任感。",
       "audio_bi_en": [
-        228.048,
-        230.904
+        208.63,
+        211.011
       ],
       "audio_bi_example_en": [
-        233.304,
-        237.576
+        214.055,
+        217.836
       ],
       "audio_bi": [
-        228.048,
-        237.576
+        208.63,
+        217.836
       ]
     },
     {
@@ -452,16 +452,16 @@
       "example_en": "Don't hold back from asking a simple question early in the project.",
       "example_zh": "项目早期千万别因为不好意思，而不敢提简单的问题。",
       "audio_bi_en": [
-        237.576,
-        239.448
+        218.056,
+        219.117
       ],
       "audio_bi_example_en": [
-        241.464,
-        245.52
+        221.365,
+        224.93
       ],
       "audio_bi": [
-        237.576,
-        245.52
+        218.056,
+        224.93
       ]
     },
     {
@@ -472,16 +472,16 @@
       "example_en": "Relax and enjoy the talk; nobody is keeping a strict score of every pause.",
       "example_zh": "放轻松享受交流吧，没人拿记分牌盯着你的每一次停顿。",
       "audio_bi_en": [
-        245.52,
-        248.376
+        225.15,
+        227.231
       ],
       "audio_bi_example_en": [
-        250.68,
-        255.792
+        229.167,
+        233.793
       ],
       "audio_bi": [
-        245.52,
-        255.792
+        225.15,
+        233.793
       ]
     }
   ],
@@ -685,6 +685,7 @@
       "chunk": "effortless confidence（松弛自如的自信）"
     }
   },
-  "zh_voice": "PPT 9秒醇厚男中音精修版",
-  "zh_rate": "1.3x"
+  "zh_voice": "zh-CN-YunxiNeural",
+  "zh_rate": "+18%",
+  "audio_profile": "studio-v2-40k"
 }
