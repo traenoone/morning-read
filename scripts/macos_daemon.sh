@@ -3,7 +3,7 @@ set -euo pipefail
 
 # Cadence · 晨读 Studio — macOS 原生 LaunchAgents 后台守护与每日同步管理器
 # 用法:
-#   bash scripts/macos_daemon.sh install    # 安装并启动：1) Telegram 24h 语音/查词监听  2) 每日 07:10 自动同步云端新刊与 Gist 词库至 Obsidian
+#   bash scripts/macos_daemon.sh install    # 安装并启动：1) Telegram 24h 语音/查词监听  2) 每日 08:25 自动同步云端新刊与 Gist 词库至 Obsidian
 #   bash scripts/macos_daemon.sh status     # 查看两个守护服务的实时运行状态与最近日志
 #   bash scripts/macos_daemon.sh sync-now   # 立即执行一次云端新刊拉取 + Gist 词库同步 + Obsidian 重建
 #   bash scripts/macos_daemon.sh uninstall  # 停止并卸载后台守护服务
@@ -110,9 +110,9 @@ EOF
   <key>StartCalendarInterval</key>
   <dict>
     <key>Hour</key>
-    <integer>7</integer>
+    <integer>8</integer>
     <key>Minute</key>
-    <integer>10</integer>
+    <integer>25</integer>
   </dict>
   <key>StandardOutPath</key>
   <string>${LOG_DIR}/morning-sync.log</string>

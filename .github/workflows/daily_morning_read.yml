@@ -2,8 +2,8 @@ name: Daily Morning Read & Telegram Push
 
 on:
   schedule:
-    # 每天北京时间早上 06:43 自动触发 (UTC 22:43，避开整点队列拥堵)：周一至周五推新刊，周六日自动切换周末复盘特辑（5+2 零积压节奏）
-    - cron: "43 22 * * *"
+    # 每天香港时间早上 08:15 自动触发 (UTC 00:15)：周一至周五推新刊，周六日自动切换周末复盘特辑（5+2 零积压节奏）
+    - cron: "15 0 * * *"
   workflow_dispatch:
     inputs:
       mode:
@@ -41,7 +41,7 @@ jobs:
       - name: Determine 5+2 Schedule Mode
         id: mode
         run: |
-          DOW=$(TZ=Asia/Shanghai date +%u)
+          DOW=$(TZ=Asia/Hong_Kong date +%u)
           INPUT_MODE="${{ github.event.inputs.mode }}"
           HAS_CUSTOM="${{ github.event.inputs.category }}${{ github.event.inputs.topic }}"
           if [ "$INPUT_MODE" = "daily" ] || [ -n "$HAS_CUSTOM" ]; then
