@@ -63,16 +63,16 @@
           "en_chunked": "Have you ever sat in a long meeting, / listening to fancy buzzwords / and wondering if you were / the slow one in the room?",
           "zh": "你是否也坐过那种冗长的会议，听着满场的时髦黑话，暗自怀疑是不是只有自己反应慢？",
           "audio_en": [
-            3.696,
-            9.48
+            3.537,
+            8.835
           ],
           "audio_zh": [
-            3.528,
-            9.168
+            4.276,
+            9.964
           ],
           "audio_bi": [
-            7.224,
-            18.648
+            7.643,
+            18.758
           ]
         },
         {
@@ -80,16 +80,16 @@
           "en_chunked": "Speakers throw around big terms / and crowded charts, / sounding deeply impressive / at first glance.",
           "zh": "发言的人随口抛出大词和密密麻麻的图表，乍一听确实显得高深莫测。",
           "audio_en": [
-            9.48,
-            15.48
+            9.055,
+            14.587
           ],
           "audio_zh": [
-            9.168,
-            14.16
+            10.184,
+            15.364
           ],
           "audio_bi": [
-            18.648,
-            29.64
+            18.978,
+            29.821
           ]
         },
         {
@@ -97,16 +97,16 @@
           "en_chunked": "When we fail to follow their point, / we quietly blame ourselves / for lacking background knowledge.",
           "zh": "一旦跟不上对方的思路，我们往往默默怪自己功底不够、见识太少。",
           "audio_en": [
-            15.48,
-            21.024
+            14.807,
+            19.857
           ],
           "audio_zh": [
-            14.16,
-            18.624
+            15.584,
+            19.726
           ],
           "audio_bi": [
-            29.64,
-            39.648
+            30.041,
+            39.363
           ]
         },
         {
@@ -114,16 +114,16 @@
           "en_chunked": "Yet Nobel physicist Richard Feynman / noticed the exact opposite truth / during his years / at Princeton and Caltech.",
           "zh": "然而，诺奖物理学家理查德·费曼早年在普林斯顿与加州理工求学执教时，就看穿了截然相反的真相。",
           "audio_en": [
-            21.024,
-            27.72
+            20.077,
+            26.288
           ],
           "audio_zh": [
-            18.624,
-            25.464
+            19.946,
+            27.807
           ],
           "audio_bi": [
-            39.648,
-            53.184
+            39.583,
+            53.785
           ]
         },
         {
@@ -131,16 +131,16 @@
           "en_chunked": "On the surface, / heavy jargon looks like / a shining badge / of deep expertise and authority.",
           "zh": "表面上看，满口专业术语像是深厚功底与权威身份的闪亮勋章。",
           "audio_en": [
-            27.72,
-            32.976
+            26.508,
+            31.278
           ],
           "audio_zh": [
-            25.464,
-            30.168
+            28.027,
+            33.154
           ],
           "audio_bi": [
-            53.184,
-            63.144
+            54.005,
+            64.032
           ]
         },
         {
@@ -148,16 +148,16 @@
           "en_chunked": "In reality, / complicated language often acts / as a polite mask / for fuzzy, half-baked thinking / that cannot stand close questioning.",
           "zh": "但实际上，绕来绕去的复杂措辞，往往只是给经不起细问的半生不熟想法披上一层体面外衣。",
           "audio_en": [
-            32.976,
-            40.632
+            31.498,
+            38.683
           ],
           "audio_zh": [
-            30.168,
-            36.504
+            33.374,
+            39.577
           ],
           "audio_bi": [
-            63.144,
-            77.136
+            64.252,
+            77.77
           ]
         }
       ]
@@ -173,16 +173,16 @@
           "en_chunked": "Feynman drew a sharp line / between knowing the name of something / and truly understanding how it works.",
           "zh": "费曼在“知道一件事物的名字”和“真正搞懂它如何运转”之间，划出了一条清晰的界限。",
           "audio_en": [
-            40.632,
-            46.296
+            38.903,
+            44.025
           ],
           "audio_zh": [
-            36.504,
-            41.832
+            39.797,
+            44.987
           ],
           "audio_bi": [
-            77.136,
-            88.128
+            77.99,
+            88.432
           ]
         },
         {
@@ -190,16 +190,16 @@
           "en_chunked": "Anyone can memorize a textbook label / and repeat it / in a confident voice.",
           "zh": "谁都可以背下教科书里的名词标签，再用笃定的语气复述出来。",
           "audio_en": [
-            46.296,
-            50.832
+            44.245,
+            48.294
           ],
           "audio_zh": [
-            41.832,
-            45.888
+            45.207,
+            49.327
           ],
           "audio_bi": [
-            88.128,
-            96.72
+            88.652,
+            96.951
           ]
         },
         {
@@ -207,16 +207,16 @@
           "en_chunked": "However, / the moment someone asks / what actually happens underneath, / that smooth confidence / quickly falls apart.",
           "zh": "可一旦有人追问底层到底是怎么回事，那份流利的自信瞬间就会露怯。",
           "audio_en": [
-            50.832,
-            57.696
+            48.514,
+            54.882
           ],
           "audio_zh": [
-            45.888,
-            50.64
+            49.547,
+            54.467
           ],
           "audio_bi": [
-            96.72,
-            108.336
+            97.171,
+            108.588
           ]
         },
         {
@@ -224,16 +224,16 @@
           "en_chunked": "To test his own mind, / Feynman used a strict rule: / explain the concept / as if teaching a curious twelve-year-old.",
           "zh": "为了检验自己的思考，费曼定下一条铁律：把概念当成讲给好奇的十二岁孩子听。",
           "audio_en": [
-            57.696,
-            64.296
+            55.102,
+            61.217
           ],
           "audio_zh": [
-            50.64,
-            56.016
+            54.687,
+            60.232
           ],
           "audio_bi": [
-            108.336,
-            120.312
+            108.808,
+            120.598
           ]
         },
         {
@@ -241,16 +241,16 @@
           "en_chunked": "At that plain level, / you cannot hide behind / technical shortcuts / or vague industry slang.",
           "zh": "一旦降到如此直白的层面，你就没法再躲在专业捷径或含糊的行话背后。",
           "audio_en": [
-            64.296,
-            69.792
+            61.437,
+            66.472
           ],
           "audio_zh": [
-            56.016,
-            61.104
+            60.452,
+            65.343
           ],
           "audio_bi": [
-            120.312,
-            130.896
+            120.818,
+            130.875
           ]
         },
         {
@@ -258,16 +258,16 @@
           "en_chunked": "Every hidden gap in your logic / steps right out / into plain daylight.",
           "zh": "逻辑里每一处隐藏的断层，都会直接暴露在阳光之下。",
           "audio_en": [
-            69.792,
-            73.56
+            66.692,
+            69.944
           ],
           "audio_zh": [
-            61.104,
-            64.824
+            65.563,
+            68.971
           ],
           "audio_bi": [
-            130.896,
-            138.384
+            131.095,
+            137.884
           ]
         }
       ]
@@ -283,16 +283,16 @@
           "en_chunked": "Next time you prepare a report / or study a tough topic, / put this simple filter to work.",
           "zh": "下次准备汇报，或者啃一块硬骨头知识时，不妨立刻用上这层过滤器。",
           "audio_en": [
-            73.56,
-            78.84
+            70.164,
+            74.942
           ],
           "audio_zh": [
-            64.824,
-            69.408
+            69.191,
+            73.622
           ],
           "audio_bi": [
-            138.384,
-            148.248
+            138.104,
+            147.444
           ]
         },
         {
@@ -300,16 +300,16 @@
           "en_chunked": "Take a blank sheet of paper / and write out the core idea / in everyday words.",
           "zh": "拿出一张白纸，完全用日常大白话把核心逻辑写下来。",
           "audio_en": [
-            78.84,
-            83.424
+            75.162,
+            79.246
           ],
           "audio_zh": [
-            69.408,
-            73.416
+            73.842,
+            77.719
           ],
           "audio_bi": [
-            148.248,
-            156.84
+            147.664,
+            155.755
           ]
         },
         {
@@ -317,16 +317,16 @@
           "en_chunked": "Whenever you get stuck / or reach for a fancy phrase, / pause right at that spot.",
           "zh": "每当你写不下去，或者下意识又想拽高级词汇时，立刻在那里停住。",
           "audio_en": [
-            83.424,
-            88.488
+            79.466,
+            84.041
           ],
           "audio_zh": [
-            73.416,
-            78.024
+            77.939,
+            82.425
           ],
           "audio_bi": [
-            156.84,
-            166.512
+            155.975,
+            165.167
           ]
         },
         {
@@ -334,16 +334,16 @@
           "en_chunked": "That awkward pause / is rarely a speaking problem; / it is where / your real understanding breaks down.",
           "zh": "那个卡壳的瞬间，很少是因为嘴笨，而是你的真正理解恰好在那里断了链。",
           "audio_en": [
-            88.488,
-            94.128
+            84.261,
+            89.417
           ],
           "audio_zh": [
-            78.024,
-            82.824
+            82.645,
+            87.745
           ],
           "audio_bi": [
-            166.512,
-            176.952
+            165.387,
+            175.772
           ]
         },
         {
@@ -351,16 +351,16 @@
           "en_chunked": "Go back to the source, / clear up the puzzle, / and trim your sentences / until a beginner nods effortlessly.",
           "zh": "回到源头资料把疑惑彻底理清，再不断删繁就简，直到外行听完也能轻松点头。",
           "audio_en": [
-            94.128,
-            99.96
+            89.637,
+            95.016
           ],
           "audio_zh": [
-            82.824,
-            88.464
+            87.965,
+            93.953
           ],
           "audio_bi": [
-            176.952,
-            188.424
+            175.992,
+            187.489
           ]
         },
         {
@@ -368,16 +368,16 @@
           "en_chunked": "If you cannot explain an idea simply, / you do not truly own it yet.",
           "zh": "如果你没法把一个想法讲得足够简单，说明你还没有真正拥有它。",
           "audio_en": [
-            99.96,
-            104.016
+            95.236,
+            98.793
           ],
           "audio_zh": [
-            88.464,
-            92.928
+            94.173,
+            98.712
           ],
           "audio_bi": [
-            188.424,
-            196.944
+            187.709,
+            195.935
           ]
         }
       ]
@@ -392,16 +392,16 @@
       "example_en": "Busy schedules often act as a polite mask for avoiding hard priorities.",
       "example_zh": "排得满满当当的日程表，往往只是逃避核心难题的体面伪装。",
       "audio_bi_en": [
-        198.816,
-        201.12
+        197.239,
+        198.835
       ],
       "audio_bi_example_en": [
-        203.616,
-        208.608
+        201.508,
+        206.027
       ],
       "audio_bi": [
-        198.816,
-        208.608
+        197.239,
+        206.027
       ]
     },
     {
@@ -412,16 +412,16 @@
       "example_en": "Smart leaders draw a sharp line between motion and real progress.",
       "example_zh": "聪明的领导者会在“瞎忙活”和“真进展”之间划出清晰界限。",
       "audio_bi_en": [
-        208.608,
-        211.464
+        206.247,
+        208.606
       ],
       "audio_bi_example_en": [
-        213.912,
-        218.448
+        211.105,
+        215.138
       ],
       "audio_bi": [
-        208.608,
-        218.448
+        206.247,
+        215.138
       ]
     },
     {
@@ -432,16 +432,16 @@
       "example_en": "The plan looked solid on slides, but the moment someone asked about costs, it fell apart.",
       "example_zh": "这份方案在幻灯片上看着很稳，可一旦有人追问成本细节，立刻就站不住脚了。",
       "audio_bi_en": [
-        218.448,
-        221.208
+        215.358,
+        217.627
       ],
       "audio_bi_example_en": [
-        224.088,
-        229.824
+        220.863,
+        226.106
       ],
       "audio_bi": [
-        218.448,
-        229.824
+        215.358,
+        226.106
       ]
     },
     {
@@ -452,16 +452,16 @@
       "example_en": "Good writers never hide behind technical shortcuts when addressing general readers.",
       "example_zh": "优秀的写作者面对大众读者时，从不躲在晦涩的专业术语背后。",
       "audio_bi_en": [
-        229.824,
-        232.128
+        226.326,
+        228.13
       ],
       "audio_bi_example_en": [
-        234.48,
-        239.448
+        230.485,
+        234.964
       ],
       "audio_bi": [
-        229.824,
-        239.448
+        226.326,
+        234.964
       ]
     },
     {
@@ -472,16 +472,16 @@
       "example_en": "You only truly own an idea after you put it into your own plain words.",
       "example_zh": "只有用自己的大白话重述一遍，你才算真正吃透了这个想法。",
       "audio_bi_en": [
-        239.448,
-        241.32
+        235.184,
+        236.412
       ],
       "audio_bi_example_en": [
-        243.504,
-        247.848
+        238.64,
+        242.495
       ],
       "audio_bi": [
-        239.448,
-        247.848
+        235.184,
+        242.495
       ]
     }
   ],
@@ -685,6 +685,7 @@
       "chunk": "nod effortlessly（毫不费力地点头）"
     }
   },
-  "zh_voice": "zh-CN-YunyangNeural",
-  "zh_rate": "1.3x"
+  "zh_voice": "zh-CN-YunxiNeural",
+  "zh_rate": "+18%",
+  "audio_profile": "studio-v2-40k"
 }

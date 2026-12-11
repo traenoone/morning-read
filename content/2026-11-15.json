@@ -63,16 +63,16 @@
           "en_chunked": "Almost everyone has walked confidently / up to a glass office door, / pulled the shiny handle, / and hit a solid stop.",
           "zh": "几乎每个人都经历过这一幕：自信满满地走到写字楼玻璃门前，伸手一拉亮闪闪的把手，结果纹丝不动。",
           "audio_en": [
-            3.816,
-            10.848
+            3.646,
+            10.184
           ],
           "audio_zh": [
-            4.824,
-            11.664
+            5.539,
+            12.549
           ],
           "audio_bi": [
-            8.64,
-            22.512
+            9.015,
+            22.692
           ]
         },
         {
@@ -80,16 +80,16 @@
           "en_chunked": "Flustered, / you spot a tiny printed sign / at eye level that reads \"PUSH,\" / while people behind you quietly smile.",
           "zh": "一阵慌乱中，你才瞥见视线高度贴着一张印有“推”字的小纸条，身后排队的人正忍俊不禁。",
           "audio_en": [
-            10.848,
-            17.664
+            10.404,
+            16.73
           ],
           "audio_zh": [
-            11.664,
-            18.192
+            12.769,
+            19.715
           ],
           "audio_bi": [
-            22.512,
-            35.856
+            22.912,
+            36.315
           ]
         },
         {
@@ -97,16 +97,16 @@
           "en_chunked": "Most of us walk away / feeling clumsy, / wondering how we failed / such a basic daily test.",
           "zh": "大多数人走开时都会觉得自己有点笨手笨脚，纳闷怎么连这么简单的日常小事都会搞砸。",
           "audio_en": [
-            17.664,
-            22.704
+            16.95,
+            21.493
           ],
           "audio_zh": [
-            18.192,
-            24.408
+            19.935,
+            26.074
           ],
           "audio_bi": [
-            35.856,
-            47.112
+            36.535,
+            47.347
           ]
         },
         {
@@ -114,16 +114,16 @@
           "en_chunked": "Cognitive scientist Don Norman argues / that you should never apologize / to a confusing door.",
           "zh": "认知科学家唐·诺曼却明确指出：你永远不必向一扇让人犯迷糊的门道歉。",
           "audio_en": [
-            22.704,
-            28.224
+            21.713,
+            26.72
           ],
           "audio_zh": [
-            24.408,
-            29.232
+            26.294,
+            31.585
           ],
           "audio_bi": [
-            47.112,
-            57.456
+            47.567,
+            57.995
           ]
         },
         {
@@ -131,16 +131,16 @@
           "en_chunked": "When a handle shouts \"grab and pull\" / while the hinges demand a push, / the object itself / is lying to your hands.",
           "zh": "当门把手大喊着“抓紧往外拉”，门轴却偏偏要求往里推，是这件器物本身在对你的双手撒谎。",
           "audio_en": [
-            28.224,
-            35.28
+            26.94,
+            33.491
           ],
           "audio_zh": [
-            29.232,
-            35.352
+            31.805,
+            37.964
           ],
           "audio_bi": [
-            57.456,
-            70.632
+            58.215,
+            71.055
           ]
         },
         {
@@ -148,16 +148,16 @@
           "en_chunked": "Human error is almost always / a symptom of clumsy design / rather than careless users.",
           "zh": "所谓的人为失误，十有八九都是拙劣设计的症状，而不是使用者粗心大意。",
           "audio_en": [
-            35.28,
-            40.608
+            33.711,
+            38.554
           ],
           "audio_zh": [
-            35.352,
-            40.248
+            38.184,
+            43.242
           ],
           "audio_bi": [
-            70.632,
-            80.856
+            71.275,
+            81.306
           ]
         }
       ]
@@ -173,16 +173,16 @@
           "en_chunked": "Today, designers call / any everyday tool that tricks its user / a Norman Door.",
           "zh": "如今，设计师们把任何会误导使用者的日常器物，统称为“诺曼门”。",
           "audio_en": [
-            40.608,
-            45.36
+            38.774,
+            43.019
           ],
           "audio_zh": [
-            40.248,
-            45.048
+            43.462,
+            48.363
           ],
           "audio_bi": [
-            80.856,
-            90.408
+            81.526,
+            90.802
           ]
         },
         {
@@ -190,16 +190,16 @@
           "en_chunked": "Great design relies on / clear physical clues, / which Norman calls affordances, / so people know what to do / at a single glance.",
           "zh": "优秀的设计依靠清晰的物理线索——诺曼称之为“示能”——让人看一眼就知道该怎么操作。",
           "audio_en": [
-            45.36,
-            53.232
+            43.239,
+            50.614
           ],
           "audio_zh": [
-            45.048,
-            50.568
+            48.583,
+            54.114
           ],
           "audio_bi": [
-            90.408,
-            103.8
+            91.022,
+            104.059
           ]
         },
         {
@@ -207,16 +207,16 @@
           "en_chunked": "A flat metal plate / naturally invites your palm to push, / because your fingers have nowhere / to hook and pull.",
           "zh": "一块平整的金属板，自然会引导你的手掌去推，因为手指根本没地方勾住往回拉。",
           "audio_en": [
-            53.232,
-            59.592
+            50.834,
+            56.718
           ],
           "audio_zh": [
-            50.568,
-            56.04
+            54.334,
+            59.536
           ],
           "audio_bi": [
-            103.8,
-            115.632
+            104.279,
+            115.494
           ]
         },
         {
@@ -224,16 +224,16 @@
           "en_chunked": "A vertical bar / naturally invites your hand / to grip and pull / toward your body.",
           "zh": "而一根竖直的金属杆，天生就会召唤你的手握上去，顺势往自己怀里拉。",
           "audio_en": [
-            59.592,
-            64.44
+            56.938,
+            61.294
           ],
           "audio_zh": [
-            56.04,
-            60.936
+            59.756,
+            64.49
           ],
           "audio_bi": [
-            115.632,
-            125.376
+            115.714,
+            124.934
           ]
         },
         {
@@ -241,16 +241,16 @@
           "en_chunked": "Whenever a product needs / a sticky note, a long manual, / or a warning label, / the underlying structure / has already failed.",
           "zh": "只要一件产品还需要贴便利贴、配厚说明书或挂警示牌，它的底层结构其实就已经失败了。",
           "audio_en": [
-            64.44,
-            71.76
+            61.514,
+            68.337
           ],
           "audio_zh": [
-            60.936,
-            67.272
+            64.71,
+            71.163
           ],
           "audio_bi": [
-            125.376,
-            139.032
+            125.154,
+            138.559
           ]
         },
         {
@@ -258,16 +258,16 @@
           "en_chunked": "Words cannot fix a habit / that our eyes and hands trigger / in half a second.",
           "zh": "眼睛和双手在半秒钟内触发的本能反应，靠贴几行字是改不过来的。",
           "audio_en": [
-            71.76,
-            76.368
+            68.556,
+            72.654
           ],
           "audio_zh": [
-            67.272,
-            72.12
+            71.383,
+            76.395
           ],
           "audio_bi": [
-            139.032,
-            148.488
+            138.779,
+            148.02
           ]
         }
       ]
@@ -283,16 +283,16 @@
           "en_chunked": "This simple lens / extends far beyond glass doors / into software, teamwork, / and personal habits.",
           "zh": "这个简单的视角早已跳出玻璃门之外，同样适用于软件设计、团队协作与个人习惯。",
           "audio_en": [
-            76.368,
-            82.8
+            72.874,
+            78.817
           ],
           "audio_zh": [
-            72.12,
-            77.712
+            76.615,
+            82.151
           ],
           "audio_bi": [
-            148.488,
-            160.512
+            148.24,
+            159.847
           ]
         },
         {
@@ -300,16 +300,16 @@
           "en_chunked": "If teammates keep filling out / a shared form wrong, / stop sending angry reminders / and redesign the confusing fields instead.",
           "zh": "如果同事们老是填错同一张共享表格，别再恼火地群发提醒了，直接去把让人犯晕的字段改清楚。",
           "audio_en": [
-            82.8,
-            90.288
+            79.037,
+            86.045
           ],
           "audio_zh": [
-            77.712,
-            83.976
+            82.371,
+            88.464
           ],
           "audio_bi": [
-            160.512,
-            174.264
+            160.067,
+            173.299
           ]
         },
         {
@@ -317,16 +317,16 @@
           "en_chunked": "If you keep checking social media in bed, / stop blaming your willpower / and charge your phone / in the kitchen overnight.",
           "zh": "如果你总在床上刷社交媒体停不下来，别再怪自己意志力薄弱，晚上直接把手机放在厨房充电。",
           "audio_en": [
-            90.288,
-            96.984
+            86.265,
+            92.464
           ],
           "audio_zh": [
-            83.976,
-            90.312
+            88.684,
+            94.857
           ],
           "audio_bi": [
-            174.264,
-            187.296
+            173.519,
+            186.022
           ]
         },
         {
@@ -334,16 +334,16 @@
           "en_chunked": "Good systems make / the right action effortless / and the wrong action / awkward to perform.",
           "zh": "好的系统会让正确的行为顺手省力，让错误的行为做起来别扭费劲。",
           "audio_en": [
-            96.984,
-            101.736
+            92.684,
+            96.977
           ],
           "audio_zh": [
-            90.312,
-            95.064
+            95.077,
+            99.93
           ],
           "audio_bi": [
-            187.296,
-            196.8
+            186.242,
+            195.517
           ]
         },
         {
@@ -351,16 +351,16 @@
           "en_chunked": "Stop trying to retrain human nature / when you can reshape / the environment around it.",
           "zh": "明明可以顺手改造周围的环境，就别总费力去重新训练人性。",
           "audio_en": [
-            101.736,
-            106.272
+            97.197,
+            101.231
           ],
           "audio_zh": [
-            95.064,
-            99.336
+            100.15,
+            104.157
           ],
           "audio_bi": [
-            196.8,
-            205.608
+            195.737,
+            203.908
           ]
         },
         {
@@ -368,16 +368,16 @@
           "en_chunked": "Never blame the user / for getting lost / when you can build / a clearer path instead.",
           "zh": "当你完全能修出一条更清晰的路时，永远别怪走路的人迷失方向。",
           "audio_en": [
-            106.272,
-            110.52
+            101.451,
+            105.212
           ],
           "audio_zh": [
-            99.336,
-            103.752
+            104.377,
+            108.763
           ],
           "audio_bi": [
-            205.608,
-            214.272
+            204.128,
+            212.405
           ]
         }
       ]
@@ -392,16 +392,16 @@
       "example_en": "Frequent overtime is often a symptom of unclear priorities rather than heavy workload.",
       "example_zh": "频繁加班往往是优先级混乱的症状，而不单纯是因为活太多。",
       "audio_bi_en": [
-        216.144,
-        218.28
+        213.709,
+        215.368
       ],
       "audio_bi_example_en": [
-        220.872,
-        226.368
+        217.884,
+        222.873
       ],
       "audio_bi": [
-        216.144,
-        226.368
+        213.709,
+        222.873
       ]
     },
     {
@@ -412,16 +412,16 @@
       "example_en": "A good dashboard shows whether we are winning or losing at a single glance.",
       "example_zh": "一张好的数据看板，能让人一眼看清我们眼下是赢是输。",
       "audio_bi_en": [
-        226.368,
-        228.24
+        223.093,
+        224.351
       ],
       "audio_bi_example_en": [
-        230.112,
-        234.744
+        226.482,
+        230.609
       ],
       "audio_bi": [
-        226.368,
-        234.744
+        223.093,
+        230.609
       ]
     },
     {
@@ -432,16 +432,16 @@
       "example_en": "Let's stop sending reminders and build an automatic check into the form instead.",
       "example_zh": "咱们别再人工催促提醒了，直接在表单里加一道自动校验吧。",
       "audio_bi_en": [
-        234.744,
-        238.056
+        230.829,
+        233.654
       ],
       "audio_bi_example_en": [
-        240.864,
-        245.4
+        236.422,
+        240.451
       ],
       "audio_bi": [
-        234.744,
-        245.4
+        230.829,
+        240.451
       ]
     },
     {
@@ -452,16 +452,16 @@
       "example_en": "Putting a water bottle on your desk makes the right action effortless.",
       "example_zh": "把水杯直接摆在桌面上，就能让多喝水这件正确的事变得毫不费力。",
       "audio_bi_en": [
-        245.4,
-        247.56
+        240.671,
+        242.351
       ],
       "audio_bi_example_en": [
-        249.984,
-        253.944
+        244.645,
+        248.119
       ],
       "audio_bi": [
-        245.4,
-        253.944
+        240.671,
+        248.119
       ]
     },
     {
@@ -472,16 +472,16 @@
       "example_en": "Instead of fighting temptation all night, reshape the environment around your desk.",
       "example_zh": "与其整晚用意志力对抗诱惑，不如直接改造书桌周围的环境。",
       "audio_bi_en": [
-        253.944,
-        256.104
+        248.339,
+        250.003
       ],
       "audio_bi_example_en": [
-        257.976,
-        262.896
+        251.431,
+        255.862
       ],
       "audio_bi": [
-        253.944,
-        262.896
+        248.339,
+        255.862
       ]
     }
   ],
@@ -685,6 +685,7 @@
       "chunk": "reshape the environment（重塑周围的环境）"
     }
   },
-  "zh_voice": "zh-CN-YunyangNeural",
-  "zh_rate": "1.3x"
+  "zh_voice": "zh-CN-YunxiNeural",
+  "zh_rate": "+18%",
+  "audio_profile": "studio-v2-40k"
 }

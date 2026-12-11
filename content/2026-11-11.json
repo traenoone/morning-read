@@ -63,16 +63,16 @@
           "en_chunked": "At most project kickoff meetings, / the room is full of high energy / and polite smiles.",
           "zh": "在大多数项目启动会上，满屋子都是高涨的热情和礼貌的微笑。",
           "audio_en": [
-            4.296,
-            9.864
+            4.097,
+            9.179
           ],
           "audio_zh": [
-            4.8,
-            9.384
+            5.513,
+            10.07
           ],
           "audio_bi": [
-            9.096,
-            19.248
+            9.44,
+            19.209
           ]
         },
         {
@@ -80,16 +80,16 @@
           "en_chunked": "Even when teammates / spot a weak link in the plan, / they usually keep quiet.",
           "zh": "哪怕团队成员一眼看出了方案里的薄弱环节，通常也会选择把话咽回去。",
           "audio_en": [
-            9.864,
-            14.352
+            9.399,
+            13.381
           ],
           "audio_zh": [
-            9.384,
-            14.16
+            10.29,
+            14.843
           ],
           "audio_bi": [
-            19.248,
-            28.512
+            19.429,
+            28.094
           ]
         },
         {
@@ -97,16 +97,16 @@
           "en_chunked": "Nobody wants to look like / the negative troublemaker / who ruins the boss's excitement.",
           "zh": "没人愿意当那个在兴头上泼冷水、扫老板兴致的“麻烦制造者”。",
           "audio_en": [
-            14.352,
-            19.2
+            13.601,
+            17.934
           ],
           "audio_zh": [
-            14.16,
-            18.384
+            15.063,
+            18.877
           ],
           "audio_bi": [
-            28.512,
-            37.584
+            28.314,
+            36.591
           ]
         },
         {
@@ -114,16 +114,16 @@
           "en_chunked": "Six months later, however, / the project crashes into / the exact iceberg / everyone silently feared.",
           "zh": "可到了半年后，项目偏偏就撞上了当初每个人心里暗暗担心的那座冰山。",
           "audio_en": [
-            19.2,
-            25.584
+            18.154,
+            24.05
           ],
           "audio_zh": [
-            18.384,
-            22.896
+            19.097,
+            23.521
           ],
           "audio_bi": [
-            37.584,
-            48.48
+            36.811,
+            47.261
           ]
         },
         {
@@ -131,16 +131,16 @@
           "en_chunked": "Only after the wreck / do people sigh in the hallway / and whisper / that they saw it coming.",
           "zh": "直到彻底搞砸之后，大家才在走廊里叹着气小声嘀咕：“我早就觉得这儿要出事。”",
           "audio_en": [
-            25.584,
-            30.36
+            24.27,
+            28.563
           ],
           "audio_zh": [
-            22.896,
-            28.344
+            23.741,
+            29.712
           ],
           "audio_bi": [
-            48.48,
-            58.704
+            47.481,
+            57.875
           ]
         },
         {
@@ -148,16 +148,16 @@
           "en_chunked": "Teams rarely fail / from a lack of foresight; / they fail because speaking up early / feels socially unsafe.",
           "zh": "团队翻车很少是因为缺乏预判眼光，而是因为提前挑刺在人情氛围上显得“不安全”。",
           "audio_en": [
-            30.36,
-            36.888
+            28.783,
+            34.819
           ],
           "audio_zh": [
-            28.344,
-            33.768
+            29.933,
+            35.517
           ],
           "audio_bi": [
-            58.704,
-            70.656
+            58.095,
+            69.846
           ]
         }
       ]
@@ -173,16 +173,16 @@
           "en_chunked": "Psychologist Gary Klein / designed a brilliant tool / called the pre-mortem / to cure this silence.",
           "zh": "心理学家加里·克莱因设计了一套绝妙的工具，叫作“事前验尸法”，专门治愈这种集体沉默。",
           "audio_en": [
-            36.888,
-            42.336
+            35.039,
+            39.982
           ],
           "audio_zh": [
-            33.768,
-            39.96
+            35.737,
+            42.13
           ],
           "audio_bi": [
-            70.656,
-            82.296
+            70.066,
+            81.532
           ]
         },
         {
@@ -190,16 +190,16 @@
           "en_chunked": "In medicine, / a post-mortem examines / why a patient died, / which helps doctors later / but never saves the patient.",
           "zh": "在医学上，“事后验尸”能查清病人的死因，虽然对日后的医生有帮助，却救不活眼前的病人。",
           "audio_en": [
-            42.336,
-            49.416
+            40.202,
+            46.795
           ],
           "audio_zh": [
-            39.96,
-            45.984
+            42.35,
+            47.913
           ],
           "audio_bi": [
-            82.296,
-            95.4
+            81.752,
+            94.038
           ]
         },
         {
@@ -207,16 +207,16 @@
           "en_chunked": "A pre-mortem flips the timeline / right before a project launches.",
           "zh": "而“事前验尸”则是在项目正式点火前，把时间线倒过来用。",
           "audio_en": [
-            49.416,
-            53.352
+            47.015,
+            50.469
           ],
           "audio_zh": [
-            45.984,
-            50.184
+            48.133,
+            52.098
           ],
           "audio_bi": [
-            95.4,
-            103.536
+            94.258,
+            101.807
           ]
         },
         {
@@ -224,16 +224,16 @@
           "en_chunked": "Instead of asking what might go wrong, / the leader says: / imagine it is one year from today, / and our project has failed completely.",
           "zh": "负责人不再问“大家觉得可能会出什么错”，而是直接宣布：“想象今天是一年之后，我们的项目已经彻头彻尾地惨败了。”",
           "audio_en": [
-            53.352,
-            61.224
+            50.689,
+            58.071
           ],
           "audio_zh": [
-            50.184,
-            57.336
+            52.318,
+            59.682
           ],
           "audio_bi": [
-            103.536,
-            118.56
+            102.027,
+            116.903
           ]
         },
         {
@@ -241,16 +241,16 @@
           "en_chunked": "Everyone then spends five quiet minutes / writing down the exact story / of what killed it.",
           "zh": "接着，所有人安静五分钟，各自写下导致项目暴毙的具体死因经过。",
           "audio_en": [
-            61.224,
-            66.264
+            58.291,
+            62.844
           ],
           "audio_zh": [
-            57.336,
-            62.088
+            59.902,
+            64.623
           ],
           "audio_bi": [
-            118.56,
-            128.352
+            117.123,
+            126.527
           ]
         },
         {
@@ -258,16 +258,16 @@
           "en_chunked": "Overnight, / pointing out flaws / stops looking like disloyalty / and becomes a contest / of sharp insight.",
           "zh": "一瞬间，指出漏洞不再像是“拆台唱衰”，反而变成了一场比拼谁眼光更毒辣的智力竞赛。",
           "audio_en": [
-            66.264,
-            72.648
+            63.064,
+            68.948
           ],
           "audio_zh": [
-            62.088,
-            68.064
+            64.843,
+            70.842
           ],
           "audio_bi": [
-            128.352,
-            140.712
+            126.747,
+            138.761
           ]
         }
       ]
@@ -283,16 +283,16 @@
           "en_chunked": "When everyone reads their short notes aloud / around the table, / hidden blind spots / surface fast.",
           "zh": "当大家围着桌子把纸条上的短句大声念出来时，原本藏在暗处的盲点就会迅速浮出水面。",
           "audio_en": [
-            72.648,
-            78.168
+            69.168,
+            74.188
           ],
           "audio_zh": [
-            68.064,
-            74.016
+            71.062,
+            77.263
           ],
           "audio_bi": [
-            140.712,
-            152.184
+            138.981,
+            150.331
           ]
         },
         {
@@ -300,16 +300,16 @@
           "en_chunked": "A quiet engineer mentions / a fragile server limit, / while a frontline salesperson flags / a confusing pricing page.",
           "zh": "平时话不多的工程师会提到某个脆弱的服务器上限，一线销售同事则会标出让人一头雾水的报价页面。",
           "audio_en": [
-            78.168,
-            85.224
+            74.408,
+            80.962
           ],
           "audio_zh": [
-            74.016,
-            80.688
+            77.483,
+            84.272
           ],
           "audio_bi": [
-            152.184,
-            165.912
+            150.551,
+            164.024
           ]
         },
         {
@@ -317,16 +317,16 @@
           "en_chunked": "Studies show / this single imagination trick / boosts a group's ability / to spot real future causes / by thirty percent.",
           "zh": "研究表明，单单这一个“先假设已失败”的想象力转换，就能让团队揪出真实未来隐患的能力提升三成。",
           "audio_en": [
-            85.224,
-            92.064
+            81.182,
+            87.536
           ],
           "audio_zh": [
-            80.688,
-            87.384
+            84.492,
+            91.58
           ],
           "audio_bi": [
-            165.912,
-            179.448
+            164.244,
+            177.816
           ]
         },
         {
@@ -334,16 +334,16 @@
           "en_chunked": "Now the team / can plug those leaks early / while fixes are still / cheap and calm.",
           "zh": "趁着修补代价还极低、大家心态也从容，团队尽早就能把这些窟窿一个个堵上。",
           "audio_en": [
-            92.064,
-            96.696
+            87.756,
+            91.933
           ],
           "audio_zh": [
-            87.384,
-            92.952
+            91.8,
+            97.132
           ],
           "audio_bi": [
-            179.448,
-            189.648
+            178.036,
+            187.675
           ]
         },
         {
@@ -351,16 +351,16 @@
           "en_chunked": "You can run / this same five-minute exercise / on a solo career move / or a big purchase.",
           "zh": "你完全可以把这套五分钟小练习，用到个人的跳槽决定或大额消费上。",
           "audio_en": [
-            96.696,
-            102.192
+            92.153,
+            97.152
           ],
           "audio_zh": [
-            92.952,
-            97.896
+            97.352,
+            102.44
           ],
           "audio_bi": [
-            189.648,
-            200.088
+            187.895,
+            198.112
           ]
         },
         {
@@ -368,16 +368,16 @@
           "en_chunked": "Assume the choice went poorly / six months from now, / then trace the most likely culprit / today.",
           "zh": "先假设半年后这件事搞砸后悔了，然后今天就顺藤摸瓜揪出最可能的罪魁祸首。",
           "audio_en": [
-            102.192,
-            107.808
+            97.372,
+            102.537
           ],
           "audio_zh": [
-            97.896,
-            103.224
+            102.66,
+            107.987
           ],
           "audio_bi": [
-            200.088,
-            211.032
+            198.332,
+            208.955
           ]
         },
         {
@@ -385,16 +385,16 @@
           "en_chunked": "Optimism builds the rocket, / but five minutes of honest pessimism / keeps it from blowing up.",
           "zh": "乐观精神帮我们造出火箭，而五分钟坦诚的悲观推演，能保住它不在半空爆炸。",
           "audio_en": [
-            107.808,
-            113.592
+            102.757,
+            108.061
           ],
           "audio_zh": [
-            103.224,
-            108.912
+            108.207,
+            114.223
           ],
           "audio_bi": [
-            211.032,
-            222.504
+            209.175,
+            220.624
           ]
         }
       ]
@@ -409,16 +409,16 @@
       "example_en": "Frontline staff often spot a weak link in the plan long before executives do.",
       "example_zh": "一线员工往往比高管早得多看出方案里的薄弱环节。",
       "audio_bi_en": [
-        224.376,
-        226.368
+        221.925,
+        223.453
       ],
       "audio_bi_example_en": [
-        228.768,
-        233.664
+        225.685,
+        230.096
       ],
       "audio_bi": [
-        224.376,
-        233.664
+        221.925,
+        230.096
       ]
     },
     {
@@ -429,16 +429,16 @@
       "example_en": "Teams rarely fail from a lack of ideas; they fail because priorities shift every week.",
       "example_zh": "团队失败很少是因为缺想法，真正栽跟头是因为优先级每周都在变。",
       "audio_bi_en": [
-        233.664,
-        236.808
+        230.316,
+        232.982
       ],
       "audio_bi_example_en": [
-        240.312,
-        245.736
+        236.945,
+        241.877
       ],
       "audio_bi": [
-        233.664,
-        245.736
+        230.316,
+        241.877
       ]
     },
     {
@@ -449,16 +449,16 @@
       "example_en": "With a bug bounty, pointing out flaws stops looking like disloyalty and becomes a badge of honor.",
       "example_zh": "有了漏洞悬赏机制，挑错就不再像是拆台，而成了荣誉勋章。",
       "audio_bi_en": [
-        245.736,
-        249.888
+        242.097,
+        245.481
       ],
       "audio_bi_example_en": [
-        252.984,
-        258.696
+        248.987,
+        254.191
       ],
       "audio_bi": [
-        245.736,
-        258.696
+        242.097,
+        254.191
       ]
     },
     {
@@ -469,16 +469,16 @@
       "example_en": "A two-day pilot lets us plug those leaks while fixes are still cheap.",
       "example_zh": "先跑两天小范围灰度测试，能帮我们趁修补成本还低时把漏洞堵上。",
       "audio_bi_en": [
-        258.696,
-        261.528
+        254.411,
+        256.744
       ],
       "audio_bi_example_en": [
-        264.384,
-        268.512
+        259.55,
+        263.202
       ],
       "audio_bi": [
-        258.696,
-        268.512
+        254.411,
+        263.202
       ]
     },
     {
@@ -489,16 +489,16 @@
       "example_en": "Dream big, then test hard—optimism builds the rocket, but honest pessimism keeps it from blowing up.",
       "example_zh": "大胆设想，严苛测试——乐观造出火箭，坦诚的悲观保它平安升空。",
       "audio_bi_en": [
-        268.512,
-        273.432
+        263.422,
+        267.847
       ],
       "audio_bi_example_en": [
-        277.032,
-        283.704
+        271.725,
+        277.915
       ],
       "audio_bi": [
-        268.512,
-        283.704
+        263.422,
+        277.915
       ]
     }
   ],
@@ -684,6 +684,7 @@
       "chunk": "five minutes of honest pessimism（五分钟坦诚的悲观推演）"
     }
   },
-  "zh_voice": "zh-CN-YunyangNeural",
-  "zh_rate": "1.3x"
+  "zh_voice": "zh-CN-YunxiNeural",
+  "zh_rate": "+18%",
+  "audio_profile": "studio-v2-40k"
 }

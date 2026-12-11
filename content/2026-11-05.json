@@ -63,16 +63,16 @@
           "en_chunked": "Every week, / our screens flood us / with shiny apps, / viral frameworks, / and urgent must-read reports.",
           "zh": "每个星期，屏幕都会向我们倾泻炫目的新软件、刷屏的方法论，还有仿佛不看就会落伍的必读报告。",
           "audio_en": [
-            4.488,
-            11.064
+            4.306,
+            10.379
           ],
           "audio_zh": [
-            4.704,
-            11.016
+            5.639,
+            12.152
           ],
           "audio_bi": [
-            9.192,
-            22.08
+            9.775,
+            22.491
           ]
         },
         {
@@ -80,16 +80,16 @@
           "en_chunked": "Driven by the fear / of falling behind, / we stay up late / trying to master every fresh trend.",
           "zh": "被害怕掉队的焦虑推着走，我们频频熬夜，试图把每一个新风口都赶紧学到手。",
           "audio_en": [
-            11.064,
-            16.8
+            10.599,
+            15.843
           ],
           "audio_zh": [
-            11.016,
-            16.176
+            12.372,
+            17.482
           ],
           "audio_bi": [
-            22.08,
-            32.976
+            22.711,
+            33.194
           ]
         },
         {
@@ -97,16 +97,16 @@
           "en_chunked": "Yet look back / at the hot tools / you bookmarked / just two years ago.",
           "zh": "可不妨回头翻翻，仅仅两年前被你郑重放进收藏夹的那些热门工具。",
           "audio_en": [
-            16.8,
-            20.352
+            16.063,
+            19.139
           ],
           "audio_zh": [
-            16.176,
-            20.928
+            17.702,
+            22.252
           ],
           "audio_bi": [
-            32.976,
-            41.28
+            33.414,
+            41.171
           ]
         },
         {
@@ -114,16 +114,16 @@
           "en_chunked": "Most of them / have already vanished without a trace, / taking your hard-earned study hours / with them.",
           "zh": "其中绝大多数早已销声匿迹，顺带把你辛苦熬出来的学习时间也一并清零。",
           "audio_en": [
-            20.352,
-            25.68
+            19.359,
+            24.207
           ],
           "audio_zh": [
-            20.928,
-            26.352
+            22.472,
+            28.053
           ],
           "audio_bi": [
-            41.28,
-            52.032
+            41.391,
+            51.95
           ]
         },
         {
@@ -131,16 +131,16 @@
           "en_chunked": "We often mistake loud novelty / for lasting importance, / simply because new things / shout the loudest.",
           "zh": "我们常常把喧嚣的新鲜感错当成恒久的价值，只因为新东西总是叫嚷得最响。",
           "audio_en": [
-            25.68,
-            31.824
+            24.427,
+            30.081
           ],
           "audio_zh": [
-            26.352,
-            31.488
+            28.273,
+            33.228
           ],
           "audio_bi": [
-            52.032,
-            63.312
+            52.17,
+            62.91
           ]
         },
         {
@@ -148,16 +148,16 @@
           "en_chunked": "To escape this exhausting treadmill, / we need a calmer way / to tell real value / from passing hype.",
           "zh": "想跳出这台让人疲惫不堪的跑步机，我们需要一把更冷静的标尺，把真价值从过眼云烟的炒作里筛出来。",
           "audio_en": [
-            31.824,
-            37.44
+            30.302,
+            35.434
           ],
           "audio_zh": [
-            31.488,
-            38.112
+            33.449,
+            40.255
           ],
           "audio_bi": [
-            63.312,
-            75.552
+            63.13,
+            75.198
           ]
         }
       ]
@@ -173,16 +173,16 @@
           "en_chunked": "Thinker Nassim Nicholas Taleb / points us to a powerful rule / known as the Lindy Effect, / named after a famous New York Broadway deli / where actors judged / how long shows would survive.",
           "zh": "思想家纳西姆·塔勒布指出了著名的“林迪效应”——它得名于纽约百老汇一家老餐馆，演员们常在那儿预测新剧能演多久。",
           "audio_en": [
-            37.44,
-            47.88
+            35.654,
+            45.578
           ],
           "audio_zh": [
-            38.112,
-            46.008
+            40.475,
+            48.352
           ],
           "audio_bi": [
-            75.552,
-            93.888
+            75.418,
+            93.35
           ]
         },
         {
@@ -190,16 +190,16 @@
           "en_chunked": "For living creatures / like cats or humans, / every passing year shrinks / the time left ahead.",
           "zh": "对于猫或人类这样的生命体，每多活一年，剩下的余生就会缩短一截。",
           "audio_en": [
-            47.88,
-            53.28
+            45.798,
+            50.695
           ],
           "audio_zh": [
-            46.008,
-            50.856
+            48.572,
+            53.321
           ],
           "audio_bi": [
-            93.888,
-            104.136
+            93.57,
+            103.346
           ]
         },
         {
@@ -207,16 +207,16 @@
           "en_chunked": "However, / non-perishable things / such as books, math principles, / and daily habits / work in reverse.",
           "zh": "然而，书籍、数学原理、日常习惯这类“不会腐烂的事物”，遵循的规律却恰恰相反。",
           "audio_en": [
-            53.28,
-            59.856
+            50.915,
+            56.995
           ],
           "audio_zh": [
-            50.856,
-            56.616
+            53.541,
+            60.05
           ],
           "audio_bi": [
-            104.136,
-            116.472
+            103.566,
+            116.284
           ]
         },
         {
@@ -224,16 +224,16 @@
           "en_chunked": "Every extra year / an idea survives / actually lengthens / its expected future life.",
           "zh": "一个观念每多存活一年，它在未来继续活下去的预期寿命反而会变得更长。",
           "audio_en": [
-            59.856,
-            65.112
+            57.215,
+            61.966
           ],
           "audio_zh": [
-            56.616,
-            61.872
+            60.27,
+            65.333
           ],
           "audio_bi": [
-            116.472,
-            126.984
+            116.504,
+            126.449
           ]
         },
         {
@@ -241,16 +241,16 @@
           "en_chunked": "A buzzword born last Tuesday / will likely fade / by next month.",
           "zh": "上周二才冒出来的时髦新词，大概率下个月就无人再提。",
           "audio_en": [
-            65.112,
-            69.12
+            62.186,
+            65.688
           ],
           "audio_zh": [
-            61.872,
-            65.832
+            65.553,
+            69.148
           ],
           "audio_bi": [
-            126.984,
-            134.952
+            126.669,
+            133.896
           ]
         },
         {
@@ -258,16 +258,16 @@
           "en_chunked": "Meanwhile, / a classic book read for two hundred years / has survived wars, fashion shifts, / and harsh critics, / so it will likely guide people / two hundred years from now.",
           "zh": "而一本被传颂了两百年的经典，早已扛过战火、潮流更迭与严苛挑剔，因此大概率在两百年后依然能指引人心。",
           "audio_en": [
-            69.12,
-            79.44
+            65.908,
+            75.751
           ],
           "audio_zh": [
-            65.832,
-            74.136
+            69.368,
+            77.386
           ],
           "audio_bi": [
-            134.952,
-            153.576
+            134.116,
+            152.107
           ]
         }
       ]
@@ -283,16 +283,16 @@
           "en_chunked": "In short, / time is the strictest critic / we will ever have, / and its verdict is completely free.",
           "zh": "简而言之，时间是我们拥有的最严苛的评审官，而且它的判决分文不取。",
           "audio_en": [
-            79.44,
-            85.416
+            75.971,
+            81.489
           ],
           "audio_zh": [
-            74.136,
-            79.176
+            77.606,
+            82.832
           ],
           "audio_bi": [
-            153.576,
-            164.592
+            152.327,
+            163.2
           ]
         },
         {
@@ -300,16 +300,16 @@
           "en_chunked": "This does not mean / we should ignore modern tools / or refuse fresh ideas.",
           "zh": "这并不是让我们闭目塞听，去排斥现代工具或新鲜思想。",
           "audio_en": [
-            85.416,
-            89.88
+            81.709,
+            85.695
           ],
           "audio_zh": [
-            79.176,
-            83.064
+            83.052,
+            86.933
           ],
           "audio_bi": [
-            164.592,
-            172.944
+            163.42,
+            171.417
           ]
         },
         {
@@ -317,16 +317,16 @@
           "en_chunked": "Instead, / try investing eighty percent / of your learning energy / in skills that have stayed useful / for decades.",
           "zh": "更聪明的做法，是把八成学习精力投向那些几十年来始终管用的底层能力。",
           "audio_en": [
-            89.88,
-            96.024
+            85.915,
+            91.593
           ],
           "audio_zh": [
-            83.064,
-            88.056
+            87.153,
+            92.276
           ],
           "audio_bi": [
-            172.944,
-            184.08
+            171.637,
+            182.569
           ]
         },
         {
@@ -334,16 +334,16 @@
           "en_chunked": "Clear writing, / honest persuasion, / and sound logic / never go out of style / when software updates.",
           "zh": "清晰的写作、真诚的说服、严密的逻辑，绝不会因为软件版本更新就沦为废品。",
           "audio_en": [
-            96.024,
-            102.0
+            91.812,
+            97.318
           ],
           "audio_zh": [
-            88.056,
-            93.48
+            92.496,
+            98.146
           ],
           "audio_bi": [
-            184.08,
-            195.48
+            182.789,
+            194.074
           ]
         },
         {
@@ -351,16 +351,16 @@
           "en_chunked": "Use your remaining twenty percent / to explore new frontiers / with a calm, playful mind.",
           "zh": "再用剩下的两成精力，怀着从容好玩的心态去探索前沿新事物。",
           "audio_en": [
-            102.0,
-            107.256
+            97.538,
+            102.283
           ],
           "audio_zh": [
-            93.48,
-            97.992
+            98.366,
+            102.947
           ],
           "audio_bi": [
-            195.48,
-            205.248
+            194.294,
+            203.75
           ]
         },
         {
@@ -368,16 +368,16 @@
           "en_chunked": "Before chasing what is brand new, / anchor your mind / in what refuses to age.",
           "zh": "在追逐最新风口之前，先把心智扎根在那些拒绝衰老的事物里。",
           "audio_en": [
-            107.256,
-            111.864
+            102.503,
+            106.619
           ],
           "audio_zh": [
-            97.992,
-            102.336
+            103.167,
+            107.334
           ],
           "audio_bi": [
-            205.248,
-            214.2
+            203.97,
+            212.383
           ]
         }
       ]
@@ -392,16 +392,16 @@
       "example_en": "Dozens of hyped startups from three years ago have vanished without a trace.",
       "example_zh": "三年前被热捧的几十家明星初创公司，如今已消失得无影无踪。",
       "audio_bi_en": [
-        216.072,
-        217.992
+        213.684,
+        215.112
       ],
       "audio_bi_example_en": [
-        220.224,
-        224.64
+        217.604,
+        221.524
       ],
       "audio_bi": [
-        216.072,
-        224.64
+        213.684,
+        221.524
       ]
     },
     {
@@ -412,16 +412,16 @@
       "example_en": "Good investors know how to tell real value from passing market hype.",
       "example_zh": "优秀的投资者懂得如何区分真正的长期价值与短暂的市场炒作。",
       "audio_bi_en": [
-        224.64,
-        227.04
+        221.744,
+        223.637
       ],
       "audio_bi_example_en": [
-        230.088,
-        234.048
+        226.776,
+        230.258
       ],
       "audio_bi": [
-        224.64,
-        234.048
+        221.744,
+        230.258
       ]
     },
     {
@@ -432,16 +432,16 @@
       "example_en": "Physical tools wear out with use, whereas mental muscles work in reverse.",
       "example_zh": "物理工具越用越磨损，而心智肌肉的规律恰恰相反——越练越强。",
       "audio_bi_en": [
-        234.048,
-        235.92
+        230.478,
+        231.562
       ],
       "audio_bi_example_en": [
-        238.44,
-        243.072
+        234.132,
+        238.254
       ],
       "audio_bi": [
-        234.048,
-        243.072
+        230.478,
+        238.254
       ]
     },
     {
@@ -452,16 +452,16 @@
       "example_en": "Listening carefully and keeping promises never go out of style in business.",
       "example_zh": "认真倾听与信守承诺，在商业世界里永远不会过时。",
       "audio_bi_en": [
-        243.072,
-        244.944
+        238.474,
+        239.699
       ],
       "audio_bi_example_en": [
-        246.816,
-        251.376
+        240.841,
+        244.895
       ],
       "audio_bi": [
-        243.072,
-        251.376
+        238.474,
+        244.895
       ]
     },
     {
@@ -472,16 +472,16 @@
       "example_en": "When markets panic, anchor your mind in facts rather than headlines.",
       "example_zh": "当市场恐慌时，要把判断锚定在基本事实而非耸动的标题上。",
       "audio_bi_en": [
-        251.376,
-        253.248
+        245.115,
+        246.072
       ],
       "audio_bi_example_en": [
-        255.312,
-        259.56
+        248.105,
+        251.878
       ],
       "audio_bi": [
-        251.376,
-        259.56
+        245.115,
+        251.878
       ]
     }
   ],
@@ -676,6 +676,7 @@
       "chunk": "anchor your mind in...（把心智扎根于……）"
     }
   },
-  "zh_voice": "zh-CN-YunyangNeural",
-  "zh_rate": "1.3x"
+  "zh_voice": "zh-CN-YunxiNeural",
+  "zh_rate": "+18%",
+  "audio_profile": "studio-v2-40k"
 }

@@ -63,16 +63,16 @@
           "en_chunked": "We all know the heavy feeling / of staring at a blank screen / with a deadline creeping closer.",
           "zh": "我们都尝过那种滋味：截止时间步步紧逼，人却对着空白屏幕发呆犯怵。",
           "audio_en": [
-            4.368,
-            9.384
+            4.182,
+            8.694
           ],
           "audio_zh": [
-            4.2,
-            9.168
+            4.869,
+            10.042
           ],
           "audio_bi": [
-            8.568,
-            18.552
+            8.881,
+            18.696
           ]
         },
         {
@@ -80,16 +80,16 @@
           "en_chunked": "You make another cup of coffee, / check three chat groups, / and tell yourself / you will begin / once the right mood arrives.",
           "zh": "你又去泡了杯咖啡，顺手刷完三个聊天群，安慰自己等状态来了就立刻动工。",
           "audio_en": [
-            9.384,
-            16.128
+            8.914,
+            15.163
           ],
           "audio_zh": [
-            9.168,
-            14.496
+            10.262,
+            15.561
           ],
           "audio_bi": [
-            18.552,
-            30.624
+            18.916,
+            30.594
           ]
         },
         {
@@ -97,16 +97,16 @@
           "en_chunked": "Most people assume / that motivation must come first, / and action naturally follows behind.",
           "zh": "大多数人都默认，必须先攒够干劲，行动才会顺理成章地跟上来。",
           "audio_en": [
-            16.128,
-            21.984
+            15.383,
+            20.741
           ],
           "audio_zh": [
-            14.496,
-            18.912
+            15.781,
+            20.085
           ],
           "audio_bi": [
-            30.624,
-            40.896
+            30.814,
+            40.606
           ]
         },
         {
@@ -114,16 +114,16 @@
           "en_chunked": "Yet human psychology / flips this familiar order / completely upside down.",
           "zh": "然而人类心理学揭示的真实顺序，恰好与这种习惯认知彻底颠倒。",
           "audio_en": [
-            21.984,
-            26.496
+            20.961,
+            24.997
           ],
           "audio_zh": [
-            18.912,
-            23.712
+            20.305,
+            25.441
           ],
           "audio_bi": [
-            40.896,
-            50.208
+            40.826,
+            50.127
           ]
         },
         {
@@ -131,16 +131,16 @@
           "en_chunked": "Your brain feels zero pull / toward a giant task / that still sits unopened / on your desk.",
           "zh": "对于一件原封不动堆在桌上的庞大任务，你的大脑感受不到半点牵引力。",
           "audio_en": [
-            26.496,
-            31.656
+            25.217,
+            29.871
           ],
           "audio_zh": [
-            23.712,
-            28.464
+            25.661,
+            30.243
           ],
           "audio_bi": [
-            50.208,
-            60.12
+            50.347,
+            59.713
           ]
         },
         {
@@ -148,16 +148,16 @@
           "en_chunked": "To wake up your focus and momentum, / you simply need to leave / a small piece of real work / unfinished.",
           "zh": "想要唤醒专注力与推进惯性，你只需要先动手留下一小截“未完成”的真实缺口。",
           "audio_en": [
-            31.656,
-            37.272
+            30.091,
+            35.209
           ],
           "audio_zh": [
-            28.464,
-            33.984
+            30.463,
+            35.783
           ],
           "audio_bi": [
-            60.12,
-            71.256
+            59.933,
+            70.502
           ]
         }
       ]
@@ -173,16 +173,16 @@
           "en_chunked": "In the 1920s, / psychologist Bluma Zeigarnik / spotted a strange memory pattern / inside a busy Vienna cafe.",
           "zh": "二十世纪二十年代，心理学家布鲁玛·蔡格尼克在维也纳一家热闹的咖啡馆里，留意到一个奇特的记忆规律。",
           "audio_en": [
-            37.272,
-            44.736
+            35.429,
+            42.476
           ],
           "audio_zh": [
-            33.984,
-            40.68
+            36.003,
+            43.08
           ],
           "audio_bi": [
-            71.256,
-            85.416
+            70.722,
+            84.976
           ]
         },
         {
@@ -190,16 +190,16 @@
           "en_chunked": "Waiters could remember / complex, unpaid orders / across a dozen noisy tables / without writing down a single word.",
           "zh": "服务员不用记一个字，就能把十几桌嘈杂客人的复杂点单背得分毫不差——只要还没买单。",
           "audio_en": [
-            44.736,
-            51.408
+            42.696,
+            48.879
           ],
           "audio_zh": [
-            40.68,
-            46.296
+            43.3,
+            49.029
           ],
           "audio_bi": [
-            85.416,
-            97.704
+            85.196,
+            97.237
           ]
         },
         {
@@ -207,16 +207,16 @@
           "en_chunked": "However, / the very moment a bill was paid, / that entire order vanished cleanly / from the waiter's memory.",
           "zh": "可账单一结清，整桌菜名转眼就从服务员脑海里干干净净地清空了。",
           "audio_en": [
-            51.408,
-            57.96
+            49.099,
+            55.184
           ],
           "audio_zh": [
-            46.296,
-            51.168
+            49.249,
+            54.115
           ],
           "audio_bi": [
-            97.704,
-            109.128
+            97.457,
+            108.539
           ]
         },
         {
@@ -224,16 +224,16 @@
           "en_chunked": "Follow-up lab tests confirmed / that any interrupted task / creates a gentle / but stubborn mental itch.",
           "zh": "随后的实验室研究证实，任何半途挂起的任务，都会在脑海里制造一种轻微却顽固的“心理痒感”。",
           "audio_en": [
-            57.96,
-            63.936
+            55.404,
+            60.879
           ],
           "audio_zh": [
-            51.168,
-            57.408
+            54.335,
+            60.709
           ],
           "audio_bi": [
-            109.128,
-            121.344
+            108.759,
+            120.737
           ]
         },
         {
@@ -241,16 +241,16 @@
           "en_chunked": "Like a background app on your phone, / an open loop keeps tugging / at your attention / until you close it.",
           "zh": "就像手机后台挂着的程序，这个未闭合的缺口会一直轻轻拽着你的注意力，逼你把它收尾。",
           "audio_en": [
-            63.936,
-            69.456
+            61.099,
+            66.111
           ],
           "audio_zh": [
-            57.408,
-            63.336
+            60.929,
+            66.597
           ],
           "audio_bi": [
-            121.344,
-            132.792
+            120.957,
+            131.768
           ]
         },
         {
@@ -258,16 +258,16 @@
           "en_chunked": "Once you cross the starting line, / your own mind begins / helping you push forward.",
           "zh": "只要迈过起跑线一步，你自己的大脑就会反过来推着你往前走。",
           "audio_en": [
-            69.456,
-            74.256
+            66.331,
+            70.638
           ],
           "audio_zh": [
-            63.336,
-            67.32
+            66.817,
+            71.304
           ],
           "audio_bi": [
-            132.792,
-            141.576
+            131.988,
+            140.912
           ]
         }
       ]
@@ -283,16 +283,16 @@
           "en_chunked": "So whenever a big project / makes you stall, / shrink the entry bar / until it feels almost laughable.",
           "zh": "所以每当大项目让你犯怵拖延时，先把启动门槛压低到近乎可笑的程度。",
           "audio_en": [
-            74.256,
-            79.848
+            70.858,
+            75.978
           ],
           "audio_zh": [
-            67.32,
-            72.504
+            71.524,
+            77.185
           ],
           "audio_bi": [
-            141.576,
-            152.352
+            141.132,
+            152.043
           ]
         },
         {
@@ -300,16 +300,16 @@
           "en_chunked": "Do not sit down / to finish a ten-page slide deck.",
           "zh": "别一坐下来就发誓要憋出十页完美的演示文稿。",
           "audio_en": [
-            79.848,
-            82.92
+            76.198,
+            78.776
           ],
           "audio_zh": [
-            72.504,
-            75.696
+            77.405,
+            80.783
           ],
           "audio_bi": [
-            152.352,
-            158.616
+            152.263,
+            158.349
           ]
         },
         {
@@ -317,16 +317,16 @@
           "en_chunked": "Promise yourself just five minutes: / open the file, / type an ugly title, / and list three rough bullet points.",
           "zh": "只跟自己签五分钟契约：打开文档，敲一行粗糙的标题，随便列三个要点。",
           "audio_en": [
-            82.92,
-            89.712
+            78.996,
+            85.3
           ],
           "audio_zh": [
-            75.696,
-            80.856
+            81.003,
+            86.377
           ],
           "audio_bi": [
-            158.616,
-            170.568
+            158.569,
+            170.378
           ]
         },
         {
@@ -334,16 +334,16 @@
           "en_chunked": "If you still want to quit / when the timer rings, / you have full permission / to walk away.",
           "zh": "要是五分钟计时器响了你还是不想干，完全可以心安理得地起身离开。",
           "audio_en": [
-            89.712,
-            94.032
+            85.52,
+            89.388
           ],
           "audio_zh": [
-            80.856,
-            85.56
+            86.597,
+            91.33
           ],
           "audio_bi": [
-            170.568,
-            179.592
+            170.598,
+            179.328
           ]
         },
         {
@@ -351,16 +351,16 @@
           "en_chunked": "Nine times out of ten, / that tiny open loop / will hook your curiosity / and keep your fingers moving.",
           "zh": "但十有八九，那个微小的未完成缺口会勾住你的心思，让你的手指停不下来。",
           "audio_en": [
-            94.032,
-            99.888
+            89.608,
+            94.987
           ],
           "audio_zh": [
-            85.56,
-            90.744
+            91.55,
+            96.582
           ],
           "audio_bi": [
-            179.592,
-            190.632
+            179.548,
+            190.088
           ]
         },
         {
@@ -368,16 +368,16 @@
           "en_chunked": "A messy five-minute start / always beats / waiting all day for mood.",
           "zh": "粗糙地先干五分钟，永远胜过苦等一整天的完美状态。",
           "audio_en": [
-            99.888,
-            103.776
+            95.207,
+            98.604
           ],
           "audio_zh": [
-            90.744,
-            94.656
+            96.802,
+            100.607
           ],
           "audio_bi": [
-            190.632,
-            198.432
+            190.308,
+            197.641
           ]
         }
       ]
@@ -392,16 +392,16 @@
       "example_en": "Great teachers flip this order completely upside down by letting students try before explaining.",
       "example_zh": "优秀的老师会把顺序彻底颠倒过来，让学生先动手尝试，再去讲解原理。",
       "audio_bi_en": [
-        200.304,
-        202.968
+        198.94,
+        201.101
       ],
       "audio_bi_example_en": [
-        205.2,
-        211.032
+        203.222,
+        208.595
       ],
       "audio_bi": [
-        200.304,
-        211.032
+        198.94,
+        208.595
       ]
     },
     {
@@ -412,16 +412,16 @@
       "example_en": "Good cliffhangers create a gentle mental itch that brings readers back tomorrow.",
       "example_zh": "高明的悬念会在读者心里留下一丝痒感，吸引他们第二天继续追读。",
       "audio_bi_en": [
-        211.032,
-        212.976
+        208.815,
+        210.272
       ],
       "audio_bi_example_en": [
-        215.832,
-        220.32
+        213.035,
+        217.053
       ],
       "audio_bi": [
-        211.032,
-        220.32
+        208.815,
+        217.053
       ]
     },
     {
@@ -432,16 +432,16 @@
       "example_en": "An unanswered email from a key client kept tugging at my attention all evening.",
       "example_zh": "重要客户那封还没回的邮件，一整个晚上都在牵动着我的心思。",
       "audio_bi_en": [
-        220.32,
-        222.192
+        217.273,
+        218.636
       ],
       "audio_bi_example_en": [
-        224.184,
-        228.648
+        220.542,
+        224.529
       ],
       "audio_bi": [
-        220.32,
-        228.648
+        217.273,
+        224.529
       ]
     },
     {
@@ -452,16 +452,16 @@
       "example_en": "Putting running shoes right by the door shrinks the entry bar for morning exercise.",
       "example_zh": "把跑鞋直接放在门口，能大幅压低晨跑的启动门槛。",
       "audio_bi_en": [
-        228.648,
-        230.52
+        224.749,
+        225.891
       ],
       "audio_bi_example_en": [
-        232.392,
-        237.168
+        227.244,
+        231.523
       ],
       "audio_bi": [
-        228.648,
-        237.168
+        224.749,
+        231.523
       ]
     },
     {
@@ -472,16 +472,16 @@
       "example_en": "Nine times out of ten, the hardest part of a workout is putting on your shoes.",
       "example_zh": "十有八九，健身最难的一步其实就是穿上运动鞋那一刻。",
       "audio_bi_en": [
-        237.168,
-        239.088
+        231.743,
+        232.994
       ],
       "audio_bi_example_en": [
-        240.96,
-        245.688
+        234.102,
+        238.339
       ],
       "audio_bi": [
-        237.168,
-        245.688
+        231.743,
+        238.339
       ]
     }
   ],
@@ -667,6 +667,7 @@
       "chunk": "a messy five-minute start（粗糙的五分钟开局）"
     }
   },
-  "zh_voice": "zh-CN-YunyangNeural",
-  "zh_rate": "1.3x"
+  "zh_voice": "zh-CN-YunxiNeural",
+  "zh_rate": "+18%",
+  "audio_profile": "studio-v2-40k"
 }

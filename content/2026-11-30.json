@@ -63,16 +63,16 @@
           "en_chunked": "In 1935, / the US Army held a test flight / for a brilliant new airplane / built with the most advanced engineering.",
           "zh": "1935年，美国陆军为一款凝聚顶尖工程技术的新型飞机举行试飞。",
           "audio_en": [
-            5.256,
-            12.48
+            5.039,
+            11.79
           ],
           "audio_zh": [
-            5.28,
-            10.176
+            5.845,
+            10.75
           ],
           "audio_bi": [
-            10.536,
-            22.656
+            10.714,
+            22.5
           ]
         },
         {
@@ -80,16 +80,16 @@
           "en_chunked": "At the controls / sat the military's most experienced test pilot, / a man everyone trusted completely.",
           "zh": "坐在驾驶舱里的，是军方经验最丰富的王牌试飞员，所有人都对他绝对放心。",
           "audio_en": [
-            12.48,
-            18.84
+            12.01,
+            17.901
           ],
           "audio_zh": [
-            10.176,
-            15.384
+            10.97,
+            16.455
           ],
           "audio_bi": [
-            22.656,
-            34.224
+            22.72,
+            34.227
           ]
         },
         {
@@ -97,16 +97,16 @@
           "en_chunked": "Yet seconds after liftoff, / the giant plane stalled in midair / and crashed in flames.",
           "zh": "然而离地升空仅仅几秒钟，这架巨型飞机就在半空中失速，化作一团火球坠毁。",
           "audio_en": [
-            18.84,
-            24.072
+            18.121,
+            22.862
           ],
           "audio_zh": [
-            15.384,
-            20.928
+            16.675,
+            22.359
           ],
           "audio_bi": [
-            34.224,
-            45.0
+            34.447,
+            45.001
           ]
         },
         {
@@ -114,16 +114,16 @@
           "en_chunked": "Investigators found zero mechanical failure; / in the rush of managing four engines, / the expert pilot simply forgot / to unlock a single rudder switch.",
           "zh": "调查人员没有发现任何机械故障；在同时操控四台引擎的匆忙中，这位顶尖飞行员只是忘了打开一个小小的舵面锁开关。",
           "audio_en": [
-            24.072,
-            33.24
+            23.082,
+            31.774
           ],
           "audio_zh": [
-            20.928,
-            29.064
+            22.579,
+            30.489
           ],
           "audio_bi": [
-            45.0,
-            62.304
+            45.221,
+            61.952
           ]
         },
         {
@@ -131,16 +131,16 @@
           "en_chunked": "Instead of demanding / longer pilot training, / a group of engineers / tried a humbler fix.",
           "zh": "一群工程师没有要求拉长飞行员的培训时间，而是尝试了一个更朴素的办法。",
           "audio_en": [
-            33.24,
-            38.592
+            31.994,
+            36.844
           ],
           "audio_zh": [
-            29.064,
-            33.768
+            30.709,
+            35.733
           ],
           "audio_bi": [
-            62.304,
-            72.36
+            62.172,
+            72.178
           ]
         },
         {
@@ -148,16 +148,16 @@
           "en_chunked": "They wrote a short pre-flight checklist / that fit on a single index card, / and the aircraft went on / to fly millions of safe miles.",
           "zh": "他们把起飞前必查步骤浓缩在一张小小的索引卡上，随后这款飞机安全飞行了数百万英里。",
           "audio_en": [
-            38.592,
-            46.224
+            37.064,
+            44.22
           ],
           "audio_zh": [
-            33.768,
-            39.816
+            35.953,
+            42.297
           ],
           "audio_bi": [
-            72.36,
-            86.04
+            72.398,
+            86.027
           ]
         }
       ]
@@ -173,16 +173,16 @@
           "en_chunked": "Decades later, / surgeon Atul Gawande / brought this exact aviation tool / into modern hospital operating rooms.",
           "zh": "几十年后，外科医生阿图·葛文德把这套航空工具原封不动地搬进了现代医院的手术室。",
           "audio_en": [
-            46.224,
-            53.16
+            44.44,
+            50.901
           ],
           "audio_zh": [
-            39.816,
-            45.768
+            42.517,
+            49.006
           ],
           "audio_bi": [
-            86.04,
-            98.928
+            86.247,
+            99.328
           ]
         },
         {
@@ -190,16 +190,16 @@
           "en_chunked": "At first, / many senior doctors felt insulted / by a two-minute list / asking whether they had washed hands / and checked patient allergies.",
           "zh": "起初，许多资深医生觉得深受冒犯：一张两分钟的清单，居然要核对有没有洗手、有没有确认病人过敏史。",
           "audio_en": [
-            53.16,
-            60.888
+            51.121,
+            58.359
           ],
           "audio_zh": [
-            45.768,
-            52.704
+            49.226,
+            56.396
           ],
           "audio_bi": [
-            98.928,
-            113.592
+            99.548,
+            114.085
           ]
         },
         {
@@ -207,16 +207,16 @@
           "en_chunked": "To highly trained specialists, / reading basic steps aloud / felt childish / and beneath their skill.",
           "zh": "在这些受过严苛训练的专家眼里，大声念出基础步骤显得幼稚，简直有损专业尊严。",
           "audio_en": [
-            60.888,
-            66.696
+            58.579,
+            63.887
           ],
           "audio_zh": [
-            52.704,
-            58.56
+            56.616,
+            62.516
           ],
           "audio_bi": [
-            113.592,
-            125.256
+            114.305,
+            125.643
           ]
         },
         {
@@ -224,16 +224,16 @@
           "en_chunked": "However, / once eight hospitals adopted / the simple checklist, / major surgical complications plunged / by more than a third.",
           "zh": "然而，当八家医院真正启用这张简单的清单后，重大手术并发症骤降了三分之一以上。",
           "audio_en": [
-            66.696,
-            74.256
+            64.107,
+            71.174
           ],
           "audio_zh": [
-            58.56,
-            64.272
+            62.736,
+            69.015
           ],
           "audio_bi": [
-            125.256,
-            138.528
+            125.863,
+            139.339
           ]
         },
         {
@@ -241,16 +241,16 @@
           "en_chunked": "Under time pressure and sudden noise, / even the sharpest human brain / drops routine details / without noticing.",
           "zh": "在时间紧迫与突发干扰之下，哪怕最敏锐的人类大脑，也会在不知不觉间漏掉常规细节。",
           "audio_en": [
-            74.256,
-            80.616
+            71.394,
+            77.284
           ],
           "audio_zh": [
-            64.272,
-            70.584
+            69.235,
+            75.807
           ],
           "audio_bi": [
-            138.528,
-            151.2
+            139.559,
+            152.151
           ]
         },
         {
@@ -258,16 +258,16 @@
           "en_chunked": "A checklist is never an insult / to expertise; / it is a safety net / that frees experts / to think about hard problems.",
           "zh": "检查清单从来不是对专业能力的侮辱；它是一张安全网，把专家的脑力解放出来去攻克真正的难题。",
           "audio_en": [
-            80.616,
-            88.056
+            77.504,
+            84.453
           ],
           "audio_zh": [
-            70.584,
-            77.28
+            76.027,
+            82.692
           ],
           "audio_bi": [
-            151.2,
-            165.336
+            152.371,
+            166.114
           ]
         }
       ]
@@ -283,16 +283,16 @@
           "en_chunked": "In everyday work, / most of our costly blunders / come not from ignorance, / but from skipping basic steps / when we feel busy.",
           "zh": "在日常工作中，我们大多数代价高昂的低级失误，并非源于无知，而是因为一忙就跳过了基础步骤。",
           "audio_en": [
-            88.056,
-            95.544
+            84.673,
+            91.673
           ],
           "audio_zh": [
-            77.28,
-            83.736
+            82.912,
+            89.549
           ],
           "audio_bi": [
-            165.336,
-            179.28
+            166.334,
+            180.102
           ]
         },
         {
@@ -300,16 +300,16 @@
           "en_chunked": "We send important emails / without attachments, / deploy code without testing / one edge case, / or pack for trips forgetting chargers.",
           "zh": "我们发出重要邮件却漏挂附件，上线代码却漏测一个边界场景，或者出差打包偏偏忘了带充电器。",
           "audio_en": [
-            95.544,
-            103.44
+            91.893,
+            99.305
           ],
           "audio_zh": [
-            83.736,
-            90.696
+            89.769,
+            96.448
           ],
           "audio_bi": [
-            179.28,
-            194.136
+            180.322,
+            194.543
           ]
         },
         {
@@ -317,16 +317,16 @@
           "en_chunked": "Stop treating willpower and raw memory / like badges of honor.",
           "zh": "别再把硬扛意志力和死记硬背当成什么荣耀勋章了。",
           "audio_en": [
-            103.44,
-            107.28
+            99.525,
+            102.871
           ],
           "audio_zh": [
-            90.696,
-            94.224
+            96.668,
+            99.94
           ],
           "audio_bi": [
-            194.136,
-            201.504
+            194.763,
+            201.511
           ]
         },
         {
@@ -334,16 +334,16 @@
           "en_chunked": "Whenever a recurring task / has high stakes, / build a five-line checklist / for its most common failure points.",
           "zh": "只要一项重复性任务事关重大，就针对最容易翻车的环节，写一份五行以内的检查清单。",
           "audio_en": [
-            107.28,
-            113.76
+            103.091,
+            109.08
           ],
           "audio_zh": [
-            94.224,
-            99.864
+            100.16,
+            105.759
           ],
           "audio_bi": [
-            201.504,
-            213.624
+            201.731,
+            213.449
           ]
         },
         {
@@ -351,16 +351,16 @@
           "en_chunked": "Keep it short, / keep it visible, / and tick through it / before every launch / or client presentation.",
           "zh": "让它足够简短、一眼可见，在每次项目上线或客户演示前逐条打钩。",
           "audio_en": [
-            113.76,
-            119.424
+            109.3,
+            114.479
           ],
           "audio_zh": [
-            99.864,
-            104.928
+            105.979,
+            111.457
           ],
           "audio_bi": [
-            213.624,
-            224.352
+            213.669,
+            224.456
           ]
         },
         {
@@ -368,16 +368,16 @@
           "en_chunked": "Humble checklists protect great minds / from tiny slips, / turning fragile memory / into steady excellence.",
           "zh": "朴素的清单守护着卓越的大脑免受小疏忽拖累，把脆弱的记忆变成稳健的卓越。",
           "audio_en": [
-            119.424,
-            125.688
+            114.699,
+            120.465
           ],
           "audio_zh": [
-            104.928,
-            110.64
+            111.677,
+            117.317
           ],
           "audio_bi": [
-            224.352,
-            236.328
+            224.676,
+            236.212
           ]
         }
       ]
@@ -392,16 +392,16 @@
       "example_en": "Before rebuilding the whole software system, let's try a humbler fix first.",
       "example_zh": "在推翻重做整套软件系统之前，咱们先试试一个更轻巧朴素的解法。",
       "audio_bi_en": [
-        238.2,
-        240.072
+        237.513,
+        238.748
       ],
       "audio_bi_example_en": [
-        242.784,
-        247.416
+        241.409,
+        245.547
       ],
       "audio_bi": [
-        238.2,
-        247.416
+        237.513,
+        245.547
       ]
     },
     {
@@ -412,16 +412,16 @@
       "example_en": "Customer complaints plunged by more than a third after we simplified the onboarding guide.",
       "example_zh": "我们简化新手引导指南后，客户投诉量骤降了三分之一以上。",
       "audio_bi_en": [
-        247.416,
-        249.48
+        245.767,
+        247.347
       ],
       "audio_bi_example_en": [
-        251.352,
-        256.632
+        248.858,
+        253.632
       ],
       "audio_bi": [
-        247.416,
-        256.632
+        245.767,
+        253.632
       ]
     },
     {
@@ -432,16 +432,16 @@
       "example_en": "Peer review is never an insult to talent; it is a safety net that protects the whole team.",
       "example_zh": "同行评审绝不是对个人才华的不信任，而是保护整个团队不踩坑的安全网。",
       "audio_bi_en": [
-        256.632,
-        260.28
+        253.852,
+        256.677
       ],
       "audio_bi_example_en": [
-        263.088,
-        268.656
+        259.774,
+        264.854
       ],
       "audio_bi": [
-        256.632,
-        268.656
+        253.852,
+        264.854
       ]
     },
     {
@@ -452,16 +452,16 @@
       "example_en": "Most project delays come not from ignorance, but from unclear handoffs.",
       "example_zh": "大多数项目延期并非因为大家不懂业务，而是源于交接环节职责不清。",
       "audio_bi_en": [
-        268.656,
-        271.248
+        265.074,
+        267.004
       ],
       "audio_bi_example_en": [
-        273.384,
-        277.968
+        269.308,
+        273.395
       ],
       "audio_bi": [
-        268.656,
-        277.968
+        265.074,
+        273.395
       ]
     },
     {
@@ -472,16 +472,16 @@
       "example_en": "Healthy teams stop treating sleepless nights like badges of honor.",
       "example_zh": "健康的团队不会再把通宵熬夜当成值得炫耀的勋章。",
       "audio_bi_en": [
-        277.968,
-        279.984
+        273.615,
+        275.137
       ],
       "audio_bi_example_en": [
-        283.224,
-        286.992
+        278.625,
+        281.88
       ],
       "audio_bi": [
-        277.968,
-        286.992
+        273.615,
+        281.88
       ]
     }
   ],
@@ -685,6 +685,7 @@
       "chunk": "protect great minds from tiny slips（保护顶尖头脑免于小闪失）"
     }
   },
-  "zh_voice": "zh-CN-YunyangNeural",
-  "zh_rate": "1.3x"
+  "zh_voice": "zh-CN-YunxiNeural",
+  "zh_rate": "+18%",
+  "audio_profile": "studio-v2-40k"
 }

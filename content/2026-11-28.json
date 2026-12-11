@@ -63,16 +63,16 @@
           "en_chunked": "Most of us grow up believing / that having more options / always leads to / greater freedom and happiness.",
           "zh": "我们大多数人从小都以为，选择越多，就越自由、越幸福。",
           "audio_en": [
-            3.864,
-            9.72
+            3.677,
+            9.026
           ],
           "audio_zh": [
-            5.616,
-            9.792
+            6.4,
+            10.598
           ],
           "audio_bi": [
-            9.48,
-            19.512
+            9.908,
+            19.584
           ]
         },
         {
@@ -80,16 +80,16 @@
           "en_chunked": "Whether we browse streaming movies / or compare career paths, / we want every possible door / wide open.",
           "zh": "无论是刷视频挑电影，还是比较职业方向，我们总希望每一扇门都向自己敞开。",
           "audio_en": [
-            9.72,
-            15.84
+            9.246,
+            14.888
           ],
           "audio_zh": [
-            9.792,
-            15.048
+            10.818,
+            15.863
           ],
           "audio_bi": [
-            19.512,
-            30.888
+            19.804,
+            30.621
           ]
         },
         {
@@ -97,16 +97,16 @@
           "en_chunked": "On a sunny Saturday in California, / psychologist Sheena Iyengar / decided to test this belief / inside an upscale grocery store.",
           "zh": "在加州一个阳光明媚的周六，心理学家希娜·艾扬格决定在一家高档超市里检验这个常识。",
           "audio_en": [
-            15.84,
-            23.88
+            15.108,
+            22.653
           ],
           "audio_zh": [
-            15.048,
-            21.24
+            16.083,
+            22.306
           ],
           "audio_bi": [
-            30.888,
-            45.12
+            30.841,
+            44.739
           ]
         },
         {
@@ -114,16 +114,16 @@
           "en_chunked": "Every few hours, / her research team switched a tasting booth / between twenty-four flavors of jam / and just six flavors.",
           "zh": "每隔几个小时，她的研究团队就在试吃摊位上轮换摆出二十四种果酱，或者仅仅六种果酱。",
           "audio_en": [
-            23.88,
-            31.176
+            22.873,
+            29.667
           ],
           "audio_zh": [
-            21.24,
-            27.432
+            22.526,
+            29.074
           ],
           "audio_bi": [
-            45.12,
-            58.608
+            44.959,
+            58.431
           ]
         },
         {
@@ -131,16 +131,16 @@
           "en_chunked": "As expected, / the giant display attracted / far more curious shoppers / to stop and taste.",
           "zh": "不出所料，摆满二十四种果酱的大摊位，吸引了多得多的顾客驻足品尝。",
           "audio_en": [
-            31.176,
-            36.72
+            29.887,
+            34.922
           ],
           "audio_zh": [
-            27.432,
-            32.16
+            29.294,
+            34.385
           ],
           "audio_bi": [
-            58.608,
-            68.88
+            58.651,
+            68.907
           ]
         },
         {
@@ -148,16 +148,16 @@
           "en_chunked": "Yet when it came time to buy, / something strange happened / at the checkout counter.",
           "zh": "可真正到了掏钱买单的时候，收银台前却出现了令人意外的一幕。",
           "audio_en": [
-            36.72,
-            40.968
+            35.142,
+            38.898
           ],
           "audio_zh": [
-            32.16,
-            36.408
+            34.605,
+            38.779
           ],
           "audio_bi": [
-            68.88,
-            77.376
+            69.127,
+            77.187
           ]
         }
       ]
@@ -173,16 +173,16 @@
           "en_chunked": "Only three percent of people / who saw twenty-four jars / actually bought one.",
           "zh": "面对二十四瓶果酱的顾客里，最终掏钱买下一瓶的人只有区区百分之三。",
           "audio_en": [
-            40.968,
-            45.288
+            39.118,
+            42.957
           ],
           "audio_zh": [
-            36.408,
-            41.112
+            38.999,
+            43.687
           ],
           "audio_bi": [
-            77.376,
-            86.4
+            77.407,
+            86.064
           ]
         },
         {
@@ -190,16 +190,16 @@
           "en_chunked": "Meanwhile, / among shoppers who faced only six jars, / a remarkable thirty percent / walked away with a jar in hand.",
           "zh": "反观只看到六瓶果酱的顾客，竟然有高达三成的人开开心心地拎走了一瓶。",
           "audio_en": [
-            45.288,
-            52.488
+            43.177,
+            49.878
           ],
           "audio_zh": [
-            41.112,
-            46.224
+            43.907,
+            48.935
           ],
           "audio_bi": [
-            86.4,
-            98.712
+            86.284,
+            98.144
           ]
         },
         {
@@ -207,16 +207,16 @@
           "en_chunked": "Customers at the smaller table / were ten times more likely / to take action.",
           "zh": "小摊位前的顾客，实际下单行动的概率足足高出了十倍。",
           "audio_en": [
-            52.488,
-            56.928
+            50.098,
+            54.05
           ],
           "audio_zh": [
-            46.224,
-            50.064
+            49.155,
+            52.891
           ],
           "audio_bi": [
-            98.712,
-            106.992
+            98.364,
+            106.181
           ]
         },
         {
@@ -224,16 +224,16 @@
           "en_chunked": "Psychologists call this mental trap / choice overload.",
           "zh": "心理学家把这种思维困局称为“选择过载”。",
           "audio_en": [
-            56.928,
-            60.384
+            54.27,
+            57.248
           ],
           "audio_zh": [
-            50.064,
-            53.184
+            53.111,
+            55.97
           ],
           "audio_bi": [
-            106.992,
-            113.568
+            106.401,
+            112.368
           ]
         },
         {
@@ -241,16 +241,16 @@
           "en_chunked": "When twenty-four similar options / compete for our attention, / comparing every tiny detail / drains our mental energy.",
           "zh": "当二十四个相似的选项同时争夺注意力时，逐一比对细微差别会迅速榨干我们的脑力。",
           "audio_en": [
-            60.384,
-            66.888
+            57.468,
+            63.477
           ],
           "audio_zh": [
-            53.184,
-            58.968
+            56.19,
+            61.795
           ],
           "audio_bi": [
-            113.568,
-            125.856
+            112.588,
+            124.333
           ]
         },
         {
@@ -258,16 +258,16 @@
           "en_chunked": "Worse still, / we fear that picking one flavor / means losing twenty-three potentially better ones, / so walking away feels safer / than choosing wrong.",
           "zh": "更糟的是，我们害怕选定一种口味就等于错失另外二十三种更好的可能，于是干脆放弃显得比选错更安全。",
           "audio_en": [
-            66.888,
-            75.48
+            63.697,
+            71.827
           ],
           "audio_zh": [
-            58.968,
-            66.24
+            62.015,
+            68.911
           ],
           "audio_bi": [
-            125.856,
-            141.72
+            124.553,
+            139.708
           ]
         }
       ]
@@ -283,16 +283,16 @@
           "en_chunked": "Today, / digital life surrounds us / with endless menus, / from thousand-item shopping feeds / to dozens of daily to-do tasks.",
           "zh": "今天，数字生活把我们包围在无尽的菜单里，从上千件商品信息流，到每天几十项待办事项。",
           "audio_en": [
-            75.48,
-            82.728
+            72.047,
+            78.797
           ],
           "audio_zh": [
-            66.24,
-            72.576
+            69.131,
+            75.387
           ],
           "audio_bi": [
-            141.72,
-            155.304
+            139.928,
+            153.064
           ]
         },
         {
@@ -300,16 +300,16 @@
           "en_chunked": "If you let every option / sit on your desk, / your brain will spend all morning / comparing instead of doing.",
           "zh": "如果你任由所有选项堆在案头，大脑一整个上午都会耗在反复纠结上，半件正事也推不动。",
           "audio_en": [
-            82.728,
-            88.44
+            79.017,
+            84.266
           ],
           "audio_zh": [
-            72.576,
-            78.6
+            75.607,
+            81.535
           ],
           "audio_bi": [
-            155.304,
-            167.04
+            153.284,
+            164.591
           ]
         },
         {
@@ -317,16 +317,16 @@
           "en_chunked": "The cure is deliberate curation: / cut the list / before you try to choose.",
           "zh": "破解之道在于“主动筛选”：在做决定之前，先狠心砍掉清单。",
           "audio_en": [
-            88.44,
-            92.76
+            84.486,
+            88.327
           ],
           "audio_zh": [
-            78.6,
-            82.896
+            81.755,
+            85.807
           ],
           "audio_bi": [
-            167.04,
-            175.656
+            164.811,
+            172.834
           ]
         },
         {
@@ -334,16 +334,16 @@
           "en_chunked": "Narrow your daily priorities / down to three clear tasks, / and limit product research / to three solid candidates.",
           "zh": "把每天的核心要务压缩到清晰的三件事，买东西做功课时也只留三个靠谱备选。",
           "audio_en": [
-            92.76,
-            99.6
+            88.547,
+            94.894
           ],
           "audio_zh": [
-            82.896,
-            88.416
+            86.027,
+            91.651
           ],
           "audio_bi": [
-            175.656,
-            188.016
+            173.054,
+            185.155
           ]
         },
         {
@@ -351,16 +351,16 @@
           "en_chunked": "Even when you help / clients or teammates decide, / offering three clear options / beats dumping ten raw ideas on them.",
           "zh": "哪怕是帮客户或同事做决策，给出三个清晰的方案，也远胜过一股脑儿甩过去十个粗糙点子。",
           "audio_en": [
-            99.6,
-            106.608
+            95.114,
+            101.638
           ],
           "audio_zh": [
-            88.416,
-            94.608
+            91.871,
+            97.999
           ],
           "audio_bi": [
-            188.016,
-            201.216
+            185.375,
+            198.157
           ]
         },
         {
@@ -368,16 +368,16 @@
           "en_chunked": "True freedom rarely comes / from endless options; / it comes from trimming the noise / so you can move.",
           "zh": "真正的自由很少来自无穷无尽的选项，而是来自剪除杂音之后，你终于能够轻装前行。",
           "audio_en": [
-            106.608,
-            112.008
+            101.858,
+            106.766
           ],
           "audio_zh": [
-            94.608,
-            100.224
+            98.219,
+            104.375
           ],
           "audio_bi": [
-            201.216,
-            212.232
+            198.377,
+            209.571
           ]
         }
       ]
@@ -392,16 +392,16 @@
       "example_en": "Many of us grow up believing that working longer hours guarantees better output.",
       "example_zh": "我们很多人从小以为，熬更长的时间就一定能换来更好的产出。",
       "audio_bi_en": [
-        214.104,
-        216.024
+        210.872,
+        211.989
       ],
       "audio_bi_example_en": [
-        219.432,
-        223.992
+        215.409,
+        219.478
       ],
       "audio_bi": [
-        214.104,
-        223.992
+        210.872,
+        219.478
       ]
     },
     {
@@ -412,16 +412,16 @@
       "example_en": "Checking notifications every five minutes quietly drains our mental energy.",
       "example_zh": "每五分钟看一眼消息弹窗，会在不知不觉中榨干我们的脑力。",
       "audio_bi_en": [
-        223.992,
-        225.768
+        219.698,
+        220.988
       ],
       "audio_bi_example_en": [
-        227.64,
-        232.368
+        223.086,
+        227.332
       ],
       "audio_bi": [
-        223.992,
-        232.368
+        219.698,
+        227.332
       ]
     },
     {
@@ -432,16 +432,16 @@
       "example_en": "When hiring for a key role, cut the list before you try to choose.",
       "example_zh": "为关键岗位招人时，先筛掉不匹配的简历，再做深度比较。",
       "audio_bi_en": [
-        232.368,
-        234.72
+        227.552,
+        229.412
       ],
       "audio_bi_example_en": [
-        236.736,
-        240.6
+        231.547,
+        234.916
       ],
       "audio_bi": [
-        232.368,
-        240.6
+        227.552,
+        234.916
       ]
     },
     {
@@ -452,16 +452,16 @@
       "example_en": "Let's narrow these twelve campaign slogans down to our top three favorites.",
       "example_zh": "咱们把这十二条宣传口号精简到大家最看好的三条吧。",
       "audio_bi_en": [
-        240.6,
-        242.472
+        235.136,
+        236.196
       ],
       "audio_bi_example_en": [
-        244.848,
-        249.288
+        238.567,
+        242.491
       ],
       "audio_bi": [
-        240.6,
-        249.288
+        235.136,
+        242.491
       ]
     },
     {
@@ -472,16 +472,16 @@
       "example_en": "A great editor knows how to trim the noise so the core message shines.",
       "example_zh": "优秀的编辑懂得剪除冗余杂音，让核心观点真正发光。",
       "audio_bi_en": [
-        249.288,
-        251.16
+        242.711,
+        243.574
       ],
       "audio_bi_example_en": [
-        253.176,
-        257.16
+        245.681,
+        249.169
       ],
       "audio_bi": [
-        249.288,
-        257.16
+        242.711,
+        249.169
       ]
     }
   ],
@@ -676,6 +676,7 @@
       "chunk": "trimming the noise（剪除冗余杂音）"
     }
   },
-  "zh_voice": "zh-CN-YunyangNeural",
-  "zh_rate": "1.3x"
+  "zh_voice": "zh-CN-YunxiNeural",
+  "zh_rate": "+18%",
+  "audio_profile": "studio-v2-40k"
 }

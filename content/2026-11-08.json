@@ -63,16 +63,16 @@
           "en_chunked": "Imagine you pay fifteen dollars / for a movie ticket / on a sunny Sunday afternoon.",
           "zh": "想象在一个阳光明媚的周日下午，你花十五美元买了张电影票。",
           "audio_en": [
-            4.368,
-            8.88
+            4.185,
+            8.214
           ],
           "audio_zh": [
-            4.848,
-            9.24
+            5.793,
+            10.429
           ],
           "audio_bi": [
-            9.216,
-            18.12
+            9.809,
+            18.603
           ]
         },
         {
@@ -80,16 +80,16 @@
           "en_chunked": "Twenty minutes in, / the plot makes no sense / and the acting / is painful to watch.",
           "zh": "刚看二十分钟，你就发现剧情不知所云，演技更是尴尬到脚趾扣地。",
           "audio_en": [
-            8.88,
-            13.704
+            8.434,
+            12.764
           ],
           "audio_zh": [
-            9.24,
-            14.208
+            10.649,
+            16.144
           ],
           "audio_bi": [
-            18.12,
-            27.912
+            18.823,
+            28.778
           ]
         },
         {
@@ -97,16 +97,16 @@
           "en_chunked": "Clearly, / walking out into the sunshine / would make your afternoon / much happier.",
           "zh": "很明显，现在起身走到外面的阳光下，整个下午都会愉快得多。",
           "audio_en": [
-            13.704,
-            18.36
+            12.984,
+            17.15
           ],
           "audio_zh": [
-            14.208,
-            18.504
+            16.364,
+            20.995
           ],
           "audio_bi": [
-            27.912,
-            36.864
+            28.998,
+            37.925
           ]
         },
         {
@@ -114,16 +114,16 @@
           "en_chunked": "Yet strangely, / most of us stay glued / to the dark seat / and suffer through two full hours.",
           "zh": "可奇怪的是，大多数人还是像被胶水粘在黑漆漆的座位上一样，硬生生煎熬满两个小时。",
           "audio_en": [
-            18.36,
-            23.64
+            17.37,
+            22.168
           ],
           "audio_zh": [
-            18.504,
-            24.36
+            21.215,
+            26.87
           ],
           "audio_bi": [
-            36.864,
-            48.0
+            38.145,
+            48.727
           ]
         },
         {
@@ -131,16 +131,16 @@
           "en_chunked": "We tell ourselves / we cannot waste the ticket / we already bought.",
           "zh": "我们在心里安慰自己：票都买了，半途走掉多浪费。",
           "audio_en": [
-            23.64,
-            27.264
+            22.388,
+            25.516
           ],
           "audio_zh": [
-            24.36,
-            27.888
+            27.09,
+            30.664
           ],
           "audio_bi": [
-            48.0,
-            55.152
+            48.947,
+            55.78
           ]
         },
         {
@@ -148,16 +148,16 @@
           "en_chunked": "In trying to rescue / fifteen lost dollars, / we throw away / two priceless hours on top of it.",
           "zh": "结果为了“抢救”那十五块早就花出去的钱，我们反而又白白搭上了两小时宝贵的周末时光。",
           "audio_en": [
-            27.264,
-            32.832
+            25.736,
+            30.82
           ],
           "audio_zh": [
-            27.888,
-            33.552
+            30.884,
+            36.416
           ],
           "audio_bi": [
-            55.152,
-            66.384
+            56.0,
+            66.746
           ]
         }
       ]
@@ -173,16 +173,16 @@
           "en_chunked": "Behavioral economists / like Nobel winner Richard Thaler / call this mental glitch / the sunk cost trap.",
           "zh": "诺贝尔奖得主理查德·塞勒等行为经济学家，把大脑的这个思维漏洞称作“沉没成本陷阱”。",
           "audio_en": [
-            32.832,
-            38.664
+            31.04,
+            36.376
           ],
           "audio_zh": [
-            33.552,
-            39.792
+            36.636,
+            42.536
           ],
           "audio_bi": [
-            66.384,
-            78.456
+            66.966,
+            78.332
           ]
         },
         {
@@ -190,16 +190,16 @@
           "en_chunked": "A sunk cost is any money, / time, or effort / you have already spent / and can never get back.",
           "zh": "所谓沉没成本，就是那些你已经花出去、无论如何都收不回来的金钱、时间或心血。",
           "audio_en": [
-            38.664,
-            44.664
+            36.596,
+            42.114
           ],
           "audio_zh": [
-            39.792,
-            45.84
+            42.756,
+            49.571
           ],
           "audio_bi": [
-            78.456,
-            90.504
+            78.552,
+            91.015
           ]
         },
         {
@@ -207,16 +207,16 @@
           "en_chunked": "Whether you leave the theater now / or sit until the credits roll, / that fifteen-dollar ticket money / is gone forever.",
           "zh": "不管你现在转身走出影院，还是硬坐到片尾字幕滚完，那十五美元票钱都已经彻底回不来了。",
           "audio_en": [
-            44.664,
-            51.48
+            42.334,
+            48.659
           ],
           "audio_zh": [
-            45.84,
-            51.888
+            49.791,
+            55.961
           ],
           "audio_bi": [
-            90.504,
-            103.368
+            91.235,
+            103.86
           ]
         },
         {
@@ -224,16 +224,16 @@
           "en_chunked": "The only real choice / left on the table / is how you spend / the next ninety minutes.",
           "zh": "眼下摆在桌面上的唯一真选择，其实是你打算怎么度过接下来的九十分钟。",
           "audio_en": [
-            51.48,
-            55.992
+            48.879,
+            52.905
           ],
           "audio_zh": [
-            51.888,
-            56.688
+            56.181,
+            60.584
           ],
           "audio_bi": [
-            103.368,
-            112.68
+            104.08,
+            112.639
           ]
         },
         {
@@ -241,16 +241,16 @@
           "en_chunked": "Sadly, / this same trap shows up / far beyond movie seats / in our daily lives.",
           "zh": "遗憾的是，在日常生活里，同样的陷阱远远不止出现在电影院的座椅上。",
           "audio_en": [
-            55.992,
-            60.768
+            53.125,
+            57.429
           ],
           "audio_zh": [
-            56.688,
-            61.608
+            60.804,
+            66.042
           ],
           "audio_bi": [
-            112.68,
-            122.376
+            112.859,
+            122.531
           ]
         },
         {
@@ -258,16 +258,16 @@
           "en_chunked": "People pour years / into a dead-end project / or an unhappy career / simply because they already invested so much.",
           "zh": "很多人把几年光阴砸进一个没出路的项目或痛苦的职业里，仅仅因为“前面已经投入太多了”。",
           "audio_en": [
-            60.768,
-            67.344
+            57.649,
+            63.736
           ],
           "audio_zh": [
-            61.608,
-            67.128
+            66.262,
+            71.67
           ],
           "audio_bi": [
-            122.376,
-            134.472
+            122.751,
+            134.376
           ]
         },
         {
@@ -275,16 +275,16 @@
           "en_chunked": "What pins us down / is rarely thrift; / it is the painful fear / of admitting our earlier choice / missed the mark.",
           "zh": "真正把我们死死钉在原地的很少是节俭，而是不敢承认自己当初看走了眼。",
           "audio_en": [
-            67.344,
-            73.704
+            63.956,
+            69.821
           ],
           "audio_zh": [
-            67.128,
-            72.432
+            71.89,
+            77.361
           ],
           "audio_bi": [
-            134.472,
-            146.136
+            134.596,
+            146.062
           ]
         }
       ]
@@ -300,16 +300,16 @@
           "en_chunked": "To escape this trap, / run a quick zero-base reset / whenever you feel stuck.",
           "zh": "想要跳出这个陷阱，每当你骑虎难下时，不妨做一次快速的“零基重置”。",
           "audio_en": [
-            73.704,
-            78.312
+            70.041,
+            74.158
           ],
           "audio_zh": [
-            72.432,
-            77.04
+            77.581,
+            82.135
           ],
           "audio_bi": [
-            146.136,
-            155.352
+            146.282,
+            155.084
           ]
         },
         {
@@ -317,16 +317,16 @@
           "en_chunked": "Wipe the past slate clean / and ask yourself / one sharp question.",
           "zh": "把过去的账本彻底清零，只问自己一个锋利的问题。",
           "audio_en": [
-            78.312,
-            82.224
+            74.378,
+            77.796
           ],
           "audio_zh": [
-            77.04,
-            80.616
+            82.355,
+            85.671
           ],
           "audio_bi": [
-            155.352,
-            162.84
+            155.304,
+            162.167
           ]
         },
         {
@@ -334,16 +334,16 @@
           "en_chunked": "If I had invested nothing yet, / knowing what I know today, / would I buy into this / right now?",
           "zh": "“假设我之前一分钱、一分钟都没投过，凭我今天看到的真实情况，我现在还会掏钱入场吗？”",
           "audio_en": [
-            82.224,
-            87.312
+            78.016,
+            82.633
           ],
           "audio_zh": [
-            80.616,
-            86.184
+            85.891,
+            91.397
           ],
           "audio_bi": [
-            162.84,
-            173.496
+            162.387,
+            172.64
           ]
         },
         {
@@ -351,16 +351,16 @@
           "en_chunked": "If the honest answer is no, / staying longer is not persistence; / it is just a slow tax / on your future.",
           "zh": "如果诚实的答案是“不会”，那继续耗着就不是坚持，而是在对你的未来慢性征税。",
           "audio_en": [
-            87.312,
-            93.6
+            82.853,
+            88.648
           ],
           "audio_zh": [
-            86.184,
-            91.656
+            91.617,
+            97.33
           ],
           "audio_bi": [
-            173.496,
-            185.256
+            172.86,
+            184.498
           ]
         },
         {
@@ -368,16 +368,16 @@
           "en_chunked": "Walking away early / does not mean you failed; / it means you just got wiser.",
           "zh": "提早离场并不代表你失败了，它只说明你比昨天更清醒了。",
           "audio_en": [
-            93.6,
-            98.232
+            88.868,
+            93.006
           ],
           "audio_zh": [
-            91.656,
-            95.688
+            97.55,
+            101.661
           ],
           "audio_bi": [
-            185.256,
-            193.92
+            184.718,
+            193.097
           ]
         },
         {
@@ -385,16 +385,16 @@
           "en_chunked": "You cannot refund yesterday's ticket, / so stop paying for it / with the rest of your afternoon.",
           "zh": "你退不回昨天的那张旧船票，就别再拿今天剩下的好时光继续替它买单。",
           "audio_en": [
-            98.232,
-            103.44
+            93.226,
+            97.96
           ],
           "audio_zh": [
-            95.688,
-            100.344
+            101.881,
+            106.142
           ],
           "audio_bi": [
-            193.92,
-            203.784
+            193.317,
+            202.442
           ]
         }
       ]
@@ -409,16 +409,16 @@
       "example_en": "In trying to rescue an old codebase, we threw away three months of launch time on top of it.",
       "example_zh": "为了挽救那套老旧代码，我们反而又白白搭进去了三个月的上线窗口期。",
       "audio_bi_en": [
-        205.656,
-        209.064
+        203.75,
+        206.664
       ],
       "audio_bi_example_en": [
-        213.024,
-        218.472
+        210.652,
+        215.604
       ],
       "audio_bi": [
-        205.656,
-        218.472
+        203.75,
+        215.604
       ]
     },
     {
@@ -429,16 +429,16 @@
       "example_en": "What pins us down is rarely lack of skill; it is fear of looking clumsy at first.",
       "example_zh": "真正困住我们的很少是能力不足，而是害怕刚开始显得笨拙。",
       "audio_bi_en": [
-        218.472,
-        221.592
+        215.824,
+        218.44
       ],
       "audio_bi_example_en": [
-        224.904,
-        229.992
+        222.012,
+        226.598
       ],
       "audio_bi": [
-        218.472,
-        229.992
+        215.824,
+        226.598
       ]
     },
     {
@@ -449,16 +449,16 @@
       "example_en": "Ask the team: knowing what we know today, would we buy into this feature right now?",
       "example_zh": "问问团队：凭我们今天了解的真实反馈，现在还会立项做这个功能吗？",
       "audio_bi_en": [
-        229.992,
-        233.232
+        226.818,
+        229.57
       ],
       "audio_bi_example_en": [
-        237.048,
-        241.704
+        233.78,
+        237.947
       ],
       "audio_bi": [
-        229.992,
-        241.704
+        226.818,
+        237.947
       ]
     },
     {
@@ -469,16 +469,16 @@
       "example_en": "Keeping a broken product line alive is not persistence; it is a slow tax on our best engineers.",
       "example_zh": "硬保一条跑不通的产品线不是坚持，而是在慢性消耗我们最优秀的工程师。",
       "audio_bi_en": [
-        241.704,
-        246.24
+        238.167,
+        242.206
       ],
       "audio_bi_example_en": [
-        249.648,
-        255.96
+        245.866,
+        251.691
       ],
       "audio_bi": [
-        241.704,
-        255.96
+        238.167,
+        251.691
       ]
     },
     {
@@ -489,16 +489,16 @@
       "example_en": "You cannot refund yesterday's mistake, so stop paying for it with tonight's sleep.",
       "example_zh": "昨天的失误已经无法撤回，就别再拿今晚的睡眠继续替它买单了。",
       "audio_bi_en": [
-        255.96,
-        260.16
+        251.911,
+        255.336
       ],
       "audio_bi_example_en": [
-        263.352,
-        268.224
+        258.646,
+        263.021
       ],
       "audio_bi": [
-        255.96,
-        268.224
+        251.911,
+        263.021
       ]
     }
   ],
@@ -684,6 +684,7 @@
       "chunk": "refund yesterday's ticket（退回昨天的旧票）"
     }
   },
-  "zh_voice": "zh-CN-YunyangNeural",
-  "zh_rate": "1.3x"
+  "zh_voice": "zh-CN-YunxiNeural",
+  "zh_rate": "+18%",
+  "audio_profile": "studio-v2-40k"
 }

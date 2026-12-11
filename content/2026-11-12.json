@@ -63,16 +63,16 @@
           "en_chunked": "Have you ever prepared / ten strong reasons for a meeting, / only to watch people / forget all of them?",
           "zh": "你有没有过这样的经历：为一场会精心准备了十条过硬的理由，结果散会后大家一条也没记住？",
           "audio_en": [
-            4.176,
-            9.216
+            3.987,
+            8.539
           ],
           "audio_zh": [
-            4.104,
-            10.032
+            5.119,
+            11.427
           ],
           "audio_bi": [
-            8.28,
-            19.248
+            8.936,
+            19.926
           ]
         },
         {
@@ -80,16 +80,16 @@
           "en_chunked": "When we care deeply about an idea, / we feel a strong urge / to share every single detail.",
           "zh": "每当我们格外看重一个想法，心里总会涌起一股冲动，恨不得把每一个细节都掏出来讲透。",
           "audio_en": [
-            9.216,
-            14.568
+            8.759,
+            13.634
           ],
           "audio_zh": [
-            10.032,
-            15.888
+            11.647,
+            17.155
           ],
           "audio_bi": [
-            19.248,
-            30.456
+            20.146,
+            30.659
           ]
         },
         {
@@ -97,16 +97,16 @@
           "en_chunked": "We pile fact upon fact, / hoping that more evidence / will build stronger trust.",
           "zh": "我们把事实一层层往上堆，指望论据越厚，别人就越信服。",
           "audio_en": [
-            14.568,
-            19.608
+            13.854,
+            18.393
           ],
           "audio_zh": [
-            15.888,
-            19.944
+            17.375,
+            21.265
           ],
           "audio_bi": [
-            30.456,
-            39.552
+            30.879,
+            39.438
           ]
         },
         {
@@ -114,16 +114,16 @@
           "en_chunked": "On the surface, / a ten-point list looks / thorough and convincing.",
           "zh": "表面上看，列满十条的清单显得既周全又有说服力。",
           "audio_en": [
-            19.608,
-            23.736
+            18.613,
+            22.276
           ],
           "audio_zh": [
-            19.944,
-            23.544
+            21.485,
+            25.41
           ],
           "audio_bi": [
-            39.552,
-            47.28
+            39.658,
+            47.376
           ]
         },
         {
@@ -131,16 +131,16 @@
           "en_chunked": "In reality, / human working memory acts like / a tiny desk / rather than a giant warehouse.",
           "zh": "但实际上，人类的工作记忆更像一张窄小的书桌，而不是一座巨大的仓库。",
           "audio_en": [
-            23.736,
-            29.136
+            22.496,
+            27.385
           ],
           "audio_zh": [
-            23.544,
-            28.488
+            25.63,
+            30.756
           ],
           "audio_bi": [
-            47.28,
-            57.624
+            47.596,
+            57.741
           ]
         },
         {
@@ -148,16 +148,16 @@
           "en_chunked": "Once you drop a fourth or fifth item / onto that desk, / the earlier ones / quietly slide onto the floor.",
           "zh": "一旦你往桌上硬塞第四件、第五件东西，前面摆好的内容就会悄无声息地滑落到地上。",
           "audio_en": [
-            29.136,
-            35.76
+            27.605,
+            33.721
           ],
           "audio_zh": [
-            28.488,
-            34.296
+            30.976,
+            36.83
           ],
           "audio_bi": [
-            57.624,
-            70.056
+            57.961,
+            70.061
           ]
         }
       ]
@@ -173,16 +173,16 @@
           "en_chunked": "Writers and speakers / call the cure for this overload / the Rule of Three.",
           "zh": "写作者和演讲高手把破解这种信息过载的良方，称为“三法则”。",
           "audio_en": [
-            35.76,
-            39.84
+            33.941,
+            37.556
           ],
           "audio_zh": [
-            34.296,
-            38.688
+            37.05,
+            41.283
           ],
           "audio_bi": [
-            70.056,
-            78.528
+            70.281,
+            78.259
           ]
         },
         {
@@ -190,16 +190,16 @@
           "en_chunked": "Three is the smallest number needed / to form a clear, memorable pattern / in our minds.",
           "zh": "“三”，是在我们脑海中形成清晰、好记规律所需的最小数字。",
           "audio_en": [
-            39.84,
-            44.976
+            37.776,
+            42.385
           ],
           "audio_zh": [
-            38.688,
-            43.176
+            41.503,
+            46.523
           ],
           "audio_bi": [
-            78.528,
-            88.152
+            78.479,
+            88.239
           ]
         },
         {
@@ -207,16 +207,16 @@
           "en_chunked": "One point feels like a random claim, / and two points invite / an endless debate between two sides.",
           "zh": "只讲一点，听起来像随口独断；讲出两点，又容易让人陷入非此即彼的拉锯争论。",
           "audio_en": [
-            44.976,
-            51.0
+            42.605,
+            48.157
           ],
           "audio_zh": [
-            43.176,
-            48.768
+            46.743,
+            52.309
           ],
           "audio_bi": [
-            88.152,
-            99.768
+            88.459,
+            99.707
           ]
         },
         {
@@ -224,16 +224,16 @@
           "en_chunked": "Yet three points click together / into a complete rhythm: / beginning, middle, and end.",
           "zh": "唯独三个点，能严丝合缝地扣成一段完整的韵律：有起、有承、有合。",
           "audio_en": [
-            51.0,
-            56.616
+            48.377,
+            53.512
           ],
           "audio_zh": [
-            48.768,
-            53.856
+            52.529,
+            58.155
           ],
           "audio_bi": [
-            99.768,
-            110.472
+            99.927,
+            110.817
           ]
         },
         {
@@ -241,16 +241,16 @@
           "en_chunked": "That is why classic stories / feature three wishes, / and why Steve Jobs introduced the first iPhone / as just three products in one.",
           "zh": "正因如此，经典童话总有三个愿望，而乔布斯当年发布初代 iPhone 时，也只把它定义为“三件产品合而为一”。",
           "audio_en": [
-            56.616,
-            64.32
+            53.732,
+            60.958
           ],
           "audio_zh": [
-            53.856,
-            60.84
+            58.375,
+            65.487
           ],
           "audio_bi": [
-            110.472,
-            125.16
+            111.037,
+            125.505
           ]
         },
         {
@@ -258,16 +258,16 @@
           "en_chunked": "He skipped dozens of technical features / so the audience would carry / three vivid images home.",
           "zh": "他主动舍弃了几十项技术参数，只为让台下观众把三个鲜活的画面稳稳带回家。",
           "audio_en": [
-            64.32,
-            69.624
+            61.178,
+            66.006
           ],
           "audio_zh": [
-            60.84,
-            66.504
+            65.707,
+            71.333
           ],
           "audio_bi": [
-            125.16,
-            136.128
+            125.725,
+            136.309
           ]
         }
       ]
@@ -283,16 +283,16 @@
           "en_chunked": "Next time you write an email / or pitch a plan, / force yourself to group everything / into three buckets.",
           "zh": "下次写邮件或汇报方案时，不妨强迫自己把所有内容装进三个“篮子”里。",
           "audio_en": [
-            69.624,
-            75.648
+            66.226,
+            71.78
           ],
           "audio_zh": [
-            66.504,
-            71.496
+            71.553,
+            76.111
           ],
           "audio_bi": [
-            136.128,
-            147.144
+            136.529,
+            146.771
           ]
         },
         {
@@ -300,16 +300,16 @@
           "en_chunked": "If you have seven messy updates, / cluster them under three clear headlines: / what worked, what broke, / and what comes next.",
           "zh": "哪怕手头有七件零散进展，也能归拢到三个清晰的标题下：跑通了什么、卡在了哪里、下一步怎么干。",
           "audio_en": [
-            75.648,
-            83.304
+            72.0,
+            79.158
           ],
           "audio_zh": [
-            71.496,
-            77.928
+            76.331,
+            83.331
           ],
           "audio_bi": [
-            147.144,
-            161.232
+            146.991,
+            161.279
           ]
         },
         {
@@ -317,16 +317,16 @@
           "en_chunked": "Cutting your fourth point / feels painful at first / because it took real effort to find.",
           "zh": "亲手砍掉第四个论点起初确实心疼，毕竟那也是你费心找出来的成果。",
           "audio_en": [
-            83.304,
-            88.032
+            79.378,
+            83.62
           ],
           "audio_zh": [
-            77.928,
-            82.752
+            83.551,
+            88.754
           ],
           "audio_bi": [
-            161.232,
-            170.784
+            161.499,
+            171.074
           ]
         },
         {
@@ -334,16 +334,16 @@
           "en_chunked": "However, / restraint is what gives / your remaining words / their sharp edge.",
           "zh": "然而，恰恰是这种克制，才赋予了留存话语穿透人心的锋芒。",
           "audio_en": [
-            88.032,
-            92.28
+            83.84,
+            87.62
           ],
           "audio_zh": [
-            82.752,
-            87.096
+            88.974,
+            93.658
           ],
           "audio_bi": [
-            170.784,
-            179.376
+            171.294,
+            179.888
           ]
         },
         {
@@ -351,16 +351,16 @@
           "en_chunked": "Never measure a talk / by how much you pack onto the screen; / measure it by what survives / after the room empties.",
           "zh": "永远别用往屏幕上塞了多少字来衡量一场表达，而要看人走茶凉后，听众脑子里还留下什么。",
           "audio_en": [
-            92.28,
-            98.544
+            87.84,
+            93.613
           ],
           "audio_zh": [
-            87.096,
-            93.36
+            93.878,
+            100.153
           ],
           "audio_bi": [
-            179.376,
-            191.904
+            180.108,
+            192.286
           ]
         },
         {
@@ -368,16 +368,16 @@
           "en_chunked": "Three clear points / that people remember / will always beat / ten brilliant points / they instantly forget.",
           "zh": "让人牢牢记住的三个清晰要点，永远胜过转头就忘的十个绝妙高论。",
           "audio_en": [
-            98.544,
-            104.208
+            93.833,
+            98.989
           ],
           "audio_zh": [
-            93.36,
-            98.112
+            100.373,
+            104.981
           ],
           "audio_bi": [
-            191.904,
-            202.32
+            192.506,
+            202.4
           ]
         }
       ]
@@ -392,16 +392,16 @@
       "example_en": "Have you ever worked through lunch, only to make twice as many mistakes at three o'clock?",
       "example_zh": "你是否曾经不吃午饭连轴转，结果下午三点反而错漏百出？",
       "audio_bi_en": [
-        204.192,
-        206.352
+        203.699,
+        205.38
       ],
       "audio_bi_example_en": [
-        208.872,
-        213.384
+        208.057,
+        212.083
       ],
       "audio_bi": [
-        204.192,
-        213.384
+        203.699,
+        212.083
       ]
     },
     {
@@ -412,16 +412,16 @@
       "example_en": "Attention acts like a spotlight rather than a floodlight.",
       "example_zh": "注意力更像一束聚光灯，而不是照亮全场的探照灯。",
       "audio_bi_en": [
-        213.384,
-        215.256
+        212.303,
+        213.64
       ],
       "audio_bi_example_en": [
-        217.752,
-        221.088
+        216.155,
+        218.988
       ],
       "audio_bi": [
-        213.384,
-        221.088
+        212.303,
+        218.988
       ]
     },
     {
@@ -432,16 +432,16 @@
       "example_en": "In product design, restraint is what gives the core feature its sharp edge.",
       "example_zh": "做产品设计时，正是克制才让核心功能展现出锐利的优势。",
       "audio_bi_en": [
-        221.088,
-        223.896
+        219.208,
+        221.548
       ],
       "audio_bi_example_en": [
-        226.488,
-        231.0
+        224.583,
+        228.618
       ],
       "audio_bi": [
-        221.088,
-        231.0
+        219.208,
+        228.618
       ]
     },
     {
@@ -452,16 +452,16 @@
       "example_en": "Let's keep our Friday sync short: what worked, what broke, and what comes next.",
       "example_zh": "咱们周五同步会简短点：只讲成了什么、卡在哪儿、接下来怎么干。",
       "audio_bi_en": [
-        231.0,
-        234.288
+        228.838,
+        231.624
       ],
       "audio_bi_example_en": [
-        236.904,
-        242.256
+        234.252,
+        239.12
       ],
       "audio_bi": [
-        231.0,
-        242.256
+        228.838,
+        239.12
       ]
     },
     {
@@ -472,16 +472,16 @@
       "example_en": "Never measure a workday by hours logged; measure it by problems solved.",
       "example_zh": "永远别用坐班时长来衡量一天的工作，而要用解决了多少问题来衡量。",
       "audio_bi_en": [
-        242.256,
-        244.992
+        239.34,
+        241.372
       ],
       "audio_bi_example_en": [
-        248.328,
-        252.96
+        245.147,
+        249.286
       ],
       "audio_bi": [
-        242.256,
-        252.96
+        239.34,
+        249.286
       ]
     }
   ],
@@ -685,6 +685,7 @@
       "chunk": "what survives after the room empties（散场后留存下来的内容）"
     }
   },
-  "zh_voice": "zh-CN-YunyangNeural",
-  "zh_rate": "1.3x"
+  "zh_voice": "zh-CN-YunxiNeural",
+  "zh_rate": "+18%",
+  "audio_profile": "studio-v2-40k"
 }

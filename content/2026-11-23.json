@@ -63,16 +63,16 @@
           "en_chunked": "Every January, / millions of us set grand goals / like running five kilometers daily / or reading fifty books a year.",
           "zh": "每年一月，成百上千万的人都会立下宏伟目标，比如每天跑五公里，或者一年读完五十本书。",
           "audio_en": [
-            3.792,
-            10.704
+            3.621,
+            10.034
           ],
           "audio_zh": [
-            5.904,
-            12.168
+            6.738,
+            13.333
           ],
           "audio_bi": [
-            9.696,
-            22.872
+            10.19,
+            23.327
           ]
         },
         {
@@ -80,16 +80,16 @@
           "en_chunked": "For the first two evenings, / pure excitement carries us / through the hard work.",
           "zh": "头两个晚上，纯粹的新鲜劲儿还能推着我们咬牙坚持。",
           "audio_en": [
-            10.704,
-            15.048
+            10.254,
+            14.112
           ],
           "audio_zh": [
-            12.168,
-            15.984
+            13.553,
+            17.446
           ],
           "audio_bi": [
-            22.872,
-            31.032
+            23.547,
+            31.428
           ]
         },
         {
@@ -97,16 +97,16 @@
           "en_chunked": "Then a long workday hits, / energy drops to zero, / and an hour at the gym / feels like climbing a mountain.",
           "zh": "可一旦遇上漫长的加班，精力跌到谷底，去健身房练一小时就像爬大山一样沉重。",
           "audio_en": [
-            15.048,
-            21.192
+            14.332,
+            19.992
           ],
           "audio_zh": [
-            15.984,
-            21.576
+            17.666,
+            23.281
           ],
           "audio_bi": [
-            31.032,
-            42.768
+            31.648,
+            43.053
           ]
         },
         {
@@ -114,16 +114,16 @@
           "en_chunked": "We skip once, / feel guilty twice, / and quietly abandon the plan / by the end of the month.",
           "zh": "断更一次，内疚两次，不到月底，整份计划就悄无声息地吃灰了。",
           "audio_en": [
-            21.192,
-            26.736
+            20.212,
+            25.259
           ],
           "audio_zh": [
-            21.576,
-            26.184
+            23.501,
+            28.223
           ],
           "audio_bi": [
-            42.768,
-            52.92
+            43.273,
+            53.172
           ]
         },
         {
@@ -131,16 +131,16 @@
           "en_chunked": "Most people blame weak willpower / for quitting so early.",
           "zh": "大多数人总把半途而废怪罪于自己意志力太薄弱。",
           "audio_en": [
-            26.736,
-            30.168
+            25.479,
+            28.452
           ],
           "audio_zh": [
-            26.184,
-            29.904
+            28.443,
+            32.126
           ],
           "audio_bi": [
-            52.92,
-            60.072
+            53.392,
+            60.178
           ]
         },
         {
@@ -148,16 +148,16 @@
           "en_chunked": "In truth, / the habit failed / because the starting line demanded / way too much effort on a tired day.",
           "zh": "但真相是，习惯之所以夭折，是因为起跑线在疲惫的日子里索要了太高的启动成本。",
           "audio_en": [
-            30.168,
-            35.832
+            28.672,
+            33.882
           ],
           "audio_zh": [
-            29.904,
-            35.52
+            32.346,
+            38.109
           ],
           "audio_bi": [
-            60.072,
-            71.352
+            60.398,
+            71.502
           ]
         }
       ]
@@ -173,16 +173,16 @@
           "en_chunked": "In Atomic Habits, / writer James Clear offers / a surprisingly gentle fix / called the Two-Minute Rule.",
           "zh": "在《掌控习惯》一书中，作家詹姆斯·克利尔提出了一剂出奇温和的解药，叫做“两分钟法则”。",
           "audio_en": [
-            35.832,
-            41.712
+            34.102,
+            39.499
           ],
           "audio_zh": [
-            35.52,
-            41.4
+            38.33,
+            44.755
           ],
           "audio_bi": [
-            71.352,
-            83.112
+            71.722,
+            83.674
           ]
         },
         {
@@ -190,16 +190,16 @@
           "en_chunked": "Whenever you build a new habit, / shrink its opening move / until it takes less than two minutes / to finish.",
           "zh": "每当你培养一个新习惯，把它的起手动作不断缩小，直到两分钟之内就能轻松做完。",
           "audio_en": [
-            41.712,
-            47.4
+            39.719,
+            44.919
           ],
           "audio_zh": [
-            41.4,
-            46.92
+            44.975,
+            50.533
           ],
           "audio_bi": [
-            83.112,
-            94.32
+            83.894,
+            94.782
           ]
         },
         {
@@ -207,16 +207,16 @@
           "en_chunked": "Reading thirty pages tonight / becomes reading just one page / before turning off the lamp.",
           "zh": "“今晚读三十页书”，缩减成“关灯睡觉前只读一页”。",
           "audio_en": [
-            47.4,
-            52.608
+            45.139,
+            49.854
           ],
           "audio_zh": [
-            46.92,
-            50.64
+            50.753,
+            54.516
           ],
           "audio_bi": [
-            94.32,
-            103.248
+            95.002,
+            103.61
           ]
         },
         {
@@ -224,16 +224,16 @@
           "en_chunked": "Running five kilometers after work / becomes putting on your running shoes / and stepping outside the door.",
           "zh": "“下班跑五公里”，缩减成“换好跑鞋、系上鞋带走出家门”。",
           "audio_en": [
-            52.608,
-            58.32
+            50.074,
+            55.301
           ],
           "audio_zh": [
-            50.64,
-            54.696
+            54.736,
+            58.678
           ],
           "audio_bi": [
-            103.248,
-            113.016
+            103.83,
+            113.129
           ]
         },
         {
@@ -241,16 +241,16 @@
           "en_chunked": "At first glance, / tying your running shoes / without actually running a step / sounds almost silly.",
           "zh": "乍听起来，只系好跑鞋却连一步都不规定跑，简直像在自欺欺人。",
           "audio_en": [
-            58.32,
-            63.96
+            55.521,
+            60.687
           ],
           "audio_zh": [
-            54.696,
-            59.568
+            58.898,
+            63.932
           ],
           "audio_bi": [
-            113.016,
-            123.528
+            113.349,
+            123.679
           ]
         },
         {
@@ -258,16 +258,16 @@
           "en_chunked": "Yet Clear points out a simple truth: / a new habit must exist / in your daily routine / before you can ever improve it.",
           "zh": "但克利尔点破了一个朴素的真相：一个新习惯必须先在日常作息里活下来，你才有机会去升级它。",
           "audio_en": [
-            63.96,
-            70.56
+            60.907,
+            67.02
           ],
           "audio_zh": [
-            59.568,
-            65.64
+            64.152,
+            70.268
           ],
           "audio_bi": [
-            123.528,
-            136.2
+            123.899,
+            136.258
           ]
         }
       ]
@@ -283,16 +283,16 @@
           "en_chunked": "Showing up for two minutes / keeps your identity alive / even on your busiest, hardest days.",
           "zh": "哪怕只是到场两分钟，也能在最忙最累的日子里，守住你对自己的身份认同。",
           "audio_en": [
-            70.56,
-            75.816
+            67.24,
+            72.002
           ],
           "audio_zh": [
-            65.64,
-            70.632
+            70.488,
+            75.474
           ],
           "audio_bi": [
-            136.2,
-            146.448
+            136.478,
+            146.355
           ]
         },
         {
@@ -300,16 +300,16 @@
           "en_chunked": "Once your shoes are laced / and fresh air hits your face, / jogging down the street / feels natural rather than forced.",
           "zh": "一旦鞋带系紧、晚风拂面，顺势沿着街角慢跑几步就会水到渠成，不再像受刑。",
           "audio_en": [
-            75.816,
-            82.392
+            72.222,
+            78.302
           ],
           "audio_zh": [
-            70.632,
-            76.44
+            75.694,
+            81.788
           ],
           "audio_bi": [
-            146.448,
-            158.832
+            146.575,
+            158.88
           ]
         },
         {
@@ -317,16 +317,16 @@
           "en_chunked": "Even if you walk right back home / after two minutes, / you still cast a real vote / for an active life.",
           "zh": "退一万步讲，哪怕两分钟后你转身回家，你也依然为“不放弃的自己”投下了真实一票。",
           "audio_en": [
-            82.392,
-            88.008
+            78.522,
+            83.666
           ],
           "audio_zh": [
-            76.44,
-            81.984
+            82.008,
+            88.005
           ],
           "audio_bi": [
-            158.832,
-            169.992
+            159.1,
+            170.372
           ]
         },
         {
@@ -334,16 +334,16 @@
           "en_chunked": "Master the art / of showing up small / before you worry about / impressive results.",
           "zh": "先练好“小步出场”的基本功，再去操心那些亮眼的成绩单。",
           "audio_en": [
-            88.008,
-            92.496
+            83.886,
+            87.87
           ],
           "audio_zh": [
-            81.984,
-            85.824
+            88.225,
+            91.672
           ],
           "audio_bi": [
-            169.992,
-            178.32
+            170.592,
+            178.152
           ]
         },
         {
@@ -351,16 +351,16 @@
           "en_chunked": "Lower the entry bar / until tired excuses / lose all their power.",
           "zh": "把入场门槛降到足够低，低到任何疲惫的借口都失去杀伤力。",
           "audio_en": [
-            92.496,
-            96.36
+            88.09,
+            91.456
           ],
           "audio_zh": [
-            85.824,
-            90.072
+            91.892,
+            95.96
           ],
           "audio_bi": [
-            178.32,
-            186.432
+            178.372,
+            185.936
           ]
         },
         {
@@ -368,16 +368,16 @@
           "en_chunked": "Make the first two minutes effortless, / and momentum will carry the rest.",
           "zh": "让前两分钟毫不费力，剩下的路，惯性自然会推着你走完。",
           "audio_en": [
-            96.36,
-            100.56
+            91.676,
+            95.392
           ],
           "audio_zh": [
-            90.072,
-            94.224
+            96.18,
+            100.234
           ],
           "audio_bi": [
-            186.432,
-            194.784
+            186.156,
+            194.056
           ]
         }
       ]
@@ -392,16 +392,16 @@
       "example_en": "People often blame weak willpower for late-night snacking when poor sleep is the real cause.",
       "example_zh": "人们常把熬夜吃宵夜怪罪于意志力差，其实睡眠不足才是真凶。",
       "audio_bi_en": [
-        196.656,
-        198.864
+        195.363,
+        196.816
       ],
       "audio_bi_example_en": [
-        200.928,
-        206.184
+        198.97,
+        203.735
       ],
       "audio_bi": [
-        196.656,
-        206.184
+        195.363,
+        203.735
       ]
     },
     {
@@ -412,16 +412,16 @@
       "example_en": "At first glance, writing just three sentences a day seems tiny. Yet it builds an unbroken habit.",
       "example_zh": "乍一看，每天只写三句话微不足道；然而它能帮你养成不断更的习惯。",
       "audio_bi_en": [
-        206.184,
-        208.704
+        203.955,
+        205.67
       ],
       "audio_bi_example_en": [
-        210.576,
-        217.032
+        207.489,
+        213.446
       ],
       "audio_bi": [
-        206.184,
-        217.032
+        203.955,
+        213.446
       ]
     },
     {
@@ -432,16 +432,16 @@
       "example_en": "Write a messy first draft today—a page must exist before you can ever improve it.",
       "example_zh": "今天先把粗糙的初稿写出来——文章得先存在，你才谈得上打磨它。",
       "audio_bi_en": [
-        217.032,
-        219.72
+        213.666,
+        215.851
       ],
       "audio_bi_example_en": [
-        222.264,
-        227.424
+        218.627,
+        223.292
       ],
       "audio_bi": [
-        217.032,
-        227.424
+        213.666,
+        223.292
       ]
     },
     {
@@ -452,16 +452,16 @@
       "example_en": "Every time you speak up in meetings, you cast a real vote for your confidence.",
       "example_zh": "每次你在会上主动开口，都是在为自己的自信投下真实一票。",
       "audio_bi_en": [
-        227.424,
-        229.416
+        223.512,
+        224.763
       ],
       "audio_bi_example_en": [
-        231.336,
-        235.704
+        226.953,
+        230.83
       ],
       "audio_bi": [
-        227.424,
-        235.704
+        223.512,
+        230.83
       ]
     },
     {
@@ -472,16 +472,16 @@
       "example_en": "Lower the entry bar until starting takes less energy than making an excuse.",
       "example_zh": "把起步门槛不断调低，直到“直接开始”比“找个借口”更省力为止。",
       "audio_bi_en": [
-        235.704,
-        237.864
+        231.05,
+        232.524
       ],
       "audio_bi_example_en": [
-        239.976,
-        244.392
+        234.959,
+        238.876
       ],
       "audio_bi": [
-        235.704,
-        244.392
+        231.05,
+        238.876
       ]
     }
   ],
@@ -685,6 +685,7 @@
       "chunk": "momentum will carry the rest（惯性会带你走完剩下的路）"
     }
   },
-  "zh_voice": "zh-CN-YunyangNeural",
-  "zh_rate": "1.3x"
+  "zh_voice": "zh-CN-YunxiNeural",
+  "zh_rate": "+18%",
+  "audio_profile": "studio-v2-40k"
 }

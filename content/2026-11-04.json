@@ -63,16 +63,16 @@
           "en_chunked": "Whenever we start a new habit, / we almost always fall in love / with dramatic effort.",
           "zh": "每当我们立下新习惯，几乎总会迷恋那种轰轰烈烈的爆发式努力。",
           "audio_en": [
-            3.984,
-            9.024
+            3.778,
+            8.332
           ],
           "audio_zh": [
-            4.632,
-            9.096
+            5.511,
+            10.08
           ],
           "audio_bi": [
-            8.616,
-            18.12
+            9.119,
+            18.372
           ]
         },
         {
@@ -80,16 +80,16 @@
           "en_chunked": "On Monday night, / we feel inspired / and read fifty pages / or run ten kilometers / in one breath.",
           "zh": "周一晚上心血来潮，一口气啃完五十页书，或者去操场猛跑十公里。",
           "audio_en": [
-            9.024,
-            15.216
+            8.552,
+            14.252
           ],
           "audio_zh": [
-            9.096,
-            13.8
+            10.3,
+            14.815
           ],
           "audio_bi": [
-            18.12,
-            29.016
+            18.592,
+            28.936
           ]
         },
         {
@@ -97,16 +97,16 @@
           "en_chunked": "By Wednesday, / our legs ache, / work piles up, / and we skip a week / to recover.",
           "zh": "到了周三，双腿酸痛、工作堆成山，干脆停更整整一周缓口气。",
           "audio_en": [
-            15.216,
-            20.424
+            14.472,
+            19.173
           ],
           "audio_zh": [
-            13.8,
-            18.432
+            15.035,
+            19.975
           ],
           "audio_bi": [
-            29.016,
-            38.856
+            29.156,
+            38.928
           ]
         },
         {
@@ -114,16 +114,16 @@
           "en_chunked": "We blame our weak willpower, / yet the real culprit / is our wild, uneven pace.",
           "zh": "我们总怪自己意志力薄弱，其实真正的祸首，是忽快忽慢的失控配速。",
           "audio_en": [
-            20.424,
-            25.896
+            19.393,
+            24.38
           ],
           "audio_zh": [
-            18.432,
-            23.304
+            20.195,
+            25.182
           ],
           "audio_bi": [
-            38.856,
-            49.2
+            39.148,
+            49.252
           ]
         },
         {
@@ -131,16 +131,16 @@
           "en_chunked": "Heroic sprints look exciting / on social media, / but they quietly drain your tank.",
           "zh": "热血冲刺发在社交网络上固然好看，背地里却在悄悄掏空你的精力油箱。",
           "audio_en": [
-            25.896,
-            30.912
+            24.6,
+            29.125
           ],
           "audio_zh": [
-            23.304,
-            28.464
+            25.402,
+            30.504
           ],
           "audio_bi": [
-            49.2,
-            59.376
+            49.472,
+            59.229
           ]
         },
         {
@@ -148,16 +148,16 @@
           "en_chunked": "Real progress rarely comes / from rare bursts of passion; / it comes from a steady pace / you can keep in bad weather.",
           "zh": "真正的进步很少靠一时兴起的猛冲，而是靠刮风下雨也能稳住的日常步幅。",
           "audio_en": [
-            30.912,
-            37.368
+            29.345,
+            35.323
           ],
           "audio_zh": [
-            28.464,
-            33.792
+            30.724,
+            36.129
           ],
           "audio_bi": [
-            59.376,
-            71.16
+            59.449,
+            70.963
           ]
         }
       ]
@@ -173,16 +173,16 @@
           "en_chunked": "History offers a striking lesson / from the 1911 race / to the South Pole.",
           "zh": "1911 年那场著名的南极点竞速，为世人留下了一堂震撼的对照课。",
           "audio_en": [
-            37.368,
-            42.096
+            35.543,
+            39.781
           ],
           "audio_zh": [
-            33.792,
-            38.664
+            36.349,
+            41.387
           ],
           "audio_bi": [
-            71.16,
-            80.76
+            71.183,
+            80.588
           ]
         },
         {
@@ -190,16 +190,16 @@
           "en_chunked": "Two explorers set out / in the same freezing October, / facing the exact same ice storms.",
           "zh": "两位探险家在同一个严寒的十月出发，迎面撞上完全相同的暴风雪。",
           "audio_en": [
-            42.096,
-            47.808
+            40.001,
+            45.23
           ],
           "audio_zh": [
-            38.664,
-            43.272
+            41.607,
+            46.403
           ],
           "audio_bi": [
-            80.76,
-            91.08
+            80.808,
+            90.963
           ]
         },
         {
@@ -207,16 +207,16 @@
           "en_chunked": "Robert Falcon Scott / rode his mood and the weather: / on sunny days / he pushed his team to exhaustion, / and on stormy days / he stayed inside his tent.",
           "zh": "斯科特完全看天吃饭：遇上晴天就把队员逼到筋疲力尽，碰上风雪就缩在帐篷里寸步不行。",
           "audio_en": [
-            47.808,
-            56.376
+            45.45,
+            53.518
           ],
           "audio_zh": [
-            43.272,
-            49.992
+            46.623,
+            53.667
           ],
           "audio_bi": [
-            91.08,
-            106.368
+            91.183,
+            106.426
           ]
         },
         {
@@ -224,16 +224,16 @@
           "en_chunked": "By contrast, / Roald Amundsen enforced a strict rhythm / of roughly twenty miles / every single day.",
           "zh": "相反，阿蒙森定下了雷打不动的铁律：每天只推进大约二十英里。",
           "audio_en": [
-            56.376,
-            62.328
+            53.738,
+            59.24
           ],
           "audio_zh": [
-            49.992,
-            54.36
+            53.887,
+            58.711
           ],
           "audio_bi": [
-            106.368,
-            116.688
+            106.646,
+            117.101
           ]
         },
         {
@@ -241,16 +241,16 @@
           "en_chunked": "In brutal winds, / his team still marched forward; / even more remarkably, / on warm, clear days / when everyone begged to go forty miles, / Amundsen forced them to stop and rest.",
           "zh": "狂风肆虐时，他们照常拔营前行；更了不起的是，哪怕风和日丽、全队恳求一口气走四十英里，阿蒙森也强令大家原地扎营休息。",
           "audio_en": [
-            62.328,
-            73.224
+            59.46,
+            69.872
           ],
           "audio_zh": [
-            54.36,
-            63.096
+            58.931,
+            68.432
           ],
           "audio_bi": [
-            116.688,
-            136.32
+            117.321,
+            137.363
           ]
         },
         {
@@ -258,16 +258,16 @@
           "en_chunked": "Amundsen reached the pole on schedule / and returned safely, / while Scott's exhausted team / tragically perished in the snow.",
           "zh": "最终，阿蒙森准时登顶并全员平安归来，而透支殆尽的斯科特小队却不幸长眠于风雪之中。",
           "audio_en": [
-            73.224,
-            80.424
+            70.092,
+            76.821
           ],
           "audio_zh": [
-            63.096,
-            69.504
+            68.652,
+            75.494
           ],
           "audio_bi": [
-            136.32,
-            149.928
+            137.583,
+            151.285
           ]
         }
       ]
@@ -283,16 +283,16 @@
           "en_chunked": "Author Jim Collins calls this discipline / the Twenty-Mile March, / and it requires / two clear boundaries.",
           "zh": "管理学者吉姆·柯林斯把这种自律称为“二十英里法则”，它需要你同时划定上下两条边界。",
           "audio_en": [
-            80.424,
-            86.232
+            77.041,
+            82.347
           ],
           "audio_zh": [
-            69.504,
-            75.504
+            75.714,
+            81.793
           ],
           "audio_bi": [
-            149.928,
-            161.736
+            151.505,
+            163.02
           ]
         },
         {
@@ -300,16 +300,16 @@
           "en_chunked": "First, / set a modest daily floor / that you refuse to break / even on busy, tired days.",
           "zh": "第一，设一条温和的每日保底线，哪怕再忙再累也绝不跌破。",
           "audio_en": [
-            86.232,
-            91.92
+            82.567,
+            87.736
           ],
           "audio_zh": [
-            75.504,
-            79.92
+            82.013,
+            86.595
           ],
           "audio_bi": [
-            161.736,
-            171.84
+            163.24,
+            173.121
           ]
         },
         {
@@ -317,16 +317,16 @@
           "en_chunked": "Second, / set a firm ceiling / so you stop / while you still have energy left / for tomorrow.",
           "zh": "第二，设一条果断的封顶线，在精力尚未耗尽时主动收手，把余力留给明天。",
           "audio_en": [
-            91.92,
-            97.08
+            87.956,
+            92.629
           ],
           "audio_zh": [
-            79.92,
-            85.44
+            86.815,
+            92.592
           ],
           "audio_bi": [
-            171.84,
-            182.52
+            173.341,
+            183.921
           ]
         },
         {
@@ -334,16 +334,16 @@
           "en_chunked": "Holding back on your best days / takes far more maturity / than pushing hard / once in a while.",
           "zh": "在顺风顺水时懂得收住脚步，比偶尔咬牙猛冲一回，更考验一个人的成熟。",
           "audio_en": [
-            97.08,
-            102.096
+            92.849,
+            97.361
           ],
           "audio_zh": [
-            85.44,
-            90.504
+            92.812,
+            97.926
           ],
           "audio_bi": [
-            182.52,
-            192.6
+            184.141,
+            193.896
           ]
         },
         {
@@ -351,16 +351,16 @@
           "en_chunked": "Stop chasing one-day records / and start protecting / an unbroken chain of calm steps.",
           "zh": "别再迷恋单日的最高纪录，去守护那条不断裂的从容步点吧。",
           "audio_en": [
-            102.096,
-            107.232
+            97.581,
+            102.221
           ],
           "audio_zh": [
-            90.504,
-            94.56
+            98.146,
+            102.113
           ],
           "audio_bi": [
-            192.6,
-            201.792
+            194.116,
+            202.854
           ]
         },
         {
@@ -368,16 +368,16 @@
           "en_chunked": "Steady pacing on ordinary days / always outlasts / heroic sprints that burn you out.",
           "zh": "平凡日子里的恒定配速，永远比燃尽自己的热血冲刺走得更远。",
           "audio_en": [
-            107.232,
-            112.296
+            102.441,
+            107.01
           ],
           "audio_zh": [
-            94.56,
-            98.88
+            102.333,
+            105.954
           ],
           "audio_bi": [
-            201.792,
-            211.176
+            203.074,
+            211.394
           ]
         }
       ]
@@ -392,16 +392,16 @@
       "example_en": "Many blame poor memory, yet the real culprit is reading without active recall.",
       "example_zh": "很多人怪自己记性差，其实真正的祸首是只看不回想的被动阅读。",
       "audio_bi_en": [
-        213.048,
-        214.968
+        212.698,
+        213.955
       ],
       "audio_bi_example_en": [
-        216.96,
-        221.712
+        216.051,
+        220.301
       ],
       "audio_bi": [
-        213.048,
-        221.712
+        212.698,
+        220.301
       ]
     },
     {
@@ -412,16 +412,16 @@
       "example_en": "Constant context switching does not look hard, but it quietly drains your tank.",
       "example_zh": "频繁切换任务看似不费力，背地里却在悄悄掏空你的精力油箱。",
       "audio_bi_en": [
-        221.712,
-        223.584
+        220.521,
+        221.9
       ],
       "audio_bi_example_en": [
-        226.128,
-        231.168
+        224.745,
+        229.283
       ],
       "audio_bi": [
-        221.712,
-        231.168
+        220.521,
+        229.283
       ]
     },
     {
@@ -432,16 +432,16 @@
       "example_en": "Rivals chased viral hits. By contrast, their team enforced a strict rhythm of weekly updates.",
       "example_zh": "对手都在追逐爆款；相比之下，他们团队严格保持每周迭代的稳定节奏。",
       "audio_bi_en": [
-        231.168,
-        234.024
+        229.503,
+        231.877
       ],
       "audio_bi_example_en": [
-        236.64,
-        243.096
+        234.773,
+        240.733
       ],
       "audio_bi": [
-        231.168,
-        243.096
+        229.503,
+        240.733
       ]
     },
     {
@@ -452,16 +452,16 @@
       "example_en": "For daily writing, set a modest floor of 200 words and a firm ceiling of 800.",
       "example_zh": "日常写作不妨设个两百字的温和下限，再定个八百字的封顶上限。",
       "audio_bi_en": [
-        243.096,
-        245.784
+        240.953,
+        243.186
       ],
       "audio_bi_example_en": [
-        249.096,
-        254.928
+        246.76,
+        252.087
       ],
       "audio_bi": [
-        243.096,
-        254.928
+        240.953,
+        252.087
       ]
     },
     {
@@ -472,16 +472,16 @@
       "example_en": "Marathon runners know how to hold back in the first five kilometers.",
       "example_zh": "成熟的马拉松跑者都懂得在前五公里收住步子。",
       "audio_bi_en": [
-        254.928,
-        256.92
+        252.307,
+        253.812
       ],
       "audio_bi_example_en": [
-        259.632,
-        263.88
+        256.409,
+        260.182
       ],
       "audio_bi": [
-        254.928,
-        263.88
+        252.307,
+        260.182
       ]
     }
   ],
@@ -676,6 +676,7 @@
       "chunk": "always outlast heroic sprints（永远比热血冲刺更持久）"
     }
   },
-  "zh_voice": "zh-CN-YunyangNeural",
-  "zh_rate": "1.3x"
+  "zh_voice": "zh-CN-YunxiNeural",
+  "zh_rate": "+18%",
+  "audio_profile": "studio-v2-40k"
 }

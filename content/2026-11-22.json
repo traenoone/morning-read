@@ -63,16 +63,16 @@
           "en_chunked": "You spend all night / building twenty slides / packed with clean charts / and exact numbers.",
           "zh": "你熬了一整晚，做出二十页塞满清晰图表和精确数字的汇报。",
           "audio_en": [
-            4.08,
-            9.168
+            3.905,
+            8.513
           ],
           "audio_zh": [
-            5.376,
-            9.696
+            6.105,
+            10.216
           ],
           "audio_bi": [
-            9.456,
-            18.864
+            9.84,
+            18.689
           ]
         },
         {
@@ -80,16 +80,16 @@
           "en_chunked": "In the Monday morning meeting, / everyone around the table / nods politely at your bright screen.",
           "zh": "周一早会上，围坐在桌边的每个人看着屏幕频频礼貌点头。",
           "audio_en": [
-            9.168,
-            14.16
+            8.733,
+            13.277
           ],
           "audio_zh": [
-            9.696,
-            14.016
+            10.436,
+            14.703
           ],
           "audio_bi": [
-            18.864,
-            28.176
+            18.909,
+            27.849
           ]
         },
         {
@@ -97,16 +97,16 @@
           "en_chunked": "Yet five minutes after walking out of the room, / nobody remembers your core point / or changes a single daily plan.",
           "zh": "可走出会议室不到五分钟，没人记得你的核心观点，更没人因此改动半点日常计划。",
           "audio_en": [
-            14.16,
-            20.928
+            13.497,
+            19.795
           ],
           "audio_zh": [
-            14.016,
-            19.56
+            14.923,
+            20.404
           ],
           "audio_bi": [
-            28.176,
-            40.488
+            28.069,
+            39.98
           ]
         },
         {
@@ -114,16 +114,16 @@
           "en_chunked": "On the surface, / piling up more hard data / should make any business argument / much stronger.",
           "zh": "表面上看，堆砌更多扎实数据，理应让任何商业论点更有说服力。",
           "audio_en": [
-            20.928,
-            26.616
+            20.015,
+            25.209
           ],
           "audio_zh": [
-            19.56,
-            24.216
+            20.624,
+            25.251
           ],
           "audio_bi": [
-            40.488,
-            50.832
+            40.2,
+            50.149
           ]
         },
         {
@@ -131,16 +131,16 @@
           "en_chunked": "In reality, / raw numbers put the human brain / into cold analytical mode / rather than action mode.",
           "zh": "但实际上，干巴巴的数字只会把大脑推入冰冷的审视模式，而非行动模式。",
           "audio_en": [
-            26.616,
-            32.712
+            25.429,
+            31.04
           ],
           "audio_zh": [
-            24.216,
-            29.304
+            25.471,
+            30.726
           ],
           "audio_bi": [
-            50.832,
-            62.016
+            50.369,
+            61.366
           ]
         },
         {
@@ -148,16 +148,16 @@
           "en_chunked": "When people see percentages, / they start judging the math / instead of feeling the problem.",
           "zh": "一旦人们看到百分比，就会本能地挑剔算法，而不是去感受问题本身。",
           "audio_en": [
-            32.712,
-            37.44
+            31.26,
+            35.511
           ],
           "audio_zh": [
-            29.304,
-            33.816
+            30.946,
+            35.418
           ],
           "audio_bi": [
-            62.016,
-            71.256
+            61.586,
+            70.438
           ]
         }
       ]
@@ -173,16 +173,16 @@
           "en_chunked": "In Made to Stick, / brothers Chip and Dan Heath explain / why concrete details last / while abstract claims fade.",
           "zh": "在《让创意更有黏性》一书中，希思兄弟解释了为什么具体细节能留存，而抽象结论总被遗忘。",
           "audio_en": [
-            37.44,
-            44.28
+            35.731,
+            42.091
           ],
           "audio_zh": [
-            33.816,
-            40.104
+            35.638,
+            42.815
           ],
           "audio_bi": [
-            71.256,
-            84.384
+            70.658,
+            84.326
           ]
         },
         {
@@ -190,16 +190,16 @@
           "en_chunked": "Our minds did not evolve / to store spreadsheets; / they evolved to remember scenes / we can see and touch.",
           "zh": "人类大脑并不是为了储存表格而演化的，它天生擅长记住看得见、摸得着的现场画面。",
           "audio_en": [
-            44.28,
-            50.424
+            42.311,
+            47.958
           ],
           "audio_zh": [
-            40.104,
-            46.2
+            43.035,
+            49.051
           ],
           "audio_bi": [
-            84.384,
-            96.624
+            84.546,
+            96.339
           ]
         },
         {
@@ -207,16 +207,16 @@
           "en_chunked": "Say your app bug hurts / three percent of daily users, / and the room stays quiet.",
           "zh": "如果你说软件漏洞影响了百分之三的日活用户，会议室里多半一片沉默。",
           "audio_en": [
-            50.424,
-            55.44
+            48.178,
+            52.69
           ],
           "audio_zh": [
-            46.2,
-            51.0
+            49.271,
+            53.98
           ],
           "audio_bi": [
-            96.624,
-            106.44
+            96.559,
+            105.91
           ]
         },
         {
@@ -224,16 +224,16 @@
           "en_chunked": "Instead, / tell the story of one tired nurse / whose patient note vanished at midnight / because a save button froze.",
           "zh": "但如果你讲一位疲惫的值班护士，在半夜因为保存键卡死而丢掉整份病历，效果就会截然不同。",
           "audio_en": [
-            55.44,
-            62.28
+            52.91,
+            59.253
           ],
           "audio_zh": [
-            51.0,
-            57.696
+            54.2,
+            61.001
           ],
           "audio_bi": [
-            106.44,
-            119.976
+            106.13,
+            119.404
           ]
         },
         {
@@ -241,16 +241,16 @@
           "en_chunked": "Suddenly, / everyone leans forward / and asks how fast / the team can fix it.",
           "zh": "一瞬间，所有人都会身体前倾，追问团队最快什么时候能修好它。",
           "audio_en": [
-            62.28,
-            66.888
+            59.473,
+            63.594
           ],
           "audio_zh": [
-            57.696,
-            62.472
+            61.221,
+            66.2
           ],
           "audio_bi": [
-            119.976,
-            129.36
+            119.624,
+            128.854
           ]
         },
         {
@@ -258,16 +258,16 @@
           "en_chunked": "Statistics prove / how wide a problem spreads, / but one real person shows / why it hurts right now.",
           "zh": "统计数据证明问题波及多广，而一个真实的人，才能让大家看清它此刻有多痛。",
           "audio_en": [
-            66.888,
-            72.84
+            63.814,
+            69.278
           ],
           "audio_zh": [
-            62.472,
-            68.064
+            66.42,
+            72.232
           ],
           "audio_bi": [
-            129.36,
-            140.904
+            129.074,
+            140.481
           ]
         }
       ]
@@ -283,16 +283,16 @@
           "en_chunked": "Next time you present an idea, / resist the urge / to bury listeners / under ten pages of averages.",
           "zh": "下次汇报方案时，克制住用十页平均数把听众淹没的冲动。",
           "audio_en": [
-            72.84,
-            78.744
+            69.498,
+            74.922
           ],
           "audio_zh": [
-            68.064,
-            72.192
+            72.452,
+            76.46
           ],
           "audio_bi": [
-            140.904,
-            150.936
+            140.701,
+            150.261
           ]
         },
         {
@@ -300,16 +300,16 @@
           "en_chunked": "Keep your clearest chart / to prove the trend is real, / then zoom in on / one specific example.",
           "zh": "只留最清晰的一张图表证明趋势属实，随后立刻把镜头拉近到一个具体案例上。",
           "audio_en": [
-            78.744,
-            84.0
+            75.142,
+            79.919
           ],
           "audio_zh": [
-            72.192,
-            77.616
+            76.68,
+            82.062
           ],
           "audio_bi": [
-            150.936,
-            161.616
+            150.481,
+            160.771
           ]
         },
         {
@@ -317,16 +317,16 @@
           "en_chunked": "Name a real customer, / describe the exact moment / they got stuck, / and let everyone feel that friction.",
           "zh": "说出一位真实用户的名字，还原他卡壳的那个确切瞬间，让在场每个人都感受到那种阻塞感。",
           "audio_en": [
-            84.0,
-            90.36
+            80.139,
+            86.017
           ],
           "audio_zh": [
-            77.616,
-            83.712
+            82.282,
+            88.606
           ],
           "audio_bi": [
-            161.616,
-            174.072
+            160.991,
+            173.323
           ]
         },
         {
@@ -334,16 +334,16 @@
           "en_chunked": "Good data earns trust, / while a human scene / sparks urgency.",
           "zh": "扎实的数据赢得信任，鲜活的人物场景点燃紧迫感。",
           "audio_en": [
-            90.36,
-            94.32
+            86.237,
+            89.733
           ],
           "audio_zh": [
-            83.712,
-            87.552
+            88.826,
+            92.648
           ],
           "audio_bi": [
-            174.072,
-            181.872
+            173.543,
+            180.991
           ]
         },
         {
@@ -351,16 +351,16 @@
           "en_chunked": "Pair one clean number / with one true story, / and your point will live on / long after the meeting ends.",
           "zh": "把一个干净的数字配上一个真实的故事，散会很久之后，你的观点依然会在大家心里发芽。",
           "audio_en": [
-            94.32,
-            99.912
+            89.953,
+            95.048
           ],
           "audio_zh": [
-            87.552,
-            93.408
+            92.868,
+            98.906
           ],
           "audio_bi": [
-            181.872,
-            193.32
+            181.211,
+            192.475
           ]
         },
         {
@@ -368,16 +368,16 @@
           "en_chunked": "Numbers make people nod politely, / but one concrete story / makes them act today.",
           "zh": "数字只能让人礼貌点头，而一个具体的故事才能让人今天就行动。",
           "audio_en": [
-            99.912,
-            104.592
+            95.268,
+            99.486
           ],
           "audio_zh": [
-            93.408,
-            97.92
+            99.126,
+            103.524
           ],
           "audio_bi": [
-            193.32,
-            202.512
+            192.695,
+            201.44
           ]
         }
       ]
@@ -392,16 +392,16 @@
       "example_en": "Stop piling up more data and tell us what this means for our users.",
       "example_zh": "别再堆砌更多数据了，直接告诉我们这对用户意味着什么。",
       "audio_bi_en": [
-        204.384,
-        206.256
+        202.743,
+        203.87
       ],
       "audio_bi_example_en": [
-        208.128,
-        211.992
+        205.418,
+        208.813
       ],
       "audio_bi": [
-        204.384,
-        211.992
+        202.743,
+        208.813
       ]
     },
     {
@@ -412,16 +412,16 @@
       "example_en": "Long spreadsheets put clients into cold analytical mode rather than action mode.",
       "example_zh": "冗长的表格只会让客户陷入挑刺算账的模式，而不是拍板行动。",
       "audio_bi_en": [
-        211.992,
-        215.928
+        209.033,
+        212.473
       ],
       "audio_bi_example_en": [
-        219.024,
-        224.064
+        216.06,
+        220.623
       ],
       "audio_bi": [
-        211.992,
-        224.064
+        209.033,
+        220.623
       ]
     },
     {
@@ -432,16 +432,16 @@
       "example_en": "Human brains did not evolve to multitask; they evolved to focus on one threat at a time.",
       "example_zh": "人类大脑天生不是为了多线程处理演化的，而是为了每次专注应对一个目标。",
       "audio_bi_en": [
-        224.064,
-        226.824
+        220.843,
+        223.141
       ],
       "audio_bi_example_en": [
-        229.656,
-        235.08
+        226.008,
+        230.95
       ],
       "audio_bi": [
-        224.064,
-        235.08
+        220.843,
+        230.95
       ]
     },
     {
@@ -452,16 +452,16 @@
       "example_en": "Now that we see the overall trend, let's zoom in on one specific example from Shanghai.",
       "example_zh": "看清整体趋势后，我们把镜头拉近到上海的一个具体案例上。",
       "audio_bi_en": [
-        235.08,
-        237.432
+        231.17,
+        233.046
       ],
       "audio_bi_example_en": [
-        240.216,
-        245.448
+        235.851,
+        240.63
       ],
       "audio_bi": [
-        235.08,
-        245.448
+        231.17,
+        240.63
       ]
     },
     {
@@ -472,16 +472,16 @@
       "example_en": "Clear logic earns trust, while an honest deadline sparks urgency.",
       "example_zh": "清晰的逻辑赢得信任，而明确的截止期能点燃紧迫感。",
       "audio_bi_en": [
-        245.448,
-        248.544
+        240.85,
+        243.47
       ],
       "audio_bi_example_en": [
-        250.968,
-        255.168
+        246.214,
+        249.945
       ],
       "audio_bi": [
-        245.448,
-        255.168
+        240.85,
+        249.945
       ]
     }
   ],
@@ -685,6 +685,7 @@
       "chunk": "pair one clean number with...（把一个干净数字与……搭配）"
     }
   },
-  "zh_voice": "zh-CN-YunyangNeural",
-  "zh_rate": "1.3x"
+  "zh_voice": "zh-CN-YunxiNeural",
+  "zh_rate": "+18%",
+  "audio_profile": "studio-v2-40k"
 }
