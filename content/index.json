@@ -1,6 +1,55 @@
 {
-  "updated_at": "2026-12-11",
+  "updated_at": "2026-12-12",
   "issues": [
+    {
+      "date": "2026-12-12",
+      "issue_number": 41,
+      "category": "沟通表达",
+      "mood_tag": "💬 善意说真话",
+      "tags": [
+        "彻底坦诚",
+        "职场反馈",
+        "毁灭性同理心",
+        "高情商沟通"
+      ],
+      "title_zh": "彻底坦诚：怕伤感情的委婉夸奖，反而是最残忍的沟通",
+      "title_en": "Radical Candor: Why Sugarcoating Feedback Hurts the People You Care About",
+      "hook_zh": "一位管理者在汇报后拍着下属的肩连说“不错”，三个月后却突然通知对方未通过考核——真正的善意从不是回避尴尬，而是既关心对方，又敢当面挑明问题。",
+      "mental_model_slug": "radical-candor-feedback",
+      "mental_model_name": "彻底坦诚反馈矩阵 (Radical Candor)",
+      "mental_model_formula": "毁灭性同理心陷阱 → 关怀与直言双轴 → 两分钟即时校准",
+      "steps": [
+        {
+          "step": "温柔陷阱",
+          "cue_zh": "怕尴尬而只挑好听的说，把小毛病拖成无法挽回的大事故"
+        },
+        {
+          "step": "坦诚双轴",
+          "cue_zh": "彻底坦诚 = 个人关怀 + 直接挑战，既不是人身攻击，也不是和稀泥"
+        },
+        {
+          "step": "即时校准",
+          "cue_zh": "私下两分钟趁热反馈，先说具体事实与影响，再一起商量改法"
+        }
+      ],
+      "word_count_en": 269,
+      "char_count_zh": 535,
+      "cover": "assets/cards/2026-12-12-cover.png",
+      "preview_sent": {
+        "en": "Remember that clear is kind, and unclear is unkind, especially when someone's growth is at stake.",
+        "zh": "请记住：清晰才是真正的善意，含糊才是隐形的残忍，尤其当对方的成长攸关其中时。",
+        "audio_en": [
+          92.892,
+          98.965
+        ]
+      },
+      "audio": {
+        "bilingual": "audio/2026-12-12-bilingual.mp3",
+        "en": "audio/2026-12-12-en.mp3",
+        "zh": "audio/2026-12-12-zh.mp3"
+      },
+      "archive_md": "archive/2026-12-12.md"
+    },
     {
       "date": "2026-12-11",
       "issue_number": 40,
