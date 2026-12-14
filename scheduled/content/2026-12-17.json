@@ -1,0 +1,673 @@
+{
+  "date": "2026-12-17",
+  "issue_number": 45,
+  "category": "奇妙心理",
+  "mood_tag": "✨ 雕琢记忆锚点",
+  "tags": [
+    "峰终定律",
+    "行为心理学",
+    "体验设计",
+    "丹尼尔卡尼曼"
+  ],
+  "title_en": "The Peak-End Rule: Why People Only Remember the Best Moment and the Goodbye",
+  "title_zh": "峰终定律：为什么决定一段体验口碑的，从来不是平均分，而是高光与收尾？",
+  "hook_zh": "一顿饭前九十分钟都平平无奇，却因为结账时的一句贴心问候和一支免费冰淇淋让人念念不忘？诺贝尔奖得主卡尼曼发现：大脑从不算平均分，只拍下高光和结尾两张快照。",
+  "source_inspiration": "Daniel Kahneman · Thinking, Fast and Slow & Chip & Dan Heath · The Power of Moments",
+  "cefr_level": "CET-4 进阶 · 18 句精编",
+  "word_count_en": 289,
+  "char_count_zh": 574,
+  "target_wpm_en": 135,
+  "target_cpm_zh": 230,
+  "mental_model": {
+    "slug": "peak-end-rule-experience",
+    "domain": "体验心理",
+    "name": "峰终定律记忆模型 (The Peak-End Rule)",
+    "formula": "大脑忽略时长均值 → 锁定峰值与终点 → 集中资源造高光稳收尾",
+    "summary_zh": "人们对一段经历的回忆并不取决于全程平均值，而是由情绪最高点（或最低谷）和结束那一刻共同决定。与其把预算和精力平摊到每一分钟，不如重点打造一个惊喜峰值和一个温暖收尾。",
+    "nodes": [
+      {
+        "step": "01 · 冰水实验",
+        "part_ref": "Part 01",
+        "cue_zh": "手浸冰水 60 秒 vs 90 秒（最后 30 秒略回暖），受试者竟更愿意重做更长的那次",
+        "cue_en": "60s freezing cold vs 90s ending slightly warmer → people preferred the longer trial",
+        "connector_zh": "诺贝尔奖得主卡尼曼做过一个反直觉实验……按理说受罪时间越长越难受……可结果却……",
+        "connector_en": "Nobel laureate Daniel Kahneman ran a surprising cold-water test ... Logically, longer pain feels worse ... Yet participants ..."
+      },
+      {
+        "step": "02 · 两张快照",
+        "part_ref": "Part 02",
+        "cue_zh": "记忆自我不按秒算平均分，而是压缩成情绪最浓的“峰”和散场时的“终”",
+        "cue_en": "memory skips average duration → keeps only the emotional peak and the final minute",
+        "connector_zh": "这是因为我们的大脑像一位剪辑师……它几乎忽略持续时长，只留下两张快照……",
+        "connector_en": "Our remembering self acts like a ruthless film editor ... It ignores duration and saves just two snapshots ..."
+      },
+      {
+        "step": "03 · 精准发力",
+        "part_ref": "Part 03",
+        "cue_zh": "汇报、服务或约会不必处处完美：守住底线，把精力押注在一个高光点和漂亮收尾",
+        "cue_en": "meet basic standards everywhere → invest extra craft into one peak and a warm ending",
+        "connector_zh": "懂了这个规律，做产品或做汇报就有了杠杆……别把力气均匀摊薄……",
+        "connector_en": "Once you understand this rule, you gain huge leverage ... Stop spreading energy evenly ..."
+      }
+    ]
+  },
+  "capsules": [
+    {
+      "id": "part-1",
+      "part_code": "PART 01",
+      "label": "经典实验 · 多受罪三十秒反而更舒坦？",
+      "focus": "练实验悬念感：读到 ninety seconds 与 warmer by just one degree 时语速清晰，带出反差趣味。",
+      "sentences": [
+        {
+          "en": "In a famous psychology experiment, volunteers placed one hand into painfully cold water for sixty seconds.",
+          "en_chunked": "In a famous psychology experiment, / volunteers placed one hand / into painfully cold water / for sixty seconds.",
+          "zh": "在一项著名的心理学实验中，志愿者把一只手浸入刺骨的冰水里坚持六十秒。",
+          "audio_en": [
+            4.535,
+            11.167
+          ],
+          "audio_zh": [
+            6.387,
+            11.927
+          ],
+          "audio_bi": [
+            10.752,
+            23.054
+          ]
+        },
+        {
+          "en": "In a second trial, they kept their other hand in the same freezing water for sixty seconds, plus thirty extra seconds.",
+          "en_chunked": "In a second trial, / they kept their other hand / in the same freezing water for sixty seconds, / plus thirty extra seconds.",
+          "zh": "在第二轮测试中，他们把另一只手放进同样冰冷的水里六十秒，并且还要多泡三十秒。",
+          "audio_en": [
+            11.387,
+            18.231
+          ],
+          "audio_zh": [
+            12.147,
+            17.784
+          ],
+          "audio_bi": [
+            23.274,
+            35.885
+          ]
+        },
+        {
+          "en": "During those final thirty seconds, researchers quietly warmed the water by just one single degree.",
+          "en_chunked": "During those final thirty seconds, / researchers quietly warmed the water / by just one single degree.",
+          "zh": "只是在最后多出来的三十秒里，研究人员悄悄把水温调高了区区一度。",
+          "audio_en": [
+            18.451,
+            24.099
+          ],
+          "audio_zh": [
+            18.004,
+            22.361
+          ],
+          "audio_bi": [
+            36.105,
+            46.24
+          ]
+        },
+        {
+          "en": "The water was still uncomfortably cold, and the second round clearly delivered more total pain.",
+          "en_chunked": "The water was still uncomfortably cold, / and the second round clearly delivered / more total pain.",
+          "zh": "水温依然冷得难受，而且第二轮显然让人承受了更多的总痛苦。",
+          "audio_en": [
+            24.319,
+            29.689
+          ],
+          "audio_zh": [
+            22.581,
+            26.695
+          ],
+          "audio_bi": [
+            46.46,
+            56.075
+          ]
+        },
+        {
+          "en": "Yet when asked which trial they would rather repeat, nearly eighty percent chose the longer ninety-second round.",
+          "en_chunked": "Yet when asked / which trial they would rather repeat, / nearly eighty percent chose / the longer ninety-second round.",
+          "zh": "然而当被问到愿意重复哪一轮时，将近八成的人竟然选择了更长的九十秒那一轮。",
+          "audio_en": [
+            29.909,
+            35.706
+          ],
+          "audio_zh": [
+            26.915,
+            32.292
+          ],
+          "audio_bi": [
+            56.295,
+            67.599
+          ]
+        },
+        {
+          "en": "Because the ending felt slightly kinder, their memory completely rewrote the entire story.",
+          "en_chunked": "Because the ending felt slightly kinder, / their memory completely rewrote / the entire story.",
+          "zh": "仅仅因为结尾温和了一点点，他们的大脑记忆就彻底改写了整件事的观感。",
+          "audio_en": [
+            35.926,
+            41.057
+          ],
+          "audio_zh": [
+            32.512,
+            37.2
+          ],
+          "audio_bi": [
+            67.819,
+            77.768
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-2",
+      "part_code": "PART 02",
+      "label": "核心模型 · 大脑只存“峰”与“终”两张快照",
+      "focus": "练概念透亮：重读 Peak-End Rule、intense peak 与 final moments，展现记忆剪辑师的画面感。",
+      "sentences": [
+        {
+          "en": "Nobel Prize winner Daniel Kahneman named this mental shortcut the Peak-End Rule.",
+          "en_chunked": "Nobel Prize winner Daniel Kahneman / named this mental shortcut / the Peak-End Rule.",
+          "zh": "诺贝尔奖得主丹尼尔·卡尼曼把这种大脑捷径命名为“峰终定律”。",
+          "audio_en": [
+            41.277,
+            45.602
+          ],
+          "audio_zh": [
+            37.42,
+            42.35
+          ],
+          "audio_bi": [
+            77.988,
+            87.372
+          ]
+        },
+        {
+          "en": "Our minds do not act like accountants who average every single minute of an experience.",
+          "en_chunked": "Our minds do not act like accountants / who average every single minute / of an experience.",
+          "zh": "我们的大脑从不像会计师那样，把一段体验里的每一分钟都加起来求平均分。",
+          "audio_en": [
+            45.822,
+            50.382
+          ],
+          "audio_zh": [
+            42.57,
+            47.577
+          ],
+          "audio_bi": [
+            87.592,
+            97.289
+          ]
+        },
+        {
+          "en": "Instead, our remembering self acts like a selective film editor who throws away most of the footage.",
+          "en_chunked": "Instead, our remembering self / acts like a selective film editor / who throws away most of the footage.",
+          "zh": "相反，负责回忆的自我更像一位挑剔的电影剪辑师，会随手丢掉绝大多数平淡素材。",
+          "audio_en": [
+            50.602,
+            56.32
+          ],
+          "audio_zh": [
+            47.797,
+            53.753
+          ],
+          "audio_bi": [
+            97.509,
+            109.312
+          ]
+        },
+        {
+          "en": "It judges an entire meal, vacation, or meeting by just two snapshots: the emotional peak and the final moment.",
+          "en_chunked": "It judges an entire meal, vacation, or meeting / by just two snapshots: / the emotional peak / and the final moment.",
+          "zh": "它评判一整顿饭、一次旅行或一场会议，只看两张快照：情绪最高峰和结束那一刻。",
+          "audio_en": [
+            56.54,
+            63.373
+          ],
+          "audio_zh": [
+            53.973,
+            60.325
+          ],
+          "audio_bi": [
+            109.532,
+            122.848
+          ]
+        },
+        {
+          "en": "That is why IKEA places a cheap, cheerful ice cream cone right beside the crowded checkout exit.",
+          "en_chunked": "That is why IKEA places / a cheap, cheerful ice cream cone / right beside the crowded checkout exit.",
+          "zh": "这就是为什么宜家总在拥挤的结账出口旁，放上一支便宜又让人开心的甜筒冰淇淋。",
+          "audio_en": [
+            63.593,
+            69.207
+          ],
+          "audio_zh": [
+            60.545,
+            66.192
+          ],
+          "audio_bi": [
+            123.068,
+            134.459
+          ]
+        },
+        {
+          "en": "One sweet two-minute goodbye quietly softens two hours of walking through endless showrooms.",
+          "en_chunked": "One sweet two-minute goodbye / quietly softens two hours / of walking through endless showrooms.",
+          "zh": "短短两分钟的甜蜜告别，悄悄抚平了两个小时逛遍卖场的疲惫。",
+          "audio_en": [
+            69.427,
+            74.273
+          ],
+          "audio_zh": [
+            66.412,
+            70.729
+          ],
+          "audio_bi": [
+            134.679,
+            143.972
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-3",
+      "part_code": "PART 03",
+      "label": "日常应用 · 把力气押注在高光与收尾",
+      "focus": "练余韵收束：读到 unforgettable peak 与 graceful finish 时放慢语速，留出回味空间。",
+      "sentences": [
+        {
+          "en": "Understanding the Peak-End Rule changes how you design presentations, customer service, and personal relationships.",
+          "en_chunked": "Understanding the Peak-End Rule / changes how you design presentations, / customer service, / and personal relationships.",
+          "zh": "理解峰终定律，会彻底改变你设计汇报、客户服务乃至经营人际关系的方式。",
+          "audio_en": [
+            74.493,
+            81.14
+          ],
+          "audio_zh": [
+            70.949,
+            76.503
+          ],
+          "audio_bi": [
+            144.192,
+            156.523
+          ]
+        },
+        {
+          "en": "You do not need to exhaust yourself trying to make every single slide or minute equally dazzling.",
+          "en_chunked": "You do not need to exhaust yourself / trying to make every single slide or minute / equally dazzling.",
+          "zh": "你根本没必要耗尽心力，试图让每一页幻灯片或每一分钟都同样耀眼夺目。",
+          "audio_en": [
+            81.36,
+            86.678
+          ],
+          "audio_zh": [
+            76.723,
+            81.658
+          ],
+          "audio_bi": [
+            156.743,
+            167.126
+          ]
+        },
+        {
+          "en": "Keep the routine parts solid and smooth, then pour your creative energy into one unforgettable highlight.",
+          "en_chunked": "Keep the routine parts solid and smooth, / then pour your creative energy / into one unforgettable highlight.",
+          "zh": "把常规环节保持稳健顺畅，再把你的创意与心力集中倾注在一个难忘的高光时刻上。",
+          "audio_en": [
+            86.898,
+            92.43
+          ],
+          "audio_zh": [
+            81.878,
+            88.064
+          ],
+          "audio_bi": [
+            167.346,
+            179.194
+          ]
+        },
+        {
+          "en": "Even more importantly, never let a good conversation or meeting trail off in a rushed, awkward goodbye.",
+          "en_chunked": "Even more importantly, / never let a good conversation or meeting / trail off in a rushed, awkward goodbye.",
+          "zh": "更重要的是，千万别让一场原本不错的对话或会议，在匆忙尴尬的道别中草草收场。",
+          "audio_en": [
+            92.65,
+            98.016
+          ],
+          "audio_zh": [
+            88.284,
+            94.163
+          ],
+          "audio_bi": [
+            179.414,
+            190.789
+          ]
+        },
+        {
+          "en": "Close every presentation with one sharp takeaway and close every project with a genuine thank-you note.",
+          "en_chunked": "Close every presentation / with one sharp takeaway / and close every project / with a genuine thank-you note.",
+          "zh": "每次汇报都用一句犀利金句收尾，每个项目都用一封真诚的致谢信画上句号。",
+          "audio_en": [
+            98.236,
+            103.876
+          ],
+          "audio_zh": [
+            94.383,
+            99.395
+          ],
+          "audio_bi": [
+            191.009,
+            201.791
+          ]
+        },
+        {
+          "en": "Because in human memory, a strong peak and a warm finish are worth far more than a flawless average.",
+          "en_chunked": "Because in human memory, / a strong peak and a warm finish / are worth far more / than a flawless average.",
+          "zh": "因为在人类的记忆里，一个闪亮的高光加上一个温暖的收尾，远胜过毫无波澜的完美平均分。",
+          "audio_en": [
+            104.096,
+            109.821
+          ],
+          "audio_zh": [
+            99.615,
+            105.499
+          ],
+          "audio_bi": [
+            202.011,
+            213.75
+          ]
+        }
+      ]
+    }
+  ],
+  "expressions": [
+    {
+      "intent": "破题与反差",
+      "en": "completely rewrite the story",
+      "zh": "彻底改写整件事的观感 / 叙述",
+      "usage": "用于强调某个关键转折或收尾彻底改变了人们对全局的评价。",
+      "example_en": "A calm, honest apology after the outage completely rewrote the story for our clients.",
+      "example_zh": "故障后那封冷静真诚的致歉信，彻底改写了客户对这件事的整体观感。",
+      "audio_bi_en": [
+        215.058,
+        216.618
+      ],
+      "audio_bi_example_en": [
+        219.018,
+        224.012
+      ],
+      "audio_bi": [
+        215.058,
+        224.012
+      ]
+    },
+    {
+      "intent": "因果与机制",
+      "en": "a mental shortcut",
+      "zh": "大脑捷径 / 心理启发式规律",
+      "usage": "心理学高频核心词组，指大脑为了节省认知能量而采用的快速判断规则。",
+      "example_en": "First impressions are a fast mental shortcut, not a fair measure of character.",
+      "example_zh": "第一印象只是大脑的快速捷径，并不是衡量人品的公平标尺。",
+      "audio_bi_en": [
+        224.232,
+        225.318
+      ],
+      "audio_bi_example_en": [
+        227.473,
+        231.868
+      ],
+      "audio_bi": [
+        224.232,
+        231.868
+      ]
+    },
+    {
+      "intent": "拆解与对比",
+      "en": "pour one's energy into ...",
+      "zh": "把全部精力倾注到……上",
+      "usage": "表达聚焦资源、单点突破的有力动词短语。",
+      "example_en": "Instead of polishing ten minor slides, pour your energy into the three-minute live demo.",
+      "example_zh": "与其打磨十页次要幻灯片，不如把精力全部倾注在三分钟的现场演示上。",
+      "audio_bi_en": [
+        232.088,
+        233.442
+      ],
+      "audio_bi_example_en": [
+        235.949,
+        240.893
+      ],
+      "audio_bi": [
+        232.088,
+        240.893
+      ]
+    },
+    {
+      "intent": "破题与反差",
+      "en": "trail off",
+      "zh": "渐渐没了后劲 / 草草收场",
+      "usage": "生动形容谈话、演讲或活动在结尾处声音渐弱、失去张力。",
+      "example_en": "Great speeches never trail off with an awkward 'so yeah, that is all.'",
+      "example_zh": "精彩的演讲从不会用一句尴尬的“好吧，差不多就这样”草草收场。",
+      "audio_bi_en": [
+        241.113,
+        241.881
+      ],
+      "audio_bi_example_en": [
+        243.976,
+        248.108
+      ],
+      "audio_bi": [
+        241.113,
+        248.108
+      ]
+    },
+    {
+      "intent": "行动与收束",
+      "en": "a sharp takeaway",
+      "zh": "一句犀利的核心收获 / 记忆点",
+      "usage": "职场汇报与内容创作必备表达，指听众带走的最核心一句结论。",
+      "example_en": "Always leave your audience with one sharp takeaway they can repeat at lunch.",
+      "example_zh": "永远给听众留下一句他们在午饭桌上也能随口复述的犀利结论。",
+      "audio_bi_en": [
+        248.328,
+        249.433
+      ],
+      "audio_bi_example_en": [
+        251.578,
+        255.167
+      ],
+      "audio_bi": [
+        248.328,
+        255.167
+      ]
+    }
+  ],
+  "glossary": {
+    "volunteers": {
+      "word": "volunteer",
+      "ipa": "/ˌvɑːlənˈtɪr/",
+      "pos": "n.",
+      "level": "CET-4 核心",
+      "zh_context": "志愿者，受试者",
+      "zh_general": "志愿者；自愿做",
+      "chunk": "volunteers placed one hand（志愿者把一只手放入）"
+    },
+    "trial": {
+      "word": "trial",
+      "ipa": "/ˈtraɪəl/",
+      "pos": "n.",
+      "level": "CET-4 核心",
+      "zh_context": "试验轮次，测试",
+      "zh_general": "试验；审讯；考验",
+      "chunk": "in a second trial（在第二轮测试中）"
+    },
+    "freezing": {
+      "word": "freezing",
+      "ipa": "/ˈfriːzɪŋ/",
+      "pos": "adj.",
+      "level": "CET-4 核心",
+      "zh_context": "刺骨冰冷的",
+      "zh_general": "极冷的；冰冻的",
+      "chunk": "freezing water（刺骨的冰水）"
+    },
+    "shortcut": {
+      "word": "shortcut",
+      "ipa": "/ˈʃɔːrtkʌt/",
+      "pos": "n.",
+      "level": "CET-4 进阶",
+      "zh_context": "捷径，省力法则",
+      "zh_general": "近路；快捷方式",
+      "chunk": "this mental shortcut（这种大脑捷径）"
+    },
+    "accountants": {
+      "word": "accountant",
+      "ipa": "/əˈkaʊntənt/",
+      "pos": "n.",
+      "level": "CET-4 核心",
+      "zh_context": "会计师",
+      "zh_general": "会计；会计师",
+      "chunk": "act like accountants（像会计师那样精确算平均分）"
+    },
+    "selective": {
+      "word": "selective",
+      "ipa": "/sɪˈlektɪv/",
+      "pos": "adj.",
+      "level": "CET-4 进阶",
+      "zh_context": "挑剔的，有选择性的",
+      "zh_general": "选择性的；精挑细选的",
+      "chunk": "a selective film editor（一位挑剔的电影剪辑师）"
+    },
+    "footage": {
+      "word": "footage",
+      "ipa": "/ˈfʊtɪdʒ/",
+      "pos": "n.",
+      "level": "CET-4 进阶",
+      "zh_context": "影片素材，片段",
+      "zh_general": "镜头；一段影片",
+      "chunk": "throws away most of the footage（随手丢掉绝大多数素材）"
+    },
+    "snapshots": {
+      "word": "snapshot",
+      "ipa": "/ˈsnæpʃɑːt/",
+      "pos": "n.",
+      "level": "CET-4 进阶",
+      "zh_context": "快照，定格画面",
+      "zh_general": "快照；简要印象",
+      "chunk": "by just two snapshots（只凭两张快照）"
+    },
+    "cheerful": {
+      "word": "cheerful",
+      "ipa": "/ˈtʃɪrfl/",
+      "pos": "adj.",
+      "level": "CET-4 核心",
+      "zh_context": "让人开心的，愉悦的",
+      "zh_general": "快乐的；高兴的",
+      "chunk": "a cheap, cheerful ice cream cone（一支便宜又让人开心的甜筒）"
+    },
+    "checkout": {
+      "word": "checkout",
+      "ipa": "/ˈtʃekaʊt/",
+      "pos": "n.",
+      "level": "CET-4 核心",
+      "zh_context": "结账台，收银出口",
+      "zh_general": "结账；退房",
+      "chunk": "the crowded checkout exit（拥挤的结账出口）"
+    },
+    "softens": {
+      "word": "soften",
+      "ipa": "/ˈsɔːfn/",
+      "pos": "v.",
+      "level": "CET-4 核心",
+      "zh_context": "抚平，缓和",
+      "zh_general": "使变软；减轻",
+      "chunk": "quietly softens two hours of walking（悄悄抚平两小时步行的疲惫）"
+    },
+    "showrooms": {
+      "word": "showroom",
+      "ipa": "/ˈʃoʊruːm/",
+      "pos": "n.",
+      "level": "CET-4 核心",
+      "zh_context": "展厅，卖场样板间",
+      "zh_general": "陈列室；展厅",
+      "chunk": "walking through endless showrooms（逛遍一眼望不到头的展厅）"
+    },
+    "exhaust": {
+      "word": "exhaust",
+      "ipa": "/ɪɡˈzɔːst/",
+      "pos": "v.",
+      "level": "CET-4 核心",
+      "zh_context": "耗尽心力，累垮",
+      "zh_general": "使筋疲力尽；耗尽",
+      "chunk": "do not need to exhaust yourself（没必要把自己累垮）"
+    },
+    "dazzling": {
+      "word": "dazzling",
+      "ipa": "/ˈdæzlɪŋ/",
+      "pos": "adj.",
+      "level": "CET-4 进阶",
+      "zh_context": "耀眼夺目的，精彩绝伦的",
+      "zh_general": "令人目眩的；极其精彩的",
+      "chunk": "equally dazzling（同样耀眼夺目）"
+    },
+    "routine": {
+      "word": "routine",
+      "ipa": "/ruːˈtiːn/",
+      "pos": "adj.",
+      "level": "CET-4 核心",
+      "zh_context": "常规的，日常的",
+      "zh_general": "常规的；例行公事",
+      "chunk": "keep the routine parts solid（把常规环节保持稳健）"
+    },
+    "unforgettable": {
+      "word": "unforgettable",
+      "ipa": "/ˌʌnfərˈɡetəbl/",
+      "pos": "adj.",
+      "level": "CET-4 核心",
+      "zh_context": "令人难忘的",
+      "zh_general": "难以忘怀的",
+      "chunk": "one unforgettable highlight（一个难忘的高光时刻）"
+    },
+    "rushed": {
+      "word": "rushed",
+      "ipa": "/rʌʃt/",
+      "pos": "adj.",
+      "level": "CET-4 核心",
+      "zh_context": "匆忙草率的",
+      "zh_general": "仓促的；匆忙的",
+      "chunk": "a rushed, awkward goodbye（匆忙尴尬的道别）"
+    },
+    "takeaway": {
+      "word": "takeaway",
+      "ipa": "/ˈteɪkəweɪ/",
+      "pos": "n.",
+      "level": "职场高频",
+      "zh_context": "核心要点，带走的收获",
+      "zh_general": "外卖；关键结论",
+      "chunk": "one sharp takeaway（一句犀利的核心结论）"
+    },
+    "genuine": {
+      "word": "genuine",
+      "ipa": "/ˈdʒenjuɪn/",
+      "pos": "adj.",
+      "level": "CET-4 核心",
+      "zh_context": "真诚的，发自内心的",
+      "zh_general": "真正的；诚恳的",
+      "chunk": "a genuine thank-you note（一封真诚的致谢信）"
+    },
+    "flawless": {
+      "word": "flawless",
+      "ipa": "/ˈflɔːləs/",
+      "pos": "adj.",
+      "level": "CET-4 进阶",
+      "zh_context": "无瑕的，毫无破绽的",
+      "zh_general": "完美无缺的",
+      "chunk": "a flawless average（毫无波澜的完美平均分）"
+    }
+  },
+  "zh_voice": "zh-CN-YunxiNeural",
+  "zh_rate": "+18%",
+  "audio_profile": "studio-v2-40k"
+}

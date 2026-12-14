@@ -1,6 +1,55 @@
 {
-  "updated_at": "2026-12-12",
+  "updated_at": "2026-12-14",
   "issues": [
+    {
+      "date": "2026-12-14",
+      "issue_number": 42,
+      "category": "商业洞察",
+      "mood_tag": "🏛️ 看懂组织基因",
+      "tags": [
+        "康威定律",
+        "组织架构",
+        "产品设计",
+        "团队协同"
+      ],
+      "title_zh": "康威定律：为什么你用过的烂软件，几乎都长着公司组织架构的脸？",
+      "title_en": "Conway's Law: Why Every Product Secretly Mirrors Its Org Chart",
+      "hook_zh": "打开一款软件，三个功能入口长得像三家不同公司做的？早在 1967 年，程序员梅尔文·康威就指出：组织内部的沟通路线，会自动拓印进它交付的每一款产品里。",
+      "mental_model_slug": "conways-law-org-mirror",
+      "mental_model_name": "康威定律与逆康威策略 (Conway's Law)",
+      "mental_model_formula": "产品割裂表象 → 沟通路径决定结构 → 先重塑团队再改产品",
+      "steps": [
+        {
+          "step": "割裂现场",
+          "cue_zh": "软件里四个割裂的页面，背后往往站着四个互不说话的部门"
+        },
+        {
+          "step": "康威定律",
+          "cue_zh": "四个小组做编译器，结果一定做出四段式编译器：沟通边界即产品边界"
+        },
+        {
+          "step": "逆向破局",
+          "cue_zh": "与其发邮件催协作，不如先画出理想产品，再按用户旅程重组小闭环团队"
+        }
+      ],
+      "word_count_en": 281,
+      "char_count_zh": 602,
+      "cover": "assets/cards/2026-12-14-cover.png",
+      "preview_sent": {
+        "en": "When a product feels broken, look up from the screen: the cleanest upgrade starts with how your team communicates.",
+        "zh": "当产品显得支离破碎时，请从屏幕前抬起头来：最彻底的升级，永远始于团队彼此沟通的方式。",
+        "audio_en": [
+          103.69,
+          109.768
+        ]
+      },
+      "audio": {
+        "bilingual": "audio/2026-12-14-bilingual.mp3",
+        "en": "audio/2026-12-14-en.mp3",
+        "zh": "audio/2026-12-14-zh.mp3"
+      },
+      "archive_md": "archive/2026-12-14.md"
+    },
     {
       "date": "2026-12-12",
       "issue_number": 41,

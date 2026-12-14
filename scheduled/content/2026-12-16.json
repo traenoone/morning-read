@@ -1,0 +1,673 @@
+{
+  "date": "2026-12-16",
+  "issue_number": 44,
+  "category": "生活哲思",
+  "mood_tag": "⏳ 坦然做减法",
+  "tags": [
+    "四千周",
+    "策略性放弃",
+    "有限主义",
+    "专注深度"
+  ],
+  "title_en": "Four Thousand Weeks: Why Trying to Clear Your To-Do List Is a Losing Game",
+  "title_zh": "四千周法则：为什么越想把待办清单清零，你的人生反而越焦虑？",
+  "hook_zh": "假设人能活到八十岁，一生满打满算也只有四千周。英国作家奥利弗·伯克曼提醒我们：你越是拼命提高效率去清零待办，世界就会往你的收件箱里塞进更多杂事。",
+  "source_inspiration": "Oliver Burkeman · Four Thousand Weeks: Time Management for Mortals",
+  "cefr_level": "CET-4 进阶 · 18 句精编",
+  "word_count_en": 305,
+  "char_count_zh": 579,
+  "target_wpm_en": 135,
+  "target_cpm_zh": 230,
+  "mental_model": {
+    "slug": "four-thousand-weeks-neglect",
+    "domain": "时间哲学",
+    "name": "四千周与策略性放弃 (Strategic Neglect)",
+    "formula": "效率陷阱越快越忙 → 接纳时间有限真相 → 主动选择放弃什么",
+    "summary_zh": "把待办清单清零是一种永远追不上的海市蜃楼。真正的松弛与深度，来自坦然承认人生只有四千周，主动挑选少数值得投入的事，并心安理得地让其他杂事保持未完成。",
+    "nodes": [
+      {
+        "step": "01 · 效率陷阱",
+        "part_ref": "Part 01",
+        "cue_zh": "你回邮件越快，别人就给你发越多邮件：效率提升反而换来更满的清单",
+        "cue_en": "answer emails twice as fast → receive twice as many new demands",
+        "connector_zh": "大多数时间管理技巧都在兜售同一个幻想……可现实却是……",
+        "connector_en": "Most productivity hacks sell the same dream ... Yet in real life, the faster you clear tasks ..."
+      },
+      {
+        "step": "02 · 有限清醒",
+        "part_ref": "Part 02",
+        "cue_zh": "人生不过四千周；试图“全都要”只会让所有事都停在浅尝辄止",
+        "cue_en": "life spans only four thousand weeks → chasing everything leaves nothing deep",
+        "connector_zh": "奥利弗·伯克曼算了一笔清醒的账……接纳有限不是认输，而是……",
+        "connector_en": "Oliver Burkeman does the sobering math ... Accepting our limits is not surrender; it is ..."
+      },
+      {
+        "step": "03 · 策略放弃",
+        "part_ref": "Part 03",
+        "cue_zh": "提前决定今天“故意不管哪三件事”，把清醒精力留给真正重要的一项",
+        "cue_en": "decide upfront what to neglect → protect your best hours for what truly counts",
+        "connector_zh": "与其每天带着愧疚感疲于奔命……不如练习策略性放弃……",
+        "connector_en": "Instead of racing through the day with guilt ... practice strategic neglect ..."
+      }
+    ]
+  },
+  "capsules": [
+    {
+      "id": "part-1",
+      "part_code": "PART 01",
+      "label": "反直觉真相 · 为什么越高效反而越忙碌？",
+      "focus": "练轻叹反讽：读到 efficiency trap 与 bottomless river 时语调自然流畅，带出恍然大悟感。",
+      "sentences": [
+        {
+          "en": "Most of us carry a quiet dream that one day we will finally get on top of everything.",
+          "en_chunked": "Most of us carry / a quiet dream / that one day we will finally / get on top of everything.",
+          "zh": "我们大多数人心里都藏着一个安静的梦想：总有一天，自己能把所有事情都彻底理顺搞定。",
+          "audio_en": [
+            4.13,
+            8.749
+          ],
+          "audio_zh": [
+            5.768,
+            11.877
+          ],
+          "audio_bi": [
+            9.728,
+            20.585
+          ]
+        },
+        {
+          "en": "We download sleek task apps, wake up an hour earlier, and race through our inbox like machines.",
+          "en_chunked": "We download sleek task apps, / wake up an hour earlier, / and race through our inbox / like machines.",
+          "zh": "我们下载漂亮的待办软件，提前一小时起床，像机器一样飞速清空收件箱。",
+          "audio_en": [
+            8.969,
+            14.377
+          ],
+          "audio_zh": [
+            12.097,
+            17.15
+          ],
+          "audio_bi": [
+            20.805,
+            31.396
+          ]
+        },
+        {
+          "en": "Yet a strange punishment awaits anyone who becomes truly efficient at clearing small chores.",
+          "en_chunked": "Yet a strange punishment awaits / anyone who becomes truly efficient / at clearing small chores.",
+          "zh": "然而，一种奇怪的惩罚正等着每一个擅长高效清零琐事的人。",
+          "audio_en": [
+            14.597,
+            19.506
+          ],
+          "audio_zh": [
+            17.37,
+            22.005
+          ],
+          "audio_bi": [
+            31.616,
+            41.29
+          ]
+        },
+        {
+          "en": "The faster you answer emails, the more replies bounce back into your lap before lunch.",
+          "en_chunked": "The faster you answer emails, / the more replies bounce back / into your lap before lunch.",
+          "zh": "你回复邮件的速度越快，午饭前弹回你面前的跟进消息就越多。",
+          "audio_en": [
+            19.726,
+            24.651
+          ],
+          "audio_zh": [
+            22.224,
+            25.938
+          ],
+          "audio_bi": [
+            41.51,
+            50.278
+          ]
+        },
+        {
+          "en": "The more projects you finish ahead of schedule, the more urgent requests colleagues happily send your way.",
+          "en_chunked": "The more projects you finish / ahead of schedule, / the more urgent requests colleagues / happily send your way.",
+          "zh": "你提前交付的项目越多，同事们就越放心地把更多紧急需求一股脑塞给你。",
+          "audio_en": [
+            24.871,
+            30.177
+          ],
+          "audio_zh": [
+            26.157,
+            30.955
+          ],
+          "audio_bi": [
+            50.498,
+            60.732
+          ]
+        },
+        {
+          "en": "Trying to empty a modern to-do list is like trying to drain a river with a teacup.",
+          "en_chunked": "Trying to empty / a modern to-do list / is like trying to drain a river / with a teacup.",
+          "zh": "试图清空现代人的待办清单，就像拿一只茶杯去舀干一条奔涌的河流。",
+          "audio_en": [
+            30.397,
+            34.327
+          ],
+          "audio_zh": [
+            31.175,
+            35.955
+          ],
+          "audio_bi": [
+            60.952,
+            69.793
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-2",
+      "part_code": "PART 02",
+      "label": "核心模型 · 四千周的有限清醒",
+      "focus": "练沉静节奏：读到 roughly four thousand weeks 时略作停顿，让数字的分量落进心里。",
+      "sentences": [
+        {
+          "en": "British writer Oliver Burkeman invites us to face one humbling piece of math.",
+          "en_chunked": "British writer Oliver Burkeman / invites us to face / one humbling piece of math.",
+          "zh": "英国作家奥利弗·伯克曼邀请我们直面一道令人瞬间清醒的算术题。",
+          "audio_en": [
+            34.547,
+            38.627
+          ],
+          "audio_zh": [
+            36.175,
+            41.085
+          ],
+          "audio_bi": [
+            70.013,
+            79.133
+          ]
+        },
+        {
+          "en": "If you live to be eighty, your entire human life spans roughly four thousand weeks.",
+          "en_chunked": "If you live to be eighty, / your entire human life spans / roughly four thousand weeks.",
+          "zh": "如果你能活到八十岁，你完整的一生满打满算也就大约四千周。",
+          "audio_en": [
+            38.847,
+            43.203
+          ],
+          "audio_zh": [
+            41.305,
+            45.526
+          ],
+          "audio_bi": [
+            79.353,
+            88.058
+          ]
+        },
+        {
+          "en": "That number is shockingly small, which means you will never read every great book or master every skill.",
+          "en_chunked": "That number is shockingly small, / which means you will never read every great book / or master every skill.",
+          "zh": "这个数字小得惊人，它意味着你永远不可能读完每一本好书，也不可能精通每一项技能。",
+          "audio_en": [
+            43.423,
+            49.009
+          ],
+          "audio_zh": [
+            45.746,
+            51.335
+          ],
+          "audio_bi": [
+            88.278,
+            99.583
+          ]
+        },
+        {
+          "en": "Strangely, admitting that defeat is not depressing; it is the doorway to genuine relief.",
+          "en_chunked": "Strangely, admitting that defeat / is not depressing; / it is the doorway / to genuine relief.",
+          "zh": "奇妙的是，坦然承认这种“不可能”并不会让人沮丧，反而推开了真正松弛的大门。",
+          "audio_en": [
+            49.229,
+            54.451
+          ],
+          "audio_zh": [
+            51.555,
+            57.269
+          ],
+          "audio_bi": [
+            99.803,
+            110.87
+          ]
+        },
+        {
+          "en": "Once you stop pretending you can do everything, you stop rushing through life like an unpaid clerk.",
+          "en_chunked": "Once you stop pretending / you can do everything, / you stop rushing through life / like an unpaid clerk.",
+          "zh": "一旦不再假装自己无所不能，你就不会再像一个没拿薪水的文员一样，慌张地赶场人生。",
+          "audio_en": [
+            54.671,
+            59.58
+          ],
+          "audio_zh": [
+            57.489,
+            63.096
+          ],
+          "audio_bi": [
+            111.09,
+            121.736
+          ]
+        },
+        {
+          "en": "Real freedom begins the moment you choose what genuinely deserves your precious slice of time.",
+          "en_chunked": "Real freedom begins / the moment you choose / what genuinely deserves / your precious slice of time.",
+          "zh": "真正的自由，始于你主动挑出那些真正配得上你宝贵时间的事。",
+          "audio_en": [
+            59.8,
+            64.521
+          ],
+          "audio_zh": [
+            63.316,
+            67.773
+          ],
+          "audio_bi": [
+            121.956,
+            131.264
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-3",
+      "part_code": "PART 03",
+      "label": "日常践行 · 学会“策略性放弃”",
+      "focus": "练温暖收尾：读到 decide in advance what to neglect 与 living deeply 时语气松弛笃定。",
+      "sentences": [
+        {
+          "en": "Burkeman calls this daily habit strategic neglect: deciding in advance which minor tasks you will allow to fail.",
+          "en_chunked": "Burkeman calls this daily habit / strategic neglect: / deciding in advance which minor tasks / you will allow to fail.",
+          "zh": "伯克曼把这种日常习惯称作“策略性放弃”：提前决定允许哪些琐碎小事暂时不达标。",
+          "audio_en": [
+            64.741,
+            70.959
+          ],
+          "audio_zh": [
+            67.993,
+            74.231
+          ],
+          "audio_bi": [
+            131.484,
+            144.07
+          ]
+        },
+        {
+          "en": "Pay yourself first each morning by spending your sharpest hour on one meaningful project before opening chat.",
+          "en_chunked": "Pay yourself first each morning / by spending your sharpest hour / on one meaningful project / before opening chat.",
+          "zh": "每天早上先“支付给自己”：在打开聊天软件前，把头脑最清醒的一小时留给一件真正重要的事。",
+          "audio_en": [
+            71.179,
+            76.975
+          ],
+          "audio_zh": [
+            74.451,
+            80.761
+          ],
+          "audio_bi": [
+            144.29,
+            156.526
+          ]
+        },
+        {
+          "en": "Limit your active work in progress to three big items, and park every new idea in a waiting list.",
+          "en_chunked": "Limit your active work in progress / to three big items, / and park every new idea / in a waiting list.",
+          "zh": "把正在推进的核心事项严格限制在三件以内，其他新冒出来的点子统统先停进候补池。",
+          "audio_en": [
+            77.195,
+            83.137
+          ],
+          "audio_zh": [
+            80.981,
+            86.862
+          ],
+          "audio_bi": [
+            156.746,
+            168.699
+          ]
+        },
+        {
+          "en": "Let your inbox stay slightly messy if that is the price of writing one thoughtful report or enjoying dinner.",
+          "en_chunked": "Let your inbox stay slightly messy / if that is the price / of writing one thoughtful report / or enjoying dinner.",
+          "zh": "如果换来一份有深度的报告或一顿安心的晚餐，那就坦然允许收件箱稍微乱一点吧。",
+          "audio_en": [
+            83.357,
+            88.995
+          ],
+          "audio_zh": [
+            87.082,
+            92.22
+          ],
+          "audio_bi": [
+            168.919,
+            179.825
+          ]
+        },
+        {
+          "en": "Peace of mind never arrives after you finish everything; it arrives when you make peace with leaving things undone.",
+          "en_chunked": "Peace of mind never arrives / after you finish everything; / it arrives when you make peace / with leaving things undone.",
+          "zh": "内心的平静从不会在“全部做完”之后降临，而是在你与“总有未完成”达成和解的那一刻到来。",
+          "audio_en": [
+            89.215,
+            94.958
+          ],
+          "audio_zh": [
+            92.44,
+            98.095
+          ],
+          "audio_bi": [
+            180.045,
+            191.573
+          ]
+        },
+        {
+          "en": "After all, a rich life is not measured by how much you squeeze in, but by how deeply you live what you choose.",
+          "en_chunked": "After all, a rich life is not measured / by how much you squeeze in, / but by how deeply you live / what you choose.",
+          "zh": "说到底，丰盈的人生从不以你硬塞进了多少事来衡量，而在于你把选中的事活得多么深沉。",
+          "audio_en": [
+            95.178,
+            101.23
+          ],
+          "audio_zh": [
+            98.315,
+            105.734
+          ],
+          "audio_bi": [
+            191.793,
+            205.394
+          ]
+        }
+      ]
+    }
+  ],
+  "expressions": [
+    {
+      "intent": "破题与反差",
+      "en": "get on top of everything",
+      "zh": "把所有事都彻底搞定 / 掌控全局",
+      "usage": "地道口语表达，常用于描述工作生活终于理顺、不再被琐事追着跑的状态。",
+      "example_en": "It took two quiet mornings to finally get on top of my quarterly reports.",
+      "example_zh": "花了两个安静的早晨，我终于把季度报告彻底理顺搞定了。",
+      "audio_bi_en": [
+        206.695,
+        207.916
+      ],
+      "audio_bi_example_en": [
+        210.779,
+        214.798
+      ],
+      "audio_bi": [
+        206.695,
+        214.798
+      ]
+    },
+    {
+      "intent": "因果与机制",
+      "en": "ahead of schedule",
+      "zh": "提前完成 / 早于计划",
+      "usage": "职场项目沟通高频短语，对应反义词为 behind schedule。",
+      "example_en": "Because we cut two unnecessary features, the team shipped the update ahead of schedule.",
+      "example_zh": "因为砍掉了两个多余功能，团队提前交付了这次更新。",
+      "audio_bi_en": [
+        215.018,
+        215.98
+      ],
+      "audio_bi_example_en": [
+        217.887,
+        222.362
+      ],
+      "audio_bi": [
+        215.018,
+        222.362
+      ]
+    },
+    {
+      "intent": "转折与升华",
+      "en": "the doorway to genuine relief",
+      "zh": "通往真正松弛的大门",
+      "usage": "形象表达某种心态转变带来的释然与解脱。",
+      "example_en": "Saying no politely to extra committees became the doorway to genuine relief.",
+      "example_zh": "礼貌拒绝多余的委员会事务，成了他走向真正松弛的大门。",
+      "audio_bi_en": [
+        222.582,
+        224.275
+      ],
+      "audio_bi_example_en": [
+        225.985,
+        230.03
+      ],
+      "audio_bi": [
+        222.582,
+        230.03
+      ]
+    },
+    {
+      "intent": "行动与收束",
+      "en": "pay yourself first",
+      "zh": "先支付给自己（优先保护核心时间/储蓄）",
+      "usage": "从理财迁移到时间管理的经典表达，指优先把最好的精力留给重要目标。",
+      "example_en": "Write for thirty minutes before checking messages—always pay yourself first.",
+      "example_zh": "查消息前先写三十分钟——永远先把最好的时间支付给自己。",
+      "audio_bi_en": [
+        230.25,
+        231.388
+      ],
+      "audio_bi_example_en": [
+        234.816,
+        238.995
+      ],
+      "audio_bi": [
+        230.25,
+        238.995
+      ]
+    },
+    {
+      "intent": "行动与收束",
+      "en": "make peace with ...",
+      "zh": "与……达成和解，坦然接受……",
+      "usage": "表达放下执念、接纳现实限制的高级情感表达。",
+      "example_en": "Great editors make peace with cutting good paragraphs to serve the whole story.",
+      "example_zh": "优秀的编辑会坦然接受删掉写得不错的段落，以成全整篇文章。",
+      "audio_bi_en": [
+        239.215,
+        239.999
+      ],
+      "audio_bi_example_en": [
+        242.955,
+        246.865
+      ],
+      "audio_bi": [
+        239.215,
+        246.865
+      ]
+    }
+  ],
+  "glossary": {
+    "sleek": {
+      "word": "sleek",
+      "ipa": "/sliːk/",
+      "pos": "adj.",
+      "level": "CET-4 进阶",
+      "zh_context": "精致漂亮的，流畅现代的",
+      "zh_general": "光滑的；时髦精致的",
+      "chunk": "download sleek task apps（下载精致漂亮的待办软件）"
+    },
+    "chores": {
+      "word": "chore",
+      "ipa": "/tʃɔːr/",
+      "pos": "n.",
+      "level": "CET-4 核心",
+      "zh_context": "琐事，日常杂务",
+      "zh_general": "家务；乏味的日常工作",
+      "chunk": "clearing small chores（清零琐碎杂事）"
+    },
+    "bounce": {
+      "word": "bounce",
+      "ipa": "/baʊns/",
+      "pos": "v.",
+      "level": "CET-4 核心",
+      "zh_context": "弹回，立刻反馈回来",
+      "zh_general": "弹跳；反弹",
+      "chunk": "replies bounce back into your lap（回复立刻弹回你面前）"
+    },
+    "urgent": {
+      "word": "urgent",
+      "ipa": "/ˈɜːrdʒənt/",
+      "pos": "adj.",
+      "level": "CET-4 核心",
+      "zh_context": "紧急的，火烧眉毛的",
+      "zh_general": "紧迫的；急切的",
+      "chunk": "urgent requests（紧急需求）"
+    },
+    "drain": {
+      "word": "drain",
+      "ipa": "/dreɪn/",
+      "pos": "v.",
+      "level": "CET-4 核心",
+      "zh_context": "舀干，排空",
+      "zh_general": "排干；耗尽",
+      "chunk": "drain a river with a teacup（拿茶杯去舀干一条河）"
+    },
+    "humbling": {
+      "word": "humbling",
+      "ipa": "/ˈhʌmblɪŋ/",
+      "pos": "adj.",
+      "level": "CET-4 进阶",
+      "zh_context": "令人敬畏清醒的，让人放下傲慢的",
+      "zh_general": "令人谦卑的",
+      "chunk": "one humbling piece of math（一道令人清醒的算术题）"
+    },
+    "spans": {
+      "word": "span",
+      "ipa": "/spæn/",
+      "pos": "v.",
+      "level": "CET-4 核心",
+      "zh_context": "跨越，持续",
+      "zh_general": "横跨；持续时间",
+      "chunk": "spans roughly four thousand weeks（满打满算大约四千周）"
+    },
+    "shockingly": {
+      "word": "shockingly",
+      "ipa": "/ˈʃɑːkɪŋli/",
+      "pos": "adv.",
+      "level": "CET-4 核心",
+      "zh_context": "令人震惊地，出人意料地",
+      "zh_general": "惊人地；骇人地",
+      "chunk": "shockingly small（小得惊人）"
+    },
+    "depressing": {
+      "word": "depressing",
+      "ipa": "/dɪˈpresɪŋ/",
+      "pos": "adj.",
+      "level": "CET-4 核心",
+      "zh_context": "令人沮丧的，压抑的",
+      "zh_general": "令人抑郁的；沉闷的",
+      "chunk": "is not depressing（并不会让人沮丧）"
+    },
+    "relief": {
+      "word": "relief",
+      "ipa": "/rɪˈliːf/",
+      "pos": "n.",
+      "level": "CET-4 核心",
+      "zh_context": "松弛，如释重负",
+      "zh_general": "减轻；宽慰；解脱",
+      "chunk": "genuine relief（真正的松弛与释然）"
+    },
+    "clerk": {
+      "word": "clerk",
+      "ipa": "/klɜːrk/",
+      "pos": "n.",
+      "level": "CET-4 核心",
+      "zh_context": "文员，办事员",
+      "zh_general": "职员；店员",
+      "chunk": "like an unpaid clerk（像一个没拿薪水的文员）"
+    },
+    "precious": {
+      "word": "precious",
+      "ipa": "/ˈpreʃəs/",
+      "pos": "adj.",
+      "level": "CET-4 核心",
+      "zh_context": "宝贵的，稀缺的",
+      "zh_general": "珍贵的；宝贵的",
+      "chunk": "your precious slice of time（你宝贵的一小段时光）"
+    },
+    "strategic": {
+      "word": "strategic",
+      "ipa": "/strəˈtiːdʒɪk/",
+      "pos": "adj.",
+      "level": "CET-4 核心",
+      "zh_context": "策略性的，有意识规划的",
+      "zh_general": "战略的；关键的",
+      "chunk": "strategic neglect（策略性放弃）"
+    },
+    "neglect": {
+      "word": "neglect",
+      "ipa": "/nɪˈɡlekt/",
+      "pos": "n.",
+      "level": "CET-4 核心",
+      "zh_context": "刻意忽略，暂时不管",
+      "zh_general": "忽视；疏忽",
+      "chunk": "strategic neglect（策略性放弃）"
+    },
+    "minor": {
+      "word": "minor",
+      "ipa": "/ˈmaɪnər/",
+      "pos": "adj.",
+      "level": "CET-4 核心",
+      "zh_context": "次要的，琐碎的",
+      "zh_general": "较小的；次要的",
+      "chunk": "which minor tasks you will allow to fail（允许哪些琐碎小事暂时不达标）"
+    },
+    "sharpest": {
+      "word": "sharp",
+      "ipa": "/ʃɑːrp/",
+      "pos": "adj.",
+      "level": "CET-4 核心",
+      "zh_context": "头脑最清醒敏锐的",
+      "zh_general": "锋利的；敏锐的",
+      "chunk": "your sharpest hour（你头脑最清醒的一小时）"
+    },
+    "park": {
+      "word": "park",
+      "ipa": "/pɑːrk/",
+      "pos": "v.",
+      "level": "职场高频",
+      "zh_context": "先搁置，暂存一旁",
+      "zh_general": "停放；暂存",
+      "chunk": "park every new idea in a waiting list（把新点子先停进候补池）"
+    },
+    "thoughtful": {
+      "word": "thoughtful",
+      "ipa": "/ˈθɔːtfl/",
+      "pos": "adj.",
+      "level": "CET-4 核心",
+      "zh_context": "有深度的，深思熟虑的",
+      "zh_general": "体贴的；深思的",
+      "chunk": "one thoughtful report（一份有深度的报告）"
+    },
+    "undone": {
+      "word": "undone",
+      "ipa": "/ʌnˈdʌn/",
+      "pos": "adj.",
+      "level": "CET-4 核心",
+      "zh_context": "未完成的，留白的",
+      "zh_general": "未做完的；解开的",
+      "chunk": "leaving things undone（让一些事保持未完成）"
+    },
+    "squeeze": {
+      "word": "squeeze",
+      "ipa": "/skwiːz/",
+      "pos": "v.",
+      "level": "CET-4 核心",
+      "zh_context": "硬塞进，挤出空间",
+      "zh_general": "挤压；榨取",
+      "chunk": "how much you squeeze in（你硬塞进了多少事）"
+    }
+  },
+  "zh_voice": "zh-CN-YunxiNeural",
+  "zh_rate": "+18%",
+  "audio_profile": "studio-v2-40k"
+}

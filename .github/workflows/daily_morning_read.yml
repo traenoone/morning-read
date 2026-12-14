@@ -38,10 +38,11 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Determine 5+2 Schedule Mode
+      - name: Determine 5+2 Schedule Mode & Check Pre-Built Queue
         id: mode
         run: |
           DOW=$(TZ=Asia/Hong_Kong date +%u)
+          TODAY=$(TZ=Asia/Hong_Kong date +%Y-%m-%d)
           INPUT_MODE="${{ github.event.inputs.mode }}"
           HAS_CUSTOM="${{ github.event.inputs.category }}${{ github.event.inputs.topic }}"
           if [ "$INPUT_MODE" = "daily" ] || [ -n "$HAS_CUSTOM" ]; then
@@ -53,22 +54,33 @@ jobs:
           else
             RUN_MODE="weekly"
           fi
-          echo "Beijing weekday=$DOW -> run_mode=$RUN_MODE"
-          echo "run_mode=$RUN_MODE" >> "$GITHUB_OUTPUT"
+          HAS_SCHEDULED="false"
+          if [ "$RUN_MODE" = "daily" ] && [ -z "$HAS_CUSTOM" ] && [ -f "scheduled/content/${TODAY}.json" ]; then
+            HAS_SCHEDULED="true"
+          fi
+          echo "HKT date=${TODAY} weekday=${DOW} -> run_mode=${RUN_MODE}, has_scheduled=${HAS_SCHEDULED}"
+          echo "today=${TODAY}" >> "$GITHUB_OUTPUT"
+          echo "run_mode=${RUN_MODE}" >> "$GITHUB_OUTPUT"
+          echo "has_scheduled=${HAS_SCHEDULED}" >> "$GITHUB_OUTPUT"
 
       - name: Install Fonts, FFmpeg, Gemini SDK, Pillow, Studio Audio & Neural TTS
-        if: steps.mode.outputs.run_mode == 'daily'
+        if: steps.mode.outputs.run_mode == 'daily' && steps.mode.outputs.has_scheduled != 'true'
         run: |
           sudo apt-get update && sudo apt-get install -y --no-install-recommends fonts-noto-cjk fonts-dejavu-core ffmpeg
           pip install -U google-genai edge-tts pillow numpy scipy lameenc
 
+      - name: Publish Pre-Built Scheduled Issue (Zero-API Fast Path)
+        if: steps.mode.outputs.run_mode == 'daily' && steps.mode.outputs.has_scheduled == 'true'
+        run: |
+          python3 scripts/publish_scheduled.py --date "${{ steps.mode.outputs.today }}"
+
       - name: Generate Today's Issue & Build Audio + Obsidian Graph
-        if: steps.mode.outputs.run_mode == 'daily'
+        if: steps.mode.outputs.run_mode == 'daily' && steps.mode.outputs.has_scheduled != 'true'
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
           if [ -z "$GEMINI_API_KEY" ]; then
-            echo "::error::GEMINI_API_KEY secret is not configured in GitHub Actions Secrets! Cannot generate today's issue."
+            echo "::error::GEMINI_API_KEY secret is not configured in GitHub Actions Secrets and no scheduled issue exists for ${{ steps.mode.outputs.today }}!"
             exit 1
           fi
           ARGS=()
@@ -87,7 +99,10 @@ jobs:
         run: |
           git config user.name "morning-read-bot"
           git config user.email "actions@github.com"
-          git add content/ archive/ obsidian/ audio/ assets/
+          git add -A content/ archive/ obsidian/ audio/ assets/
+          if [ -d scheduled ]; then
+            git add -A scheduled/
+          fi
           if ! git diff --staged --quiet -- content/; then
             echo "has_content_update=true" >> "$GITHUB_OUTPUT"
           else

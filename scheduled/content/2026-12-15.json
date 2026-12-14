@@ -1,0 +1,673 @@
+{
+  "date": "2026-12-15",
+  "issue_number": 43,
+  "category": "科技人文",
+  "mood_tag": "📡 穿透技术周期",
+  "tags": [
+    "阿玛拉定律",
+    "技术周期",
+    "AI演进",
+    "长期复利"
+  ],
+  "title_en": "Amara's Law: Why We Overrate New Tech Today and Underrate It in Ten Years",
+  "title_zh": "阿玛拉定律：为什么我们总高估新技术的两年热闹，却看轻它的十年颠覆？",
+  "hook_zh": "每一项新技术刚亮相时，人们总觉得下周就要改写世界；两年后发现它还磕磕绊绊，大家又一哄而散——却忘了，真正改变生活的复利往往在无人喝彩的第七年才悄然爆发。",
+  "source_inspiration": "Roy Amara · Institute for the Future & Carlota Perez Technology Waves",
+  "cefr_level": "CET-4 进阶 · 18 句精编",
+  "word_count_en": 299,
+  "char_count_zh": 605,
+  "target_wpm_en": 135,
+  "target_cpm_zh": 230,
+  "mental_model": {
+    "slug": "amaras-law-tech-horizon",
+    "domain": "技术趋势",
+    "name": "阿玛拉定律双周期视角 (Amara's Law)",
+    "formula": "短期狂热幻灭 → 基础设施慢铺路 → 站在十年尺度持续下注",
+    "summary_zh": "我们习惯高估一项技术在短期内的立竿见影，却严重低估它在十年尺度上的结构重塑。看懂新工具不能只盯演示炫技，更要盯着成本曲线和配套习惯的静默成熟。",
+    "nodes": [
+      {
+        "step": "01 · 狂热幻灭",
+        "part_ref": "Part 01",
+        "cue_zh": "发布会刷屏时喊颠覆，两年后还不够好用，围观者便嘲笑它不过是泡沫",
+        "cue_en": "hype peaks at launch → clumsy reality triggers cynicism two years later",
+        "connector_zh": "每次新技术横空出世，剧本几乎一模一样……头一年所有人都在惊呼……可两年过去……",
+        "connector_en": "Every time a breakthrough technology arrives, the script repeats ... In year one, everyone predicts ... Two years later ..."
+      },
+      {
+        "step": "02 · 慢变量复利",
+        "part_ref": "Part 02",
+        "cue_zh": "阿玛拉定律：高估短期、低估长期；技术变好用靠的是看不见的基建与流程重构",
+        "cue_en": "overestimate short run, underestimate long run → quiet infrastructure unlocks compound shifts",
+        "connector_zh": "未来学家罗伊·阿玛拉一语道破……真正拖慢早期的往往不是核心发明，而是……",
+        "connector_en": "Futurist Roy Amara captured this rhythm ... What slows early adoption is rarely the core invention, but ..."
+      },
+      {
+        "step": "03 · 稳态下注",
+        "part_ref": "Part 03",
+        "cue_zh": "别在喧嚣高点焦虑追风，而是在冷却低谷持续打磨真实工作流",
+        "cue_en": "skip the noisy hype peak → keep building real workflows when the crowd loses interest",
+        "connector_zh": "面对今天的 AI 浪潮也是一样……比起追逐每天的新闻……不如趁大家散场时……",
+        "connector_en": "The same lens applies to today's AI wave ... Rather than chasing every headline ... keep refining ..."
+      }
+    ]
+  },
+  "capsules": [
+    {
+      "id": "part-1",
+      "part_code": "PART 01",
+      "label": "周期循环 · 从全网狂欢到冷嘲热讽",
+      "focus": "练时间推移感：前半段读出喧嚣与兴奋，转到 mock it as a passing fad 时语气微降带出冷峻反差。",
+      "sentences": [
+        {
+          "en": "Every major technology enters the world wrapped in dramatic headlines and wild predictions.",
+          "en_chunked": "Every major technology / enters the world / wrapped in dramatic headlines / and wild predictions.",
+          "zh": "每一项重大新技术登场时，总是裹挟着夸张的头条和天马行空的预言。",
+          "audio_en": [
+            4.62,
+            9.741
+          ],
+          "audio_zh": [
+            6.196,
+            11.196
+          ],
+          "audio_bi": [
+            10.646,
+            20.898
+          ]
+        },
+        {
+          "en": "In the first year, impressive demos convince us that old industries will vanish before the next summer.",
+          "en_chunked": "In the first year, / impressive demos convince us / that old industries will vanish / before the next summer.",
+          "zh": "头一年，惊艳的演示视频让我们深信传统行业熬不过下一个夏天就会消失。",
+          "audio_en": [
+            9.961,
+            15.548
+          ],
+          "audio_zh": [
+            11.416,
+            16.577
+          ],
+          "audio_bi": [
+            21.118,
+            31.995
+          ]
+        },
+        {
+          "en": "Then twenty-four months pass, and real-world adoption still feels messy, slow, and full of bugs.",
+          "en_chunked": "Then twenty-four months pass, / and real-world adoption / still feels messy, slow, / and full of bugs.",
+          "zh": "可二十四个月过去，现实中的落地依然磕磕绊绊、进展缓慢、漏洞百出。",
+          "audio_en": [
+            15.768,
+            22.338
+          ],
+          "audio_zh": [
+            16.797,
+            22.259
+          ],
+          "audio_bi": [
+            32.215,
+            44.377
+          ]
+        },
+        {
+          "en": "Impatient crowds quickly grow bored and start mocking the breakthrough as just another passing fad.",
+          "en_chunked": "Impatient crowds quickly grow bored / and start mocking the breakthrough / as just another passing fad.",
+          "zh": "缺乏耐心的围观者很快感到无聊，开始嘲笑这项突破不过是又一场昙花一现的炒作。",
+          "audio_en": [
+            22.558,
+            28.044
+          ],
+          "audio_zh": [
+            22.479,
+            28.402
+          ],
+          "audio_bi": [
+            44.597,
+            56.136
+          ]
+        },
+        {
+          "en": "People said the exact same thing about electricity in factories and early online shopping in the nineties.",
+          "en_chunked": "People said the exact same thing / about electricity in factories / and early online shopping / in the nineties.",
+          "zh": "当年工厂通电以及九十年代初期的网购，人们也曾说过一模一样的话。",
+          "audio_en": [
+            28.264,
+            33.922
+          ],
+          "audio_zh": [
+            28.622,
+            33.209
+          ],
+          "audio_bi": [
+            56.356,
+            66.731
+          ]
+        },
+        {
+          "en": "Yet while the skeptics walk away, the quiet transformation is only just warming up.",
+          "en_chunked": "Yet while the skeptics walk away, / the quiet transformation / is only just warming up.",
+          "zh": "然而就在怀疑者转身离场时，真正安静而深刻的变革才刚刚开始热身。",
+          "audio_en": [
+            34.142,
+            38.761
+          ],
+          "audio_zh": [
+            33.428,
+            38.785
+          ],
+          "audio_bi": [
+            66.951,
+            77.056
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-2",
+      "part_code": "PART 02",
+      "label": "核心模型 · 阿玛拉定律的深层原因",
+      "focus": "练金句重音：清晰读出 overestimate in the short run 与 underestimate in the long run 的对称对比。",
+      "sentences": [
+        {
+          "en": "Stanford futurist Roy Amara summed up this blind spot in one timeless sentence.",
+          "en_chunked": "Stanford futurist Roy Amara / summed up this blind spot / in one timeless sentence.",
+          "zh": "斯坦福未来学家罗伊·阿玛拉用一句历久弥新的话概括了这种认知盲区。",
+          "audio_en": [
+            38.981,
+            43.425
+          ],
+          "audio_zh": [
+            39.005,
+            44.31
+          ],
+          "audio_bi": [
+            77.276,
+            87.154
+          ]
+        },
+        {
+          "en": "We tend to overestimate the effect of a technology in the short run and underestimate the effect in the long run.",
+          "en_chunked": "We tend to overestimate / the effect of a technology in the short run / and underestimate the effect / in the long run.",
+          "zh": "我们总是倾向于高估一项技术在短期内的影响，同时严重低估它在长期内的影响。",
+          "audio_en": [
+            43.645,
+            49.765
+          ],
+          "audio_zh": [
+            44.53,
+            49.873
+          ],
+          "audio_bi": [
+            87.374,
+            98.968
+          ]
+        },
+        {
+          "en": "The reason is simple: shiny tools arrive overnight, but human habits and supporting systems change by inches.",
+          "en_chunked": "The reason is simple: / shiny tools arrive overnight, / but human habits and supporting systems / change by inches.",
+          "zh": "原因很简单：炫目的新工具可以一夜问世，但人的习惯与配套系统却只能一寸一寸地挪动。",
+          "audio_en": [
+            49.985,
+            56.814
+          ],
+          "audio_zh": [
+            50.093,
+            56.072
+          ],
+          "audio_bi": [
+            99.188,
+            112.126
+          ]
+        },
+        {
+          "en": "Factories did not double output by merely swapping steam engines for electric motors; they had to redesign entire floor plans.",
+          "en_chunked": "Factories did not double output / by merely swapping steam engines for electric motors; / they had to redesign / entire floor plans.",
+          "zh": "工厂产能翻倍并不是靠把蒸汽机换成电动机就完成的，而是靠彻底重画了整座车间的布局。",
+          "audio_en": [
+            57.034,
+            64.296
+          ],
+          "audio_zh": [
+            56.292,
+            62.349
+          ],
+          "audio_bi": [
+            112.346,
+            125.794
+          ]
+        },
+        {
+          "en": "Similarly, smartphones only reshaped daily life after fast mobile networks, digital payments, and cloud maps matured together.",
+          "en_chunked": "Similarly, smartphones only reshaped daily life / after fast mobile networks, digital payments, / and cloud maps matured together.",
+          "zh": "同样，智能手机也是在高速移动网络、移动支付和云端地图共同成熟之后，才彻底重塑了日常。",
+          "audio_en": [
+            64.516,
+            72.75
+          ],
+          "audio_zh": [
+            62.569,
+            69.588
+          ],
+          "audio_bi": [
+            126.014,
+            141.398
+          ]
+        },
+        {
+          "en": "Once those invisible pieces click into place, linear progress suddenly bends into an exponential curve.",
+          "en_chunked": "Once those invisible pieces / click into place, / linear progress suddenly bends / into an exponential curve.",
+          "zh": "一旦这些看不见的拼图严丝合缝地拼好，缓慢的线性进步就会骤然折向指数级爆发。",
+          "audio_en": [
+            72.97,
+            79.118
+          ],
+          "audio_zh": [
+            69.808,
+            75.817
+          ],
+          "audio_bi": [
+            141.618,
+            153.905
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-3",
+      "part_code": "PART 03",
+      "label": "个人策略 · 在噪音退潮时悄悄拉开身位",
+      "focus": "练从容定力：读到 stay curious when the hype fades 时放缓半拍，传递长期主义的淡定。",
+      "sentences": [
+        {
+          "en": "Amara's Law offers a calm compass for navigating today's fast-moving wave of artificial intelligence.",
+          "en_chunked": "Amara's Law offers / a calm compass / for navigating today's fast-moving wave / of artificial intelligence.",
+          "zh": "面对今天风起云涌的人工智能浪潮，阿玛拉定律为我们提供了一枚冷静的指南针。",
+          "audio_en": [
+            79.338,
+            84.97
+          ],
+          "audio_zh": [
+            76.037,
+            81.167
+          ],
+          "audio_bi": [
+            154.125,
+            165.017
+          ]
+        },
+        {
+          "en": "Do not panic because a new model seems terrifying this week, and do not dismiss it when it makes a silly mistake.",
+          "en_chunked": "Do not panic / because a new model seems terrifying this week, / and do not dismiss it / when it makes a silly mistake.",
+          "zh": "不必因为某个新模型本周显得无所不能而陷入恐慌，也别因为它犯了蠢错就轻蔑地一笔勾销。",
+          "audio_en": [
+            85.19,
+            91.317
+          ],
+          "audio_zh": [
+            81.387,
+            87.538
+          ],
+          "audio_bi": [
+            165.237,
+            177.645
+          ]
+        },
+        {
+          "en": "Instead, track the quiet fundamentals: falling unit costs, faster response speed, and deeper integration into everyday tools.",
+          "en_chunked": "Instead, track the quiet fundamentals: / falling unit costs, faster response speed, / and deeper integration / into everyday tools.",
+          "zh": "相反，去紧盯那些安静的基本面：不断下降的单位成本、更快的响应速度，以及与日常工具的深度融合。",
+          "audio_en": [
+            91.537,
+            99.939
+          ],
+          "audio_zh": [
+            87.758,
+            94.656
+          ],
+          "audio_bi": [
+            177.865,
+            193.295
+          ]
+        },
+        {
+          "en": "Pick one repetitive task in your own workflow and experiment with small improvements every single month.",
+          "en_chunked": "Pick one repetitive task / in your own workflow / and experiment with small improvements / every single month.",
+          "zh": "在自己的工作流里挑出一件重复性事务，每个月坚持做一点小步迭代实验。",
+          "audio_en": [
+            100.159,
+            106.004
+          ],
+          "audio_zh": [
+            94.876,
+            99.673
+          ],
+          "audio_bi": [
+            193.515,
+            204.287
+          ]
+        },
+        {
+          "en": "The biggest winners are rarely the loudest voices during the hype; they are the patient builders who never left the room.",
+          "en_chunked": "The biggest winners / are rarely the loudest voices during the hype; / they are the patient builders / who never left the room.",
+          "zh": "最大的赢家很少是热潮里喊得最响的人，而是那些从未离开牌桌的耐心建设者。",
+          "audio_en": [
+            106.224,
+            112.265
+          ],
+          "audio_zh": [
+            99.893,
+            105.049
+          ],
+          "audio_bi": [
+            204.507,
+            215.834
+          ]
+        },
+        {
+          "en": "Stay skeptical when everyone is shouting, and stay deeply curious when the hype finally fades.",
+          "en_chunked": "Stay skeptical when everyone is shouting, / and stay deeply curious / when the hype finally fades.",
+          "zh": "当所有人都在呐喊狂欢时保持清醒怀疑，而当喧嚣终于退潮时，请保持深沉的好奇。",
+          "audio_en": [
+            112.485,
+            117.7
+          ],
+          "audio_zh": [
+            105.269,
+            111.369
+          ],
+          "audio_bi": [
+            216.054,
+            227.499
+          ]
+        }
+      ]
+    }
+  ],
+  "expressions": [
+    {
+      "intent": "破题与反差",
+      "en": "a passing fad",
+      "zh": "昙花一现的热潮 / 过眼云烟的炒作",
+      "usage": "精准形容被外界质疑只是短暂流行、缺乏持久价值的事物。",
+      "example_en": "Many critics dismissed podcasts as a passing fad before they became mainstream media.",
+      "example_zh": "在播客成为主流媒体之前，许多评论家曾将其轻蔑地看作昙花一现的热潮。",
+      "audio_bi_en": [
+        228.798,
+        229.948
+      ],
+      "audio_bi_example_en": [
+        232.618,
+        237.636
+      ],
+      "audio_bi": [
+        228.798,
+        237.636
+      ]
+    },
+    {
+      "intent": "拆解与对比",
+      "en": "overestimate ... in the short run",
+      "zh": "在短期内高估……",
+      "usage": "用于分析预期偏差，常与 underestimate in the long run 成对出现。",
+      "example_en": "Founders often overestimate what they can build in a month and underestimate a focused year.",
+      "example_zh": "创业者常高估一个月能做出的成果，却低估专注一整年的威力。",
+      "audio_bi_en": [
+        237.856,
+        239.692
+      ],
+      "audio_bi_example_en": [
+        240.941,
+        245.45
+      ],
+      "audio_bi": [
+        237.856,
+        245.45
+      ]
+    },
+    {
+      "intent": "因果与机制",
+      "en": "change by inches",
+      "zh": "一寸一寸地缓慢演变",
+      "usage": "形象描述习惯、文化或配套体系的渐进式变化。",
+      "example_en": "Company culture never shifts overnight; it changes by inches through daily decisions.",
+      "example_zh": "公司文化从不会一夜翻转，它是通过每天的具体决策一寸一寸演变而来的。",
+      "audio_bi_en": [
+        245.67,
+        246.775
+      ],
+      "audio_bi_example_en": [
+        248.356,
+        253.19
+      ],
+      "audio_bi": [
+        245.67,
+        253.19
+      ]
+    },
+    {
+      "intent": "因果与机制",
+      "en": "click into place",
+      "zh": "严丝合缝地拼好 / 豁然贯通",
+      "usage": "形容多个分散条件终于齐备，整个系统瞬间顺畅运转。",
+      "example_en": "After months of practice, her English rhythm suddenly clicked into place.",
+      "example_zh": "经过几个月的练习，她的英语语感节奏突然一下子贯通了。",
+      "audio_bi_en": [
+        253.41,
+        254.418
+      ],
+      "audio_bi_example_en": [
+        256.754,
+        260.749
+      ],
+      "audio_bi": [
+        253.41,
+        260.749
+      ]
+    },
+    {
+      "intent": "行动与收束",
+      "en": "track the quiet fundamentals",
+      "zh": "紧盯安静的基本面",
+      "usage": "商业与科技分析高频句式，引导注意力从情绪噪音转向真实指标。",
+      "example_en": "Ignore daily stock swings and track the quiet fundamentals of customer retention.",
+      "example_zh": "忽略每日股价波动，去紧盯客户留存率这些安静的基本面。",
+      "audio_bi_en": [
+        260.969,
+        262.633
+      ],
+      "audio_bi_example_en": [
+        264.078,
+        268.521
+      ],
+      "audio_bi": [
+        260.969,
+        268.521
+      ]
+    }
+  ],
+  "glossary": {
+    "dramatic": {
+      "word": "dramatic",
+      "ipa": "/drəˈmætɪk/",
+      "pos": "adj.",
+      "level": "CET-4 核心",
+      "zh_context": "夸张的，引人注目的",
+      "zh_general": "戏剧性的；剧烈的",
+      "chunk": "wrapped in dramatic headlines（裹挟着夸张的头条）"
+    },
+    "vanish": {
+      "word": "vanish",
+      "ipa": "/ˈvænɪʃ/",
+      "pos": "v.",
+      "level": "CET-4 核心",
+      "zh_context": "消失，消亡",
+      "zh_general": "突然消失；绝迹",
+      "chunk": "old industries will vanish（传统行业将会消失）"
+    },
+    "adoption": {
+      "word": "adoption",
+      "ipa": "/əˈdɑːpʃn/",
+      "pos": "n.",
+      "level": "职场高频",
+      "zh_context": "采纳落地，普及应用",
+      "zh_general": "采用；收养",
+      "chunk": "real-world adoption（现实世界中的落地普及）"
+    },
+    "impatient": {
+      "word": "impatient",
+      "ipa": "/ɪmˈpeɪʃnt/",
+      "pos": "adj.",
+      "level": "CET-4 核心",
+      "zh_context": "急躁的，缺乏耐心的",
+      "zh_general": "不耐烦的；急切的",
+      "chunk": "impatient crowds（缺乏耐心的围观者）"
+    },
+    "mocking": {
+      "word": "mock",
+      "ipa": "/mɑːk/",
+      "pos": "v.",
+      "level": "CET-4 进阶",
+      "zh_context": "嘲笑，嗤笑",
+      "zh_general": "嘲弄；模仿",
+      "chunk": "start mocking the breakthrough（开始嘲笑这项突破）"
+    },
+    "fad": {
+      "word": "fad",
+      "ipa": "/fæd/",
+      "pos": "n.",
+      "level": "CET-4 进阶",
+      "zh_context": "一时风潮，短暂炒作",
+      "zh_general": "时尚；一时的狂热",
+      "chunk": "another passing fad（又一场昙花一现的炒作）"
+    },
+    "skeptics": {
+      "word": "skeptic",
+      "ipa": "/ˈskeptɪk/",
+      "pos": "n.",
+      "level": "CET-4 进阶",
+      "zh_context": "怀疑者，质疑派",
+      "zh_general": "怀疑论者",
+      "chunk": "while the skeptics walk away（就在怀疑者转身离场时）"
+    },
+    "timeless": {
+      "word": "timeless",
+      "ipa": "/ˈtaɪmləs/",
+      "pos": "adj.",
+      "level": "CET-4 进阶",
+      "zh_context": "历久弥新的，不过时的",
+      "zh_general": "永恒的；不受时间影响的",
+      "chunk": "one timeless sentence（一句历久弥新的话）"
+    },
+    "overestimate": {
+      "word": "overestimate",
+      "ipa": "/ˌoʊvərˈestɪmeɪt/",
+      "pos": "v.",
+      "level": "CET-4 核心",
+      "zh_context": "高估",
+      "zh_general": "对……估计过高",
+      "chunk": "overestimate the effect in the short run（高估短期内的影响）"
+    },
+    "underestimate": {
+      "word": "underestimate",
+      "ipa": "/ˌʌndərˈestɪmeɪt/",
+      "pos": "v.",
+      "level": "CET-4 核心",
+      "zh_context": "低估",
+      "zh_general": "低估；轻视",
+      "chunk": "underestimate the effect in the long run（低估长期内的影响）"
+    },
+    "swapping": {
+      "word": "swap",
+      "ipa": "/swɑːp/",
+      "pos": "v.",
+      "level": "CET-4 进阶",
+      "zh_context": "替换，对调",
+      "zh_general": "交换；替换",
+      "chunk": "swapping steam engines for electric motors（把蒸汽机换成电动机）"
+    },
+    "matured": {
+      "word": "mature",
+      "ipa": "/məˈtʃʊr/",
+      "pos": "v.",
+      "level": "CET-4 核心",
+      "zh_context": "成熟完善",
+      "zh_general": "成熟；到期",
+      "chunk": "matured together（共同成熟起来）"
+    },
+    "linear": {
+      "word": "linear",
+      "ipa": "/ˈlɪniər/",
+      "pos": "adj.",
+      "level": "CET-4 进阶",
+      "zh_context": "线性的，匀速渐进的",
+      "zh_general": "直线的；线性的",
+      "chunk": "linear progress（线性的缓慢进步）"
+    },
+    "exponential": {
+      "word": "exponential",
+      "ipa": "/ˌekspəˈnenʃl/",
+      "pos": "adj.",
+      "level": "科技高频",
+      "zh_context": "指数级的，几何级爆发的",
+      "zh_general": "指数的；迅速增长的",
+      "chunk": "an exponential curve（一条指数级曲线）"
+    },
+    "navigating": {
+      "word": "navigate",
+      "ipa": "/ˈnævɪɡeɪt/",
+      "pos": "v.",
+      "level": "CET-4 核心",
+      "zh_context": "驾驭应对，在浪潮中航行",
+      "zh_general": "导航；航行；驾驭",
+      "chunk": "navigating today's fast-moving wave（驾驭当下疾驰的技术浪潮）"
+    },
+    "dismiss": {
+      "word": "dismiss",
+      "ipa": "/dɪsˈmɪs/",
+      "pos": "v.",
+      "level": "CET-4 核心",
+      "zh_context": "轻视否定，一笔勾销",
+      "zh_general": "解雇；解散；不予考虑",
+      "chunk": "do not dismiss it（不要轻蔑地一笔勾销）"
+    },
+    "fundamentals": {
+      "word": "fundamental",
+      "ipa": "/ˌfʌndəˈmentl/",
+      "pos": "n.",
+      "level": "CET-4 核心",
+      "zh_context": "基本面，底层要素",
+      "zh_general": "基本原则；基础",
+      "chunk": "track the quiet fundamentals（紧盯安静的基本面）"
+    },
+    "integration": {
+      "word": "integration",
+      "ipa": "/ˌɪntɪˈɡreɪʃn/",
+      "pos": "n.",
+      "level": "CET-4 进阶",
+      "zh_context": "融合，集成",
+      "zh_general": "整合；一体化",
+      "chunk": "deeper integration into everyday tools（与日常工具的深度融合）"
+    },
+    "repetitive": {
+      "word": "repetitive",
+      "ipa": "/rɪˈpetətɪv/",
+      "pos": "adj.",
+      "level": "CET-4 进阶",
+      "zh_context": "重复性的，单调反复的",
+      "zh_general": "重复的；啰嗦的",
+      "chunk": "one repetitive task（一件重复性事务）"
+    },
+    "hype": {
+      "word": "hype",
+      "ipa": "/haɪp/",
+      "pos": "n.",
+      "level": "职场高频",
+      "zh_context": "喧嚣热潮，过度炒作",
+      "zh_general": "大肆宣传；炒作",
+      "chunk": "when the hype finally fades（当喧嚣热潮终于退潮时）"
+    }
+  },
+  "zh_voice": "zh-CN-YunxiNeural",
+  "zh_rate": "+18%",
+  "audio_profile": "studio-v2-40k"
+}

@@ -395,20 +395,25 @@ async def _tts_clip_bytes(text: str, voice: str, rate: str, sem: asyncio.Semapho
 
     clean_tts = re.sub(r"\.{2,}", ", ", text).strip()
     buf = bytearray()
+    async def _fetch_once() -> bytes:
+        local_buf = bytearray()
+        comm = edge_tts.Communicate(text=clean_tts, voice=voice, rate=rate)
+        async for chunk in comm.stream():
+            if chunk["type"] == "audio":
+                local_buf.extend(chunk["data"])
+        return bytes(local_buf)
+
     async with sem:
-        for attempt in range(3):
+        for attempt in range(5):
             try:
-                buf.clear()
-                comm = edge_tts.Communicate(text=clean_tts, voice=voice, rate=rate)
-                async for chunk in comm.stream():
-                    if chunk["type"] == "audio":
-                        buf.extend(chunk["data"])
-                if buf:
-                    return bytes(buf)
+                data = await asyncio.wait_for(_fetch_once(), timeout=25.0)
+                if data:
+                    await asyncio.sleep(0.12)
+                    return data
             except Exception:
-                if attempt == 2:
+                if attempt == 4:
                     raise
-                await asyncio.sleep(0.8 * (attempt + 1))
+                await asyncio.sleep(1.5 * (attempt + 1))
     return bytes(buf)
 
 
@@ -523,7 +528,7 @@ async def _synthesize_issue_tracks_with_marks(
     issue: dict, en_path: Path, zh_path: Path, bi_path: Path, force_en: bool = False
 ) -> None:
     AUDIO_DIR.mkdir(parents=True, exist_ok=True)
-    sem = asyncio.Semaphore(5)
+    sem = asyncio.Semaphore(int(os.environ.get("CADENCE_TTS_CONCURRENCY", "2")))
 
     flat_sents: list[dict] = [s for cap in issue.get("capsules", []) for s in cap.get("sentences", [])]
     exps: list[dict] = list(issue.get("expressions") or [])
