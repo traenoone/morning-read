@@ -1,6 +1,55 @@
 {
-  "updated_at": "2026-12-14",
+  "updated_at": "2026-12-16",
   "issues": [
+    {
+      "date": "2026-12-16",
+      "issue_number": 44,
+      "category": "生活哲思",
+      "mood_tag": "⏳ 坦然做减法",
+      "tags": [
+        "四千周",
+        "策略性放弃",
+        "有限主义",
+        "专注深度"
+      ],
+      "title_zh": "四千周法则：为什么越想把待办清单清零，你的人生反而越焦虑？",
+      "title_en": "Four Thousand Weeks: Why Trying to Clear Your To-Do List Is a Losing Game",
+      "hook_zh": "假设人能活到八十岁，一生满打满算也只有四千周。英国作家奥利弗·伯克曼提醒我们：你越是拼命提高效率去清零待办，世界就会往你的收件箱里塞进更多杂事。",
+      "mental_model_slug": "four-thousand-weeks-neglect",
+      "mental_model_name": "四千周与策略性放弃 (Strategic Neglect)",
+      "mental_model_formula": "效率陷阱越快越忙 → 接纳时间有限真相 → 主动选择放弃什么",
+      "steps": [
+        {
+          "step": "效率陷阱",
+          "cue_zh": "你回邮件越快，别人就给你发越多邮件：效率提升反而换来更满的清单"
+        },
+        {
+          "step": "有限清醒",
+          "cue_zh": "人生不过四千周；试图“全都要”只会让所有事都停在浅尝辄止"
+        },
+        {
+          "step": "策略放弃",
+          "cue_zh": "提前决定今天“故意不管哪三件事”，把清醒精力留给真正重要的一项"
+        }
+      ],
+      "word_count_en": 305,
+      "char_count_zh": 579,
+      "cover": "assets/cards/2026-12-16-cover.png",
+      "preview_sent": {
+        "en": "After all, a rich life is not measured by how much you squeeze in, but by how deeply you live what you choose.",
+        "zh": "说到底，丰盈的人生从不以你硬塞进了多少事来衡量，而在于你把选中的事活得多么深沉。",
+        "audio_en": [
+          95.178,
+          101.23
+        ]
+      },
+      "audio": {
+        "bilingual": "audio/2026-12-16-bilingual.mp3",
+        "en": "audio/2026-12-16-en.mp3",
+        "zh": "audio/2026-12-16-zh.mp3"
+      },
+      "archive_md": "archive/2026-12-16.md"
+    },
     {
       "date": "2026-12-14",
       "issue_number": 42,
