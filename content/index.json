@@ -1,6 +1,55 @@
 {
-  "updated_at": "2026-12-16",
+  "updated_at": "2026-12-17",
   "issues": [
+    {
+      "date": "2026-12-17",
+      "issue_number": 45,
+      "category": "奇妙心理",
+      "mood_tag": "✨ 雕琢记忆锚点",
+      "tags": [
+        "峰终定律",
+        "行为心理学",
+        "体验设计",
+        "丹尼尔卡尼曼"
+      ],
+      "title_zh": "峰终定律：为什么决定一段体验口碑的，从来不是平均分，而是高光与收尾？",
+      "title_en": "The Peak-End Rule: Why People Only Remember the Best Moment and the Goodbye",
+      "hook_zh": "一顿饭前九十分钟都平平无奇，却因为结账时的一句贴心问候和一支免费冰淇淋让人念念不忘？诺贝尔奖得主卡尼曼发现：大脑从不算平均分，只拍下高光和结尾两张快照。",
+      "mental_model_slug": "peak-end-rule-experience",
+      "mental_model_name": "峰终定律记忆模型 (The Peak-End Rule)",
+      "mental_model_formula": "大脑忽略时长均值 → 锁定峰值与终点 → 集中资源造高光稳收尾",
+      "steps": [
+        {
+          "step": "冰水实验",
+          "cue_zh": "手浸冰水 60 秒 vs 90 秒（最后 30 秒略回暖），受试者竟更愿意重做更长的那次"
+        },
+        {
+          "step": "两张快照",
+          "cue_zh": "记忆自我不按秒算平均分，而是压缩成情绪最浓的“峰”和散场时的“终”"
+        },
+        {
+          "step": "精准发力",
+          "cue_zh": "汇报、服务或约会不必处处完美：守住底线，把精力押注在一个高光点和漂亮收尾"
+        }
+      ],
+      "word_count_en": 289,
+      "char_count_zh": 574,
+      "cover": "assets/cards/2026-12-17-cover.png",
+      "preview_sent": {
+        "en": "Because in human memory, a strong peak and a warm finish are worth far more than a flawless average.",
+        "zh": "因为在人类的记忆里，一个闪亮的高光加上一个温暖的收尾，远胜过毫无波澜的完美平均分。",
+        "audio_en": [
+          104.096,
+          109.821
+        ]
+      },
+      "audio": {
+        "bilingual": "audio/2026-12-17-bilingual.mp3",
+        "en": "audio/2026-12-17-en.mp3",
+        "zh": "audio/2026-12-17-zh.mp3"
+      },
+      "archive_md": "archive/2026-12-17.md"
+    },
     {
       "date": "2026-12-16",
       "issue_number": 44,
