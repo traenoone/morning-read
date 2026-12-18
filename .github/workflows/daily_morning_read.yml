@@ -2,8 +2,9 @@ name: Daily Morning Read & Telegram Push
 
 on:
   schedule:
-    # 每天香港时间早上 08:15 自动触发 (UTC 00:15)：周一至周五推新刊，周六日自动切换周末复盘特辑（5+2 零积压节奏）
-    - cron: "15 0 * * *"
+    # 每天香港时间早上 07:47 避峰触发 (UTC 23:47，抢在 UTC 00:00 全球 cron 拥堵高峰前执行)；
+    # 搭配本机 macOS LaunchAgent 08:15 HKT 准点兜底触发 + 幂等防重，确保稳定在早读黄金时段送达
+    - cron: "47 23 * * *"
   workflow_dispatch:
     inputs:
       mode:
@@ -18,6 +19,11 @@ on:
         description: "可选指定具体话题"
         required: false
         default: ""
+      force_push:
+        description: "可选：强制推送 Telegram（忽略当日幂等防重）"
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -54,28 +60,52 @@ jobs:
           else
             RUN_MODE="weekly"
           fi
-          HAS_SCHEDULED="false"
-          if [ "$RUN_MODE" = "daily" ] && [ -z "$HAS_CUSTOM" ] && [ -f "scheduled/content/${TODAY}.json" ]; then
-            HAS_SCHEDULED="true"
+
+          ALREADY_PUBLISHED="false"
+          if [ "$RUN_MODE" = "daily" ] && [ -z "$HAS_CUSTOM" ] && [ -f "content/${TODAY}.json" ]; then
+            ALREADY_PUBLISHED="true"
           fi
-          echo "HKT date=${TODAY} weekday=${DOW} -> run_mode=${RUN_MODE}, has_scheduled=${HAS_SCHEDULED}"
+
+          HAS_DUE_SCHEDULED="false"
+          if [ "$RUN_MODE" = "daily" ] && [ -z "$HAS_CUSTOM" ]; then
+            if python3 scripts/publish_scheduled.py --check-due --date "${TODAY}"; then
+              HAS_DUE_SCHEDULED="true"
+            fi
+          fi
+
+          NEED_GENERATE="false"
+          if [ "$RUN_MODE" = "daily" ]; then
+            if [ -n "$HAS_CUSTOM" ]; then
+              NEED_GENERATE="true"
+            elif [ "$ALREADY_PUBLISHED" != "true" ] && [ "$HAS_DUE_SCHEDULED" != "true" ]; then
+              NEED_GENERATE="true"
+            fi
+          fi
+
+          echo "HKT date=${TODAY} weekday=${DOW} -> run_mode=${RUN_MODE}, already_published=${ALREADY_PUBLISHED}, has_due_scheduled=${HAS_DUE_SCHEDULED}, need_generate=${NEED_GENERATE}"
+          if [ "$RUN_MODE" = "daily" ] && [ "$ALREADY_PUBLISHED" = "true" ] && [ "$HAS_DUE_SCHEDULED" != "true" ]; then
+            echo "✅ Issue for ${TODAY} is already published and no overdue scheduled issues remain; skipping duplicate run."
+          fi
+
           echo "today=${TODAY}" >> "$GITHUB_OUTPUT"
           echo "run_mode=${RUN_MODE}" >> "$GITHUB_OUTPUT"
-          echo "has_scheduled=${HAS_SCHEDULED}" >> "$GITHUB_OUTPUT"
+          echo "already_published=${ALREADY_PUBLISHED}" >> "$GITHUB_OUTPUT"
+          echo "has_due_scheduled=${HAS_DUE_SCHEDULED}" >> "$GITHUB_OUTPUT"
+          echo "need_generate=${NEED_GENERATE}" >> "$GITHUB_OUTPUT"
 
       - name: Install Fonts, FFmpeg, Gemini SDK, Pillow, Studio Audio & Neural TTS
-        if: steps.mode.outputs.run_mode == 'daily' && steps.mode.outputs.has_scheduled != 'true'
+        if: steps.mode.outputs.need_generate == 'true'
         run: |
           sudo apt-get update && sudo apt-get install -y --no-install-recommends fonts-noto-cjk fonts-dejavu-core ffmpeg
           pip install -U google-genai edge-tts pillow numpy scipy lameenc
 
-      - name: Publish Pre-Built Scheduled Issue (Zero-API Fast Path)
-        if: steps.mode.outputs.run_mode == 'daily' && steps.mode.outputs.has_scheduled == 'true'
+      - name: Publish Due Pre-Built Scheduled Issues (Zero-API Fast Path + Overdue Catch-up)
+        if: steps.mode.outputs.run_mode == 'daily' && steps.mode.outputs.has_due_scheduled == 'true'
         run: |
-          python3 scripts/publish_scheduled.py --date "${{ steps.mode.outputs.today }}"
+          python3 scripts/publish_scheduled.py --publish-due --date "${{ steps.mode.outputs.today }}"
 
       - name: Generate Today's Issue & Build Audio + Obsidian Graph
-        if: steps.mode.outputs.run_mode == 'daily' && steps.mode.outputs.has_scheduled != 'true'
+        if: steps.mode.outputs.need_generate == 'true'
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
@@ -95,7 +125,7 @@ jobs:
 
       - name: Commit & Push to GitHub Pages
         id: publish
-        if: steps.mode.outputs.run_mode == 'daily'
+        if: steps.mode.outputs.run_mode == 'daily' && (steps.mode.outputs.has_due_scheduled == 'true' || steps.mode.outputs.need_generate == 'true')
         run: |
           git config user.name "morning-read-bot"
           git config user.email "actions@github.com"
@@ -109,7 +139,7 @@ jobs:
             echo "has_content_update=false" >> "$GITHUB_OUTPUT"
           fi
           if ! git diff --staged --quiet; then
-            git commit -m "chore(daily): publish morning read $(TZ=Asia/Hong_Kong date +%Y-%m-%d)"
+            git commit -m "chore(daily): publish morning read ${{ steps.mode.outputs.today }}"
             git pull --rebase origin main
             git push
             echo "pushed=true" >> "$GITHUB_OUTPUT"
@@ -137,7 +167,7 @@ jobs:
           done
 
       - name: Push Daily Card & Audio to Telegram
-        if: steps.mode.outputs.run_mode == 'daily' && steps.publish.outputs.pushed == 'true' && steps.publish.outputs.has_content_update == 'true'
+        if: steps.mode.outputs.run_mode == 'daily' && ((steps.publish.outputs.pushed == 'true' && steps.publish.outputs.has_content_update == 'true' && steps.mode.outputs.already_published != 'true') || github.event.inputs.force_push == 'true')
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
@@ -147,7 +177,11 @@ jobs:
           WEB_APP_URL: ${{ vars.WEB_APP_URL || format('https://{0}.github.io/{1}/', github.repository_owner, github.event.repository.name) }}
         run: |
           if [ -n "$TELEGRAM_BOT_TOKEN" ] && [ -n "$TELEGRAM_CHAT_ID" ]; then
-            python3 scripts/telegram_bot.py push
+            PUSH_ARGS=()
+            if [ "${{ github.event.inputs.force_push }}" = "true" ]; then
+              PUSH_ARGS+=(--force)
+            fi
+            python3 scripts/telegram_bot.py push "${PUSH_ARGS[@]}"
           else
             echo "Telegram secrets not configured yet; skipping push."
           fi
@@ -163,7 +197,11 @@ jobs:
           WEB_APP_URL: ${{ vars.WEB_APP_URL || format('https://{0}.github.io/{1}/', github.repository_owner, github.event.repository.name) }}
         run: |
           if [ -n "$TELEGRAM_BOT_TOKEN" ] && [ -n "$TELEGRAM_CHAT_ID" ]; then
-            python3 scripts/telegram_bot.py push-weekly
+            PUSH_ARGS=()
+            if [ "${{ github.event.inputs.force_push }}" = "true" ]; then
+              PUSH_ARGS+=(--force)
+            fi
+            python3 scripts/telegram_bot.py push-weekly "${PUSH_ARGS[@]}"
           else
             echo "Telegram secrets not configured yet; skipping weekend review push."
           fi

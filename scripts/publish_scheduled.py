@@ -13,7 +13,9 @@ Directory layout inside scheduled/:
 
 Commands:
   python3 scripts/publish_scheduled.py --check [--date YYYY-MM-DD]
+  python3 scripts/publish_scheduled.py --check-due [--date YYYY-MM-DD]
   python3 scripts/publish_scheduled.py [--date YYYY-MM-DD] [--dry-run]
+  python3 scripts/publish_scheduled.py --publish-due [--date YYYY-MM-DD] [--dry-run]
   python3 scripts/publish_scheduled.py --stage-dates 2026-12-14 2026-12-15 ...
   python3 scripts/publish_scheduled.py --list
 """
@@ -22,6 +24,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import shutil
 import subprocess
 import sys
@@ -43,6 +46,9 @@ SCHED_CARDS_DIR = SCHEDULED_DIR / "assets" / "cards"
 HKT = timezone(timedelta(hours=8))
 
 
+DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+
+
 def today_hkt() -> str:
     return datetime.now(HKT).strftime("%Y-%m-%d")
 
@@ -50,7 +56,12 @@ def today_hkt() -> str:
 def list_scheduled() -> list[Path]:
     if not SCHED_CONTENT_DIR.exists():
         return []
-    return sorted(SCHED_CONTENT_DIR.glob("*.json"))
+    return sorted(p for p in SCHED_CONTENT_DIR.glob("*.json") if DATE_RE.match(p.stem))
+
+
+def list_due_scheduled(cutoff_date: str) -> list[Path]:
+    """Return scheduled issue JSON files with date <= cutoff_date in chronological order."""
+    return [p for p in list_scheduled() if p.stem <= cutoff_date]
 
 
 def cmd_list() -> int:
@@ -110,6 +121,56 @@ def cmd_stage(dates: list[str]) -> int:
     return 0
 
 
+def _move_single_scheduled(date_str: str) -> tuple[bool, bool]:
+    """Move one scheduled issue's JSON, audio, and card assets into live directories.
+
+    Returns (moved, missing_assets). If the live JSON already exists, leaves live content
+    untouched and cleans up nothing so nothing is clobbered silently.
+    """
+    sched_json = SCHED_CONTENT_DIR / f"{date_str}.json"
+    live_json = CONTENT_DIR / f"{date_str}.json"
+    if not sched_json.exists():
+        return False, False
+    if live_json.exists():
+        print(f"⚠️ Live content/{date_str}.json already exists; skipping scheduled/{date_str}.json.", file=sys.stderr)
+        return False, False
+
+    audio_files = [SCHED_AUDIO_DIR / f"{date_str}-{t}.mp3" for t in ("en", "zh", "bilingual")]
+    card_files = [SCHED_CARDS_DIR / f"{date_str}-{s}" for s in ("cover.png", "thumb.jpg")]
+
+    CONTENT_DIR.mkdir(parents=True, exist_ok=True)
+    AUDIO_DIR.mkdir(parents=True, exist_ok=True)
+    CARDS_DIR.mkdir(parents=True, exist_ok=True)
+
+    shutil.move(str(sched_json), str(live_json))
+    missing_assets = False
+    for f in audio_files:
+        if f.exists():
+            shutil.move(str(f), str(AUDIO_DIR / f.name))
+        else:
+            missing_assets = True
+    for f in card_files:
+        if f.exists():
+            shutil.move(str(f), str(CARDS_DIR / f.name))
+        else:
+            missing_assets = True
+
+    return True, missing_assets
+
+
+def _finalize_published(published_dates: list[str], missing_assets_dates: list[str]) -> None:
+    for d in missing_assets_dates:
+        print(f"⚠️ Some pre-built audio/card assets were missing for {d}; running full build_day.py --date {d}")
+        subprocess.run([sys.executable, str(ROOT / "scripts" / "build_day.py"), "--date", d], check=True)
+    if not missing_assets_dates or len(published_dates) > len(missing_assets_dates):
+        subprocess.run([sys.executable, str(ROOT / "scripts" / "build_day.py"), "--obsidian-only"], check=True)
+
+    subprocess.run([sys.executable, str(ROOT / "scripts" / "generate_issue.py"), "--validate-only"], check=True)
+    print(f"PUBLISHED_DATES={','.join(published_dates)}")
+    print(f"LATEST_PUBLISHED_DATE={published_dates[-1]}")
+    print(f"✅ Published scheduled issue(s) {', '.join(published_dates)} cleanly.")
+
+
 def cmd_publish(date_str: str, dry_run: bool = False) -> int:
     sched_json = SCHED_CONTENT_DIR / f"{date_str}.json"
     if not sched_json.exists():
@@ -129,31 +190,44 @@ def cmd_publish(date_str: str, dry_run: bool = False) -> int:
             print(f"[DRY-RUN] Card:  {f.relative_to(ROOT)} ({'OK' if f.exists() else 'MISSING'})")
         return 0
 
-    CONTENT_DIR.mkdir(parents=True, exist_ok=True)
-    AUDIO_DIR.mkdir(parents=True, exist_ok=True)
-    CARDS_DIR.mkdir(parents=True, exist_ok=True)
+    moved, missing_assets = _move_single_scheduled(date_str)
+    if not moved:
+        return 0
+    _finalize_published([date_str], [date_str] if missing_assets else [])
+    return 0
 
-    shutil.move(str(sched_json), str(CONTENT_DIR / sched_json.name))
-    missing_assets = False
-    for f in audio_files:
-        if f.exists():
-            shutil.move(str(f), str(AUDIO_DIR / f.name))
-        else:
-            missing_assets = True
-    for f in card_files:
-        if f.exists():
-            shutil.move(str(f), str(CARDS_DIR / f.name))
-        else:
-            missing_assets = True
 
-    if missing_assets:
-        print(f"⚠️ Some pre-built audio/card assets were missing for {date_str}; running full build_day.py --date {date_str}")
-        subprocess.run([sys.executable, str(ROOT / "scripts" / "build_day.py"), "--date", date_str], check=True)
-    else:
-        subprocess.run([sys.executable, str(ROOT / "scripts" / "build_day.py"), "--obsidian-only"], check=True)
+def cmd_publish_due(cutoff_date: str, dry_run: bool = False) -> int:
+    due_files = list_due_scheduled(cutoff_date)
+    if not due_files:
+        print(f"No due scheduled issues found on or before {cutoff_date}.", file=sys.stderr)
+        return 2
 
-    subprocess.run([sys.executable, str(ROOT / "scripts" / "generate_issue.py"), "--validate-only"], check=True)
-    print(f"✅ Published scheduled issue {date_str} cleanly.")
+    if dry_run:
+        print(f"[DRY-RUN] Would publish {len(due_files)} due issue(s) on or before {cutoff_date}:")
+        for jf in due_files:
+            d = jf.stem
+            data = json.loads(jf.read_text(encoding="utf-8"))
+            already_live = (CONTENT_DIR / f"{d}.json").exists()
+            note = " (SKIP: already live)" if already_live else ""
+            print(f"  • #{data.get('issue_number', '?')} {d}: {data.get('title_zh', '')}{note}")
+        return 0
+
+    published_dates: list[str] = []
+    missing_assets_dates: list[str] = []
+    for jf in due_files:
+        d = jf.stem
+        moved, missing_assets = _move_single_scheduled(d)
+        if moved:
+            published_dates.append(d)
+            if missing_assets:
+                missing_assets_dates.append(d)
+
+    if not published_dates:
+        print(f"ℹ️ All due scheduled files on or before {cutoff_date} were already live.")
+        return 0
+
+    _finalize_published(published_dates, missing_assets_dates)
     return 0
 
 
@@ -161,6 +235,8 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Manage & publish scheduled Morning Read issues.")
     parser.add_argument("--date", default=today_hkt(), help="Target YYYY-MM-DD date (default: today HKT)")
     parser.add_argument("--check", action="store_true", help="Exit 0 if a scheduled issue exists for --date, else 1")
+    parser.add_argument("--check-due", action="store_true", help="Exit 0 if any scheduled issue has date <= --date, else 1")
+    parser.add_argument("--publish-due", action="store_true", help="Publish all scheduled issues with date <= --date (prevents missed issues)")
     parser.add_argument("--dry-run", action="store_true", help="Preview scheduled publish without modifying files")
     parser.add_argument("--list", action="store_true", help="List all issues currently waiting in scheduled/")
     parser.add_argument("--stage-dates", nargs="+", help="Move built YYYY-MM-DD issues into scheduled/ queue")
@@ -174,6 +250,12 @@ def main() -> int:
         exists = (SCHED_CONTENT_DIR / f"{args.date}.json").exists()
         print(f"scheduled/{args.date}: {'FOUND' if exists else 'NOT_FOUND'}")
         return 0 if exists else 1
+    if args.check_due:
+        due = [p.stem for p in list_due_scheduled(args.date)]
+        print(f"due_scheduled<={args.date}: {','.join(due) if due else 'NONE'}")
+        return 0 if due else 1
+    if args.publish_due:
+        return cmd_publish_due(args.date, dry_run=args.dry_run)
     return cmd_publish(args.date, dry_run=args.dry_run)
 
 

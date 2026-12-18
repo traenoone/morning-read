@@ -36,7 +36,9 @@ RECORDINGS_DIR = ROOT / "recordings"
 OBSIDIAN_DIR = ROOT / "obsidian"
 DATA_DIR = ROOT / "data"
 SUBSCRIBERS_PATH = DATA_DIR / "subscribers.json"
+PUSH_STATE_PATH = DATA_DIR / "push_state.json"
 GIST_SUBSCRIBERS_FILENAME = "telegram_subscribers.json"
+GIST_PUSH_STATE_FILENAME = "telegram_push_state.json"
 ENV_PATH = ROOT / ".env"
 GH_BIN = "/opt/homebrew/bin/gh" if Path("/opt/homebrew/bin/gh").exists() else "gh"
 
@@ -348,6 +350,111 @@ def _push_subscribers_to_gist(store: dict) -> bool:
         return False
 
 
+def _pull_push_state_from_gist() -> dict | None:
+    gist_id = os.environ.get("SYNC_GIST_ID", "").strip()
+    token = _resolve_gist_token()
+    if not gist_id or not token:
+        return None
+    try:
+        req = urllib.request.Request(
+            f"https://api.github.com/gists/{gist_id}",
+            headers={
+                "Authorization": f"Bearer {token}",
+                "Accept": "application/vnd.github+json",
+                "User-Agent": "cadence-morning-read",
+            },
+        )
+        with urllib.request.urlopen(req, timeout=12) as resp:
+            gist = json.loads(resp.read().decode("utf-8"))
+        fobj = (gist.get("files") or {}).get(GIST_PUSH_STATE_FILENAME)
+        if not fobj or not fobj.get("content"):
+            return None
+        parsed = json.loads(fobj["content"])
+        return parsed if isinstance(parsed, dict) else None
+    except Exception as exc:
+        print(f"[PushState] Gist pull skipped: {exc}", file=sys.stderr, flush=True)
+        return None
+
+
+def _push_push_state_to_gist(state: dict) -> bool:
+    gist_id = os.environ.get("SYNC_GIST_ID", "").strip()
+    token = _resolve_gist_token()
+    if not gist_id or not token:
+        return False
+    try:
+        body = json.dumps(
+            {
+                "files": {
+                    GIST_PUSH_STATE_FILENAME: {
+                        "content": json.dumps(state, ensure_ascii=False, indent=2) + "\n"
+                    }
+                }
+            },
+            ensure_ascii=False,
+        ).encode("utf-8")
+        req = urllib.request.Request(
+            f"https://api.github.com/gists/{gist_id}",
+            data=body,
+            method="PATCH",
+            headers={
+                "Authorization": f"Bearer {token}",
+                "Accept": "application/vnd.github+json",
+                "Content-Type": "application/json",
+                "User-Agent": "cadence-morning-read",
+            },
+        )
+        with urllib.request.urlopen(req, timeout=15) as resp:
+            return 200 <= resp.status < 300
+    except Exception as exc:
+        print(f"[PushState] Gist push skipped: {exc}", file=sys.stderr, flush=True)
+        return False
+
+
+def _normalize_date_list(items: object) -> list[str]:
+    if not isinstance(items, list):
+        return []
+    cleaned = sorted({str(x).strip() for x in items if re.match(r"^\d{4}-\d{2}-\d{2}$", str(x).strip())})
+    return cleaned[-60:]
+
+
+def load_push_state(sync_remote: bool = True) -> dict:
+    daily_set: set[str] = set()
+    weekly_set: set[str] = set()
+    if PUSH_STATE_PATH.exists():
+        try:
+            raw = json.loads(PUSH_STATE_PATH.read_text(encoding="utf-8"))
+            if isinstance(raw, dict):
+                daily_set.update(_normalize_date_list(raw.get("daily")))
+                weekly_set.update(_normalize_date_list(raw.get("weekly")))
+        except Exception:
+            pass
+    if sync_remote:
+        remote = _pull_push_state_from_gist()
+        if isinstance(remote, dict):
+            daily_set.update(_normalize_date_list(remote.get("daily")))
+            weekly_set.update(_normalize_date_list(remote.get("weekly")))
+    return {
+        "updated_at": datetime.now(timezone(timedelta(hours=8))).isoformat(timespec="seconds"),
+        "daily": sorted(daily_set)[-60:],
+        "weekly": sorted(weekly_set)[-60:],
+    }
+
+
+def record_push_done(kind: str, date_str: str) -> None:
+    if kind not in ("daily", "weekly") or not re.match(r"^\d{4}-\d{2}-\d{2}$", date_str):
+        return
+    state = load_push_state(sync_remote=True)
+    merged = sorted(set(state.get(kind, [])) | {date_str})[-60:]
+    state[kind] = merged
+    state["updated_at"] = datetime.now(timezone(timedelta(hours=8))).isoformat(timespec="seconds")
+    try:
+        DATA_DIR.mkdir(parents=True, exist_ok=True)
+        PUSH_STATE_PATH.write_text(json.dumps(state, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    except Exception as exc:
+        print(f"[PushState] Local write skipped: {exc}", file=sys.stderr, flush=True)
+    _push_push_state_to_gist(state)
+
+
 def load_subscribers(sync_remote: bool = False) -> dict:
     local_subs: dict[str, dict] = {}
     if SUBSCRIBERS_PATH.exists():
@@ -628,7 +735,20 @@ def push_to_all_subscribers(
     date_str: str | None,
     web_url: str,
     target_chat_id: str | None = None,
+    force: bool = False,
 ) -> tuple[int, int]:
+    resolved_issue = load_issue(date_str)
+    resolved_date = str(resolved_issue.get("date") or date_str or "").strip()
+
+    if not target_chat_id and not force and resolved_date:
+        state = load_push_state(sync_remote=True)
+        if resolved_date in state.get("daily", []):
+            print(
+                f"⏭️ 期数 {resolved_date} 已向全体订阅者广播过，跳过重复推送（如需强制重推请加 --force）。",
+                flush=True,
+            )
+            return 0, 0
+
     targets = [target_chat_id.strip()] if target_chat_id else get_broadcast_chat_ids(owner_chat_id, sync_remote=True)
     if not targets:
         print("❌ 没有可推送的订阅者，请先配置 TELEGRAM_CHAT_ID 或添加订阅者。", file=sys.stderr)
@@ -644,7 +764,7 @@ def push_to_all_subscribers(
             photo_id, audio_id = push_issue(
                 token,
                 cid,
-                date_str,
+                resolved_date or date_str,
                 web_url,
                 cached_photo_id=photo_id,
                 cached_audio_id=audio_id,
@@ -662,6 +782,9 @@ def push_to_all_subscribers(
             print(f"[Telegram] Failed pushing to {cid}: {exc}", file=sys.stderr, flush=True)
         if idx + 1 < len(targets):
             time.sleep(0.15)
+
+    if not target_chat_id and ok_count > 0 and resolved_date:
+        record_push_done("daily", resolved_date)
 
     print(f"📬 推送完成：成功 {ok_count}/{len(targets)}，失败 {fail_count}", flush=True)
     return ok_count, fail_count
@@ -802,7 +925,18 @@ def push_weekly_to_all_subscribers(
     web_url: str,
     target_chat_id: str | None = None,
     dry_run: bool = False,
+    force: bool = False,
 ) -> tuple[int, int]:
+    today_hkt = datetime.now(timezone(timedelta(hours=8))).strftime("%Y-%m-%d")
+    if not dry_run and not target_chat_id and not force:
+        state = load_push_state(sync_remote=True)
+        if today_hkt in state.get("weekly", []):
+            print(
+                f"⏭️ 周末复盘（{today_hkt}）今日已向全体订阅者广播过，跳过重复推送（如需强制重推请加 --force）。",
+                flush=True,
+            )
+            return 0, 0
+
     cloud_state = _pull_learning_state_from_gist()
     if dry_run:
         text_html, markup = format_weekly_review_card(web_url, is_owner=True, cloud_state=cloud_state)
@@ -850,6 +984,9 @@ def push_weekly_to_all_subscribers(
             print(f"[Telegram] Failed weekend push to {cid}: {exc}", file=sys.stderr, flush=True)
         if idx + 1 < len(targets):
             time.sleep(0.15)
+
+    if not target_chat_id and ok_count > 0:
+        record_push_done("weekly", today_hkt)
 
     print(f"🌿 周末复盘推送完成：成功 {ok_count}/{len(targets)}，失败 {fail_count}", flush=True)
     return ok_count, fail_count
@@ -1981,9 +2118,13 @@ def main() -> None:
     p_push = sub.add_parser("push", help="Push daily reading card + MP3 audio to all active subscribers")
     p_push.add_argument("--date", help="Issue date YYYY-MM-DD (defaults to latest)")
     p_push.add_argument("--chat-id", help="Optional single chat_id to push to instead of all subscribers")
+    p_push.add_argument("--force", action="store_true", help="Force broadcast even if this issue date was already pushed")
     p_weekly = sub.add_parser("push-weekly", help="Push weekend zero-backlog review digest to active subscribers")
     p_weekly.add_argument("--chat-id", help="Optional single chat_id to push to instead of all subscribers")
     p_weekly.add_argument("--dry-run", action="store_true", help="Render weekend digest to stdout without calling Telegram API")
+    p_weekly.add_argument("--force", action="store_true", help="Force broadcast even if today's weekend digest was already pushed")
+    p_pstatus = sub.add_parser("push-status", help="Inspect cloud/local broadcast dedup history (no Telegram call)")
+    p_pstatus.add_argument("--date", help="Optional YYYY-MM-DD date to check (defaults to today HKT)")
     p_subs = sub.add_parser("subscribers", help="Manage daily push subscribers (list/add/remove)")
     p_subs.add_argument("action", nargs="?", default="list", choices=["list", "add", "remove"])
     p_subs.add_argument("target_chat_id", nargs="?", help="Telegram chat_id for add/remove")
@@ -2028,6 +2169,14 @@ def main() -> None:
                 print(f"ℹ️ 未找到订阅者 {args.target_chat_id}")
         return
 
+    if args.cmd == "push-status":
+        state = load_push_state(sync_remote=True)
+        check_date = args.date or datetime.now(timezone(timedelta(hours=8))).strftime("%Y-%m-%d")
+        print(f"📅 检查日期 (HKT): {check_date}")
+        print(f"  • 日刊广播状态: {'✅ 已推' if check_date in state['daily'] else '⏳ 未推'} (最近: {', '.join(state['daily'][-5:]) or '无'})")
+        print(f"  • 周末复盘状态: {'✅ 已推' if check_date in state['weekly'] else '⏳ 未推'} (最近: {', '.join(state['weekly'][-5:]) or '无'})")
+        return
+
     if args.cmd == "push-weekly" and args.dry_run:
         push_weekly_to_all_subscribers("", chat_id or None, web_url, target_chat_id=args.chat_id, dry_run=True)
         return
@@ -2046,9 +2195,9 @@ def main() -> None:
     elif args.cmd == "whoami":
         cmd_whoami(token)
     elif args.cmd == "push":
-        push_to_all_subscribers(token, chat_id or None, args.date, web_url, target_chat_id=args.chat_id)
+        push_to_all_subscribers(token, chat_id or None, args.date, web_url, target_chat_id=args.chat_id, force=args.force)
     elif args.cmd == "push-weekly":
-        push_weekly_to_all_subscribers(token, chat_id or None, web_url, target_chat_id=args.chat_id, dry_run=False)
+        push_weekly_to_all_subscribers(token, chat_id or None, web_url, target_chat_id=args.chat_id, dry_run=False, force=args.force)
     elif args.cmd == "serve":
         cmd_serve(token, chat_id or None, web_url)
 
