@@ -149,6 +149,55 @@
       "archive_md": "archive/2026-12-16.md"
     },
     {
+      "date": "2026-12-15",
+      "issue_number": 43,
+      "category": "科技人文",
+      "mood_tag": "📡 穿透技术周期",
+      "tags": [
+        "阿玛拉定律",
+        "技术周期",
+        "AI演进",
+        "长期复利"
+      ],
+      "title_zh": "阿玛拉定律：为什么我们总高估新技术的两年热闹，却看轻它的十年颠覆？",
+      "title_en": "Amara's Law: Why We Overrate New Tech Today and Underrate It in Ten Years",
+      "hook_zh": "每一项新技术刚亮相时，人们总觉得下周就要改写世界；两年后发现它还磕磕绊绊，大家又一哄而散——却忘了，真正改变生活的复利往往在无人喝彩的第七年才悄然爆发。",
+      "mental_model_slug": "amaras-law-tech-horizon",
+      "mental_model_name": "阿玛拉定律双周期视角 (Amara's Law)",
+      "mental_model_formula": "短期狂热幻灭 → 基础设施慢铺路 → 站在十年尺度持续下注",
+      "steps": [
+        {
+          "step": "狂热幻灭",
+          "cue_zh": "发布会刷屏时喊颠覆，两年后还不够好用，围观者便嘲笑它不过是泡沫"
+        },
+        {
+          "step": "慢变量复利",
+          "cue_zh": "阿玛拉定律：高估短期、低估长期；技术变好用靠的是看不见的基建与流程重构"
+        },
+        {
+          "step": "稳态下注",
+          "cue_zh": "别在喧嚣高点焦虑追风，而是在冷却低谷持续打磨真实工作流"
+        }
+      ],
+      "word_count_en": 299,
+      "char_count_zh": 605,
+      "cover": "assets/cards/2026-12-15-cover.png",
+      "preview_sent": {
+        "en": "Stay skeptical when everyone is shouting, and stay deeply curious when the hype finally fades.",
+        "zh": "当所有人都在呐喊狂欢时保持清醒怀疑，而当喧嚣终于退潮时，请保持深沉的好奇。",
+        "audio_en": [
+          112.485,
+          117.7
+        ]
+      },
+      "audio": {
+        "bilingual": "audio/2026-12-15-bilingual.mp3",
+        "en": "audio/2026-12-15-en.mp3",
+        "zh": "audio/2026-12-15-zh.mp3"
+      },
+      "archive_md": "archive/2026-12-15.md"
+    },
+    {
       "date": "2026-12-14",
       "issue_number": 42,
       "category": "商业洞察",
