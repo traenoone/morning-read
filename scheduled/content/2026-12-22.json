@@ -1,0 +1,673 @@
+{
+  "date": "2026-12-22",
+  "issue_number": 48,
+  "category": "科技人文",
+  "mood_tag": "⚙️ 看透效率反噬",
+  "tags": [
+    "杰文斯悖论",
+    "效率陷阱",
+    "AI时代",
+    "系统思维"
+  ],
+  "title_en": "The Jevons Paradox: Why Faster, Cheaper Tools Make Us Use More, Not Less",
+  "title_zh": "杰文斯悖论：为什么效率越高、工具越省事，我们的需求反而越容易暴涨？",
+  "hook_zh": "我们总以为 AI 帮我们把一小时的活缩成五分钟，就能准点下班享受生活——可一百六十年前蒸汽机效率翻倍时，英国烧掉的煤不减反增十倍。搞懂杰文斯悖论，才能跳出越高效越忙碌的怪圈。",
+  "source_inspiration": "William Stanley Jevons · The Coal Question (1865) & Modern AI Efficiency",
+  "cefr_level": "CET-4 进阶 · 18 句精编",
+  "word_count_en": 314,
+  "char_count_zh": 647,
+  "target_wpm_en": 135,
+  "target_cpm_zh": 230,
+  "mental_model": {
+    "slug": "jevons-paradox",
+    "domain": "系统思维",
+    "name": "杰文斯效率反弹模型 (Jevons Paradox)",
+    "formula": "单次成本骤降 → 释放隐藏新需求 → 总消耗不降反升 → 主动设定产出边界",
+    "summary_zh": "技术进步降低单次使用的成本后，往往不会减少总消耗，反而因为“用起来更划算”而解锁海量原本不敢想的新场景。想让效率工具真正换来自由时间，必须自己给任务量画上天花板。",
+    "nodes": [
+      {
+        "step": "01 · 省煤反增十倍",
+        "part_ref": "Part 01",
+        "cue_zh": "瓦特改进蒸汽机让效率翻倍，但英国耗煤不降反暴涨，1865 年杰文斯揭开了这个反常识现象",
+        "cue_en": "efficient steam engines cut fuel per job → coal use soared tenfold instead of falling",
+        "connector_zh": "听起来很反直觉……当机器省油一半时，为什么总消耗反而暴涨……",
+        "connector_en": "It sounds completely backward ... When an engine uses half the fuel, why does total demand explode ..."
+      },
+      {
+        "step": "02 · 降本引爆需求",
+        "part_ref": "Part 02",
+        "cue_zh": "成本暴跌会唤醒隐藏需求：宽路引来更多车，邮件和 AI 变快反而让收件箱和项目量翻倍",
+        "cue_en": "cheaper cost unlocks hidden demand → wider roads draw traffic → faster tools invite more tasks",
+        "connector_zh": "背后的规律非常简单……当一件事从奢侈品变成几乎免费，人类就会……",
+        "connector_en": "The underlying logic is simple ... When something turns from expensive to nearly free, people ..."
+      },
+      {
+        "step": "03 · 锁住省下的时间",
+        "part_ref": "Part 03",
+        "cue_zh": "工具负责提速，但只有你能设上限：提前规定省出的时间归休息或深度思考，别拿去堆杂活",
+        "cue_en": "tools boost speed but cannot cap scope → reserve saved hours for rest or deep thinking",
+        "connector_zh": "所以光靠更聪明的工具换不来清闲……真正要把时间留给自己，你需要……",
+        "connector_en": "Faster tools alone will never buy you peace ... To actually keep the hours you save, you must ..."
+      }
+    ]
+  },
+  "capsules": [
+    {
+      "id": "part-1",
+      "part_code": "PART 01",
+      "label": "历史奇观 · 为什么蒸汽机越省煤，全国烧煤越多",
+      "focus": "练悬念开篇：在 ten times higher 与 did not fall 处稍微放慢，凸显强烈反直觉效果。",
+      "sentences": [
+        {
+          "en": "In 1865, British economist William Stanley Jevons noticed a puzzle that shocked the coal industry.",
+          "en_chunked": "In 1865, / British economist William Stanley Jevons / noticed a puzzle / that shocked the coal industry.",
+          "zh": "一八六五年，英国经济学家威廉·斯坦利·杰文斯发现了一个令整个煤炭业目瞪口呆的谜题。",
+          "audio_en": [
+            5.73,
+            11.928
+          ],
+          "audio_zh": [
+            6.511,
+            13.888
+          ],
+          "audio_bi": [
+            12.071,
+            25.776
+          ]
+        },
+        {
+          "en": "James Watt's improved steam engine used far less coal to produce the exact same amount of power.",
+          "en_chunked": "James Watt's improved steam engine / used far less coal / to produce the exact same amount of power.",
+          "zh": "瓦特改良后的蒸汽机效率大幅提升，输出同样多的动力，所需的煤炭比过去少了一大截。",
+          "audio_en": [
+            12.148,
+            17.435
+          ],
+          "audio_zh": [
+            14.108,
+            20.159
+          ],
+          "audio_bi": [
+            25.996,
+            37.464
+          ]
+        },
+        {
+          "en": "Naturally, experts predicted that Britain's total coal consumption would drop sharply over the next decade.",
+          "en_chunked": "Naturally, experts predicted / that Britain's total coal consumption / would drop sharply / over the next decade.",
+          "zh": "按常理推断，专家们纷纷预测未来十年里，英国全国的煤炭总消耗量肯定会直线下降。",
+          "audio_en": [
+            17.655,
+            23.573
+          ],
+          "audio_zh": [
+            20.379,
+            26.7
+          ],
+          "audio_bi": [
+            37.684,
+            50.053
+          ]
+        },
+        {
+          "en": "Instead, total coal use soared roughly ten times higher as factories rushed to install steam engines everywhere.",
+          "en_chunked": "Instead, total coal use soared / roughly ten times higher / as factories rushed to install steam engines / everywhere.",
+          "zh": "结果却恰恰相反：全英煤炭总用量暴涨了近十倍，因为各地工厂都争先恐后地装上了蒸汽机。",
+          "audio_en": [
+            23.793,
+            30.404
+          ],
+          "audio_zh": [
+            26.92,
+            33.554
+          ],
+          "audio_bi": [
+            50.273,
+            63.648
+          ]
+        },
+        {
+          "en": "Because steam power had suddenly become cheap, industries found dozens of profitable new uses for it.",
+          "en_chunked": "Because steam power had suddenly become cheap, / industries found dozens of profitable new uses / for it.",
+          "zh": "正因为蒸汽动力突然变得便宜划算，各行各业立刻发掘出了几十种过去算不过账的新用途。",
+          "audio_en": [
+            30.624,
+            36.259
+          ],
+          "audio_zh": [
+            33.774,
+            40.261
+          ],
+          "audio_bi": [
+            63.868,
+            76.12
+          ]
+        },
+        {
+          "en": "Greater efficiency did not shrink consumption at all; it poured gasoline on total demand.",
+          "en_chunked": "Greater efficiency did not shrink consumption at all; / it poured gasoline / on total demand.",
+          "zh": "更高的效率根本没有缩减消耗，反而像往总需求的火焰上浇了一桶汽油。",
+          "audio_en": [
+            36.479,
+            41.581
+          ],
+          "audio_zh": [
+            40.481,
+            45.155
+          ],
+          "audio_bi": [
+            76.34,
+            86.246
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-2",
+      "part_code": "PART 02",
+      "label": "现代回声 · 从更宽的高速路到更忙的 AI 时代",
+      "focus": "练并列排比感：用流畅节奏串联高速公路、电子邮件与 AI 工具三个贴身案例。",
+      "sentences": [
+        {
+          "en": "More than a century later, this exact Jevons Paradox quietly runs our modern digital lives.",
+          "en_chunked": "More than a century later, / this exact Jevons Paradox / quietly runs our modern digital lives.",
+          "zh": "一个多世纪后的今天，完全相同的杰文斯悖论，正悄悄支配着我们的现代数字生活。",
+          "audio_en": [
+            41.801,
+            47.344
+          ],
+          "audio_zh": [
+            45.375,
+            50.663
+          ],
+          "audio_bi": [
+            86.466,
+            97.427
+          ]
+        },
+        {
+          "en": "When cities widen a crowded highway to end traffic jams, more drivers quickly move out to the suburbs and fill every new lane.",
+          "en_chunked": "When cities widen a crowded highway / to end traffic jams, / more drivers quickly move out to the suburbs / and fill every new lane.",
+          "zh": "当城市为了治堵拓宽高速公路时，更多人立刻搬去郊区开车通勤，很快又把新增车道塞得水泄不通。",
+          "audio_en": [
+            47.564,
+            54.543
+          ],
+          "audio_zh": [
+            50.883,
+            58.008
+          ],
+          "audio_bi": [
+            97.647,
+            111.881
+          ]
+        },
+        {
+          "en": "When email made sending a message instant and free, we did not spend less time writing; we simply sent ten times more messages.",
+          "en_chunked": "When email made sending a message / instant and free, / we did not spend less time writing; / we simply sent ten times more messages.",
+          "zh": "当电子邮件让发消息变得瞬时免费时，我们并没有省下写字的时间，只是多发了十倍的消息。",
+          "audio_en": [
+            54.763,
+            62.028
+          ],
+          "audio_zh": [
+            58.228,
+            64.397
+          ],
+          "audio_bi": [
+            112.101,
+            125.665
+          ]
+        },
+        {
+          "en": "The same wave is hitting knowledge work right now as AI cuts the effort of drafting reports and writing code.",
+          "en_chunked": "The same wave is hitting knowledge work right now / as AI cuts the effort / of drafting reports and writing code.",
+          "zh": "此刻同样的浪潮正席卷知识工作：人工智能大幅压低了起草报告和编写代码的门槛。",
+          "audio_en": [
+            62.248,
+            67.927
+          ],
+          "audio_zh": [
+            64.618,
+            70.47
+          ],
+          "audio_bi": [
+            125.885,
+            137.547
+          ]
+        },
+        {
+          "en": "Once generating a draft takes thirty seconds instead of three hours, teams suddenly ask for five extra versions before lunch.",
+          "en_chunked": "Once generating a draft takes thirty seconds / instead of three hours, / teams suddenly ask for five extra versions / before lunch.",
+          "zh": "一旦出一版初稿从三小时变成三十秒，团队就会在午饭前顺口再多要五个备选方案。",
+          "audio_en": [
+            68.147,
+            75.377
+          ],
+          "audio_zh": [
+            70.69,
+            76.61
+          ],
+          "audio_bi": [
+            137.767,
+            151.047
+          ]
+        },
+        {
+          "en": "Whenever the unit cost of doing something plunges, hidden expectations expand to swallow all the newly freed hours.",
+          "en_chunked": "Whenever the unit cost of doing something plunges, / hidden expectations expand / to swallow all the newly freed hours.",
+          "zh": "只要做一件事的单次成本骤降，潜藏的期待就会迅速膨胀，把刚刚省下来的时间吞噬一空。",
+          "audio_en": [
+            75.597,
+            81.787
+          ],
+          "audio_zh": [
+            76.83,
+            83.313
+          ],
+          "audio_bi": [
+            151.267,
+            164.07
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-3",
+      "part_code": "PART 03",
+      "label": "清醒策略 · 别让提速变成更高强度的内卷",
+      "focus": "练坚定收束感：清晰区分“加速工具”与“人工设限”，结尾两句节奏沉稳有力。",
+      "sentences": [
+        {
+          "en": "Understanding the Jevons Paradox reveals why buying smarter software never automatically earns you a calmer afternoon.",
+          "en_chunked": "Understanding the Jevons Paradox reveals / why buying smarter software / never automatically earns you / a calmer afternoon.",
+          "zh": "看懂杰文斯悖论就会明白，为什么换上更聪明的软件，从来不会自动送你一个悠闲的下午。",
+          "audio_en": [
+            82.007,
+            88.214
+          ],
+          "audio_zh": [
+            83.533,
+            88.825
+          ],
+          "audio_bi": [
+            164.29,
+            175.919
+          ]
+        },
+        {
+          "en": "Technology is wonderful at increasing speed, yet it has zero built-in sense of when enough is enough.",
+          "en_chunked": "Technology is wonderful at increasing speed, / yet it has zero built-in sense / of when enough is enough.",
+          "zh": "技术极其擅长帮你不断提速，但它天生毫无节制感，根本不知道什么时候才叫适可而止。",
+          "audio_en": [
+            88.434,
+            94.042
+          ],
+          "audio_zh": [
+            89.045,
+            95.362
+          ],
+          "audio_bi": [
+            176.139,
+            188.194
+          ]
+        },
+        {
+          "en": "If you want efficiency gains to improve your life, you must set a deliberate cap before adopting any faster tool.",
+          "en_chunked": "If you want efficiency gains / to improve your life, / you must set a deliberate cap / before adopting any faster tool.",
+          "zh": "想让效率红利真正改善生活，你必须在用上更快工具之前，先主动画下一道清晰的上限。",
+          "audio_en": [
+            94.262,
+            100.202
+          ],
+          "audio_zh": [
+            95.582,
+            102.244
+          ],
+          "audio_bi": [
+            188.414,
+            201.145
+          ]
+        },
+        {
+          "en": "First, decide in advance where the saved time goes: deeper thinking, real rest, or one high-value project.",
+          "en_chunked": "First, decide in advance / where the saved time goes: / deeper thinking, real rest, / or one high-value project.",
+          "zh": "首先，提前规定省出来的时间流向哪里：是深度思考、彻底休息，还是聚焦一项高价值任务。",
+          "audio_en": [
+            100.422,
+            107.272
+          ],
+          "audio_zh": [
+            102.464,
+            108.944
+          ],
+          "audio_bi": [
+            201.365,
+            214.826
+          ]
+        },
+        {
+          "en": "Second, refuse to fill your calendar with low-value busywork just because producing it now feels effortless.",
+          "en_chunked": "Second, refuse to fill your calendar / with low-value busywork / just because producing it now feels effortless.",
+          "zh": "其次，坚决不要仅仅因为做起来毫不费力，就把低价值的琐碎杂活重新塞满你的日程。",
+          "audio_en": [
+            107.492,
+            113.469
+          ],
+          "audio_zh": [
+            109.163,
+            114.918
+          ],
+          "audio_bi": [
+            215.046,
+            226.906
+          ]
+        },
+        {
+          "en": "Let your tools multiply your impact, not merely multiply the noise on your to-do list.",
+          "en_chunked": "Let your tools multiply your impact, / not merely multiply the noise / on your to-do list.",
+          "zh": "让工具成倍放大你的核心影响力，而不仅仅是成倍放大待办清单上的无谓噪音。",
+          "audio_en": [
+            113.689,
+            118.319
+          ],
+          "audio_zh": [
+            115.138,
+            120.634
+          ],
+          "audio_bi": [
+            227.126,
+            237.383
+          ]
+        }
+      ]
+    }
+  ],
+  "expressions": [
+    {
+      "intent": "破题与反差",
+      "en": "pour gasoline on ...",
+      "zh": "给……火上浇油，让某趋势猛烈爆发",
+      "usage": "极具画面感的隐喻短语，常用于描述某个本想降温的举措反而彻底引爆了需求或矛盾。",
+      "example_en": "Cutting cloud prices in half poured gasoline on demand for small experimental apps.",
+      "example_zh": "把云服务价格砍半后，小型实验应用的开发需求瞬间被彻底引爆。",
+      "audio_bi_en": [
+        238.691,
+        239.821
+      ],
+      "audio_bi_example_en": [
+        243.392,
+        248.134
+      ],
+      "audio_bi": [
+        238.691,
+        248.134
+      ]
+    },
+    {
+      "intent": "因果与机制",
+      "en": "unit cost plunges",
+      "zh": "单位成本骤降",
+      "usage": "商业与科技分析高频搭配，精准概括技术突破带来的成本拐点。",
+      "example_en": "Whenever the unit cost of translation plunges, global content sharing grows rapidly.",
+      "example_zh": "每当翻译的单位成本骤降，跨语言内容的全球流通就会迅速爆发。",
+      "audio_bi_en": [
+        248.354,
+        249.637
+      ],
+      "audio_bi_example_en": [
+        250.872,
+        255.782
+      ],
+      "audio_bi": [
+        248.354,
+        255.782
+      ]
+    },
+    {
+      "intent": "因果与机制",
+      "en": "swallow all the newly freed hours",
+      "zh": "吞噬所有刚刚省下来的时间",
+      "usage": "生动表达效率提升后，时间被额外增加的琐事悄悄吃光。",
+      "example_en": "Without strict meeting rules, quick status chats soon swallow all the newly freed hours.",
+      "example_zh": "如果没有严格的会议规范，各种临时同步很快就会吞噬所有刚刚省下来的时间。",
+      "audio_bi_en": [
+        256.002,
+        258.028
+      ],
+      "audio_bi_example_en": [
+        260.04,
+        265.128
+      ],
+      "audio_bi": [
+        256.002,
+        265.128
+      ]
+    },
+    {
+      "intent": "拆解与对比",
+      "en": "set a deliberate cap",
+      "zh": "主动设定一条清醒的上限",
+      "usage": "时间管理与系统防过载的高分表达，强调有意识地克制扩张。",
+      "example_en": "Our editors set a deliberate cap of three drafts per article to protect focus.",
+      "example_zh": "我们的编辑团队主动设定每篇文章最多改三稿的上限，以守住专注力。",
+      "audio_bi_en": [
+        265.348,
+        266.527
+      ],
+      "audio_bi_example_en": [
+        268.401,
+        272.771
+      ],
+      "audio_bi": [
+        265.348,
+        272.771
+      ]
+    },
+    {
+      "intent": "行动与收束",
+      "en": "multiply your impact, not the noise",
+      "zh": "放大核心影响力，而非放大噪音",
+      "usage": "干脆利落的对仗句式，非常适合在复盘、演讲或效率主题总结中收尾。",
+      "example_en": "Good automation should multiply your impact, not simply multiply the noise in Slack.",
+      "example_zh": "好的自动化应该放大你的影响力，而不是单纯放大工作群里的消息噪音。",
+      "audio_bi_en": [
+        272.991,
+        275.252
+      ],
+      "audio_bi_example_en": [
+        278.056,
+        282.792
+      ],
+      "audio_bi": [
+        272.991,
+        282.792
+      ]
+    }
+  ],
+  "glossary": {
+    "economist": {
+      "word": "economist",
+      "ipa": "/ɪˈkɑːnəmɪst/",
+      "pos": "n.",
+      "level": "CET-4 核心",
+      "zh_context": "经济学家",
+      "zh_general": "经济学者；经济学家",
+      "chunk": "British economist William Stanley Jevons（英国经济学家杰文斯）"
+    },
+    "consumption": {
+      "word": "consumption",
+      "ipa": "/kənˈsʌmpʃn/",
+      "pos": "n.",
+      "level": "CET-4 核心",
+      "zh_context": "消耗量，消费总量",
+      "zh_general": "消费；消耗",
+      "chunk": "Britain's total coal consumption（英国的煤炭总消耗量）"
+    },
+    "soared": {
+      "word": "soar",
+      "ipa": "/sɔːr/",
+      "pos": "v.",
+      "level": "CET-4 进阶",
+      "zh_context": "急剧飙升，暴涨",
+      "zh_general": "高飞；猛增；骤升",
+      "chunk": "total coal use soared roughly ten times（煤炭总用量暴涨了近十倍）"
+    },
+    "install": {
+      "word": "install",
+      "ipa": "/ɪnˈstɔːl/",
+      "pos": "v.",
+      "level": "CET-4 核心",
+      "zh_context": "安装，部署",
+      "zh_general": "安装；安置",
+      "chunk": "rushed to install steam engines（争先恐后地装上蒸汽机）"
+    },
+    "profitable": {
+      "word": "profitable",
+      "ipa": "/ˈprɑːfɪtəbl/",
+      "pos": "adj.",
+      "level": "CET-4 核心",
+      "zh_context": "划算的，有利可图的",
+      "zh_general": "盈利的；有益的",
+      "chunk": "dozens of profitable new uses（几十种有利可图的新用途）"
+    },
+    "efficiency": {
+      "word": "efficiency",
+      "ipa": "/ɪˈfɪʃnsi/",
+      "pos": "n.",
+      "level": "CET-4 核心",
+      "zh_context": "效率，效能",
+      "zh_general": "效率；功效",
+      "chunk": "Greater efficiency did not shrink consumption（更高的效率没有缩减消耗）"
+    },
+    "paradox": {
+      "word": "paradox",
+      "ipa": "/ˈpærədɑːks/",
+      "pos": "n.",
+      "level": "CET-4 进阶",
+      "zh_context": "悖论，反常识规律",
+      "zh_general": "悖论；自相矛盾的事",
+      "chunk": "this exact Jevons Paradox（完全相同的杰文斯悖论）"
+    },
+    "widen": {
+      "word": "widen",
+      "ipa": "/ˈwaɪdn/",
+      "pos": "v.",
+      "level": "CET-4 核心",
+      "zh_context": "拓宽，加宽",
+      "zh_general": "变宽；扩大",
+      "chunk": "widen a crowded highway（拓宽拥堵的高速公路）"
+    },
+    "suburbs": {
+      "word": "suburb",
+      "ipa": "/ˈsʌbɜːrb/",
+      "pos": "n.",
+      "level": "CET-4 核心",
+      "zh_context": "郊区",
+      "zh_general": "市郊；郊区",
+      "chunk": "move out to the suburbs（搬去郊区居住）"
+    },
+    "instant": {
+      "word": "instant",
+      "ipa": "/ˈɪnstənt/",
+      "pos": "adj.",
+      "level": "CET-4 核心",
+      "zh_context": "即时的，瞬时的",
+      "zh_general": "立刻的；速溶的",
+      "chunk": "instant and free（瞬时且免费）"
+    },
+    "drafting": {
+      "word": "draft",
+      "ipa": "/dræft/",
+      "pos": "v.",
+      "level": "职场高频",
+      "zh_context": "起草，拟定初稿",
+      "zh_general": "起草；草图；选拔",
+      "chunk": "drafting reports and writing code（起草报告与编写代码）"
+    },
+    "plunges": {
+      "word": "plunge",
+      "ipa": "/plʌndʒ/",
+      "pos": "v.",
+      "level": "CET-4 进阶",
+      "zh_context": "骤降，暴跌",
+      "zh_general": "猛跌；纵身跳入",
+      "chunk": "the unit cost of doing something plunges（单次成本骤降）"
+    },
+    "expectations": {
+      "word": "expectation",
+      "ipa": "/ˌekspekˈteɪʃn/",
+      "pos": "n.",
+      "level": "CET-4 核心",
+      "zh_context": "期待，胃口要求",
+      "zh_general": "预期；期望",
+      "chunk": "hidden expectations expand（潜藏的期待迅速膨胀）"
+    },
+    "swallow": {
+      "word": "swallow",
+      "ipa": "/ˈswɑːloʊ/",
+      "pos": "v.",
+      "level": "CET-4 核心",
+      "zh_context": "吞噬，消耗殆尽",
+      "zh_general": "吞咽；淹没；燕子",
+      "chunk": "swallow all the newly freed hours（吞噬所有刚省出的时间）"
+    },
+    "automatically": {
+      "word": "automatically",
+      "ipa": "/ˌɔːtəˈmætɪkli/",
+      "pos": "adv.",
+      "level": "CET-4 核心",
+      "zh_context": "自动地，自然而然地",
+      "zh_general": "自动地；无意识地",
+      "chunk": "never automatically earns you（从来不会自动送给你）"
+    },
+    "deliberate": {
+      "word": "deliberate",
+      "ipa": "/dɪˈlɪbərət/",
+      "pos": "adj.",
+      "level": "CET-4 核心",
+      "zh_context": "深思熟虑的，有意识设定的",
+      "zh_general": "故意的；审慎的",
+      "chunk": "set a deliberate cap（主动设定一道清醒的上限）"
+    },
+    "adopting": {
+      "word": "adopt",
+      "ipa": "/əˈdɑːpt/",
+      "pos": "v.",
+      "level": "CET-4 核心",
+      "zh_context": "采用，引入（新工具）",
+      "zh_general": "采纳；收养",
+      "chunk": "before adopting any faster tool（在用上任何更快工具之前）"
+    },
+    "busywork": {
+      "word": "busywork",
+      "ipa": "/ˈbɪziwɜːrk/",
+      "pos": "n.",
+      "level": "职场高频",
+      "zh_context": "看似忙碌实则低价值的杂活",
+      "zh_general": "无意义的琐事；填时间的活",
+      "chunk": "low-value busywork（低价值的琐碎杂活）"
+    },
+    "effortless": {
+      "word": "effortless",
+      "ipa": "/ˈefərtləs/",
+      "pos": "adj.",
+      "level": "CET-4 进阶",
+      "zh_context": "毫不费力的，轻松的",
+      "zh_general": "不费力气的；自如的",
+      "chunk": "producing it now feels effortless（现在做起来毫不费力）"
+    },
+    "multiply": {
+      "word": "multiply",
+      "ipa": "/ˈmʌltɪplaɪ/",
+      "pos": "v.",
+      "level": "CET-4 核心",
+      "zh_context": "成倍放大",
+      "zh_general": "乘；成倍增加；繁殖",
+      "chunk": "multiply your impact（成倍放大你的核心影响力）"
+    }
+  },
+  "zh_voice": "zh-CN-YunxiNeural",
+  "zh_rate": "+18%",
+  "audio_profile": "studio-v2-40k"
+}

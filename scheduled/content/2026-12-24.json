@@ -1,0 +1,673 @@
+{
+  "date": "2026-12-24",
+  "issue_number": 50,
+  "category": "奇妙心理",
+  "mood_tag": "🪞 破除双标滤镜",
+  "tags": [
+    "基本归因错误",
+    "社会心理学",
+    "情绪管理",
+    "高情商协作"
+  ],
+  "title_en": "The Fundamental Attribution Error: Why We Judge Others by Character and Ourselves by Context",
+  "title_zh": "基本归因错误：为什么我们总拿“人品”审判别人，却拿“苦衷”原谅自己？",
+  "hook_zh": "别人早高峰变道加塞，你脱口而出“这人真没素质”；轮到自己赶飞机硬挤车道，却觉得“我今天实在有急事”——心理学家李·罗斯发现的这套双标脑回路，悄悄制造了职场与生活里八成的无名火。",
+  "source_inspiration": "Lee Ross · The Fundamental Attribution Error (Stanford Psychology)",
+  "cefr_level": "CET-4 进阶 · 18 句精编",
+  "word_count_en": 304,
+  "char_count_zh": 627,
+  "target_wpm_en": 135,
+  "target_cpm_zh": 230,
+  "mental_model": {
+    "slug": "fundamental-attribution-error",
+    "domain": "认知偏差",
+    "name": "情境优先归因校准 (Fundamental Attribution Calibration)",
+    "formula": "觉察本能贴标签 → 暂停人格定罪 → 补齐隐形情境变量 → 换位重构事实对话",
+    "summary_zh": "人脑天生患有“归因双标”：看自己时镜头对准身处其中的外部压力，看别人时镜头只聚焦对方的个人行为，于是极易把对方的偶然困境曲解成性格缺陷。先假设三个情境原因，能瞬间降温并恢复理性沟通。",
+    "nodes": [
+      {
+        "step": "01 · 公路双标现场",
+        "part_ref": "Part 01",
+        "cue_zh": "别人迟到或加塞，瞬间判定“不靠谱/没教养”；自己犯同样错误，立刻用急事和堵车开脱",
+        "cue_en": "others cut in → blame their character; we cut in → blame traffic and urgent pressure",
+        "connector_zh": "你有没有发现一个特别真实的日常双标……当别人在路上突然加塞时……",
+        "connector_en": "Have you noticed how quickly our mental jury flips ... When another driver cuts across your lane ..."
+      },
+      {
+        "step": "02 · 聚光灯盲区",
+        "part_ref": "Part 02",
+        "cue_zh": "我们亲眼目睹自己的全部背景苦衷，却只看到别人的行为切片，大脑偷懒把切片当性格",
+        "cue_en": "we see our full hidden movie → only see a snapshot of others → brain mistakes context for traits",
+        "connector_zh": "斯坦福心理学家称之为基本归因错误……并不是我们天生刻薄，而是因为……",
+        "connector_en": "Stanford psychologists call this the Fundamental Attribution Error ... Not because we are cruel, but because ..."
+      },
+      {
+        "step": "03 · 三情境校准法",
+        "part_ref": "Part 03",
+        "cue_zh": "动怒前先逼自己想出对方可能遇到的三个外部突发状况，把人格指责变成事实提问",
+        "cue_en": "invent three plausible pressures before judging → replace character blame with curious questions",
+        "connector_zh": "想要瞬间给自己消火，方法简单得出奇……下次刚想给人贴标签前，先停三秒……",
+        "connector_en": "Cooling that instant anger takes one simple mental habit ... Before slapping a label on someone ..."
+      }
+    ]
+  },
+  "capsules": [
+    {
+      "id": "part-1",
+      "part_code": "PART 01",
+      "label": "日常双标 · 同样迟到十分钟，两套截然不同的剧本",
+      "focus": "练生活戏剧感：读到 selfish jerk 与 unavoidable emergency 时用语调形成鲜明反差。",
+      "sentences": [
+        {
+          "en": "Picture a driver suddenly cutting across your lane without signaling during the busy morning rush.",
+          "en_chunked": "Picture a driver / suddenly cutting across your lane / without signaling / during the busy morning rush.",
+          "zh": "想象早高峰车流里，旁边一辆车连转向灯都不打，猛地一下插进你前面的车道。",
+          "audio_en": [
+            6.086,
+            11.045
+          ],
+          "audio_zh": [
+            5.624,
+            10.407
+          ],
+          "audio_bi": [
+            11.54,
+            21.412
+          ]
+        },
+        {
+          "en": "Within half a second, an angry verdict pops into your mind: what a reckless, selfish person.",
+          "en_chunked": "Within half a second, / an angry verdict pops into your mind: / what a reckless, selfish person.",
+          "zh": "不到半秒钟，脑海里立刻跳出一句怒气冲冲的宣判：这人真鲁莽、真自私。",
+          "audio_en": [
+            11.265,
+            16.914
+          ],
+          "audio_zh": [
+            10.627,
+            15.936
+          ],
+          "audio_bi": [
+            21.632,
+            32.72
+          ]
+        },
+        {
+          "en": "Now flip the camera to a morning when you oversleep, hit red lights, and squeeze into traffic yourself.",
+          "en_chunked": "Now flip the camera / to a morning when you oversleep, / hit red lights, / and squeeze into traffic yourself.",
+          "zh": "现在把镜头切回某个你自己睡过头、一路碰上红灯，只好硬着头皮加塞抢道的早晨。",
+          "audio_en": [
+            17.134,
+            22.962
+          ],
+          "audio_zh": [
+            16.156,
+            22.096
+          ],
+          "audio_bi": [
+            32.94,
+            44.838
+          ]
+        },
+        {
+          "en": "You never call yourself selfish; you immediately point to the bad alarm, tight schedule, and rare emergency.",
+          "en_chunked": "You never call yourself selfish; / you immediately point to / the bad alarm, tight schedule, / and rare emergency.",
+          "zh": "你绝不会骂自己自私，而是马上想到闹钟没响、日程太紧，以及今天实在碰上了罕见急事。",
+          "audio_en": [
+            23.182,
+            29.653
+          ],
+          "audio_zh": [
+            22.316,
+            28.926
+          ],
+          "audio_bi": [
+            45.058,
+            58.269
+          ]
+        },
+        {
+          "en": "In workplace meetings, a colleague's blunt reply sounds rude, while our own short message simply means we are swamped.",
+          "en_chunked": "In workplace meetings, / a colleague's blunt reply sounds rude, / while our own short message simply means / we are swamped.",
+          "zh": "职场里也一样：同事回复生硬，我们觉得对方态度傲慢；自己只回两个字，只是因为实在忙翻了。",
+          "audio_en": [
+            29.873,
+            36.731
+          ],
+          "audio_zh": [
+            29.146,
+            35.508
+          ],
+          "audio_bi": [
+            58.489,
+            71.839
+          ]
+        },
+        {
+          "en": "We instinctively judge other people by their permanent character, yet excuse ourselves through temporary pressure.",
+          "en_chunked": "We instinctively judge other people / by their permanent character, / yet excuse ourselves / through temporary pressure.",
+          "zh": "我们本能地拿“固定人品”去审判别人，却拿“一时苦衷”来原谅自己。",
+          "audio_en": [
+            36.951,
+            42.928
+          ],
+          "audio_zh": [
+            35.728,
+            39.518
+          ],
+          "audio_bi": [
+            72.059,
+            81.956
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-2",
+      "part_code": "PART 02",
+      "label": "心理机制 · 为什么大脑天生爱给别人贴性格标签",
+      "focus": "练原理解释感：清晰重读 visible actor、invisible context 与 mental shortcut，条理分明。",
+      "sentences": [
+        {
+          "en": "Stanford psychologist Lee Ross named this lopsided habit the Fundamental Attribution Error.",
+          "en_chunked": "Stanford psychologist Lee Ross / named this lopsided habit / the Fundamental Attribution Error.",
+          "zh": "斯坦福心理学家李·罗斯，把这种严重失衡的思维习惯命名为“基本归因错误”。",
+          "audio_en": [
+            43.148,
+            48.608
+          ],
+          "audio_zh": [
+            39.738,
+            44.816
+          ],
+          "audio_bi": [
+            82.176,
+            92.844
+          ]
+        },
+        {
+          "en": "The bias does not happen because humans are unusually mean; it happens because our cameras point in different directions.",
+          "en_chunked": "The bias does not happen / because humans are unusually mean; / it happens because our cameras point / in different directions.",
+          "zh": "这种偏差并不是因为人类天生刻薄，而是因为我们看自己和看别人的“机位”完全不同。",
+          "audio_en": [
+            48.828,
+            55.369
+          ],
+          "audio_zh": [
+            45.036,
+            51.852
+          ],
+          "audio_bi": [
+            93.064,
+            106.55
+          ]
+        },
+        {
+          "en": "When you act, you live inside the whole movie of your day—every sleepless night, headache, and hidden deadline.",
+          "en_chunked": "When you act, / you live inside the whole movie of your day— / every sleepless night, headache, / and hidden deadline.",
+          "zh": "当你采取行动时，你身处自己一整天的完整电影里——失眠、头痛、隐形截止期全都历历在目。",
+          "audio_en": [
+            55.589,
+            61.88
+          ],
+          "audio_zh": [
+            52.072,
+            59.291
+          ],
+          "audio_bi": [
+            106.77,
+            120.41
+          ]
+        },
+        {
+          "en": "When you watch someone else, however, all their hidden pressures stay off-screen while the person fills the frame.",
+          "en_chunked": "When you watch someone else, however, / all their hidden pressures stay off-screen / while the person fills the frame.",
+          "zh": "可当你观察别人时，对方背负的所有隐形压力都在镜头之外，画面中央只剩下他本人。",
+          "audio_en": [
+            62.099,
+            67.775
+          ],
+          "audio_zh": [
+            59.511,
+            65.369
+          ],
+          "audio_bi": [
+            120.63,
+            132.294
+          ]
+        },
+        {
+          "en": "Because the human brain craves fast explanations, it takes a lazy shortcut and blames the visible actor.",
+          "en_chunked": "Because the human brain craves fast explanations, / it takes a lazy shortcut / and blames the visible actor.",
+          "zh": "由于大脑渴求秒速得出结论，它干脆走了条省力的捷径，把一切责任都推到眼前的人身上。",
+          "audio_en": [
+            67.995,
+            73.951
+          ],
+          "audio_zh": [
+            65.589,
+            71.641
+          ],
+          "audio_bi": [
+            132.514,
+            144.652
+          ]
+        },
+        {
+          "en": "Over time, that single shortcut turns tiny misunderstandings into bitter office rivalries and broken trust.",
+          "en_chunked": "Over time, that single shortcut turns / tiny misunderstandings / into bitter office rivalries / and broken trust.",
+          "zh": "久而久之，这一条偷懒的脑回路会把微小的误会发酵成尖锐的职场对立与信任崩塌。",
+          "audio_en": [
+            74.171,
+            80.461
+          ],
+          "audio_zh": [
+            71.861,
+            77.922
+          ],
+          "audio_bi": [
+            144.872,
+            157.353
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-3",
+      "part_code": "PART 03",
+      "label": "降温解药 · 动怒前先补齐对方看不见的背景",
+      "focus": "练松弛共情力：节奏平和通透，把“先想三个情境理由”和“好奇提问”读得真诚有力量。",
+      "sentences": [
+        {
+          "en": "You cannot erase this built-in reflex, yet you can catch it before it hijacks a conversation.",
+          "en_chunked": "You cannot erase this built-in reflex, / yet you can catch it / before it hijacks a conversation.",
+          "zh": "你无法彻底抹掉这种出厂自带的本能反应，却完全可以在它劫持对话之前及时踩下刹车。",
+          "audio_en": [
+            80.681,
+            85.748
+          ],
+          "audio_zh": [
+            78.142,
+            84.338
+          ],
+          "audio_bi": [
+            157.573,
+            168.966
+          ]
+        },
+        {
+          "en": "Next time someone frustrates you, pause for three seconds and invent two innocent context stories.",
+          "en_chunked": "Next time someone frustrates you, / pause for three seconds / and invent two innocent context stories.",
+          "zh": "下次有人让你心头火起时，先停顿三秒，强迫自己帮对方设想两个无恶意的外部背景。",
+          "audio_en": [
+            85.968,
+            91.507
+          ],
+          "audio_zh": [
+            84.558,
+            90.577
+          ],
+          "audio_bi": [
+            169.186,
+            180.874
+          ]
+        },
+        {
+          "en": "Maybe that speeding driver is rushing a sick child to a clinic, or that silent teammate just got bad family news.",
+          "en_chunked": "Maybe that speeding driver / is rushing a sick child to a clinic, / or that silent teammate / just got bad family news.",
+          "zh": "也许那位超速加塞的司机正送发烧的孩子去医院，也许那位沉默冷淡的同事刚接到家里的坏消息。",
+          "audio_en": [
+            91.727,
+            98.149
+          ],
+          "audio_zh": [
+            90.797,
+            97.034
+          ],
+          "audio_bi": [
+            181.094,
+            193.883
+          ]
+        },
+        {
+          "en": "Even if your guess is not literally true, simply shifting focus to context cools anger almost instantly.",
+          "en_chunked": "Even if your guess is not literally true, / simply shifting focus to context / cools anger almost instantly.",
+          "zh": "哪怕你的猜测未必完全属实，只要把注意力转向背后的情境，怒火几乎立刻就会消掉大半。",
+          "audio_en": [
+            98.369,
+            104.423
+          ],
+          "audio_zh": [
+            97.254,
+            103.22
+          ],
+          "audio_bi": [
+            194.103,
+            206.253
+          ]
+        },
+        {
+          "en": "In tough work feedback, swap character labels like careless for curious questions like what got in the way.",
+          "en_chunked": "In tough work feedback, / swap character labels like careless / for curious questions / like what got in the way.",
+          "zh": "在棘手的职场沟通中，把“太粗心”这类人格标签，换成“当时是什么环节卡住了”的客观提问。",
+          "audio_en": [
+            104.643,
+            110.064
+          ],
+          "audio_zh": [
+            103.44,
+            109.809
+          ],
+          "audio_bi": [
+            206.473,
+            218.392
+          ]
+        },
+        {
+          "en": "Grant others half the grace you freely give yourself, and half the friction in your day disappears.",
+          "en_chunked": "Grant others half the grace / you freely give yourself, / and half the friction in your day / disappears.",
+          "zh": "把你大方留给自己的宽容分出一半给别人，你一天里大半的无谓摩擦都会随之烟消云散。",
+          "audio_en": [
+            110.284,
+            115.22
+          ],
+          "audio_zh": [
+            110.029,
+            116.241
+          ],
+          "audio_bi": [
+            218.612,
+            229.891
+          ]
+        }
+      ]
+    }
+  ],
+  "expressions": [
+    {
+      "intent": "破题与反差",
+      "en": "flip the camera",
+      "zh": "把镜头反转过来 / 换个视角看",
+      "usage": "非常生动的口语过渡短语，用于把场景从“评价别人”切换到“审视自己”。",
+      "example_en": "Before criticizing a slow reply, flip the camera and recall how chaotic your own inbox was yesterday.",
+      "example_zh": "在抱怨别人回复慢之前，不妨把镜头转回自己，想想你昨天收件箱有多乱。",
+      "audio_bi_en": [
+        231.199,
+        232.11
+      ],
+      "audio_bi_example_en": [
+        234.466,
+        240.487
+      ],
+      "audio_bi": [
+        231.199,
+        240.487
+      ]
+    },
+    {
+      "intent": "因果与机制",
+      "en": "stay off-screen",
+      "zh": "停留在镜头之外（不为人知）",
+      "usage": "形象的电影隐喻，精准形容他人背后看不见的压力、难处或隐性前提。",
+      "example_en": "Most of the constraints shaping another team's decision stay off-screen during a quick meeting.",
+      "example_zh": "在简短的碰头会上，影响另一个团队做决定的多数限制条件都藏在镜头之外。",
+      "audio_bi_en": [
+        240.707,
+        241.653
+      ],
+      "audio_bi_example_en": [
+        244.051,
+        248.617
+      ],
+      "audio_bi": [
+        240.707,
+        248.617
+      ]
+    },
+    {
+      "intent": "因果与机制",
+      "en": "take a lazy shortcut",
+      "zh": "走偷懒的认知捷径",
+      "usage": "常用于解释大脑如何为了省力而草率贴标签或凭直觉下定论。",
+      "example_en": "Under tight pressure, our minds often take a lazy shortcut and blame the nearest person.",
+      "example_zh": "在高压之下，我们的大脑常常走偷懒的捷径，直接把锅扣在离得最近的人头上。",
+      "audio_bi_en": [
+        248.837,
+        250.083
+      ],
+      "audio_bi_example_en": [
+        251.603,
+        256.589
+      ],
+      "audio_bi": [
+        248.837,
+        256.589
+      ]
+    },
+    {
+      "intent": "拆解与对比",
+      "en": "swap ... for ...",
+      "zh": "把……替换成……",
+      "usage": "极其干脆实用的行动建议动词搭配，适合表达用好习惯替代坏习惯。",
+      "example_en": "Try swapping defensive excuses for one clear question about what comes next.",
+      "example_zh": "试着把防卫性的辩解，替换成一个关于下一步怎么办的清晰提问。",
+      "audio_bi_en": [
+        256.809,
+        257.79
+      ],
+      "audio_bi_example_en": [
+        259.481,
+        263.674
+      ],
+      "audio_bi": [
+        256.809,
+        263.674
+      ]
+    },
+    {
+      "intent": "行动与收束",
+      "en": "grant someone grace",
+      "zh": "给某人留一份宽容与体谅",
+      "usage": "温暖高雅的现代英语高频表达，非常适合关系修复、团队文化与情绪复盘场景。",
+      "example_en": "High-trust teams move faster because members grant each other grace on rough days.",
+      "example_zh": "高信任度团队跑得更快，因为成员在彼此状态低谷时都懂得留一份体谅。",
+      "audio_bi_en": [
+        263.894,
+        265.081
+      ],
+      "audio_bi_example_en": [
+        267.052,
+        271.26
+      ],
+      "audio_bi": [
+        263.894,
+        271.26
+      ]
+    }
+  ],
+  "glossary": {
+    "verdict": {
+      "word": "verdict",
+      "ipa": "/ˈvɜːrdɪkt/",
+      "pos": "n.",
+      "level": "CET-4 进阶",
+      "zh_context": "裁决，草率下的定论",
+      "zh_general": "裁定；判决；结论",
+      "chunk": "an angry verdict pops into your mind（脑海里跳出一句怒气冲冲的宣判）"
+    },
+    "selfish": {
+      "word": "selfish",
+      "ipa": "/ˈselfɪʃ/",
+      "pos": "adj.",
+      "level": "CET-4 核心",
+      "zh_context": "自私的",
+      "zh_general": "自私的；利己的",
+      "chunk": "what a reckless, selfish person（这人真鲁莽、真自私）"
+    },
+    "squeeze": {
+      "word": "squeeze",
+      "ipa": "/skwiːz/",
+      "pos": "v.",
+      "level": "CET-4 核心",
+      "zh_context": "硬挤进去，强行加塞",
+      "zh_general": "挤压；塞进",
+      "chunk": "squeeze into traffic yourself（自己硬着头皮挤进车流）"
+    },
+    "blunt": {
+      "word": "blunt",
+      "ipa": "/blʌnt/",
+      "pos": "adj.",
+      "level": "职场高频",
+      "zh_context": "生硬直白的，不客气的",
+      "zh_general": "钝的；直率的；生硬的",
+      "chunk": "a colleague's blunt reply（同事生硬直白的回复）"
+    },
+    "swamped": {
+      "word": "swamped",
+      "ipa": "/swɑːmpt/",
+      "pos": "adj.",
+      "level": "职场高频",
+      "zh_context": "忙得不可开交的，被事情淹没的",
+      "zh_general": "应接不暇的；被淹没的",
+      "chunk": "simply means we are swamped（只是因为实在忙翻了）"
+    },
+    "instinctively": {
+      "word": "instinctively",
+      "ipa": "/ɪnˈstɪŋktɪvli/",
+      "pos": "adv.",
+      "level": "CET-4 进阶",
+      "zh_context": "本能地，下意识地",
+      "zh_general": "本能地；天生地",
+      "chunk": "We instinctively judge other people（我们本能地评判别人）"
+    },
+    "permanent": {
+      "word": "permanent",
+      "ipa": "/ˈpɜːrmənənt/",
+      "pos": "adj.",
+      "level": "CET-4 核心",
+      "zh_context": "固定不变的，永久的",
+      "zh_general": "永久的；长期的",
+      "chunk": "by their permanent character（拿对方固定不变的人品）"
+    },
+    "temporary": {
+      "word": "temporary",
+      "ipa": "/ˈtempəreri/",
+      "pos": "adj.",
+      "level": "CET-4 核心",
+      "zh_context": "暂时的，一时的",
+      "zh_general": "临时的；暂时的",
+      "chunk": "through temporary pressure（通过一时的外部压力）"
+    },
+    "lopsided": {
+      "word": "lopsided",
+      "ipa": "/ˌlɑːpˈsaɪdɪd/",
+      "pos": "adj.",
+      "level": "CET-4 进阶",
+      "zh_context": "严重失衡的，偏颇双标的",
+      "zh_general": "向一侧倾斜的；不平衡的",
+      "chunk": "this lopsided habit（这种严重失衡的思维习惯）"
+    },
+    "attribution": {
+      "word": "attribution",
+      "ipa": "/ˌætrɪˈbjuːʃn/",
+      "pos": "n.",
+      "level": "CET-4 进阶",
+      "zh_context": "归因，原因推论",
+      "zh_general": "归因；属性",
+      "chunk": "the Fundamental Attribution Error（基本归因错误）"
+    },
+    "craves": {
+      "word": "crave",
+      "ipa": "/kreɪv/",
+      "pos": "v.",
+      "level": "CET-4 进阶",
+      "zh_context": "渴求，急于得到",
+      "zh_general": "渴望；热望",
+      "chunk": "the human brain craves fast explanations（大脑渴求快速解释）"
+    },
+    "rivalries": {
+      "word": "rivalry",
+      "ipa": "/ˈraɪvlri/",
+      "pos": "n.",
+      "level": "CET-4 进阶",
+      "zh_context": "对立较劲，明争暗斗",
+      "zh_general": "竞争；对抗",
+      "chunk": "bitter office rivalries（尖锐的职场对立）"
+    },
+    "reflex": {
+      "word": "reflex",
+      "ipa": "/ˈriːfleks/",
+      "pos": "n.",
+      "level": "CET-4 核心",
+      "zh_context": "条件反射，本能反应",
+      "zh_general": "反射作用；本能反应",
+      "chunk": "this built-in reflex（这种出厂自带的本能反应）"
+    },
+    "hijacks": {
+      "word": "hijack",
+      "ipa": "/ˈhaɪdʒæk/",
+      "pos": "v.",
+      "level": "职场高频",
+      "zh_context": "劫持，把对话带偏",
+      "zh_general": "劫持；操纵",
+      "chunk": "before it hijacks a conversation（在它劫持对话之前）"
+    },
+    "frustrates": {
+      "word": "frustrate",
+      "ipa": "/ˈfrʌstreɪt/",
+      "pos": "v.",
+      "level": "CET-4 核心",
+      "zh_context": "令……恼火沮丧",
+      "zh_general": "使挫败；使懊恼",
+      "chunk": "Next time someone frustrates you（下次有人让你恼火时）"
+    },
+    "innocent": {
+      "word": "innocent",
+      "ipa": "/ˈɪnəsnt/",
+      "pos": "adj.",
+      "level": "CET-4 核心",
+      "zh_context": "无恶意的，情有可原的",
+      "zh_general": "无辜的；天真的",
+      "chunk": "two innocent context stories（两个无恶意的外部背景）"
+    },
+    "literally": {
+      "word": "literally",
+      "ipa": "/ˈlɪtərəli/",
+      "pos": "adv.",
+      "level": "CET-4 核心",
+      "zh_context": "完全属实，字面意义上",
+      "zh_general": "字面上地；确实地",
+      "chunk": "not literally true（未必完全属实）"
+    },
+    "careless": {
+      "word": "careless",
+      "ipa": "/ˈkerləs/",
+      "pos": "adj.",
+      "level": "CET-4 核心",
+      "zh_context": "粗心的，敷衍的",
+      "zh_general": "粗心大意的；疏忽的",
+      "chunk": "character labels like careless（“粗心”这类人格标签）"
+    },
+    "grace": {
+      "word": "grace",
+      "ipa": "/ɡreɪs/",
+      "pos": "n.",
+      "level": "CET-4 核心",
+      "zh_context": "宽容，体谅，留余地",
+      "zh_general": "优雅；宽容；恩典",
+      "chunk": "Grant others half the grace（把一半宽容分给别人）"
+    },
+    "friction": {
+      "word": "friction",
+      "ipa": "/ˈfrɪkʃn/",
+      "pos": "n.",
+      "level": "CET-4 核心",
+      "zh_context": "人际摩擦，内耗阻力",
+      "zh_general": "摩擦力；冲突分歧",
+      "chunk": "half the friction in your day（一天里大半的无谓摩擦）"
+    }
+  },
+  "zh_voice": "zh-CN-YunxiNeural",
+  "zh_rate": "+18%",
+  "audio_profile": "studio-v2-40k"
+}

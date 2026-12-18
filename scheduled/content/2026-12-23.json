@@ -1,0 +1,673 @@
+{
+  "date": "2026-12-23",
+  "issue_number": 49,
+  "category": "生活哲思",
+  "mood_tag": "🧭 拉长人生焦距",
+  "tags": [
+    "遗憾最小化",
+    "贝索斯",
+    "人生抉择",
+    "长期主义"
+  ],
+  "title_en": "Regret Minimization: How Fast-Forwarding to Age Eighty Clears Hard Choices",
+  "title_zh": "遗憾最小化框架：面对人生重大抉择时，把时钟快进到八十岁再回头看",
+  "hook_zh": "一九九四年，三十岁的贝索斯纠结要不要辞掉华尔街高薪、放弃巨额年终奖去网上卖书。他没有列优缺点清单，而是把自己“快进到八十岁”回头看——短短几分钟，纠结数月的难题瞬间有了答案。",
+  "source_inspiration": "Jeff Bezos · Regret Minimization Framework (1994)",
+  "cefr_level": "CET-4 进阶 · 18 句精编",
+  "word_count_en": 312,
+  "char_count_zh": 615,
+  "target_wpm_en": 135,
+  "target_cpm_zh": 230,
+  "mental_model": {
+    "slug": "regret-minimization",
+    "domain": "人生决策",
+    "name": "遗憾最小化模型 (Regret Minimization Framework)",
+    "formula": "剥离眼前短期噪音 → 快进至 80 岁视角 → 对比“试错尴尬”与“未试遗憾” → 选长期不悔之路",
+    "summary_zh": "重大决策让人瘫痪，是因为短期尴尬和安稳收益在当下被无限放大。把自己想象成八十岁的老人回望今天，短期丢面子早已烟消云散，唯有“当年根本没敢试一次”的遗憾才会真正刻骨铭心。",
+    "nodes": [
+      {
+        "step": "01 · 华尔街十字路口",
+        "part_ref": "Part 01",
+        "cue_zh": "30 岁高薪职位配巨额年终奖，理性清单算不明白要不要冒险去互联网卖书",
+        "cue_en": "comfortable Wall Street job vs. risky internet idea → normal pros-and-cons lists stall",
+        "connector_zh": "当你手握一份体面高薪的工作，却想跨出冒险一步时……普通的利弊清单往往……",
+        "connector_en": "When you hold a safe, well-paid job yet feel pulled toward a bold leap ... Normal pros-and-cons lists ..."
+      },
+      {
+        "step": "02 · 八十岁望远镜",
+        "part_ref": "Part 02",
+        "cue_zh": "快进到 80 岁：放弃年终奖和创业失败都不会遗憾，但“明知浪潮却没参与”会遗憾终生",
+        "cue_en": "project to age 80 → forgotten bonus vs. lifelong ache of never trying",
+        "connector_zh": "贝索斯换了一个时间坐标……他把自己快进到八十岁，问了一个穿透迷雾的问题……",
+        "connector_en": "Jeff Bezos changed the time horizon ... He projected himself to age eighty and asked ..."
+      },
+      {
+        "step": "03 · 清空短期噪音",
+        "part_ref": "Part 03",
+        "cue_zh": "每逢重大转折或岁末选择，区分“会褪色的尴尬”与“会发酵的遗憾”，果断迈出第一步",
+        "cue_en": "separate fading embarrassment from lasting regret → let your future self cast the deciding vote",
+        "connector_zh": "这套框架并不只适合创业者……下次在人生路口犹豫不决时，试着让八十岁的自己……",
+        "connector_en": "You do not need to start a giant company to use this ... Next time you face a scary crossroad ..."
+      }
+    ]
+  },
+  "capsules": [
+    {
+      "id": "part-1",
+      "part_code": "PART 01",
+      "label": "抉择困局 · 为什么利弊清单总让你越算越犹豫",
+      "focus": "练故事代入感：读到 lucrative bonus 与 safe, predictable path 时语调舒缓，营造沉思氛围。",
+      "sentences": [
+        {
+          "en": "In the spring of 1994, thirty-year-old Jeff Bezos faced the hardest career crossroad of his life.",
+          "en_chunked": "In the spring of 1994, / thirty-year-old Jeff Bezos / faced the hardest career crossroad / of his life.",
+          "zh": "一九九四年春天，三十岁的杰夫·贝索斯站在了人生中最艰难的职业十字路口。",
+          "audio_en": [
+            4.986,
+            11.329
+          ],
+          "audio_zh": [
+            6.815,
+            12.443
+          ],
+          "audio_bi": [
+            11.631,
+            23.732
+          ]
+        },
+        {
+          "en": "He held a prestigious Wall Street job with a generous salary, smart colleagues, and a big year-end bonus ahead.",
+          "en_chunked": "He held a prestigious Wall Street job / with a generous salary, / smart colleagues, / and a big year-end bonus ahead.",
+          "zh": "当时他在华尔街手握一份体面工作，薪水丰厚、同事出色，年底还有一笔可观的年终奖等着他。",
+          "audio_en": [
+            11.55,
+            17.745
+          ],
+          "audio_zh": [
+            12.663,
+            19.395
+          ],
+          "audio_bi": [
+            23.952,
+            37.011
+          ]
+        },
+        {
+          "en": "Yet he had just read that web usage was growing rapidly, and he felt a fierce urge to start an online bookstore.",
+          "en_chunked": "Yet he had just read / that web usage was growing rapidly, / and he felt a fierce urge / to start an online bookstore.",
+          "zh": "可他刚看到互联网用户飞速增长的数据，内心涌起一股强烈的冲动，想去创办一家网上书店。",
+          "audio_en": [
+            17.965,
+            23.86
+          ],
+          "audio_zh": [
+            19.616,
+            25.747
+          ],
+          "audio_bi": [
+            37.231,
+            49.386
+          ]
+        },
+        {
+          "en": "On paper, quitting in the middle of the year looked reckless, impractical, and almost certain to fail.",
+          "en_chunked": "On paper, quitting in the middle of the year / looked reckless, impractical, / and almost certain to fail.",
+          "zh": "从纸面算账来看，年中辞职显得鲁莽、不切实际，而且大概率会以惨败收场。",
+          "audio_en": [
+            24.08,
+            29.798
+          ],
+          "audio_zh": [
+            25.967,
+            31.812
+          ],
+          "audio_bi": [
+            49.606,
+            61.3
+          ]
+        },
+        {
+          "en": "Short-term checklists always favor the safe path, because today's comfort feels vivid while tomorrow's potential feels foggy.",
+          "en_chunked": "Short-term checklists always favor the safe path, / because today's comfort feels vivid / while tomorrow's potential feels foggy.",
+          "zh": "短期利弊清单永远偏向安稳之路，因为眼前的舒适清晰可感，而未来的可能却一片模糊。",
+          "audio_en": [
+            30.018,
+            37.132
+          ],
+          "audio_zh": [
+            32.032,
+            38.232
+          ],
+          "audio_bi": [
+            61.52,
+            74.964
+          ]
+        },
+        {
+          "en": "To break through that daily fog, Bezos needed a completely different lens for measuring risk.",
+          "en_chunked": "To break through that daily fog, / Bezos needed a completely different lens / for measuring risk.",
+          "zh": "为了拨开眼前的日常迷雾，贝索斯需要一副截然不同的望远镜来重新衡量风险。",
+          "audio_en": [
+            37.352,
+            42.486
+          ],
+          "audio_zh": [
+            38.452,
+            43.584
+          ],
+          "audio_bi": [
+            75.184,
+            85.58
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-2",
+      "part_code": "PART 02",
+      "label": "核心模型 · 把时钟拨到八十岁，短期噪音自动静音",
+      "focus": "练深度哲思感：在 age eighty、tried and failed 与 never tried at all 三处加重情感对比。",
+      "sentences": [
+        {
+          "en": "Instead of debating this quarter's paycheck, he imagined himself looking back on his life at age eighty.",
+          "en_chunked": "Instead of debating this quarter's paycheck, / he imagined himself looking back / on his life at age eighty.",
+          "zh": "他不再纠结这个季度的薪水账单，而是想象自己活到八十岁时，回头打量自己的一生。",
+          "audio_en": [
+            42.706,
+            48.378
+          ],
+          "audio_zh": [
+            43.804,
+            49.725
+          ],
+          "audio_bi": [
+            85.8,
+            97.523
+          ]
+        },
+        {
+          "en": "His goal was simple: reach old age with the smallest possible number of deep personal regrets.",
+          "en_chunked": "His goal was simple: / reach old age / with the smallest possible number / of deep personal regrets.",
+          "zh": "他的目标极其简单：等走到人生暮年时，让心底挥之不去的遗憾降到最少。",
+          "audio_en": [
+            48.598,
+            54.218
+          ],
+          "audio_zh": [
+            49.945,
+            55.041
+          ],
+          "audio_bi": [
+            97.743,
+            108.589
+          ]
+        },
+        {
+          "en": "At eighty, he realized he would not spend a single second mourning a missed Wall Street bonus from 1994.",
+          "en_chunked": "At eighty, he realized / he would not spend a single second / mourning a missed Wall Street bonus / from 1994.",
+          "zh": "到了八十岁，他瞬间明白，自己绝不会花哪怕一秒钟去痛惜当年错过的华尔街年终奖。",
+          "audio_en": [
+            54.438,
+            60.633
+          ],
+          "audio_zh": [
+            55.261,
+            61.426
+          ],
+          "audio_bi": [
+            108.809,
+            121.299
+          ]
+        },
+        {
+          "en": "Nor would he feel ashamed if he tried his best to build a company and honestly failed.",
+          "en_chunked": "Nor would he feel ashamed / if he tried his best to build a company / and honestly failed.",
+          "zh": "即便他倾尽全力去创业最终堂堂正正地失败了，八十岁的自己也绝不会为此感到羞耻。",
+          "audio_en": [
+            60.853,
+            65.007
+          ],
+          "audio_zh": [
+            61.646,
+            67.823
+          ],
+          "audio_bi": [
+            121.519,
+            131.979
+          ]
+        },
+        {
+          "en": "What truly would have haunted him forever was watching the internet reshape the world without ever trying to join in.",
+          "en_chunked": "What truly would have haunted him forever / was watching the internet reshape the world / without ever trying to join in.",
+          "zh": "真正会折磨他一辈子的，是眼睁睁看着互联网重塑世界，自己却连试都没敢试一下。",
+          "audio_en": [
+            65.227,
+            70.755
+          ],
+          "audio_zh": [
+            68.043,
+            73.691
+          ],
+          "audio_bi": [
+            132.199,
+            143.505
+          ]
+        },
+        {
+          "en": "Once he viewed the problem through that eighty-year-old lens, the agonizing decision became remarkably easy.",
+          "en_chunked": "Once he viewed the problem / through that eighty-year-old lens, / the agonizing decision became / remarkably easy.",
+          "zh": "一旦透过八十岁的视角审视眼前难题，原本煎熬数月的决定瞬间变得出奇轻松。",
+          "audio_en": [
+            70.975,
+            76.686
+          ],
+          "audio_zh": [
+            73.911,
+            79.705
+          ],
+          "audio_bi": [
+            143.725,
+            155.361
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-3",
+      "part_code": "PART 03",
+      "label": "日常应用 · 区分“短暂尴尬”与“终身遗憾”",
+      "focus": "练温暖坚定感：把 fading awkwardness 与 quiet regret 对比读透，最后一句从容有余韵。",
+      "sentences": [
+        {
+          "en": "You do not need to launch a tech giant to benefit from this Regret Minimization Framework.",
+          "en_chunked": "You do not need to launch a tech giant / to benefit from / this Regret Minimization Framework.",
+          "zh": "你不需要去创办一家科技巨头，同样能从这套遗憾最小化框架中获益匪浅。",
+          "audio_en": [
+            76.906,
+            81.401
+          ],
+          "audio_zh": [
+            79.925,
+            84.824
+          ],
+          "audio_bi": [
+            155.581,
+            165.105
+          ]
+        },
+        {
+          "en": "Psychologists confirm that while people briefly regret bold mistakes, they ache far longer over the chances they never took.",
+          "en_chunked": "Psychologists confirm / that while people briefly regret bold mistakes, / they ache far longer / over the chances they never took.",
+          "zh": "心理学家也证实，人们只会短暂懊恼大胆试错的失手，却会对从未抓住的机会隐隐作痛一辈子。",
+          "audio_en": [
+            81.621,
+            88.548
+          ],
+          "audio_zh": [
+            85.044,
+            91.571
+          ],
+          "audio_bi": [
+            165.325,
+            178.909
+          ]
+        },
+        {
+          "en": "Short-term embarrassment fades within months, whereas unspoken dreams quietly grow heavier with every passing year.",
+          "en_chunked": "Short-term embarrassment fades within months, / whereas unspoken dreams quietly grow heavier / with every passing year.",
+          "zh": "眼前的尴尬几个月就会烟消云散，而从未迈出步伐的梦想却会随着年岁增长越来越沉重。",
+          "audio_en": [
+            88.768,
+            95.426
+          ],
+          "audio_zh": [
+            91.791,
+            98.035
+          ],
+          "audio_bi": [
+            179.129,
+            192.162
+          ]
+        },
+        {
+          "en": "So when you face a scary move—changing fields, moving cities, or speaking an honest truth—zoom all the way out.",
+          "en_chunked": "So when you face a scary move— / changing fields, moving cities, or speaking an honest truth— / zoom all the way out.",
+          "zh": "所以当你面对令人胆怯的转折——转行、换城，或说出心里话——试着把焦距拉到最远。",
+          "audio_en": [
+            95.646,
+            101.9
+          ],
+          "audio_zh": [
+            98.255,
+            105.162
+          ],
+          "audio_bi": [
+            192.382,
+            205.673
+          ]
+        },
+        {
+          "en": "Strip away what coworkers might whisper next Tuesday, and let your eighty-year-old self cast the deciding vote.",
+          "en_chunked": "Strip away what coworkers might whisper next Tuesday, / and let your eighty-year-old self / cast the deciding vote.",
+          "zh": "先屏蔽掉下周二同事们可能的窃窃私语，把决定性的一票交给八十岁的自己来投。",
+          "audio_en": [
+            102.12,
+            108.309
+          ],
+          "audio_zh": [
+            105.382,
+            110.723
+          ],
+          "audio_bi": [
+            205.893,
+            217.552
+          ]
+        },
+        {
+          "en": "Courage gets much lighter the moment you measure choices by decades instead of days.",
+          "en_chunked": "Courage gets much lighter / the moment you measure choices / by decades instead of days.",
+          "zh": "当你开始用“几十年”而不是“这几天”来丈量选择时，鼓起勇气就会变得轻盈得多。",
+          "audio_en": [
+            108.529,
+            112.96
+          ],
+          "audio_zh": [
+            110.943,
+            116.013
+          ],
+          "audio_bi": [
+            217.772,
+            227.402
+          ]
+        }
+      ]
+    }
+  ],
+  "expressions": [
+    {
+      "intent": "破题与反差",
+      "en": "on paper",
+      "zh": "从纸面算账来看 / 理论上讲",
+      "usage": "非常地道的转折前铺垫短语，用来引出“纸面理性看似荒唐，但真实决策另有一套逻辑”。",
+      "example_en": "On paper, leaving a stable role looked risky, yet it opened the best chapter of her career.",
+      "example_zh": "从纸面算账来看，辞掉稳定工作显得很冒险，却开启了她职业生涯最精彩的篇章。",
+      "audio_bi_en": [
+        228.706,
+        229.431
+      ],
+      "audio_bi_example_en": [
+        231.851,
+        237.083
+      ],
+      "audio_bi": [
+        228.706,
+        237.083
+      ]
+    },
+    {
+      "intent": "因果与机制",
+      "en": "break through the fog",
+      "zh": "拨开迷雾，看清方向",
+      "usage": "高频意象表达，形容在信息过载或纠结焦虑时找到清晰判断标准。",
+      "example_en": "Asking one tough long-term question helped the team break through weeks of fog.",
+      "example_zh": "提出一个直指长远的核心问题，帮团队拨开了持续数周的迷雾。",
+      "audio_bi_en": [
+        237.303,
+        238.375
+      ],
+      "audio_bi_example_en": [
+        240.384,
+        244.421
+      ],
+      "audio_bi": [
+        237.303,
+        244.421
+      ]
+    },
+    {
+      "intent": "破题与反差",
+      "en": "haunt someone forever",
+      "zh": "令某人终生难忘 / 挥之不去",
+      "usage": "极具情感重量的动词表达，常用于描述深刻遗憾带来的长期心理回响。",
+      "example_en": "He knew that walking away without trying once would haunt him forever.",
+      "example_zh": "他清楚，如果连试都没试就转身离开，这份遗憾会缠绕他一辈子。",
+      "audio_bi_en": [
+        244.641,
+        245.758
+      ],
+      "audio_bi_example_en": [
+        247.9,
+        251.241
+      ],
+      "audio_bi": [
+        244.641,
+        251.241
+      ]
+    },
+    {
+      "intent": "行动与收束",
+      "en": "zoom all the way out",
+      "zh": "把镜头拉到最远，跳出局部看全局",
+      "usage": "源自摄影镜头的职场与思考高频口语，适合提醒自己摆脱短期焦虑。",
+      "example_en": "Whenever a setback feels overwhelming, zoom all the way out and check if it matters in five years.",
+      "example_zh": "每当眼前的挫折让人喘不过气时，把镜头拉到最远，看看它五年后还重不重要。",
+      "audio_bi_en": [
+        251.461,
+        252.558
+      ],
+      "audio_bi_example_en": [
+        255.481,
+        260.841
+      ],
+      "audio_bi": [
+        251.461,
+        260.841
+      ]
+    },
+    {
+      "intent": "行动与收束",
+      "en": "cast the deciding vote",
+      "zh": "投下决定性的一票",
+      "usage": "形象有力的决策表达，适合用来收束个人价值观或长期视角的主导作用。",
+      "example_en": "In the end, personal curiosity rather than salary cast the deciding vote.",
+      "example_zh": "最终，是内心的好奇心而不是薪资数字投下了决定性的一票。",
+      "audio_bi_en": [
+        261.061,
+        262.437
+      ],
+      "audio_bi_example_en": [
+        263.888,
+        268.44
+      ],
+      "audio_bi": [
+        261.061,
+        268.44
+      ]
+    }
+  ],
+  "glossary": {
+    "crossroad": {
+      "word": "crossroad",
+      "ipa": "/ˈkrɔːsroʊd/",
+      "pos": "n.",
+      "level": "CET-4 核心",
+      "zh_context": "人生或职业的十字路口",
+      "zh_general": "十字路口；关键抉择点",
+      "chunk": "the hardest career crossroad（最艰难的职业十字路口）"
+    },
+    "prestigious": {
+      "word": "prestigious",
+      "ipa": "/preˈstiːdʒəs/",
+      "pos": "adj.",
+      "level": "CET-4 进阶",
+      "zh_context": "体面的，享有盛誉的",
+      "zh_general": "有声望的；令人敬重的",
+      "chunk": "a prestigious Wall Street job（一份体面的华尔街工作）"
+    },
+    "generous": {
+      "word": "generous",
+      "ipa": "/ˈdʒenərəs/",
+      "pos": "adj.",
+      "level": "CET-4 核心",
+      "zh_context": "丰厚的，优渥的",
+      "zh_general": "慷慨的；丰厚的",
+      "chunk": "a generous salary（丰厚的薪水）"
+    },
+    "fierce": {
+      "word": "fierce",
+      "ipa": "/fɪrs/",
+      "pos": "adj.",
+      "level": "CET-4 核心",
+      "zh_context": "强烈的，按捺不住的",
+      "zh_general": "猛烈的；强烈的",
+      "chunk": "felt a fierce urge（涌起一股强烈的冲动）"
+    },
+    "reckless": {
+      "word": "reckless",
+      "ipa": "/ˈrekləs/",
+      "pos": "adj.",
+      "level": "CET-4 进阶",
+      "zh_context": "鲁莽轻率的",
+      "zh_general": "鲁莽的；不计后果的",
+      "chunk": "looked reckless, impractical（显得鲁莽且不切实际）"
+    },
+    "impractical": {
+      "word": "impractical",
+      "ipa": "/ɪmˈpræktɪkl/",
+      "pos": "adj.",
+      "level": "CET-4 核心",
+      "zh_context": "不切实际的",
+      "zh_general": "不实用的；不现实的",
+      "chunk": "reckless, impractical（鲁莽而不切实际）"
+    },
+    "vivid": {
+      "word": "vivid",
+      "ipa": "/ˈvɪvɪd/",
+      "pos": "adj.",
+      "level": "CET-4 核心",
+      "zh_context": "清晰可感的，鲜活逼真的",
+      "zh_general": "生动的；鲜明的",
+      "chunk": "today's comfort feels vivid（眼前的舒适清晰可感）"
+    },
+    "foggy": {
+      "word": "foggy",
+      "ipa": "/ˈfɔːɡi/",
+      "pos": "adj.",
+      "level": "CET-4 核心",
+      "zh_context": "模糊不清的",
+      "zh_general": "有雾的；模糊的",
+      "chunk": "tomorrow's potential feels foggy（未来的可能一片模糊）"
+    },
+    "mourning": {
+      "word": "mourn",
+      "ipa": "/mɔːrn/",
+      "pos": "v.",
+      "level": "CET-4 进阶",
+      "zh_context": "痛惜，惋惜",
+      "zh_general": "哀悼；痛惜",
+      "chunk": "mourning a missed Wall Street bonus（痛惜错过的华尔街年终奖）"
+    },
+    "ashamed": {
+      "word": "ashamed",
+      "ipa": "/əˈʃeɪmd/",
+      "pos": "adj.",
+      "level": "CET-4 核心",
+      "zh_context": "感到羞耻的，不好意思的",
+      "zh_general": "惭愧的；羞耻的",
+      "chunk": "Nor would he feel ashamed（他也绝不会感到羞耻）"
+    },
+    "haunted": {
+      "word": "haunt",
+      "ipa": "/hɔːnt/",
+      "pos": "v.",
+      "level": "CET-4 进阶",
+      "zh_context": "长久折磨，萦绕心头",
+      "zh_general": "常出没于；使苦恼；萦绕",
+      "chunk": "would have haunted him forever（会折磨他一辈子）"
+    },
+    "reshape": {
+      "word": "reshape",
+      "ipa": "/ˌriːˈʃeɪp/",
+      "pos": "v.",
+      "level": "职场高频",
+      "zh_context": "重塑，彻底改变格局",
+      "zh_general": "重塑；改造",
+      "chunk": "reshape the world（重塑整个世界）"
+    },
+    "agonizing": {
+      "word": "agonizing",
+      "ipa": "/ˈæɡənaɪzɪŋ/",
+      "pos": "adj.",
+      "level": "CET-4 进阶",
+      "zh_context": "极其煎熬纠结的",
+      "zh_general": "令人极度痛苦的；焦虑的",
+      "chunk": "the agonizing decision（原本令人煎熬的决定）"
+    },
+    "remarkably": {
+      "word": "remarkably",
+      "ipa": "/rɪˈmɑːrkəbli/",
+      "pos": "adv.",
+      "level": "CET-4 核心",
+      "zh_context": "出奇地，显著地",
+      "zh_general": "引人注目地；非常",
+      "chunk": "became remarkably easy（变得出奇轻松）"
+    },
+    "ache": {
+      "word": "ache",
+      "ipa": "/eɪk/",
+      "pos": "v.",
+      "level": "CET-4 核心",
+      "zh_context": "隐隐作痛，长久怀憾",
+      "zh_general": "疼痛；渴望",
+      "chunk": "they ache far longer（他们会隐隐作痛更久）"
+    },
+    "embarrassment": {
+      "word": "embarrassment",
+      "ipa": "/ɪmˈbærəsmənt/",
+      "pos": "n.",
+      "level": "CET-4 核心",
+      "zh_context": "尴尬，丢面子",
+      "zh_general": "尴尬；难堪",
+      "chunk": "Short-term embarrassment fades（眼前的尴尬很快消散）"
+    },
+    "fades": {
+      "word": "fade",
+      "ipa": "/feɪd/",
+      "pos": "v.",
+      "level": "CET-4 核心",
+      "zh_context": "褪色消散，淡化",
+      "zh_general": "褪色；逐渐消失",
+      "chunk": "fades within months（几个月内就会消散）"
+    },
+    "unspoken": {
+      "word": "unspoken",
+      "ipa": "/ʌnˈspoʊkən/",
+      "pos": "adj.",
+      "level": "CET-4 进阶",
+      "zh_context": "未曾说出口的，深埋心底的",
+      "zh_general": "未说出口的；心照不宣的",
+      "chunk": "unspoken dreams（从未付诸行动的心底梦想）"
+    },
+    "whisper": {
+      "word": "whisper",
+      "ipa": "/ˈwɪspər/",
+      "pos": "v.",
+      "level": "CET-4 核心",
+      "zh_context": "窃窃私语，背后议论",
+      "zh_general": "低语；私下议论",
+      "chunk": "what coworkers might whisper（同事们可能的窃窃私语）"
+    },
+    "decades": {
+      "word": "decade",
+      "ipa": "/ˈdekeɪd/",
+      "pos": "n.",
+      "level": "CET-4 核心",
+      "zh_context": "数十年，长周期尺度",
+      "zh_general": "十年",
+      "chunk": "measure choices by decades（用几十年来丈量选择）"
+    }
+  },
+  "zh_voice": "zh-CN-YunxiNeural",
+  "zh_rate": "+18%",
+  "audio_profile": "studio-v2-40k"
+}

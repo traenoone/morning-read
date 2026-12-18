@@ -1,0 +1,673 @@
+{
+  "date": "2026-12-21",
+  "issue_number": 47,
+  "category": "商业洞察",
+  "mood_tag": "⚡ 破局巨头盲区",
+  "tags": [
+    "创新者的窘境",
+    "颠覆式创新",
+    "商业战略",
+    "克里斯坦森"
+  ],
+  "title_en": "The Innovator's Dilemma: Why Listening Too Closely to Best Customers Sinks Giants",
+  "title_zh": "创新者的窘境：为什么把大客户伺候得越周到，行业巨头反而越容易被掀翻？",
+  "hook_zh": "当年诺基亚、柯达和百视达并不是输在懒惰或傲慢，恰恰相反，它们每一项决策都严格听从了最赚钱大客户的反馈——哈佛教授克里斯坦森揭示的这个商业悖论，戳中了所有成熟团队的死穴。",
+  "source_inspiration": "Clayton M. Christensen · The Innovator's Dilemma",
+  "cefr_level": "CET-4 进阶 · 18 句精编",
+  "word_count_en": 309,
+  "char_count_zh": 657,
+  "target_wpm_en": 135,
+  "target_cpm_zh": 230,
+  "mental_model": {
+    "slug": "innovators-dilemma",
+    "domain": "商业战略",
+    "name": "颠覆式创新陷阱 (The Innovator's Dilemma)",
+    "formula": "大客户高利润锁定 → 忽视低端粗糙替代品 → 技术演进反超主航道 → 独立小队自我颠覆",
+    "summary_zh": "成熟巨头往往不是死于管理失误，而是死于“把旧业务做得太正确”。为了迎合现有高利润客户，公司会本能地否定那些起初粗糙、廉价的新事物，直到对方沿着更陡峭的进步曲线反超主流市场。",
+    "nodes": [
+      {
+        "step": "01 · 优等生落败",
+        "part_ref": "Part 01",
+        "cue_zh": "当年巨头并非不努力，而是严格听从大客户意见、死守高毛利主业，反被新物种出局",
+        "cue_en": "well-run giants obey top customers → protect high margins → get blindsided anyway",
+        "connector_zh": "人们总以为大公司倒下是因为傲慢……但回看柯达和诺基亚，它们其实做对了……",
+        "connector_en": "People assume industry giants fail out of arrogance ... Yet companies like Kodak actually followed ..."
+      },
+      {
+        "step": "02 · 颠覆双轨机制",
+        "part_ref": "Part 02",
+        "cue_zh": "颠覆者起初像粗糙的廉价玩具，大客户看不上，但它迭代极快，很快满足主流需求",
+        "cue_en": "new rivals start rough and cheap → ignored by giants → improve rapidly and overtake the core",
+        "connector_zh": "克里斯坦森指出了背后的残酷机制……新产品刚出现时往往显得简陋……",
+        "connector_en": "Clayton Christensen uncovered the hidden trap ... Disruptive tools always look crude at first ..."
+      },
+      {
+        "step": "03 · 独立小队自破",
+        "part_ref": "Part 03",
+        "cue_zh": "别用旧 KPI 考核新芽；给探索团队独立跑道，定期自问“谁在服务我看不上的小需求”",
+        "cue_en": "shield small teams from legacy profit targets → ask who serves overlooked users today",
+        "connector_zh": "破解窘境的关键不是放弃主业……而是专门辟出一支独立小队，允许他们……",
+        "connector_en": "Escaping the trap does not mean abandoning core work ... Instead, carve out a separate small team ..."
+      }
+    ]
+  },
+  "capsules": [
+    {
+      "id": "part-1",
+      "part_code": "PART 01",
+      "label": "巨头之谜 · 为什么做对所有标准答案依然会出局",
+      "focus": "练叙事反差感：读到 by the book 与 vanished almost overnight 时语气沉稳而有张力。",
+      "sentences": [
+        {
+          "en": "We love to think that famous companies collapse only because their leaders grow lazy, arrogant, or blind.",
+          "en_chunked": "We love to think / that famous companies collapse / only because their leaders grow lazy, arrogant, or blind.",
+          "zh": "我们总以为，知名大公司轰然倒塌，一定是因为管理层懒惰、傲慢或短视。",
+          "audio_en": [
+            5.102,
+            11.301
+          ],
+          "audio_zh": [
+            6.391,
+            11.756
+          ],
+          "audio_bi": [
+            11.323,
+            23.017
+          ]
+        },
+        {
+          "en": "Yet business history tells a far more unsettling story about firms that did almost everything by the book.",
+          "en_chunked": "Yet business history tells / a far more unsettling story / about firms that did almost everything / by the book.",
+          "zh": "然而商业史却讲了更不安的真相：许多倒下的巨头，几乎把教科书标准动作全做对了。",
+          "audio_en": [
+            11.521,
+            17.491
+          ],
+          "audio_zh": [
+            11.976,
+            17.9
+          ],
+          "audio_bi": [
+            23.237,
+            35.261
+          ]
+        },
+        {
+          "en": "They listened closely to their biggest clients, invested heavily in better quality, and guarded healthy profit margins.",
+          "en_chunked": "They listened closely / to their biggest clients, / invested heavily in better quality, / and guarded healthy profit margins.",
+          "zh": "它们认真倾听大客户的每一条意见，重金投入提升产品品质，同时牢牢守住可观的利润率。",
+          "audio_en": [
+            17.711,
+            24.322
+          ],
+          "audio_zh": [
+            18.12,
+            24.45
+          ],
+          "audio_bi": [
+            35.481,
+            48.552
+          ]
+        },
+        {
+          "en": "Kodak actually invented the first digital camera, and Blockbuster knew streaming was coming long before it shut down.",
+          "en_chunked": "Kodak actually invented / the first digital camera, / and Blockbuster knew streaming was coming / long before it shut down.",
+          "zh": "柯达其实早在几十年前就发明了第一台数码相机，百视达也在关门前很久就察觉到了流媒体的苗头。",
+          "audio_en": [
+            24.542,
+            31.368
+          ],
+          "audio_zh": [
+            24.67,
+            31.112
+          ],
+          "audio_bi": [
+            48.772,
+            62.17
+          ]
+        },
+        {
+          "en": "Still, both market leaders hesitated to bet big on those new tools and vanished almost overnight.",
+          "en_chunked": "Still, both market leaders hesitated / to bet big on those new tools / and vanished almost overnight.",
+          "zh": "可这两位行业霸主依然迟迟不敢押注新工具，最终几乎在一夜之间从舞台中央彻底消失。",
+          "audio_en": [
+            31.588,
+            37.283
+          ],
+          "audio_zh": [
+            31.332,
+            37.47
+          ],
+          "audio_bi": [
+            62.39,
+            74.353
+          ]
+        },
+        {
+          "en": "Harvard professor Clayton Christensen called this strange trap the Innovator's Dilemma.",
+          "en_chunked": "Harvard professor Clayton Christensen / called this strange trap / the Innovator's Dilemma.",
+          "zh": "哈佛商学院教授克莱顿·克里斯坦森，把这种反直觉的困局命名为“创新者的窘境”。",
+          "audio_en": [
+            37.503,
+            41.883
+          ],
+          "audio_zh": [
+            37.69,
+            43.475
+          ],
+          "audio_bi": [
+            74.573,
+            84.868
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-2",
+      "part_code": "PART 02",
+      "label": "底层机制 · 粗糙的小玩具如何掀翻主流市场",
+      "focus": "练因果递进：清晰重读 crude toy、lower margins 与 good enough，突出颠覆曲线的变化。",
+      "sentences": [
+        {
+          "en": "Disruptive breakthroughs almost never arrive looking polished, powerful, or impressive to demanding experts.",
+          "en_chunked": "Disruptive breakthroughs almost never arrive / looking polished, powerful, or impressive / to demanding experts.",
+          "zh": "真正颠覆性的突破，刚登场时几乎从不显得精致强大，也很难入挑剔专家的法眼。",
+          "audio_en": [
+            42.103,
+            48.62
+          ],
+          "audio_zh": [
+            43.695,
+            49.509
+          ],
+          "audio_bi": [
+            85.088,
+            97.55
+          ]
+        },
+        {
+          "en": "At first, a new rival usually looks like a cheap, crude toy built for overlooked beginners.",
+          "en_chunked": "At first, a new rival usually looks like / a cheap, crude toy / built for overlooked beginners.",
+          "zh": "起初，新对手看起来往往就像一个廉价又粗糙的小玩具，只用来糊弄被主流忽略的新手群体。",
+          "audio_en": [
+            48.84,
+            54.343
+          ],
+          "audio_zh": [
+            49.729,
+            56.201
+          ],
+          "audio_bi": [
+            97.77,
+            109.874
+          ]
+        },
+        {
+          "en": "When a giant shows that rough version to top customers, those loyal buyers immediately reject it.",
+          "en_chunked": "When a giant shows that rough version / to top customers, / those loyal buyers immediately reject it.",
+          "zh": "当巨头把这个毛坯版本拿给核心大客户看时，这些最忠实的买家会毫不犹豫地一口回绝。",
+          "audio_en": [
+            54.563,
+            59.828
+          ],
+          "audio_zh": [
+            56.421,
+            62.714
+          ],
+          "audio_bi": [
+            110.094,
+            121.781
+          ]
+        },
+        {
+          "en": "So rational executives steer their best engineers back toward high-margin upgrades that keep current buyers happy.",
+          "en_chunked": "So rational executives steer their best engineers / back toward high-margin upgrades / that keep current buyers happy.",
+          "zh": "于是理性的高管们立刻把最顶尖的工程师调回去，继续打磨高利润的升级版来讨好现有客户。",
+          "audio_en": [
+            60.048,
+            66.331
+          ],
+          "audio_zh": [
+            62.934,
+            69.346
+          ],
+          "audio_bi": [
+            122.001,
+            134.827
+          ]
+        },
+        {
+          "en": "Meanwhile, the scrappy newcomer improves quietly month after month until its simpler product becomes good enough for everyone.",
+          "en_chunked": "Meanwhile, the scrappy newcomer improves quietly / month after month / until its simpler product becomes good enough / for everyone.",
+          "zh": "与此同时，那个不起眼的闯入者月复一月默默迭代，直到它更轻便的产品变得“足够满足所有人”。",
+          "audio_en": [
+            66.551,
+            73.285
+          ],
+          "audio_zh": [
+            69.566,
+            76.19
+          ],
+          "audio_bi": [
+            135.047,
+            148.535
+          ]
+        },
+        {
+          "en": "By the time mainstream users switch for lower cost and sheer convenience, the giant's old strengths have turned into heavy anchors.",
+          "en_chunked": "By the time mainstream users switch / for lower cost and sheer convenience, / the giant's old strengths have turned / into heavy anchors.",
+          "zh": "等主流用户冲着低价和便利集体倒戈时，巨头昔日的优势早已变成沉重枷锁。",
+          "audio_en": [
+            73.505,
+            80.617
+          ],
+          "audio_zh": [
+            76.41,
+            82.192
+          ],
+          "audio_bi": [
+            148.755,
+            161.779
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-3",
+      "part_code": "PART 03",
+      "label": "破局之道 · 如何在被颠覆前主动自我迭代",
+      "focus": "练行动号召感：把单独建小队与个人能力升级两条建议读得干脆有力、节奏明快。",
+      "sentences": [
+        {
+          "en": "Good management alone cannot solve this dilemma, because the same rules that protect today's cash flow quietly starve tomorrow's growth.",
+          "en_chunked": "Good management alone cannot solve this dilemma, / because the same rules that protect today's cash flow / quietly starve tomorrow's growth.",
+          "zh": "单靠精细管理解不开这道死结，因为保护今天现金流的那套规则，恰恰在悄悄饿死明天的增长。",
+          "audio_en": [
+            80.837,
+            88.302
+          ],
+          "audio_zh": [
+            82.412,
+            88.708
+          ],
+          "audio_bi": [
+            161.999,
+            175.889
+          ]
+        },
+        {
+          "en": "Smart leaders escape the trap by launching a separate small team judged by learning speed rather than immediate profit.",
+          "en_chunked": "Smart leaders escape the trap / by launching a separate small team / judged by learning speed / rather than immediate profit.",
+          "zh": "聪明的领导者会专门辟出一支独立小队，不拿眼前利润考核他们，而只看他们探索和学习的速度。",
+          "audio_en": [
+            88.522,
+            95.019
+          ],
+          "audio_zh": [
+            88.928,
+            95.372
+          ],
+          "audio_bi": [
+            176.109,
+            189.181
+          ]
+        },
+        {
+          "en": "This same lens protects your personal career whenever a clumsy new tool starts reshaping your industry.",
+          "en_chunked": "This same lens protects your personal career / whenever a clumsy new tool / starts reshaping your industry.",
+          "zh": "每当某种笨拙的新工具开始改写你的行业时，这套视角同样能保护你个人的职业护城河。",
+          "audio_en": [
+            95.239,
+            100.596
+          ],
+          "audio_zh": [
+            95.592,
+            101.7
+          ],
+          "audio_bi": [
+            189.401,
+            200.997
+          ]
+        },
+        {
+          "en": "Instead of mocking what the newcomer still gets wrong today, measure how fast its flaws are shrinking every quarter.",
+          "en_chunked": "Instead of mocking what the newcomer still gets wrong today, / measure how fast its flaws are shrinking / every quarter.",
+          "zh": "别急着嘲笑新事物今天还有哪些漏洞，去盯住它的短板每个季度正在以多快的速度缩小。",
+          "audio_en": [
+            100.816,
+            106.971
+          ],
+          "audio_zh": [
+            101.92,
+            107.93
+          ],
+          "audio_bi": [
+            201.217,
+            213.511
+          ]
+        },
+        {
+          "en": "Ask yourself once a season: what cheap, simple shortcut could replace half of my current workflow in three years?",
+          "en_chunked": "Ask yourself once a season: / what cheap, simple shortcut / could replace half of my current workflow / in three years?",
+          "zh": "每个季度问自己一次：哪种便宜又轻巧的新捷径，有可能在三年内取代我眼前一半的工作流？",
+          "audio_en": [
+            107.191,
+            113.557
+          ],
+          "audio_zh": [
+            108.15,
+            114.083
+          ],
+          "audio_bi": [
+            213.731,
+            226.161
+          ]
+        },
+        {
+          "en": "Respect the rough edge early, and you will ride the next wave instead of being swept away by it.",
+          "en_chunked": "Respect the rough edge early, / and you will ride the next wave / instead of being swept away by it.",
+          "zh": "趁早敬畏那些看似粗糙的新芽，你就能乘上下一波浪潮，而不是被它无情拍在沙滩上。",
+          "audio_en": [
+            113.777,
+            118.723
+          ],
+          "audio_zh": [
+            114.303,
+            120.57
+          ],
+          "audio_bi": [
+            226.381,
+            237.723
+          ]
+        }
+      ]
+    }
+  ],
+  "expressions": [
+    {
+      "intent": "破题与反差",
+      "en": "do everything by the book",
+      "zh": "严格按章办事 / 把标准动作全做对",
+      "usage": "非常地道的商务惯用语，常用于制造“明明每一步都很规范，结果却失败了”的强烈反差。",
+      "example_en": "Our team followed every rule by the book, yet the product still missed what users really wanted.",
+      "example_zh": "我们团队每一步都严格按章办事，但产品还是错过了用户真正想要的体验。",
+      "audio_bi_en": [
+        239.031,
+        240.227
+      ],
+      "audio_bi_example_en": [
+        243.025,
+        248.18
+      ],
+      "audio_bi": [
+        239.031,
+        248.18
+      ]
+    },
+    {
+      "intent": "因果与机制",
+      "en": "bet big on ...",
+      "zh": "重仓押注于……",
+      "usage": "高频战略口语动词短语，表达投入核心资源去赌一个新方向或新技术。",
+      "example_en": "Few mature firms dare to bet big on a rough technology before their main market shrinks.",
+      "example_zh": "很少有成熟企业敢在主航道萎缩前，就重仓押注一项还很粗糙的新技术。",
+      "audio_bi_en": [
+        248.4,
+        249.159
+      ],
+      "audio_bi_example_en": [
+        250.573,
+        255.379
+      ],
+      "audio_bi": [
+        248.4,
+        255.379
+      ]
+    },
+    {
+      "intent": "拆解与对比",
+      "en": "good enough for ...",
+      "zh": "对……而言已经足够好用",
+      "usage": "颠覆式创新里的核心商业概念，强调“够用+便宜便捷”往往击败“过度精密+昂贵”。",
+      "example_en": "Once phone cameras became good enough for daily travel, compact camera sales dropped fast.",
+      "example_zh": "一旦手机镜头对日常旅行来说足够好用，卡片相机的销量就迅速滑坡。",
+      "audio_bi_en": [
+        255.599,
+        256.397
+      ],
+      "audio_bi_example_en": [
+        259.054,
+        264.34
+      ],
+      "audio_bi": [
+        255.599,
+        264.34
+      ]
+    },
+    {
+      "intent": "因果与机制",
+      "en": "turn into heavy anchors",
+      "zh": "变成拖累前行的沉重包袱 / 枷锁",
+      "usage": "极富画面感的隐喻表达，形容昔日的优势、资产或惯性在变局中反而成为阻力。",
+      "example_en": "Without regular pruning, old processes that once helped us scale can turn into heavy anchors.",
+      "example_zh": "如果不定期修剪，那些曾帮我们扩张的旧流程就会变成拖累前行的沉重包袱。",
+      "audio_bi_en": [
+        264.56,
+        265.903
+      ],
+      "audio_bi_example_en": [
+        268.739,
+        273.773
+      ],
+      "audio_bi": [
+        264.56,
+        273.773
+      ]
+    },
+    {
+      "intent": "行动与收束",
+      "en": "ride the next wave",
+      "zh": "乘上下一波浪潮，顺势而起",
+      "usage": "鼓舞人心的行动收尾短语，常与 be swept away（被浪潮吞没）构成对比。",
+      "example_en": "Teams that experiment with new workflows early are always the first to ride the next wave.",
+      "example_zh": "趁早试水新工作流的团队，总能成为第一批乘上下一波浪潮的弄潮儿。",
+      "audio_bi_en": [
+        273.993,
+        275.085
+      ],
+      "audio_bi_example_en": [
+        277.569,
+        282.45
+      ],
+      "audio_bi": [
+        273.993,
+        282.45
+      ]
+    }
+  ],
+  "glossary": {
+    "collapse": {
+      "word": "collapse",
+      "ipa": "/kəˈlæps/",
+      "pos": "v.",
+      "level": "CET-4 核心",
+      "zh_context": "轰然倒塌，垮台",
+      "zh_general": "倒塌；崩溃；瓦解",
+      "chunk": "famous companies collapse（声名显赫的大公司轰然倒塌）"
+    },
+    "arrogant": {
+      "word": "arrogant",
+      "ipa": "/ˈærəɡənt/",
+      "pos": "adj.",
+      "level": "CET-4 核心",
+      "zh_context": "傲慢自大的",
+      "zh_general": "傲慢的；自大的",
+      "chunk": "grow lazy, arrogant, or blind（变得懒惰、傲慢或目光短浅）"
+    },
+    "unsettling": {
+      "word": "unsettling",
+      "ipa": "/ʌnˈsetlɪŋ/",
+      "pos": "adj.",
+      "level": "CET-4 进阶",
+      "zh_context": "令人不安的，发人深省的",
+      "zh_general": "令人不安的；扰乱心神的",
+      "chunk": "a far more unsettling story（一个更令人不安的真相）"
+    },
+    "margins": {
+      "word": "margin",
+      "ipa": "/ˈmɑːrdʒɪn/",
+      "pos": "n.",
+      "level": "职场高频",
+      "zh_context": "利润率，毛利空间",
+      "zh_general": "利润率；边缘；余量",
+      "chunk": "guarded healthy profit margins（牢牢守住可观的利润率）"
+    },
+    "hesitated": {
+      "word": "hesitate",
+      "ipa": "/ˈhezɪteɪt/",
+      "pos": "v.",
+      "level": "CET-4 核心",
+      "zh_context": "犹豫不决，迟疑观望",
+      "zh_general": "犹豫；踌躇",
+      "chunk": "hesitated to bet big（迟迟不敢押注）"
+    },
+    "vanished": {
+      "word": "vanish",
+      "ipa": "/ˈvænɪʃ/",
+      "pos": "v.",
+      "level": "CET-4 核心",
+      "zh_context": "彻底消失，退场",
+      "zh_general": "突然消失；绝迹",
+      "chunk": "vanished almost overnight（几乎在一夜之间消失）"
+    },
+    "dilemma": {
+      "word": "dilemma",
+      "ipa": "/dɪˈlemə/",
+      "pos": "n.",
+      "level": "CET-4 进阶",
+      "zh_context": "进退两难的窘境",
+      "zh_general": "困境；进退两难",
+      "chunk": "the Innovator's Dilemma（创新者的窘境）"
+    },
+    "disruptive": {
+      "word": "disruptive",
+      "ipa": "/dɪsˈrʌptɪv/",
+      "pos": "adj.",
+      "level": "职场高频",
+      "zh_context": "颠覆性的，打破旧格局的",
+      "zh_general": "颠覆性的；破坏性的",
+      "chunk": "Disruptive breakthroughs（颠覆性的突破）"
+    },
+    "polished": {
+      "word": "polished",
+      "ipa": "/ˈpɑːlɪʃt/",
+      "pos": "adj.",
+      "level": "CET-4 进阶",
+      "zh_context": "打磨精致的，成熟的",
+      "zh_general": "擦亮的；优雅精致的",
+      "chunk": "looking polished, powerful, or impressive（显得精致、强大或惊艳）"
+    },
+    "crude": {
+      "word": "crude",
+      "ipa": "/kruːd/",
+      "pos": "adj.",
+      "level": "CET-4 核心",
+      "zh_context": "粗糙简陋的，毛坯般的",
+      "zh_general": "粗糙的；天然的；粗略的",
+      "chunk": "a cheap, crude toy（一个廉价粗糙的小玩具）"
+    },
+    "overlooked": {
+      "word": "overlook",
+      "ipa": "/ˌoʊvərˈlʊk/",
+      "pos": "v.",
+      "level": "CET-4 核心",
+      "zh_context": "被忽视的，被主流漏掉的",
+      "zh_general": "忽略；俯瞰",
+      "chunk": "built for overlooked beginners（专为被忽略的新手打造）"
+    },
+    "rational": {
+      "word": "rational",
+      "ipa": "/ˈræʃnəl/",
+      "pos": "adj.",
+      "level": "CET-4 核心",
+      "zh_context": "理性的，精于算计的",
+      "zh_general": "理性的；合理的",
+      "chunk": "rational executives（理性的高管们）"
+    },
+    "steer": {
+      "word": "steer",
+      "ipa": "/stɪr/",
+      "pos": "v.",
+      "level": "CET-4 核心",
+      "zh_context": "引导转向，调拨方向",
+      "zh_general": "驾驶；掌舵；引导",
+      "chunk": "steer their best engineers back（把最顶尖的工程师调回去）"
+    },
+    "scrappy": {
+      "word": "scrappy",
+      "ipa": "/ˈskræpi/",
+      "pos": "adj.",
+      "level": "职场高频",
+      "zh_context": "草根但拼劲十足的，灵活顽强的",
+      "zh_general": "斗志旺盛的；拼凑的",
+      "chunk": "the scrappy newcomer（草根却拼劲十足的闯入者）"
+    },
+    "convenience": {
+      "word": "convenience",
+      "ipa": "/kənˈviːniəns/",
+      "pos": "n.",
+      "level": "CET-4 核心",
+      "zh_context": "极致便利性",
+      "zh_general": "方便；便利设施",
+      "chunk": "lower cost and sheer convenience（更低价格与极致便利）"
+    },
+    "anchors": {
+      "word": "anchor",
+      "ipa": "/ˈæŋkər/",
+      "pos": "n.",
+      "level": "CET-4 核心",
+      "zh_context": "拖后腿的沉重包袱",
+      "zh_general": "船锚；支柱；主播",
+      "chunk": "turned into heavy anchors（变成了沉重枷锁）"
+    },
+    "starve": {
+      "word": "starve",
+      "ipa": "/stɑːrv/",
+      "pos": "v.",
+      "level": "CET-4 核心",
+      "zh_context": "让……断粮萎缩，剥夺资源",
+      "zh_general": "挨饿；使缺乏",
+      "chunk": "quietly starve tomorrow's growth（悄悄饿死明天的增长）"
+    },
+    "clumsy": {
+      "word": "clumsy",
+      "ipa": "/ˈklʌmzi/",
+      "pos": "adj.",
+      "level": "CET-4 核心",
+      "zh_context": "笨拙不成熟的",
+      "zh_general": "笨拙的；粗糙的",
+      "chunk": "a clumsy new tool（一种笨拙的新工具）"
+    },
+    "mocking": {
+      "word": "mock",
+      "ipa": "/mɑːk/",
+      "pos": "v.",
+      "level": "CET-4 进阶",
+      "zh_context": "嘲笑，轻视",
+      "zh_general": "嘲弄；模仿",
+      "chunk": "Instead of mocking what the newcomer gets wrong（别急着嘲笑新事物的漏洞）"
+    },
+    "flaws": {
+      "word": "flaw",
+      "ipa": "/flɔː/",
+      "pos": "n.",
+      "level": "CET-4 核心",
+      "zh_context": "缺陷，短板",
+      "zh_general": "瑕疵；缺点；漏洞",
+      "chunk": "how fast its flaws are shrinking（它的短板正在以多快的速度缩小）"
+    }
+  },
+  "zh_voice": "zh-CN-YunxiNeural",
+  "zh_rate": "+18%",
+  "audio_profile": "studio-v2-40k"
+}

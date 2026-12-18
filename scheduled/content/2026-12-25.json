@@ -1,0 +1,673 @@
+{
+  "date": "2026-12-25",
+  "issue_number": 51,
+  "category": "沟通表达",
+  "mood_tag": "🎤 五秒从容接招",
+  "tags": [
+    "PREP公式",
+    "即兴发言",
+    "面试应答",
+    "职场沟通"
+  ],
+  "title_en": "The PREP Formula: How to Give a Clear, Confident Answer When Put on the Spot",
+  "title_zh": "PREP 即兴回答法：开会突然被点名发言，如何五秒内组织出滴水不漏的高分回答？",
+  "hook_zh": "上周的 SCQA 帮我们搞定了提前准备的汇报开场，可职场最让人心跳加速的，是开会时老板突然点名“你怎么看？”——套上四个字母的 PREP 公式，哪怕只给五秒钟，你也能稳稳交出一分钟的高分回答。",
+  "source_inspiration": "PREP Framework (Point-Reason-Example-Point) · Executive Impromptu Speaking",
+  "cefr_level": "CET-4 进阶 · 18 句精编",
+  "word_count_en": 293,
+  "char_count_zh": 574,
+  "target_wpm_en": 135,
+  "target_cpm_zh": 230,
+  "mental_model": {
+    "slug": "prep-impromptu-framework",
+    "domain": "即兴表达",
+    "name": "PREP 即兴发言框架 (Point-Reason-Example-Point)",
+    "formula": "先抛核心观点 (P) → 给一条硬理由 (R) → 补一个具体例子 (E) → 利落收束观点 (P)",
+    "summary_zh": "即兴发言之所以越说越乱，是因为大脑在“边找观点边找词”中彻底过载。PREP 把即兴回答拆成四个固定卡槽——亮观点、说理由、举一例、重申收尾——帮你把慌乱的临场反应变成清晰从容的结构输出。",
+    "nodes": [
+      {
+        "step": "01 · 点名卡壳现场",
+        "part_ref": "Part 01",
+        "cue_zh": "突然被问“你怎么看”，嘴比脑子快，绕了一大圈背景，最后声音越来越小、草草收场",
+        "cue_en": "put on the spot → mind races → ramble without a landing strip and trail off",
+        "connector_zh": "开会时最让人手心出汗的一刻……莫过于老板突然转头问你……",
+        "connector_en": "One of the most stressful moments at work ... is when everyone turns to you and asks ..."
+      },
+      {
+        "step": "02 · PREP 四格护栏",
+        "part_ref": "Part 02",
+        "cue_zh": "Point 亮态度 → Reason 给主因 → Example 落场景 → Point 闭环收尾，四步自带落地跑道",
+        "cue_en": "Point states your stance → Reason explains why → Example proves it → Point lands cleanly",
+        "connector_zh": "顶级演说教练都爱用 PREP 四个字母……它就像给即兴发言装上了一条……",
+        "connector_en": "Speaking coaches rely on four simple letters: PREP ... Think of it as a landing strip ..."
+      },
+      {
+        "step": "03 · 三十秒示范",
+        "part_ref": "Part 03",
+        "cue_zh": "被点名时先吸气两秒定好第一句 P，只讲一个理由和一个例子，说完最后一句 P 立刻停住",
+        "cue_en": "pause two seconds to lock your Point → keep to one reason and one example → stop cleanly",
+        "connector_zh": "听听看实战里有多好用……下次被突然点名，别急着脱口而出，先在心里……",
+        "connector_en": "Notice how clean this sounds in real life ... Next time you are put on the spot, pause for two seconds ..."
+      }
+    ]
+  },
+  "capsules": [
+    {
+      "id": "part-1",
+      "part_code": "PART 01",
+      "label": "临场窘境 · 为什么一被点名就容易越说越乱",
+      "focus": "练临场共鸣感：读到 freeze up 与 trail off awkwardly 时语速自然贴合紧张与泄气的节奏。",
+      "sentences": [
+        {
+          "en": "Every professional knows the sudden jolt of being put on the spot during a quiet meeting.",
+          "en_chunked": "Every professional knows / the sudden jolt / of being put on the spot / during a quiet meeting.",
+          "zh": "每个职场人都体会过那种心头一紧的瞬间：安静的会议室里，你突然被点名发言。",
+          "audio_en": [
+            4.746,
+            9.256
+          ],
+          "audio_zh": [
+            6.88,
+            12.163
+          ],
+          "audio_bi": [
+            11.457,
+            21.378
+          ]
+        },
+        {
+          "en": "The manager looks straight across the table and asks, \"So what is your take on this proposal?\"",
+          "en_chunked": "The manager looks straight across the table / and asks, / \"So what is your take / on this proposal?\"",
+          "zh": "主管隔着会议桌直直看向你，开口问道：“关于这个方案，你怎么看？”",
+          "audio_en": [
+            9.476,
+            14.196
+          ],
+          "audio_zh": [
+            12.383,
+            17.515
+          ],
+          "audio_bi": [
+            21.598,
+            31.581
+          ]
+        },
+        {
+          "en": "Even when you hold a smart opinion, panic hits and your mouth starts racing ahead of your thoughts.",
+          "en_chunked": "Even when you hold a smart opinion, / panic hits / and your mouth starts racing ahead / of your thoughts.",
+          "zh": "就算你心里其实很有想法，慌乱之下嘴巴也会跑得比脑子快，急急忙忙往外倒词。",
+          "audio_en": [
+            14.416,
+            19.757
+          ],
+          "audio_zh": [
+            17.735,
+            23.284
+          ],
+          "audio_bi": [
+            31.8,
+            42.821
+          ]
+        },
+        {
+          "en": "You wander through half-formed doubts, pile up side details, and forget where you meant to land.",
+          "en_chunked": "You wander through half-formed doubts, / pile up side details, / and forget where you meant to land.",
+          "zh": "你先是绕着半成品的顾虑打转，接着堆砌一堆细枝末节，说着说着忘了自己原本想落到哪儿。",
+          "audio_en": [
+            19.977,
+            24.532
+          ],
+          "audio_zh": [
+            23.504,
+            29.56
+          ],
+          "audio_bi": [
+            43.041,
+            53.781
+          ]
+        },
+        {
+          "en": "Eventually your voice trails off awkwardly with a weak \"Yeah, so that is basically my thought.\"",
+          "en_chunked": "Eventually your voice trails off awkwardly / with a weak / \"Yeah, so that is basically my thought.\"",
+          "zh": "最后声音越来越小，只能尴尬地甩出一句软绵绵的“嗯，大概就是这么个想法吧”草草收场。",
+          "audio_en": [
+            24.752,
+            30.183
+          ],
+          "audio_zh": [
+            29.78,
+            35.669
+          ],
+          "audio_bi": [
+            54.001,
+            65.452
+          ]
+        },
+        {
+          "en": "You did not lack insight; you simply spoke without a quick mental track to guide your answer.",
+          "en_chunked": "You did not lack insight; / you simply spoke / without a quick mental track / to guide your answer.",
+          "zh": "你缺的根本不是见解，而是缺一条能在五秒内托住思路的隐形轨道。",
+          "audio_en": [
+            30.403,
+            35.425
+          ],
+          "audio_zh": [
+            35.889,
+            40.605
+          ],
+          "audio_bi": [
+            65.672,
+            75.54
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-2",
+      "part_code": "PART 02",
+      "label": "核心模型 · 四个字母搭出即兴发言的着陆跑道",
+      "focus": "练结构清脆感：依次重读 Point、Reason、Example、Point，像节拍器一样干净利落。",
+      "sentences": [
+        {
+          "en": "Executive speaking coaches solve impromptu panic with four unforgettable letters: P, R, E, and P.",
+          "en_chunked": "Executive speaking coaches / solve impromptu panic / with four unforgettable letters: / P, R, E, and P.",
+          "zh": "高管演讲教练专门用四个过目不忘的字母来治好即兴慌乱：P、R、E、P。",
+          "audio_en": [
+            35.645,
+            42.51
+          ],
+          "audio_zh": [
+            40.825,
+            47.033
+          ],
+          "audio_bi": [
+            75.76,
+            88.962
+          ]
+        },
+        {
+          "en": "First comes Point: open with one crisp sentence that declares your clear stance right away.",
+          "en_chunked": "First comes Point: / open with one crisp sentence / that declares your clear stance / right away.",
+          "zh": "第一步是观点（P）：开门见山用一句利落的话，直接亮明你的核心立场。",
+          "audio_en": [
+            42.73,
+            47.631
+          ],
+          "audio_zh": [
+            47.253,
+            52.365
+          ],
+          "audio_bi": [
+            89.182,
+            99.325
+          ]
+        },
+        {
+          "en": "Second comes Reason: back up that headline with the single strongest \"why\" behind your view.",
+          "en_chunked": "Second comes Reason: / back up that headline / with the single strongest \"why\" / behind your view.",
+          "zh": "第二步是理由（R）：紧跟着抛出支撑这个观点的那条最硬核的原因。",
+          "audio_en": [
+            47.851,
+            53.391
+          ],
+          "audio_zh": [
+            52.585,
+            57.352
+          ],
+          "audio_bi": [
+            99.545,
+            109.984
+          ]
+        },
+        {
+          "en": "Third comes Example: drop in one concrete story, metric, or recent scene so listeners can picture it vividly.",
+          "en_chunked": "Third comes Example: / drop in one concrete story, metric, or recent scene / so listeners can picture it vividly.",
+          "zh": "第三步是例子（E）：塞进一个具体的故事、数据或最近发生的场景，让听众眼前立刻有画面。",
+          "audio_en": [
+            53.611,
+            60.515
+          ],
+          "audio_zh": [
+            57.572,
+            64.213
+          ],
+          "audio_bi": [
+            110.204,
+            123.878
+          ]
+        },
+        {
+          "en": "Finally, return to Point: restate your core takeaway in fresh words so your answer lands with authority.",
+          "en_chunked": "Finally, return to Point: / restate your core takeaway in fresh words / so your answer lands / with authority.",
+          "zh": "最后回到观点（P）：换一句精炼的话重申核心结论，让你的回答稳稳落地、自带分量。",
+          "audio_en": [
+            60.735,
+            66.906
+          ],
+          "audio_zh": [
+            64.433,
+            70.903
+          ],
+          "audio_bi": [
+            124.098,
+            136.869
+          ]
+        },
+        {
+          "en": "Because you already know the exact four steps, your brain stops scrambling and starts speaking calmly.",
+          "en_chunked": "Because you already know / the exact four steps, / your brain stops scrambling / and starts speaking calmly.",
+          "zh": "正因为心里早就清楚这四个固定步骤，大脑不再手忙脚乱，语气自然就从容下来。",
+          "audio_en": [
+            67.126,
+            72.467
+          ],
+          "audio_zh": [
+            71.123,
+            76.434
+          ],
+          "audio_bi": [
+            137.089,
+            147.871
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-3",
+      "part_code": "PART 03",
+      "label": "高分演练 · 三十秒示范与两秒停顿秘诀",
+      "focus": "练从容气场：四句示范句之间留出微停顿，模仿真正高管回答时的沉着节奏。",
+      "sentences": [
+        {
+          "en": "Hear how sharp a thirty-second PREP reply sounds when your team debates launching early.",
+          "en_chunked": "Hear how sharp / a thirty-second PREP reply sounds / when your team debates launching early.",
+          "zh": "听听看，当团队争论要不要提前上线时，一段三十秒的 PREP 回答有多干脆。",
+          "audio_en": [
+            72.687,
+            77.159
+          ],
+          "audio_zh": [
+            76.654,
+            82.231
+          ],
+          "audio_bi": [
+            148.091,
+            158.27
+          ]
+        },
+        {
+          "en": "Point: I support launching a small beta next Friday rather than waiting for every feature.",
+          "en_chunked": "Point: I support launching a small beta next Friday / rather than waiting / for every feature.",
+          "zh": "观点：我支持下周五先推一个小范围测试版，而不是干等到所有功能全部做完。",
+          "audio_en": [
+            77.379,
+            82.701
+          ],
+          "audio_zh": [
+            82.451,
+            87.862
+          ],
+          "audio_bi": [
+            158.49,
+            169.353
+          ]
+        },
+        {
+          "en": "Reason: real customer behavior always teaches us faster than another month of internal guessing.",
+          "en_chunked": "Reason: real customer behavior / always teaches us faster / than another month of internal guessing.",
+          "zh": "理由：真实用户的反馈，永远比我们关起门来再猜一个月学得更快。",
+          "audio_en": [
+            82.921,
+            88.314
+          ],
+          "audio_zh": [
+            88.082,
+            93.16
+          ],
+          "audio_bi": [
+            169.573,
+            180.174
+          ]
+        },
+        {
+          "en": "Example: last quarter, just twenty early users spotted a checkout bug we had missed in three reviews.",
+          "en_chunked": "Example: last quarter, / just twenty early users / spotted a checkout bug / we had missed in three reviews.",
+          "zh": "例子：上个季度，仅仅二十位内测用户就揪出了我们三轮评审都没发现的结账漏洞。",
+          "audio_en": [
+            88.534,
+            94.467
+          ],
+          "audio_zh": [
+            93.38,
+            99.06
+          ],
+          "audio_bi": [
+            180.394,
+            192.136
+          ]
+        },
+        {
+          "en": "Point: so shipping a lean pilot next week is our fastest, safest way to get the full launch right.",
+          "en_chunked": "Point: so shipping a lean pilot next week / is our fastest, safest way / to get the full launch right.",
+          "zh": "重申观点：所以，下周先放出一版精简试点，正是确保正式上线万无一失最快、最稳的办法。",
+          "audio_en": [
+            94.687,
+            100.688
+          ],
+          "audio_zh": [
+            99.28,
+            106.454
+          ],
+          "audio_bi": [
+            192.356,
+            205.662
+          ]
+        },
+        {
+          "en": "Take a two-second breath, lock in your first Point, and you will sound composed even with zero prep.",
+          "en_chunked": "Take a two-second breath, / lock in your first Point, / and you will sound composed / even with zero prep.",
+          "zh": "下次被点名先深吸两秒定住第一句观点，哪怕零准备，你也能开口从容、字字有力。",
+          "audio_en": [
+            100.908,
+            106.51
+          ],
+          "audio_zh": [
+            106.674,
+            113.071
+          ],
+          "audio_bi": [
+            205.882,
+            218.011
+          ]
+        }
+      ]
+    }
+  ],
+  "expressions": [
+    {
+      "intent": "破题与反差",
+      "en": "put someone on the spot",
+      "zh": "突然点名某人，让其临场表态 / 措手不及",
+      "usage": "职场高频地道习语，精准描述在会议或访谈中被突然抛问题时的紧张处境。",
+      "example_en": "Sorry to put you on the spot, but could you share your quick view on the Q1 timeline?",
+      "example_zh": "抱歉突然点你的名，但你能不能快速说说对一季度排期的看法？",
+      "audio_bi_en": [
+        219.319,
+        220.546
+      ],
+      "audio_bi_example_en": [
+        224.136,
+        228.446
+      ],
+      "audio_bi": [
+        219.319,
+        228.446
+      ]
+    },
+    {
+      "intent": "破题与反差",
+      "en": "trail off awkwardly",
+      "zh": "声音越说越小，尴尬地草草收场",
+      "usage": "画面感极强的动词短语，描绘发言没有收尾结构时虎头蛇尾的状态。",
+      "example_en": "Without a closing sentence, even thoughtful answers tend to trail off awkwardly.",
+      "example_zh": "如果没有一句收尾总结，哪怕很有深度的回答也容易越说越虚、尴尬收场。",
+      "audio_bi_en": [
+        228.666,
+        229.885
+      ],
+      "audio_bi_example_en": [
+        232.627,
+        236.851
+      ],
+      "audio_bi": [
+        228.666,
+        236.851
+      ]
+    },
+    {
+      "intent": "框架与推进",
+      "en": "back up ... with ...",
+      "zh": "用……支撑/佐证……",
+      "usage": "逻辑论证与职场发言的必备桥梁搭配，连接观点与理由或数据。",
+      "example_en": "Always back up a bold recommendation with at least one concrete customer story.",
+      "example_zh": "提出大胆建议时，务必用至少一个具体的客户案例来加以支撑。",
+      "audio_bi_en": [
+        237.071,
+        237.978
+      ],
+      "audio_bi_example_en": [
+        240.043,
+        244.347
+      ],
+      "audio_bi": [
+        237.071,
+        244.347
+      ]
+    },
+    {
+      "intent": "行动与收束",
+      "en": "land with authority",
+      "zh": "稳稳落地、自带分量感",
+      "usage": "演讲与汇报高分表达，形容收尾掷地有声、让听众信服。",
+      "example_en": "Pausing right after your final line helps your message land with authority.",
+      "example_zh": "说完最后一句后坦然停顿两秒，能让你的观点稳稳落地、自带分量。",
+      "audio_bi_en": [
+        244.567,
+        245.633
+      ],
+      "audio_bi_example_en": [
+        247.995,
+        251.644
+      ],
+      "audio_bi": [
+        244.567,
+        251.644
+      ]
+    },
+    {
+      "intent": "行动与收束",
+      "en": "sound composed",
+      "zh": "听起来沉着淡定、从容不迫",
+      "usage": "形容即兴应答、危机公关或面试中展现出的专业气场。",
+      "example_en": "Speaking ten percent slower instantly helps you sound composed during tough interviews.",
+      "example_zh": "在棘手的面试里把语速放慢一成，立刻就能让你听起来沉着从容。",
+      "audio_bi_en": [
+        251.864,
+        252.793
+      ],
+      "audio_bi_example_en": [
+        255.308,
+        259.754
+      ],
+      "audio_bi": [
+        251.864,
+        259.754
+      ]
+    }
+  ],
+  "glossary": {
+    "jolt": {
+      "word": "jolt",
+      "ipa": "/dʒoʊlt/",
+      "pos": "n.",
+      "level": "CET-4 进阶",
+      "zh_context": "猛然一震，心头一紧",
+      "zh_general": "颠簸；震惊；刺激",
+      "chunk": "the sudden jolt of being put on the spot（突然被点名时的心头一紧）"
+    },
+    "proposal": {
+      "word": "proposal",
+      "ipa": "/prəˈpoʊzl/",
+      "pos": "n.",
+      "level": "CET-4 核心",
+      "zh_context": "提案，方案",
+      "zh_general": "提议；建议；求婚",
+      "chunk": "your take on this proposal（你对这个方案的看法）"
+    },
+    "panic": {
+      "word": "panic",
+      "ipa": "/ˈpænɪk/",
+      "pos": "n.",
+      "level": "CET-4 核心",
+      "zh_context": "慌乱，紧张失措",
+      "zh_general": "恐慌；惊慌",
+      "chunk": "panic hits（慌乱瞬间袭来）"
+    },
+    "wander": {
+      "word": "wander",
+      "ipa": "/ˈwɑːndər/",
+      "pos": "v.",
+      "level": "CET-4 核心",
+      "zh_context": "漫无目的地绕弯，跑题打转",
+      "zh_general": "漫步；徘徊；走神",
+      "chunk": "wander through half-formed doubts（绕着半成品的顾虑打转）"
+    },
+    "awkwardly": {
+      "word": "awkwardly",
+      "ipa": "/ˈɔːkwərdli/",
+      "pos": "adv.",
+      "level": "CET-4 核心",
+      "zh_context": "尴尬地，别扭地",
+      "zh_general": "笨拙地；尴尬地",
+      "chunk": "trails off awkwardly（声音越来越小、尴尬收场）"
+    },
+    "insight": {
+      "word": "insight",
+      "ipa": "/ˈɪnsaɪt/",
+      "pos": "n.",
+      "level": "CET-4 核心",
+      "zh_context": "洞察，真知灼见",
+      "zh_general": "洞察力；深刻见解",
+      "chunk": "You did not lack insight（你缺的根本不是见解）"
+    },
+    "impromptu": {
+      "word": "impromptu",
+      "ipa": "/ɪmˈprɑːmptuː/",
+      "pos": "adj.",
+      "level": "职场高频",
+      "zh_context": "即兴的，临场无准备的",
+      "zh_general": "即兴的；即席的",
+      "chunk": "solve impromptu panic（治好即兴发言慌乱）"
+    },
+    "declares": {
+      "word": "declare",
+      "ipa": "/dɪˈkler/",
+      "pos": "v.",
+      "level": "CET-4 核心",
+      "zh_context": "明确亮出，宣告",
+      "zh_general": "宣布；声明",
+      "chunk": "declares your clear stance（直接亮明你的核心立场）"
+    },
+    "stance": {
+      "word": "stance",
+      "ipa": "/stæns/",
+      "pos": "n.",
+      "level": "CET-4 进阶",
+      "zh_context": "立场，态度",
+      "zh_general": "立场；站姿",
+      "chunk": "your clear stance right away（立刻亮出清晰立场）"
+    },
+    "concrete": {
+      "word": "concrete",
+      "ipa": "/ˈkɑːnkriːt/",
+      "pos": "adj.",
+      "level": "CET-4 核心",
+      "zh_context": "具体的，实打实的",
+      "zh_general": "具体的；混凝土的",
+      "chunk": "one concrete story, metric, or recent scene（一个具体的故事、数据或场景）"
+    },
+    "metric": {
+      "word": "metric",
+      "ipa": "/ˈmetrɪk/",
+      "pos": "n.",
+      "level": "职场高频",
+      "zh_context": "量化指标，关键数据",
+      "zh_general": "度量标准；指标；公制的",
+      "chunk": "concrete story, metric, or recent scene（具体故事、指标或场景）"
+    },
+    "restate": {
+      "word": "restate",
+      "ipa": "/ˌriːˈsteɪt/",
+      "pos": "v.",
+      "level": "CET-4 核心",
+      "zh_context": "重申，换种说法强调",
+      "zh_general": "重述；重新声明",
+      "chunk": "restate your core takeaway（重申你的核心结论）"
+    },
+    "takeaway": {
+      "word": "takeaway",
+      "ipa": "/ˈteɪkəweɪ/",
+      "pos": "n.",
+      "level": "职场高频",
+      "zh_context": "核心结论，听众带走的要点",
+      "zh_general": "要点；启发；外卖",
+      "chunk": "your core takeaway in fresh words（换句新话重申核心结论）"
+    },
+    "authority": {
+      "word": "authority",
+      "ipa": "/əˈθɔːrəti/",
+      "pos": "n.",
+      "level": "CET-4 核心",
+      "zh_context": "分量感，说服力，权威感",
+      "zh_general": "权威；权力；官方机构",
+      "chunk": "lands with authority（稳稳落地、自带分量）"
+    },
+    "scrambling": {
+      "word": "scramble",
+      "ipa": "/ˈskræmbl/",
+      "pos": "v.",
+      "level": "CET-4 进阶",
+      "zh_context": "手忙脚乱地拼凑词句",
+      "zh_general": "仓促行动；攀爬；争夺",
+      "chunk": "your brain stops scrambling（大脑不再手忙脚乱）"
+    },
+    "debates": {
+      "word": "debate",
+      "ipa": "/dɪˈbeɪt/",
+      "pos": "v.",
+      "level": "CET-4 核心",
+      "zh_context": "争论，权衡讨论",
+      "zh_general": "辩论；讨论",
+      "chunk": "when your team debates launching early（当团队争论要不要提前上线）"
+    },
+    "spotted": {
+      "word": "spot",
+      "ipa": "/spɑːt/",
+      "pos": "v.",
+      "level": "CET-4 核心",
+      "zh_context": "揪出，敏锐发现",
+      "zh_general": "发现；认出；地点",
+      "chunk": "spotted a checkout bug（揪出了一个结账漏洞）"
+    },
+    "lean": {
+      "word": "lean",
+      "ipa": "/liːn/",
+      "pos": "adj.",
+      "level": "职场高频",
+      "zh_context": "精简轻量的",
+      "zh_general": "精益的；瘦的；倾斜",
+      "chunk": "shipping a lean pilot（放出一版精简试点）"
+    },
+    "pilot": {
+      "word": "pilot",
+      "ipa": "/ˈpaɪlət/",
+      "pos": "n.",
+      "level": "职场高频",
+      "zh_context": "小范围试点项目",
+      "zh_general": "试点；飞行员；试播集",
+      "chunk": "shipping a lean pilot next week（下周先推精简试点）"
+    },
+    "composed": {
+      "word": "composed",
+      "ipa": "/kəmˈpoʊzd/",
+      "pos": "adj.",
+      "level": "CET-4 进阶",
+      "zh_context": "沉着淡定的，从容不迫的",
+      "zh_general": "镇静的；沉着的",
+      "chunk": "you will sound composed（你听起来会沉着从容）"
+    }
+  },
+  "zh_voice": "zh-CN-YunxiNeural",
+  "zh_rate": "+18%",
+  "audio_profile": "studio-v2-40k"
+}
