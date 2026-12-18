@@ -1,6 +1,55 @@
 {
-  "updated_at": "2026-12-17",
+  "updated_at": "2026-12-18",
   "issues": [
+    {
+      "date": "2026-12-18",
+      "issue_number": 46,
+      "category": "沟通表达",
+      "mood_tag": "🎬 三十秒抓人眼球",
+      "tags": [
+        "SCQA框架",
+        "麦肯锡表达",
+        "开场钩子",
+        "职场汇报"
+      ],
+      "title_zh": "SCQA 故事开场法：为什么高手汇报的前三十秒，总能瞬间锁住全场注意力？",
+      "title_en": "The SCQA Opener: How to Hook Any Audience in Thirty Seconds",
+      "hook_zh": "同样是汇报项目方案，有人刚念完两页背景听众就开始低头回消息，高手却只用四句话就让老板立刻坐直身体——麦肯锡用了五十年的 SCQA，其实是一套藏在职场里的好莱坞剧本公式。",
+      "mental_model_slug": "scqa-story-opener",
+      "mental_model_name": "SCQA 故事开场模型 (Situation-Complication-Question-Answer)",
+      "mental_model_formula": "共识背景 (S) → 突发冲突 (C) → 迫切疑问 (Q) → 亮出方案 (A)",
+      "steps": [
+        {
+          "step": "开场失焦",
+          "cue_zh": "平铺直叙念数据背景，听众不知道“这跟我有什么关系”，十秒内就走神了"
+        },
+        {
+          "step": "四步钩子",
+          "cue_zh": "情境(S)建共识 → 冲突(C)破平静 → 疑问(Q)吊胃口 → 答案(A)给解药"
+        },
+        {
+          "step": "四句实战",
+          "cue_zh": "下次写邮件或开会前，先用四句话写完 SCQA 开场白，把听众直接拉进你的问题里"
+        }
+      ],
+      "word_count_en": 288,
+      "char_count_zh": 576,
+      "cover": "assets/cards/2026-12-18-cover.png",
+      "preview_sent": {
+        "en": "Master the SCQA opener, and your best ideas will never be buried under boring background again.",
+        "zh": "掌握 SCQA 开场法，你最精彩的想法就再也不会被埋没在枯燥的背景铺垫里。",
+        "audio_en": [
+          103.763,
+          109.366
+        ]
+      },
+      "audio": {
+        "bilingual": "audio/2026-12-18-bilingual.mp3",
+        "en": "audio/2026-12-18-en.mp3",
+        "zh": "audio/2026-12-18-zh.mp3"
+      },
+      "archive_md": "archive/2026-12-18.md"
+    },
     {
       "date": "2026-12-17",
       "issue_number": 45,
