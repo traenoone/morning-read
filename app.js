@@ -251,7 +251,7 @@
   }
 
   function syncTelegramChrome(theme) {
-    const bgHex = theme === "dark" ? "#111113" : "#f5f3ee";
+    const bgHex = theme === "dark" ? "#111113" : theme === "pure" ? "#ffffff" : "#f5f3ee";
     const metaTheme = $("meta-theme-color");
     if (metaTheme) metaTheme.setAttribute("content", bgHex);
 
@@ -361,17 +361,28 @@
   }
 
   function setTheme(theme, persist = true) {
-    document.documentElement.setAttribute("data-theme", theme);
-    $("icon-sun")?.classList.toggle("hidden", theme !== "dark");
-    $("icon-moon")?.classList.toggle("hidden", theme === "dark");
-    syncTelegramChrome(theme);
-    if (persist) localStorage.setItem("reading_theme", theme);
+    const normalized = theme === "dark" || theme === "pure" ? theme : "light";
+    document.documentElement.setAttribute("data-theme", normalized);
+    $("icon-sun")?.classList.toggle("hidden", normalized !== "dark");
+    $("icon-moon")?.classList.toggle("hidden", normalized === "dark");
+    document.querySelectorAll(".paper-btn").forEach((b) => {
+      b.classList.toggle("active", b.dataset.paper === normalized);
+    });
+    syncTelegramChrome(normalized);
+    if (persist) {
+      localStorage.setItem("reading_theme", normalized);
+      if (normalized !== "dark") {
+        localStorage.setItem("reading_light_paper", normalized);
+      }
+    }
   }
 
   function saveAidPrefs() {
     const prefs = {
       chunks: $("chk-chunks").checked,
       highlights: $("chk-highlights").checked,
+      maskZh: $("chk-mask-zh") ? $("chk-mask-zh").checked : false,
+      syncTrack: $("chk-sync-track") ? $("chk-sync-track").checked : true,
       autoplayWord: $("chk-autoplay-word").checked,
       spotlight: $("chk-spotlight").checked,
       loopSent: $("chk-loop-sent") ? $("chk-loop-sent").checked : false,
@@ -421,7 +432,15 @@
     $("btn-theme").addEventListener("click", () => {
       haptic("selection");
       const curr = document.documentElement.getAttribute("data-theme");
-      setTheme(curr === "dark" ? "light" : "dark", true);
+      const preferredLight = localStorage.getItem("reading_light_paper") || "light";
+      setTheme(curr === "dark" ? preferredLight : "dark", true);
+    });
+
+    document.querySelectorAll(".paper-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        haptic("selection");
+        setTheme(btn.dataset.paper, true);
+      });
     });
 
     const savedFont = localStorage.getItem("reading_font") || "md";
@@ -438,6 +457,12 @@
       if (savedAids) {
         if (typeof savedAids.chunks === "boolean") $("chk-chunks").checked = savedAids.chunks;
         if (typeof savedAids.highlights === "boolean") $("chk-highlights").checked = savedAids.highlights;
+        if ($("chk-mask-zh") && typeof savedAids.maskZh === "boolean") {
+          $("chk-mask-zh").checked = savedAids.maskZh;
+        }
+        if ($("chk-sync-track") && typeof savedAids.syncTrack === "boolean") {
+          $("chk-sync-track").checked = savedAids.syncTrack;
+        }
         if (typeof savedAids.autoplayWord === "boolean") $("chk-autoplay-word").checked = savedAids.autoplayWord;
         if (typeof savedAids.spotlight === "boolean") $("chk-spotlight").checked = savedAids.spotlight;
         if ($("chk-loop-sent") && typeof savedAids.loopSent === "boolean") {
@@ -514,14 +539,14 @@
       // Smart Auto-Tuck Audio Dock while scrolling down to read
       const autoDockOn = !$("chk-auto-dock") || $("chk-auto-dock").checked;
       if (!state.deckOpen && !document.body.classList.contains("overlay-locked")) {
-        if (curY < 56) {
+        if (curY < 48) {
           if (state.dockTucked && Date.now() > state.dockManualPinUntil && (!audioEl || audioEl.paused)) {
             setDockTucked(false);
           }
         } else if (autoDockOn && !state.speedPopoverOpen && Date.now() > state.dockManualPinUntil) {
-          if (dy > 16 && curY > 104) {
+          if (dy > 10 && curY > 68) {
             setDockTucked(true);
-          } else if (dy < -20 && state.shadowIdx < 0 && (!audioEl || audioEl.paused)) {
+          } else if (dy < -24 && state.shadowIdx < 0 && (!audioEl || audioEl.paused)) {
             setDockTucked(false);
           }
         }
@@ -2777,17 +2802,21 @@
               <div class="sentence-body">
                 <div class="sentence-en-wrap">
                   <p class="sentence-en">${tokenizeEnglishHtml(s.en, s.en_chunked, s.en)}</p>
-                  <div class="sent-action-btns">
-                    <button type="button" class="btn-speak-sent" title="听本句原声（双击整句可从此处伴听）" data-flat-idx="${flatIdx}" data-sent-en="${escapeAttr(s.en)}">${speakerSvg}</button>
-                    <button type="button" class="btn-shadow-sent" title="单句跟读录音对比" data-shadow-idx="${flatIdx}" aria-label="单句跟读录音对比">${micSvg}</button>
-                  </div>
                 </div>
                 <p class="sentence-zh">${escapeHtml(s.zh)}</p>
+              </div>
+              <div class="sent-action-btns">
+                <button type="button" class="btn-speak-sent" title="听本句原声（双击整句可从此处伴听）" aria-label="听本句原声" data-flat-idx="${flatIdx}" data-sent-en="${escapeAttr(s.en)}">${speakerSvg}</button>
+                <button type="button" class="btn-shadow-sent" title="单句跟读录音对比" data-shadow-idx="${flatIdx}" aria-label="单句跟读录音对比">${micSvg}</button>
               </div>
             </div>
           `;
           })
           .join("");
+
+        const focusHtml = cap.focus
+          ? `<p class="part-focus-cue">${escapeHtml(cap.focus)}</p>`
+          : "";
 
         return `
         <section id="${secId}" class="part-section" data-part-idx="${capIdx}">
@@ -2798,6 +2827,7 @@
               <button type="button" class="btn-peek-part">按住对照</button>
             </div>
           </div>
+          ${focusHtml}
           <div class="part-sentences">
             ${rowsHtml}
           </div>
@@ -2838,6 +2868,7 @@
             <button type="button" class="btn-save-pattern ${isSaved ? "saved" : ""}" data-save-pattern="${idx}">${isSaved ? "已收" : "+ 收藏"}</button>
           </div>
         </div>
+        ${exp.usage ? `<p class="pattern-usage">${escapeHtml(exp.usage)}</p>` : ""}
         ${
           exp.example_en
             ? `<div class="pattern-example-block">
@@ -3151,7 +3182,7 @@
     }
   }
 
-  function setReadingMode(mode) {
+  function setReadingMode(mode, { syncTrack = false } = {}) {
     state.readingMode = mode;
     const idx = MODE_INDICES[mode] ?? 0;
     $("seg-glider").style.transform = `translateX(${idx * 100}%)`;
@@ -3160,6 +3191,17 @@
     });
     $("retell-workbench").classList.toggle("hidden", mode !== "retell");
     applyAidClasses();
+
+    if (syncTrack && (!$("chk-sync-track") || $("chk-sync-track").checked) && state.currentIssue) {
+      const modeToTrack = { bilingual: "bilingual", "en-only": "en", "zh-only": "zh" };
+      const targetTrack = modeToTrack[mode];
+      if (targetTrack && targetTrack !== state.currentTrack) {
+        const audioEl = $("main-audio");
+        const wasPlaying = Boolean(audioEl && !audioEl.paused);
+        loadAudioTrack(targetTrack, wasPlaying, true);
+        syncMediaSessionMetadata(state.currentIssue);
+      }
+    }
   }
 
   function applyAidClasses() {
@@ -3167,6 +3209,7 @@
     container.classList.toggle("show-chunks", $("chk-chunks").checked);
     container.classList.toggle("show-highlights", $("chk-highlights").checked);
     container.classList.toggle("show-spotlight", $("chk-spotlight").checked);
+    container.classList.toggle("mask-zh", Boolean($("chk-mask-zh") && $("chk-mask-zh").checked));
     container.classList.remove("mode-bilingual", "mode-en-only", "mode-zh-only", "mode-retell");
     container.classList.add(`mode-${state.readingMode}`);
   }
@@ -5609,6 +5652,19 @@
         bumpTelemetry("read", 15);
         if (state.currentIssue && sentBtn.dataset.flatIdx !== undefined) {
           const sObj = getFlatSentences()[Number(sentBtn.dataset.flatIdx)];
+          const preferZh = state.readingMode === "zh-only" && sObj && Array.isArray(sObj.audio_zh);
+          if (preferZh) {
+            playNeuralSlice(
+              `audio/${state.currentIssue.date}-zh.mp3`,
+              sObj.audio_zh,
+              sObj.zh || sentBtn.dataset.sentEn,
+              rowEl,
+              true
+            );
+            state.speakingBtnEl = sentBtn;
+            sentBtn.classList.add("active-clip");
+            return;
+          }
           if (sObj && Array.isArray(sObj.audio_en)) {
             playNeuralSlice(
               `audio/${state.currentIssue.date}-en.mp3`,
@@ -5774,6 +5830,21 @@
       if (vocabCard && state.vocabRecallMode) {
         haptic("selection");
         vocabCard.classList.toggle("revealed");
+        return;
+      }
+
+      // Bilingual Chinese soft-mask toggle & gentle row focus tracking
+      const zhEl = e.target.closest(".sentence-zh");
+      const sentRowEl = e.target.closest(".sentence-row[data-flat-idx]");
+      if (sentRowEl && state.readingMode !== "retell") {
+        if (zhEl && $("issue-container")?.classList.contains("mask-zh") && state.readingMode === "bilingual") {
+          haptic("light");
+          sentRowEl.classList.toggle("zh-revealed");
+        }
+        document.querySelectorAll(".sentence-row.is-focused-row").forEach((r) => {
+          if (r !== sentRowEl) r.classList.remove("is-focused-row");
+        });
+        sentRowEl.classList.add("is-focused-row");
       }
     });
 
@@ -5789,7 +5860,7 @@
     document.querySelectorAll(".seg-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         haptic("selection");
-        setReadingMode(btn.dataset.mode);
+        setReadingMode(btn.dataset.mode, { syncTrack: true });
       });
     });
 
@@ -5804,6 +5875,16 @@
     };
     $("chk-chunks").addEventListener("change", onAidChange);
     $("chk-highlights").addEventListener("change", onAidChange);
+    if ($("chk-mask-zh")) {
+      $("chk-mask-zh").addEventListener("change", () => {
+        onAidChange();
+        if ($("chk-mask-zh").checked) {
+          document.querySelectorAll(".sentence-row.zh-revealed").forEach((r) => r.classList.remove("zh-revealed"));
+          showToast("已开启译文轻遮罩，轻点任意句中文即可显现");
+        }
+      });
+    }
+    if ($("chk-sync-track")) $("chk-sync-track").addEventListener("change", saveAidPrefs);
     $("chk-autoplay-word").addEventListener("change", saveAidPrefs);
     $("chk-spotlight").addEventListener("change", onAidChange);
     if ($("chk-auto-dock")) {
@@ -6020,11 +6101,11 @@
       } else if (e.key === "f" || e.key === "F") {
         openDeckModal(true);
       } else if (e.key === "1") {
-        setReadingMode("bilingual");
+        setReadingMode("bilingual", { syncTrack: true });
       } else if (e.key === "2") {
-        setReadingMode("en-only");
+        setReadingMode("en-only", { syncTrack: true });
       } else if (e.key === "3") {
-        setReadingMode("zh-only");
+        setReadingMode("zh-only", { syncTrack: true });
       } else if (e.key === "4") {
         setReadingMode("retell");
       } else if (e.key === "d" || e.key === "D") {

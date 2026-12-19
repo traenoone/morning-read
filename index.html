@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" id="meta-theme-color" content="#f5f3ee" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -83,6 +83,15 @@
                 <button type="button" class="step-btn" data-font="sm">小</button>
                 <button type="button" class="step-btn active" data-font="md">标准</button>
                 <button type="button" class="step-btn" data-font="lg">大</button>
+                <button type="button" class="step-btn" data-font="xl">特大</button>
+              </div>
+            </div>
+            <div class="aa-row aa-row-spaced">
+              <span class="aa-label">阅读纸色</span>
+              <div class="paper-stepper" role="group" aria-label="阅读纸色">
+                <button type="button" class="paper-btn active" data-paper="light">暖纸</button>
+                <button type="button" class="paper-btn" data-paper="pure">纯白</button>
+                <button type="button" class="paper-btn" data-paper="dark">暗夜</button>
               </div>
             </div>
             <div class="aa-divider"></div>
@@ -93,6 +102,14 @@
             <label class="aa-switch-row">
               <span class="aa-label">重点词下划线</span>
               <input type="checkbox" id="chk-highlights" class="ios-switch" checked />
+            </label>
+            <label class="aa-switch-row">
+              <span class="aa-label">双语译文轻遮罩（点句显）</span>
+              <input type="checkbox" id="chk-mask-zh" class="ios-switch" />
+            </label>
+            <label class="aa-switch-row">
+              <span class="aa-label">切模式自动同步音轨</span>
+              <input type="checkbox" id="chk-sync-track" class="ios-switch" checked />
             </label>
             <label class="aa-switch-row">
               <span class="aa-label">点词自动发音</span>
@@ -144,22 +161,22 @@
   <div class="app-shell">
     <main class="editorial-main">
       <article id="issue-container" class="show-chunks show-highlights show-spotlight mode-bilingual">
-        <!-- New-User 7-Day Starter Pack Welcome Card (Auto-hides after 1st checkin or dismiss) -->
+        <!-- Compact New-User 7-Day Starter Strip (Auto-hides after 1st checkin or dismiss) -->
         <section id="starter-welcome-banner" class="starter-banner hidden" role="region" aria-label="新手 7 日起跑线">
-          <div class="starter-banner-top">
+          <div class="starter-banner-main">
             <div class="starter-banner-eyebrow">
               <span class="starter-banner-badge">新手起跑线</span>
               <span id="starter-banner-meta" class="starter-banner-meta tabular">7 天 · 7 个思维模型</span>
             </div>
-            <button type="button" id="btn-dismiss-starter" class="starter-banner-close" aria-label="关闭引导">✕</button>
+            <h2 class="starter-banner-title">首次来到 Cadence？开启 7 日思维破冰营</h2>
+            <p id="starter-banner-text" class="starter-banner-text">精选 7 篇高密度入门课，覆盖行动、表达与决策，每篇只需 5 分钟。</p>
           </div>
-          <h2 class="starter-banner-title">首次来到 Cadence？从 7 日思维破冰营开始</h2>
-          <p id="starter-banner-text" class="starter-banner-text">已从 36 期中精选 7 篇高密度入门课，覆盖行动、表达与决策，每篇只需 5 分钟。</p>
-          <div id="starter-banner-chips" class="starter-banner-chips" aria-label="破冰营精选课表预览"></div>
           <div class="starter-banner-actions">
-            <button type="button" id="btn-start-onboarding-track" class="starter-banner-cta">开启 7 日破冰营</button>
-            <button type="button" id="btn-browse-starter-tracks" class="starter-banner-secondary">浏览全部专题 ›</button>
+            <button type="button" id="btn-start-onboarding-track" class="starter-banner-cta">开启破冰营</button>
+            <button type="button" id="btn-browse-starter-tracks" class="starter-banner-secondary">全部专题 ›</button>
+            <button type="button" id="btn-dismiss-starter" class="starter-banner-close" aria-label="关闭引导" title="关闭引导">✕</button>
           </div>
+          <div id="starter-banner-chips" class="starter-banner-chips hidden" aria-hidden="true"></div>
         </section>
 
         <!-- Active Learning Track Context Strip -->
