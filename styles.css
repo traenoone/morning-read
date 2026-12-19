@@ -1112,7 +1112,7 @@ body.toolbar-hidden .sticky-toolbar-wrap {
 
 .sentence-en-wrap {
   display: block;
-  padding-right: 78px;
+  padding-right: 84px;
 }
 
 .sentence-en {
@@ -1125,8 +1125,8 @@ body.toolbar-hidden .sticky-toolbar-wrap {
 
 .btn-speak-sent {
   flex-shrink: 0;
-  width: 34px;
-  height: 34px;
+  width: 36px;
+  height: 36px;
   border-radius: 50%;
   border: none;
   background: transparent;
@@ -1247,7 +1247,7 @@ body.toolbar-hidden .sticky-toolbar-wrap {
 
 .mode-zh-only .sentence-zh {
   margin-top: 0;
-  padding-right: 78px;
+  padding-right: 84px;
   font-size: calc(var(--zh-size) + 1.5px);
   line-height: 1.78;
   color: var(--ink);
@@ -5266,10 +5266,10 @@ body.dock-tucked .back-to-top-btn {
 }
 
 .dock-mini-pill {
-  position: absolute;
-  left: auto;
-  right: 0;
-  bottom: 0;
+  position: fixed;
+  right: 14px;
+  bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+  z-index: 45;
   transform: translate3d(0, 16px, 0) scale(0.92);
   opacity: 0;
   visibility: hidden;
@@ -5293,6 +5293,13 @@ body.dock-tucked .back-to-top-btn {
     visibility 0s linear 0.24s;
 }
 
+@media (min-width: 768px) {
+  .dock-mini-pill {
+    right: 26px;
+    bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
 .audio-dock-wrap.is-tucked .audio-dock {
   transform: translate3d(0, 28px, 0) scale(0.93);
   opacity: 0;
@@ -5304,7 +5311,7 @@ body.dock-tucked .back-to-top-btn {
     visibility 0s linear 0.24s;
 }
 
-.audio-dock-wrap.is-tucked .dock-mini-pill {
+body.dock-tucked .dock-mini-pill {
   transform: translate3d(0, 0, 0) scale(1);
   opacity: 0.96;
   visibility: visible;
@@ -5352,7 +5359,7 @@ body.dock-tucked .back-to-top-btn {
   color: var(--ink-secondary);
 }
 
-.audio-dock-wrap.is-playing .mini-dock-label {
+.dock-mini-pill.is-playing .mini-dock-label {
   color: var(--ink);
 }
 
@@ -5392,8 +5399,8 @@ body.dock-tucked .back-to-top-btn {
 
 .btn-shadow-sent {
   position: relative;
-  width: 34px;
-  height: 34px;
+  width: 36px;
+  height: 36px;
   border-radius: 50%;
   border: none;
   background: transparent;
@@ -5438,7 +5445,7 @@ body.dock-tucked .back-to-top-btn {
   background: #fff;
 }
 
-@media (hover: hover) and (pointer: fine) {
+@media (min-width: 768px) and (hover: hover) and (pointer: fine) {
   .sent-action-btns {
     top: 8px;
     right: 6px;

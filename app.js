@@ -3228,6 +3228,7 @@
     $("mini-icon-play")?.classList.toggle("hidden", isPlaying);
     $("mini-icon-pause")?.classList.toggle("hidden", !isPlaying);
     $("audio-dock-wrap")?.classList.toggle("is-playing", isPlaying);
+    $("dock-mini-pill")?.classList.toggle("is-playing", isPlaying);
     updateMiniDockReadout();
   }
 

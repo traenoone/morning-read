@@ -468,22 +468,22 @@
       </div>
       <audio id="main-audio" preload="metadata"></audio>
     </div>
-
-    <!-- Unobtrusive Mini Capsule when tucked during focused reading -->
-    <div id="dock-mini-pill" class="dock-mini-pill" role="group" aria-label="迷你伴听条">
-      <button type="button" id="btn-mini-play" class="mini-play-btn" aria-label="播放或暂停">
-        <svg id="mini-icon-play" width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><polygon points="6.5 4 20 12 6.5 20 6.5 4"/></svg>
-        <svg id="mini-icon-pause" class="hidden" width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4.5" width="4.2" height="15" rx="1.4"/><rect x="13.8" y="4.5" width="4.2" height="15" rx="1.4"/></svg>
-      </button>
-      <button type="button" id="btn-mini-expand" class="mini-expand-trigger" title="展开完整伴听控制台">
-        <span id="mini-dock-label" class="mini-dock-label tabular">双语 · 1.0×</span>
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="18 15 12 9 6 15"/></svg>
-      </button>
-      <div class="mini-progress-rail" aria-hidden="true">
-        <span id="dock-mini-fill"></span>
-      </div>
-    </div>
   </aside>
+
+  <!-- Unobtrusive Corner-Docked Mini Capsule when tucked during focused reading -->
+  <div id="dock-mini-pill" class="dock-mini-pill" role="group" aria-label="迷你伴听条">
+    <button type="button" id="btn-mini-play" class="mini-play-btn" aria-label="播放或暂停">
+      <svg id="mini-icon-play" width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><polygon points="6.5 4 20 12 6.5 20 6.5 4"/></svg>
+      <svg id="mini-icon-pause" class="hidden" width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4.5" width="4.2" height="15" rx="1.4"/><rect x="13.8" y="4.5" width="4.2" height="15" rx="1.4"/></svg>
+    </button>
+    <button type="button" id="btn-mini-expand" class="mini-expand-trigger" title="展开完整伴听控制台">
+      <span id="mini-dock-label" class="mini-dock-label tabular">双语 · 1.0×</span>
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="18 15 12 9 6 15"/></svg>
+    </button>
+    <div class="mini-progress-rail" aria-hidden="true">
+      <span id="dock-mini-fill"></span>
+    </div>
+  </div>
 
   <!-- Subtle Floating Back-to-Top Pill (Appears only on scroll-up deep in article) -->
   <button type="button" id="btn-back-to-top" class="back-to-top-btn" title="回到顶部" aria-label="回到顶部">
