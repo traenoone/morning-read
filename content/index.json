@@ -1,6 +1,55 @@
 {
-  "updated_at": "2026-12-18",
+  "updated_at": "2026-12-21",
   "issues": [
+    {
+      "date": "2026-12-21",
+      "issue_number": 47,
+      "category": "商业洞察",
+      "mood_tag": "⚡ 破局巨头盲区",
+      "tags": [
+        "创新者的窘境",
+        "颠覆式创新",
+        "商业战略",
+        "克里斯坦森"
+      ],
+      "title_zh": "创新者的窘境：为什么把大客户伺候得越周到，行业巨头反而越容易被掀翻？",
+      "title_en": "The Innovator's Dilemma: Why Listening Too Closely to Best Customers Sinks Giants",
+      "hook_zh": "当年诺基亚、柯达和百视达并不是输在懒惰或傲慢，恰恰相反，它们每一项决策都严格听从了最赚钱大客户的反馈——哈佛教授克里斯坦森揭示的这个商业悖论，戳中了所有成熟团队的死穴。",
+      "mental_model_slug": "innovators-dilemma",
+      "mental_model_name": "颠覆式创新陷阱 (The Innovator's Dilemma)",
+      "mental_model_formula": "大客户高利润锁定 → 忽视低端粗糙替代品 → 技术演进反超主航道 → 独立小队自我颠覆",
+      "steps": [
+        {
+          "step": "优等生落败",
+          "cue_zh": "当年巨头并非不努力，而是严格听从大客户意见、死守高毛利主业，反被新物种出局"
+        },
+        {
+          "step": "颠覆双轨机制",
+          "cue_zh": "颠覆者起初像粗糙的廉价玩具，大客户看不上，但它迭代极快，很快满足主流需求"
+        },
+        {
+          "step": "独立小队自破",
+          "cue_zh": "别用旧 KPI 考核新芽；给探索团队独立跑道，定期自问“谁在服务我看不上的小需求”"
+        }
+      ],
+      "word_count_en": 309,
+      "char_count_zh": 657,
+      "cover": "assets/cards/2026-12-21-cover.png",
+      "preview_sent": {
+        "en": "Respect the rough edge early, and you will ride the next wave instead of being swept away by it.",
+        "zh": "趁早敬畏那些看似粗糙的新芽，你就能乘上下一波浪潮，而不是被它无情拍在沙滩上。",
+        "audio_en": [
+          113.777,
+          118.723
+        ]
+      },
+      "audio": {
+        "bilingual": "audio/2026-12-21-bilingual.mp3",
+        "en": "audio/2026-12-21-en.mp3",
+        "zh": "audio/2026-12-21-zh.mp3"
+      },
+      "archive_md": "archive/2026-12-21.md"
+    },
     {
       "date": "2026-12-18",
       "issue_number": 46,
