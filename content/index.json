@@ -1,6 +1,55 @@
 {
-  "updated_at": "2026-12-21",
+  "updated_at": "2026-12-22",
   "issues": [
+    {
+      "date": "2026-12-22",
+      "issue_number": 48,
+      "category": "科技人文",
+      "mood_tag": "⚙️ 看透效率反噬",
+      "tags": [
+        "杰文斯悖论",
+        "效率陷阱",
+        "AI时代",
+        "系统思维"
+      ],
+      "title_zh": "杰文斯悖论：为什么效率越高、工具越省事，我们的需求反而越容易暴涨？",
+      "title_en": "The Jevons Paradox: Why Faster, Cheaper Tools Make Us Use More, Not Less",
+      "hook_zh": "我们总以为 AI 帮我们把一小时的活缩成五分钟，就能准点下班享受生活——可一百六十年前蒸汽机效率翻倍时，英国烧掉的煤不减反增十倍。搞懂杰文斯悖论，才能跳出越高效越忙碌的怪圈。",
+      "mental_model_slug": "jevons-paradox",
+      "mental_model_name": "杰文斯效率反弹模型 (Jevons Paradox)",
+      "mental_model_formula": "单次成本骤降 → 释放隐藏新需求 → 总消耗不降反升 → 主动设定产出边界",
+      "steps": [
+        {
+          "step": "省煤反增十倍",
+          "cue_zh": "瓦特改进蒸汽机让效率翻倍，但英国耗煤不降反暴涨，1865 年杰文斯揭开了这个反常识现象"
+        },
+        {
+          "step": "降本引爆需求",
+          "cue_zh": "成本暴跌会唤醒隐藏需求：宽路引来更多车，邮件和 AI 变快反而让收件箱和项目量翻倍"
+        },
+        {
+          "step": "锁住省下的时间",
+          "cue_zh": "工具负责提速，但只有你能设上限：提前规定省出的时间归休息或深度思考，别拿去堆杂活"
+        }
+      ],
+      "word_count_en": 314,
+      "char_count_zh": 647,
+      "cover": "assets/cards/2026-12-22-cover.png",
+      "preview_sent": {
+        "en": "Let your tools multiply your impact, not merely multiply the noise on your to-do list.",
+        "zh": "让工具成倍放大你的核心影响力，而不仅仅是成倍放大待办清单上的无谓噪音。",
+        "audio_en": [
+          113.689,
+          118.319
+        ]
+      },
+      "audio": {
+        "bilingual": "audio/2026-12-22-bilingual.mp3",
+        "en": "audio/2026-12-22-en.mp3",
+        "zh": "audio/2026-12-22-zh.mp3"
+      },
+      "archive_md": "archive/2026-12-22.md"
+    },
     {
       "date": "2026-12-21",
       "issue_number": 47,
