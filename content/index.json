@@ -1,6 +1,55 @@
 {
-  "updated_at": "2026-12-22",
+  "updated_at": "2026-12-23",
   "issues": [
+    {
+      "date": "2026-12-23",
+      "issue_number": 49,
+      "category": "生活哲思",
+      "mood_tag": "🧭 拉长人生焦距",
+      "tags": [
+        "遗憾最小化",
+        "贝索斯",
+        "人生抉择",
+        "长期主义"
+      ],
+      "title_zh": "遗憾最小化框架：面对人生重大抉择时，把时钟快进到八十岁再回头看",
+      "title_en": "Regret Minimization: How Fast-Forwarding to Age Eighty Clears Hard Choices",
+      "hook_zh": "一九九四年，三十岁的贝索斯纠结要不要辞掉华尔街高薪、放弃巨额年终奖去网上卖书。他没有列优缺点清单，而是把自己“快进到八十岁”回头看——短短几分钟，纠结数月的难题瞬间有了答案。",
+      "mental_model_slug": "regret-minimization",
+      "mental_model_name": "遗憾最小化模型 (Regret Minimization Framework)",
+      "mental_model_formula": "剥离眼前短期噪音 → 快进至 80 岁视角 → 对比“试错尴尬”与“未试遗憾” → 选长期不悔之路",
+      "steps": [
+        {
+          "step": "华尔街十字路口",
+          "cue_zh": "30 岁高薪职位配巨额年终奖，理性清单算不明白要不要冒险去互联网卖书"
+        },
+        {
+          "step": "八十岁望远镜",
+          "cue_zh": "快进到 80 岁：放弃年终奖和创业失败都不会遗憾，但“明知浪潮却没参与”会遗憾终生"
+        },
+        {
+          "step": "清空短期噪音",
+          "cue_zh": "每逢重大转折或岁末选择，区分“会褪色的尴尬”与“会发酵的遗憾”，果断迈出第一步"
+        }
+      ],
+      "word_count_en": 312,
+      "char_count_zh": 615,
+      "cover": "assets/cards/2026-12-23-cover.png",
+      "preview_sent": {
+        "en": "Courage gets much lighter the moment you measure choices by decades instead of days.",
+        "zh": "当你开始用“几十年”而不是“这几天”来丈量选择时，鼓起勇气就会变得轻盈得多。",
+        "audio_en": [
+          108.529,
+          112.96
+        ]
+      },
+      "audio": {
+        "bilingual": "audio/2026-12-23-bilingual.mp3",
+        "en": "audio/2026-12-23-en.mp3",
+        "zh": "audio/2026-12-23-zh.mp3"
+      },
+      "archive_md": "archive/2026-12-23.md"
+    },
     {
       "date": "2026-12-22",
       "issue_number": 48,
