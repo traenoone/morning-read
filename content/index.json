@@ -1,6 +1,55 @@
 {
-  "updated_at": "2026-12-23",
+  "updated_at": "2026-12-24",
   "issues": [
+    {
+      "date": "2026-12-24",
+      "issue_number": 50,
+      "category": "奇妙心理",
+      "mood_tag": "🪞 破除双标滤镜",
+      "tags": [
+        "基本归因错误",
+        "社会心理学",
+        "情绪管理",
+        "高情商协作"
+      ],
+      "title_zh": "基本归因错误：为什么我们总拿“人品”审判别人，却拿“苦衷”原谅自己？",
+      "title_en": "The Fundamental Attribution Error: Why We Judge Others by Character and Ourselves by Context",
+      "hook_zh": "别人早高峰变道加塞，你脱口而出“这人真没素质”；轮到自己赶飞机硬挤车道，却觉得“我今天实在有急事”——心理学家李·罗斯发现的这套双标脑回路，悄悄制造了职场与生活里八成的无名火。",
+      "mental_model_slug": "fundamental-attribution-error",
+      "mental_model_name": "情境优先归因校准 (Fundamental Attribution Calibration)",
+      "mental_model_formula": "觉察本能贴标签 → 暂停人格定罪 → 补齐隐形情境变量 → 换位重构事实对话",
+      "steps": [
+        {
+          "step": "公路双标现场",
+          "cue_zh": "别人迟到或加塞，瞬间判定“不靠谱/没教养”；自己犯同样错误，立刻用急事和堵车开脱"
+        },
+        {
+          "step": "聚光灯盲区",
+          "cue_zh": "我们亲眼目睹自己的全部背景苦衷，却只看到别人的行为切片，大脑偷懒把切片当性格"
+        },
+        {
+          "step": "三情境校准法",
+          "cue_zh": "动怒前先逼自己想出对方可能遇到的三个外部突发状况，把人格指责变成事实提问"
+        }
+      ],
+      "word_count_en": 304,
+      "char_count_zh": 627,
+      "cover": "assets/cards/2026-12-24-cover.png",
+      "preview_sent": {
+        "en": "Grant others half the grace you freely give yourself, and half the friction in your day disappears.",
+        "zh": "把你大方留给自己的宽容分出一半给别人，你一天里大半的无谓摩擦都会随之烟消云散。",
+        "audio_en": [
+          110.284,
+          115.22
+        ]
+      },
+      "audio": {
+        "bilingual": "audio/2026-12-24-bilingual.mp3",
+        "en": "audio/2026-12-24-en.mp3",
+        "zh": "audio/2026-12-24-zh.mp3"
+      },
+      "archive_md": "archive/2026-12-24.md"
+    },
     {
       "date": "2026-12-23",
       "issue_number": 49,
