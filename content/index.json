@@ -1,6 +1,55 @@
 {
-  "updated_at": "2026-12-24",
+  "updated_at": "2026-12-25",
   "issues": [
+    {
+      "date": "2026-12-25",
+      "issue_number": 51,
+      "category": "沟通表达",
+      "mood_tag": "🎤 五秒从容接招",
+      "tags": [
+        "PREP公式",
+        "即兴发言",
+        "面试应答",
+        "职场沟通"
+      ],
+      "title_zh": "PREP 即兴回答法：开会突然被点名发言，如何五秒内组织出滴水不漏的高分回答？",
+      "title_en": "The PREP Formula: How to Give a Clear, Confident Answer When Put on the Spot",
+      "hook_zh": "上周的 SCQA 帮我们搞定了提前准备的汇报开场，可职场最让人心跳加速的，是开会时老板突然点名“你怎么看？”——套上四个字母的 PREP 公式，哪怕只给五秒钟，你也能稳稳交出一分钟的高分回答。",
+      "mental_model_slug": "prep-impromptu-framework",
+      "mental_model_name": "PREP 即兴发言框架 (Point-Reason-Example-Point)",
+      "mental_model_formula": "先抛核心观点 (P) → 给一条硬理由 (R) → 补一个具体例子 (E) → 利落收束观点 (P)",
+      "steps": [
+        {
+          "step": "点名卡壳现场",
+          "cue_zh": "突然被问“你怎么看”，嘴比脑子快，绕了一大圈背景，最后声音越来越小、草草收场"
+        },
+        {
+          "step": "PREP 四格护栏",
+          "cue_zh": "Point 亮态度 → Reason 给主因 → Example 落场景 → Point 闭环收尾，四步自带落地跑道"
+        },
+        {
+          "step": "三十秒示范",
+          "cue_zh": "被点名时先吸气两秒定好第一句 P，只讲一个理由和一个例子，说完最后一句 P 立刻停住"
+        }
+      ],
+      "word_count_en": 293,
+      "char_count_zh": 574,
+      "cover": "assets/cards/2026-12-25-cover.png",
+      "preview_sent": {
+        "en": "Take a two-second breath, lock in your first Point, and you will sound composed even with zero prep.",
+        "zh": "下次被点名先深吸两秒定住第一句观点，哪怕零准备，你也能开口从容、字字有力。",
+        "audio_en": [
+          100.908,
+          106.51
+        ]
+      },
+      "audio": {
+        "bilingual": "audio/2026-12-25-bilingual.mp3",
+        "en": "audio/2026-12-25-en.mp3",
+        "zh": "audio/2026-12-25-zh.mp3"
+      },
+      "archive_md": "archive/2026-12-25.md"
+    },
     {
       "date": "2026-12-24",
       "issue_number": 50,
