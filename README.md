@@ -6,9 +6,9 @@
 
 * **线上早读小程序 (GitHub Pages HTTPS)**：https://traenoone.github.io/morning-read/
 * **代码仓库**：https://github.com/traenoone/morning-read
-* **Telegram Bot**：`@cadence_read_bot`（Cadence · 晨读，已配置左下角常驻小程序入口与指令菜单）
-* **本地配置 (`.env`，已 Git 忽略)**：已写入 `TELEGRAM_BOT_TOKEN`、`TELEGRAM_CHAT_ID`、`WEB_APP_URL`、`SYNC_GIST_ID`
-* **Obsidian 本地挂载路径**：`/Users/noshower/Documents/personal/晨读Studio` → 软链接指向 `./obsidian`
+* **Telegram Bot**：在 `@BotFather` 创建专属 Bot，通过 `python3 scripts/telegram_bot.py setup` 一键配置左下角常驻小程序入口与指令菜单
+* **本地配置 (`.env`，已 Git 忽略)**：参考 `.env.example` 配置 `TELEGRAM_BOT_TOKEN`、`TELEGRAM_CHAT_ID`、`WEB_APP_URL`、`SYNC_GIST_ID`、`SYNC_GIST_TOKEN`（仅勾选 `gist` 权限）
+* **Obsidian 本地挂载路径**：执行 `bash scripts/connect_obsidian_vault.sh /你的/Obsidian库路径`，软链接指向 `./obsidian`
 * **GitHub Actions Secrets 状态**：
   * [x] `TELEGRAM_BOT_TOKEN`（已配置）
   * [x] `TELEGRAM_CHAT_ID`（已配置）
@@ -23,7 +23,7 @@
           │                                                                   │             │
    推送 HUD 封面卡 + 双语音频                                         HTTPS 全球访问    git pull 同步
           ▼                                                                   ▼             ▼
- [手机 @cadence_read_bot] ────一键打开内置小程序────▶ [iOS/Android/Mac 早读端]   [Obsidian 四维双链库]
+ [手机 Telegram Bot] ──────一键打开内置小程序────▶ [iOS/Android/Mac 早读端]   [Obsidian 四维双链库]
           │                                                                   │             ▲
    60秒复述语音留档                                                    私密 Gist 多端同步 ───┘
 ```

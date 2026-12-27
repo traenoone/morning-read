@@ -14,6 +14,7 @@ import json
 import os
 import subprocess
 import sys
+import urllib.error
 import urllib.parse
 import urllib.request
 from datetime import datetime
@@ -24,6 +25,12 @@ OBSIDIAN_PERSONAL_DIR = ROOT / "obsidian" / "04-个人成长与词库"
 DATA_DIR = ROOT / "data"
 ENV_PATH = ROOT / ".env"
 GH_BIN = "/opt/homebrew/bin/gh" if Path("/opt/homebrew/bin/gh").exists() else "gh"
+DANGEROUS_GH_SCOPES = frozenset(
+    {"repo", "public_repo", "workflow", "admin:org", "delete_repo", "user", "admin:public_key"}
+)
+GIST_ONLY_TOKEN_URL = (
+    "https://github.com/settings/tokens/new?scopes=gist&description=Cadence-Morning-Read-Gist-Sync"
+)
 
 
 def load_dotenv() -> dict[str, str]:
@@ -224,29 +231,75 @@ def cmd_pull() -> None:
     print(f"✅ 已同步云端数据至 Obsidian：生词 {len(vocab)} 项，测速 {len(wpm_hist)} 条，打卡 {len(checkins)} 天。")
 
 
+def _inspect_github_token_scopes(token: str) -> tuple[bool, list[str], str | None]:
+    """Return (is_valid, scopes_list, error_reason) by checking GitHub rate_limit headers."""
+    if not token:
+        return False, [], "Token 为空"
+    try:
+        req = urllib.request.Request(
+            "https://api.github.com/rate_limit",
+            headers={
+                "Authorization": f"Bearer {token}",
+                "Accept": "application/vnd.github+json",
+                "User-Agent": "cadence-morning-read",
+            },
+        )
+        with urllib.request.urlopen(req, timeout=10) as resp:
+            raw_scopes = resp.headers.get("X-OAuth-Scopes") or ""
+            scopes = [s.strip() for s in raw_scopes.split(",") if s.strip()]
+            return True, scopes, None
+    except urllib.error.HTTPError as exc:
+        if exc.code in (401, 403):
+            return False, [], f"GitHub Token 无效或已过期 (HTTP {exc.code})"
+        return False, [], f"无法校验 Token 权限 (HTTP {exc.code})"
+    except Exception as exc:
+        return False, [], f"无法连接 GitHub 校验 Token 权限：{exc}"
+
+
+def resolve_safe_gist_token() -> tuple[str | None, str | None]:
+    """Resolve explicit gist-only token from SYNC_GIST_TOKEN / GITHUB_GIST_TOKEN; never fall back to `gh auth token`."""
+    token = (os.environ.get("SYNC_GIST_TOKEN") or os.environ.get("GITHUB_GIST_TOKEN") or "").strip()
+    if not token:
+        return (
+            None,
+            "未配置专用 SYNC_GIST_TOKEN（已禁用 gh auth token 自动兜底以防高权限凭据泄露）。"
+            f"请创建仅勾选 gist 权限的 Token 并写入 .env：{GIST_ONLY_TOKEN_URL}",
+        )
+    is_valid, scopes, err = _inspect_github_token_scopes(token)
+    if not is_valid:
+        return None, err or "SYNC_GIST_TOKEN 校验失败"
+    excess_scopes = sorted(s for s in scopes if s in DANGEROUS_GH_SCOPES)
+    if excess_scopes:
+        return (
+            None,
+            f"安全拦截：当前 Token 包含高危权限 ({', '.join(excess_scopes)})，拒绝下发至移动端。"
+            f"请更换为仅勾选 gist 权限的专用 Token：{GIST_ONLY_TOKEN_URL}",
+        )
+    return token, None
+
+
 def resolve_pairing_url() -> str | None:
+    url, _ = _resolve_pairing_url_with_reason()
+    return url
+
+
+def _resolve_pairing_url_with_reason() -> tuple[str | None, str | None]:
     load_dotenv()
     gist_id = os.environ.get("SYNC_GIST_ID", "").strip()
     web_url = os.environ.get("WEB_APP_URL", "").strip()
     if not gist_id or not web_url:
-        return None
-    token = os.environ.get("GITHUB_GIST_TOKEN", "").strip()
+        return None, "请确认 .env 已设置 SYNC_GIST_ID 和 WEB_APP_URL。"
+    token, err = resolve_safe_gist_token()
     if not token:
-        try:
-            proc = subprocess.run([GH_BIN, "auth", "token"], capture_output=True, text=True, check=True)
-            token = proc.stdout.strip()
-        except Exception:
-            token = ""
-    if not token:
-        return None
+        return None, err
     encoded = urllib.parse.quote(f"{gist_id}:{token}", safe="")
-    return f"{web_url}#sync={encoded}"
+    return f"{web_url}#sync={encoded}", None
 
 
 def cmd_pair_link(send_telegram: bool = False) -> None:
-    url = resolve_pairing_url()
+    url, err = _resolve_pairing_url_with_reason()
     if not url:
-        print("❌ 无法生成配对链接：请确认 .env 已设置 SYNC_GIST_ID、WEB_APP_URL，且本机 gh 已登录（或设置 GITHUB_GIST_TOKEN）。", file=sys.stderr)
+        print(f"❌ 无法生成配对链接：{err or '配置不完整'}", file=sys.stderr)
         sys.exit(1)
 
     if send_telegram:

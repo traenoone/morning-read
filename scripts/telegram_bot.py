@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import argparse
 import base64
+import hashlib
 import html
 import json
 import mimetypes
@@ -41,6 +42,20 @@ GIST_SUBSCRIBERS_FILENAME = "telegram_subscribers.json"
 GIST_PUSH_STATE_FILENAME = "telegram_push_state.json"
 ENV_PATH = ROOT / ".env"
 GH_BIN = "/opt/homebrew/bin/gh" if Path("/opt/homebrew/bin/gh").exists() else "gh"
+ISSUE_DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+
+
+def _mask_chat_id(chat_id: str | int) -> str:
+    """Return a non-reversible short log tag so subscriber chat IDs never appear in public CI logs."""
+    raw = str(chat_id).strip()
+    if not raw:
+        return "chat:unknown"
+    return f"chat:{hashlib.sha256(raw.encode('utf-8')).hexdigest()[:8]}"
+
+
+def is_owner_chat_id(chat_id: str | int, owner_chat_id: str | None = None) -> bool:
+    owner = (owner_chat_id if owner_chat_id is not None else os.environ.get("TELEGRAM_CHAT_ID", "")).strip()
+    return bool(owner) and str(chat_id).strip() == owner
 
 
 def load_dotenv() -> None:
@@ -116,7 +131,12 @@ def load_issue(date_str: str | None = None) -> dict:
                 date_str = issues[0]["date"]
     if not date_str:
         raise FileNotFoundError("No issues found in content/index.json")
-    issue_file = CONTENT_DIR / f"{date_str}.json"
+    date_clean = str(date_str).strip()
+    if not ISSUE_DATE_RE.match(date_clean):
+        raise ValueError(f"Invalid issue date format: {date_clean!r}")
+    issue_file = (CONTENT_DIR / f"{date_clean}.json").resolve()
+    if issue_file.parent != CONTENT_DIR.resolve():
+        raise ValueError(f"Invalid issue path: {date_clean!r}")
     if not issue_file.exists():
         raise FileNotFoundError(f"Issue file not found: {issue_file}")
     return json.loads(issue_file.read_text(encoding="utf-8"))
@@ -677,7 +697,7 @@ def push_issue(
             photos = res_photo.get("photo") if isinstance(res_photo, dict) else None
             if isinstance(photos, list) and photos:
                 out_photo_id = photos[-1].get("file_id")
-        print(f"[Telegram] Sent editorial cover card ({d}) to chat {chat_id}", flush=True)
+        print(f"[Telegram] Sent editorial cover card ({d}) to {_mask_chat_id(chat_id)}", flush=True)
     else:
         payload: dict = {
             "chat_id": chat_id,
@@ -688,7 +708,7 @@ def push_issue(
         if reply_markup:
             payload["reply_markup"] = reply_markup
         tg_api(token, "sendMessage", payload)
-        print(f"[Telegram] Sent text card ({d}) to chat {chat_id}", flush=True)
+        print(f"[Telegram] Sent text card ({d}) to {_mask_chat_id(chat_id)}", flush=True)
 
     bi_mp3 = AUDIO_DIR / f"{d}-bilingual.mp3"
     if bi_mp3.exists():
@@ -706,7 +726,7 @@ def push_issue(
                     "performer": f"Cadence · Issue {issue_no:02d} · {cat}",
                 },
             )
-            print(f"[Telegram] Sent cached bilingual audio to chat {chat_id}", flush=True)
+            print(f"[Telegram] Sent cached bilingual audio to {_mask_chat_id(chat_id)}", flush=True)
         else:
             audio_files: dict[str, Path] = {"audio": bi_mp3}
             if thumb_jpg is not None:
@@ -773,13 +793,13 @@ def push_to_all_subscribers(
         except urllib.error.HTTPError as exc:
             fail_count += 1
             if exc.code == 403:
-                print(f"[Telegram] Chat {cid} blocked the bot (403); marking inactive.", file=sys.stderr, flush=True)
+                print(f"[Telegram] {_mask_chat_id(cid)} blocked the bot (403); marking inactive.", file=sys.stderr, flush=True)
                 deactivate_subscriber(cid, reason="blocked", sync_remote=True)
             else:
-                print(f"[Telegram] Failed pushing to {cid} (HTTP {exc.code}): {exc}", file=sys.stderr, flush=True)
+                print(f"[Telegram] Failed pushing to {_mask_chat_id(cid)} (HTTP {exc.code}): {exc}", file=sys.stderr, flush=True)
         except Exception as exc:
             fail_count += 1
-            print(f"[Telegram] Failed pushing to {cid}: {exc}", file=sys.stderr, flush=True)
+            print(f"[Telegram] Failed pushing to {_mask_chat_id(cid)}: {exc}", file=sys.stderr, flush=True)
         if idx + 1 < len(targets):
             time.sleep(0.15)
 
@@ -971,17 +991,17 @@ def push_weekly_to_all_subscribers(
         try:
             tg_api(token, "sendMessage", payload)
             ok_count += 1
-            print(f"[Telegram] Sent weekend review digest to chat {cid}", flush=True)
+            print(f"[Telegram] Sent weekend review digest to {_mask_chat_id(cid)}", flush=True)
         except urllib.error.HTTPError as exc:
             fail_count += 1
             if exc.code == 403:
-                print(f"[Telegram] Chat {cid} blocked the bot (403); marking inactive.", file=sys.stderr, flush=True)
+                print(f"[Telegram] {_mask_chat_id(cid)} blocked the bot (403); marking inactive.", file=sys.stderr, flush=True)
                 deactivate_subscriber(cid, reason="blocked", sync_remote=True)
             else:
-                print(f"[Telegram] Failed weekend push to {cid} (HTTP {exc.code}): {exc}", file=sys.stderr, flush=True)
+                print(f"[Telegram] Failed weekend push to {_mask_chat_id(cid)} (HTTP {exc.code}): {exc}", file=sys.stderr, flush=True)
         except Exception as exc:
             fail_count += 1
-            print(f"[Telegram] Failed weekend push to {cid}: {exc}", file=sys.stderr, flush=True)
+            print(f"[Telegram] Failed weekend push to {_mask_chat_id(cid)}: {exc}", file=sys.stderr, flush=True)
         if idx + 1 < len(targets):
             time.sleep(0.15)
 
@@ -1097,7 +1117,7 @@ def update_subscriber_track_state(cid: str, track_id: str, cursor_idx: int | Non
             "chat_id": cid_str,
             "first_name": "",
             "username": "",
-            "role": "owner" if _is_owner(cid_str) else "subscriber",
+            "role": "owner" if is_owner_chat_id(cid_str) else "subscriber",
             "active": True,
             "subscribed_at": datetime.now().isoformat(timespec="seconds"),
         }
@@ -1564,9 +1584,9 @@ def format_stats_report() -> str:
     issues = json.loads(idx_file.read_text(encoding="utf-8")).get("issues", []) if idx_file.exists() else []
     rec_count = sum(1 for _ in RECORDINGS_DIR.rglob("*.ogg")) if RECORDINGS_DIR.exists() else 0
 
-    cloud_state: dict = {}
+    cloud_state: dict = _pull_learning_state_from_gist() or {}
     gist_id = os.environ.get("SYNC_GIST_ID", "").strip()
-    if gist_id:
+    if not cloud_state and gist_id:
         try:
             proc = subprocess.run([GH_BIN, "api", f"/gists/{gist_id}"], capture_output=True, text=True, timeout=10)
             if proc.returncode == 0:
@@ -1670,16 +1690,24 @@ def build_mobile_sync_payload(cid: str, web_url: str) -> dict:
 
 
 def cmd_serve(token: str, allowed_chat_id: str | None, web_url: str) -> None:
+    if not allowed_chat_id or not str(allowed_chat_id).strip():
+        print(
+            "❌ 安全拦截：未配置 TELEGRAM_CHAT_ID，拒绝启动 serve 监听（防止首个外部消息被自动绑定为管理员）。\n"
+            "   请先运行 `python3 scripts/telegram_bot.py whoami` 获取你自己的 Chat ID 并写入 .env 的 TELEGRAM_CHAT_ID。",
+            file=sys.stderr,
+            flush=True,
+        )
+        sys.exit(1)
+    allowed_chat_id = str(allowed_chat_id).strip()
     me = tg_api(token, "getMe")
     # Pull remote subscriber list once on startup so local cache is fresh
     load_subscribers(sync_remote=True)
-    if allowed_chat_id:
-        upsert_subscriber(allowed_chat_id, role="owner", active=True, sync_remote=False)
+    upsert_subscriber(allowed_chat_id, role="owner", active=True, sync_remote=False)
     print(f"🤖 @{me.get('username')} 正在监听消息（已开启多订阅者模式，Ctrl+C 退出）...", flush=True)
     offset = 0
 
     def _is_owner(chat_id_str: str) -> bool:
-        return (not allowed_chat_id) or (chat_id_str == str(allowed_chat_id))
+        return is_owner_chat_id(chat_id_str, allowed_chat_id)
 
     while True:
         try:
@@ -1693,8 +1721,9 @@ def cmd_serve(token: str, allowed_chat_id: str | None, web_url: str) -> None:
                     data = cb.get("data", "")
                     tg_api(token, "answerCallbackQuery", {"callback_query_id": cb["id"]})
                     if data.startswith("issue:"):
-                        d_target = data.split(":", 1)[1]
-                        push_issue(token, cid, d_target, web_url)
+                        d_target = data.split(":", 1)[1].strip()
+                        if ISSUE_DATE_RE.match(d_target):
+                            push_issue(token, cid, d_target, web_url)
                     elif data == "track_menu":
                         send_tracks_menu(token, cid, web_url)
                     elif data.startswith("track_pick:"):
@@ -1713,15 +1742,6 @@ def cmd_serve(token: str, allowed_chat_id: str | None, web_url: str) -> None:
                 chat_info = msg.get("chat", {})
                 first_name = (chat_info.get("first_name") or "").strip()
                 username = (chat_info.get("username") or "").strip()
-
-                if not allowed_chat_id:
-                    allowed_chat_id = cid
-                    if save_chat_id_if_empty(cid):
-                        print(
-                            f"✨ 已自动绑定管理员 TELEGRAM_CHAT_ID={cid} ({first_name} @{username or '-'})",
-                            flush=True,
-                        )
-                    upsert_subscriber(cid, first_name=first_name, username=username, active=True, role="owner")
 
                 is_owner = _is_owner(cid)
 
